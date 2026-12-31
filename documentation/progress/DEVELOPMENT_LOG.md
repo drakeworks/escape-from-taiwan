@@ -3155,6 +3155,13 @@ The user's M1 manual checklist; then M2 planning.
 - **Tests:** test_eft_accessibility 5/5. Full QA (D-096): import 0 errors, project check OK (664 scripts, 314 scenes, 377 resources), 17 scenes clean, 167/167 tests on the first run; the load test 18/18.
 - **D-096:** the next full QA is due with 0156.
 
+## 0269 – 2026-12-31 – WP-239 (D-308)
+
+- **What:** the frame rates the owner was asked for can be measured here: this is his Mac. See progress/perf/perf_0269_m1.md.
+- **Learned:** compare pictures only after a frame has been drawn since the last change: a picture taken too soon made the haze seem to be missing. Particles whose pre-roll is set after they entered the tree lie on one spot. A decal blackens the flames that stand in it.
+- **Looked at for WP-185:** the FamiWay and the arcade fronts at 18:06 and 21:30 on the M1: everything reads at dusk; at night it is dim, but shelves, machines and scooters can be told apart. No change of exposure.
+- **Tests:** the twenty round it pass (throwables, ranged_improvised, time_of_day, draw_distance, menus_deep, macos, first_launch, look_rules, graphics_audit, graphics_regions, impact_fx, weather, test_plan, licensing, wording, records, accessibility, combat_feedback, leak_watch, story_flags). The full QA was not run again: the last is 0268's.
+
 ## 0268 – 2026-12-31 – WP-238
 
 - **What:** the owner asked for everything that can be done without his playthrough. The leftovers of 0267, then every place of the five regions in pictures, then Taipei 101's upper floors.

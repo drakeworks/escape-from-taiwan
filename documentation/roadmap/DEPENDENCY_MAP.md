@@ -254,7 +254,7 @@ graph LR
 | WP-158 Reachability: Taipei 101's office floors and the Xinyi South containers (KI-038, KI-040) | WP-048, WP-114 | - |
 | WP-159 Taipei's street routes (KI-045) and the play area opening after Act 1 (KI-051) | WP-097, WP-032 | WP-181 |
 | WP-160 Per-item weapons: each weapon wears and holds rounds on its own (KI-034) | WP-018, WP-019, WP-041 | WP-163 |
-| WP-161 Frame-time display in release builds, and five capture spots | WP-095, WP-146 | WP-101, WP-169, WP-174, WP-190 |
+| WP-161 Frame-time display in release builds, and five capture spots | WP-095, WP-146 | WP-101, WP-169, WP-174, WP-190, WP-239 |
 | WP-162 Play log: time per act, deaths, quit points and routes | WP-038, WP-089 | WP-166 |
 | WP-163 Audit run-time state shared between copies (after KI-034) | WP-160 | WP-101 |
 | WP-164 Containers created at run time and the inventory HUD (KI-029) | WP-014 | - |
@@ -331,7 +331,8 @@ graph LR
 | WP-235 Cloth and hair that swing | WP-231 | WP-237 |
 | WP-236 Out of reach mid-sweep, and ledges too low to stand on (KI-074, KI-075) | WP-231 | - |
 | WP-237 Small leftovers of 0266: falls among scooters, the null meshes (KI-099) | WP-231, WP-235 | WP-238 |
-| WP-238 Everything that can be put right without the owner's playthrough | WP-237 | - |
+| WP-238 Everything that can be put right without the owner's playthrough | WP-237 | WP-239 |
+| WP-239 Speed on a real Mac: measured, four graphics levels; real fire; rain near the eye | WP-238, WP-161 | - |
 
 ## Parallel work
 

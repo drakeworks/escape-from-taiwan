@@ -75,12 +75,15 @@ func run() -> void:
 	var low_ok : bool = !env.ssao_enabled and !env.ssil_enabled and !env.ssr_enabled and !env.volumetric_fog_enabled and !env.sdfgi_enabled
 	gq.set_level(&"medium", false)
 	await frames(2)
-	var med_ok : bool = env.ssao_enabled and env.ssil_enabled and env.ssr_enabled and env.volumetric_fog_enabled and !env.sdfgi_enabled
+	var med_ok : bool = env.ssao_enabled and !env.ssil_enabled and !env.ssr_enabled and env.volumetric_fog_enabled and !env.sdfgi_enabled
 	gq.set_level(&"high", false)
 	await frames(2)
-	var high_ok : bool = env.ssao_enabled and env.sdfgi_enabled and env.volumetric_fog_enabled
+	var high_ok : bool = env.ssao_enabled and env.ssil_enabled and env.ssr_enabled and env.volumetric_fog_enabled and !env.sdfgi_enabled
+	gq.set_level(&"ultra", false)
+	await frames(2)
+	high_ok = high_ok and env.ssao_enabled and env.ssil_enabled and env.ssr_enabled and env.sdfgi_enabled and env.volumetric_fog_enabled
 	gq.set_level(before, false)
-	check(low_ok and med_ok and high_ok, "graphics quality: Low switches off AO, bounce light, reflections and haze; Medium has them; High adds SDFGI")
+	check(low_ok and med_ok and high_ok, "graphics quality: Low has none of the costly effects, Medium AO and haze, High bounce light and reflections too, Ultra SDFGI")
 	CogitoSceneManager.delete_save_slot(SLOT)
 	TaipeiRegion.story_clock = false
 

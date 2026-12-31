@@ -353,6 +353,9 @@ func _build_rain() -> void:
 	sm.albedo_color = Color(0.78, 0.84, 0.9, 0.32)
 	sm.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
 	sm.billboard_keep_scale = true
+	sm.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA      # a drop right before the eye was a white bar half a screen high (WP-239)
+	sm.distance_fade_min_distance = 0.8
+	sm.distance_fade_max_distance = 4.0
 	streak.material = sm
 	rain_particles.draw_pass_1 = streak
 	rain_particles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

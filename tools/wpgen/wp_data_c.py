@@ -2145,7 +2145,7 @@ wp(id="WP-184", title="Fewer headless null-mesh errors: tests free their off-tre
    risks=["None to the game: test-side, and the streamer change only frees what is freed anyway."],
    evidence="The tests that freed floors, stores, prefabs and models built off the tree now call HeadlessMeshKeeper.free_offtree (meshes taken off first); the floor streamer discards a floor it built but never attached the same way (T101FloorStreamer.discard). Per test, at 0225 then now: test_t101_offices 242 to 0, test_t101_mall_parking 124 to 0, test_t101_streaming_perf 96 to 0, test_t101_upper 68 to 0, test_eft_store 32 to 0, test_t101_life 18 to 0, test_eft_infected_voice 18 to 0, test_t101_missions 17 to 0, test_eft_loot 7 to 0, test_eft_assets 3 to 0; about 14 remain over the suite (was 639; the full QA at 0233 gives the count). run_checks.sh warns above 50.", followups=[])
 
-wp(id="WP-185", title="Real-GPU screenshots of the dusk interiors (the FamiWay, the arcade)", phase="P25", priority="P2", status="BLOCKED", size="S", milestone="M5",
+wp(id="WP-185", title="Real-GPU screenshots of the dusk interiors (the FamiWay, the arcade)", phase="P25", priority="P2", status="COMPLETE", completed_in="0269", size="S", milestone="M5",
    deps=["WP-043", "WP-146"],
    objective="Know whether the near-black dusk interiors are the software renderer or real, before the style sheet sets exposure.",
    context="Studio review 2, R2-M6 (D-247): the look shots at 17:48 (high quality, the software Vulkan driver) show the FamiWay interior and the arcade fronts nearly black; the panel disagreed whether a real GPU shows the same. Blocked until the owner takes screenshots on the Mac.",
@@ -3001,6 +3001,22 @@ wp(id="WP-238", title="Everything that can be put right without the owner's play
    testing=["test_eft_body_motion (24 falls on a stair), test_eft_nav_joins (no unfinished surface), test_eft_region_looks (lamps dark at noon), test_eft_route_departure (names stay on their boards), test_eft_street_kit (the temple roof's ceiling), test_eft_nangang_lab (rooms furnished), test_t101_upper (pictures clear of their frames).", "The tests of every place touched."],
    risks=["Furniture in story rooms: doors, what is searched and where people come from are kept free, and the acts' tests walk there."],
    evidence="documentation/progress/evidence/cp0268. KI-101's cause was a surface handed over before it was finished; the stairs' was a wrong sign (arms up to 60 cm in the steps).", followups=[])
+
+wp(id="WP-239", title="Speed on a real Mac: measured, four graphics levels; real fire; rain near the eye", phase="P25", priority="P1", status="COMPLETE", completed_in="0269", size="M", milestone="M5",
+   deps=["WP-238", "WP-161"],
+   objective="The game runs well on the owner's Mac before he plays it through.",
+   context="The project is worked on on the owner's Mac (M1), so its graphics chip can be measured without him (KI-004). With his saved options (render scale 100 % on a Retina screen) Medium made 15 to 20 frames a second.",
+   files=["game/core/graphics_quality.gd", "framework/ui/menus/Scripts/options_constants.gd", "framework/ui/menus/Scenes/OptionsTabMenu.tscn", "game/systems/combat/fire_area.gd, flame.gdshader", "game/systems/weather/weather.gd", "tools/qa/perf/frame_times.gd"],
+   prereqs=["A computer with a graphics chip and a screen"],
+   scope=["A tool that measures frame times at set places, by level and by effect.", "Four levels: Medium without what costs much and shows little.", "Old options files put right.", "What the pictures showed: thrown fire, rain near the eye.", "WP-185: the dusk interiors looked at on a real graphics chip."],
+   excluded=["Fewer things in the streets.", "The Windows target (D-017) on its own hardware."],
+   steps=["Measure.", "Take each effect away alone and compare pictures.", "Change, measure again."],
+   expected=["About 50 to 60 frames a second in central Taipei, more elsewhere"],
+   tech=["1280x800 at 1.0 costs the 3D what 2560x1600 costs at 0.5; the big window itself costs about 3 ms more.", "A decal is projected on everything of its layers in its box, flames too: they are on layer 12."],
+   acceptance=["Measured before and after at the same places; the pictures of the old and the new Medium hardly differ."],
+   testing=["test_eft_time_of_day (what each level has), test_eft_macos (old options files), test_eft_throwables (the fire's look, a light that does not jump, the scorched patch).", "tools/qa/perf/frame_times.gd."],
+   risks=["Who chose High before has less than before: Ultra is the old High."],
+   evidence="D-308. documentation/progress/perf/perf_0269_m1.md; documentation/progress/evidence/cp0269.", followups=[])
 
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],

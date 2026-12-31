@@ -199,8 +199,8 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 10
-tooltip_text = "Low: no ambient occlusion, bounce light, reflections or haze. Medium: all of those. High: adds full-scene bounce light (SDFGI) and finer haze."
-item_count = 3
+tooltip_text = "Low: no soft shading in corners and no haze. Medium: both. High: adds light thrown back by what is near, and reflections. Ultra: adds bounce light from the whole scene and finer haze; for strong graphics cards."
+item_count = 4
 selected = 1
 popup/item_0/text = "Low"
 popup/item_0/id = 0
@@ -208,6 +208,8 @@ popup/item_1/text = "Medium"
 popup/item_1/id = 1
 popup/item_2/text = "High"
 popup/item_2/id = 2
+popup/item_3/text = "Ultra"
+popup/item_3/id = 3
 script = ExtResource("8_7fii0")
 
 [node name="GamepadClosable" parent="Graphics/ScrollContainer/VBoxContainer/HBoxContainer_Quality/GraphicsQualityOptionButton" instance=ExtResource("9_wft0n")]

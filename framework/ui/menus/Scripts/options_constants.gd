@@ -133,13 +133,17 @@ static func apply_aa_3d(vp: Viewport, index: int) -> void:
 
 
 ## Puts right an options file from before VERSION. True if it changed anything.
-static func repair(cfg: ConfigFile) -> bool:
+static func repair(cfg: ConfigFile, screen_scale := -1.0) -> bool:
 	if int(cfg.get_value(section_name, version_key, 1)) >= VERSION:
 		return false
 	if float(cfg.get_value(section_name, EXTRA_VOLUMES["Ambience"], 1.0)) == 0.0:
 		cfg.set_value(section_name, EXTRA_VOLUMES["Ambience"], 1.0)
 	if int(cfg.get_value(section_name, msaa_3d_key, 0)) == 0:
 		cfg.set_value(section_name, msaa_3d_key, DEFAULT_AA_3D)
+	# From before the render scale's default knew high-density screens (WP-239): 1 was written, not chosen, and is four times the pixels there
+	# (an M1 at 2560x1600: 15 to 20 frames a second instead of about 50).
+	if float(cfg.get_value(section_name, render_scale_key, 1.0)) == 1.0:
+		cfg.set_value(section_name, render_scale_key, default_render_scale(screen_scale))
 	cfg.set_value(section_name, vsync_key, true)
 	cfg.set_value(section_name, version_key, VERSION)
 	return true

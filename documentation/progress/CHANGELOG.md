@@ -2,6 +2,16 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0269 – 2026-12-31 – WP-239: speed on a real Mac, real fire
+
+**Changed**
+- Four graphics levels: Low, Medium, High, Ultra. Medium (the default) leaves out what costs much and hardly shows; High is the old Medium, Ultra the old High. On an M1: about 50 to 60 frames a second in central Taipei instead of about 40, 52 to 94 in the other regions.
+- Thrown fire and flares: climbing flames, sparks, a little smoke, a light that wavers instead of jumping, a scorched patch that stays for a while. Before: a see-through orange cone.
+
+**Fixed**
+- Options saved by an old version kept the full sharpness of a Retina screen, four times the pixels: 15 to 20 frames a second. Put right at the next start; a sharpness chosen since stays.
+- Rain right before the eye was a thick white bar.
+
 ## Version 0268 – 2026-12-31 – WP-238: everything that could be put right without the owner's playthrough
 
 **Fixed**

@@ -44,5 +44,5 @@ static func _high(g: Node) -> bool:
 		return _is_high
 	var tree := g.get_tree() if g.is_inside_tree() else Engine.get_main_loop() as SceneTree
 	var gq := tree.root.get_node_or_null(^"GraphicsQuality") if tree else null
-	_is_high = gq != null and gq.level == &"high"
+	_is_high = gq != null and gq.index() >= 2
 	return _is_high

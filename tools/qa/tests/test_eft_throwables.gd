@@ -124,6 +124,16 @@ func run() -> void:
 	r = await _throw()
 	var fires := get_tree().current_scene.find_children("*", "FireArea", true, false)
 	var is_fire := fires.size() == 1 and fires[0] is FireArea
+	# How it looks (WP-239): flames, sparks, smoke and a scorched patch that does not blacken them; a light that wavers but does not jump.
+	var fa := fires[0] as FireArea
+	await seconds(0.6)
+	var steps := []
+	for k in 30:
+		var e0 := fa._light.light_energy
+		await get_tree().process_frame
+		steps.append(absf(fa._light.light_energy - e0) / maxf(e0, 0.01))
+	check(fa._flames.multimesh.instance_count >= 6 and fa._sparks.emitting and fa._smoke.emitting and (fa._flames.layers & fa._burnt.cull_mask) == 0 and steps.max() < 0.12,
+		"the fire has flames (%d sheets), sparks, smoke and a scorched patch; its light changes by at most %.0f %% a frame" % [fa._flames.multimesh.instance_count, steps.max() * 100.0])
 	var burner := _infected(r[1], 0.0)
 	await frames(3)
 	burner.stop()
@@ -137,6 +147,7 @@ func run() -> void:
 	check(is_fire and burned >= 12.0 and p.get_attribute("health").value_current == player_hp
 		and get_tree().current_scene.find_children("*", "FireArea", true, false).is_empty(),
 		"the cocktail starts a fire where it breaks: an infected standing in it loses %.0f health in 2 s, the player outside none; it burns out" % burned)
+	check(get_tree().current_scene.find_children("Scorched*", "Decal", true, false).size() == 1, "the scorched patch stays behind")
 	burner.queue_free()
 
 	# Butane canister: lies there; a shot sets it off; damage inside the radius only; loud.

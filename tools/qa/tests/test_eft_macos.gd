@@ -114,3 +114,13 @@ func run() -> void:
 	var rs := [OptionsConstants.default_render_scale(1.0), OptionsConstants.default_render_scale(2.0), OptionsConstants.default_render_scale(1.5), OptionsConstants.default_render_scale(3.0), OptionsConstants.default_render_scale()]
 	check(moved > 50.0 and is_equal_approx(rs[0], 1.0) and is_equal_approx(rs[1], 0.5) and absf(rs[2] - 0.6667) < 0.001 and is_equal_approx(rs[3], 0.5) and is_equal_approx(rs[4], 1.0),
 		"the credits scroll with two fingers (%.0f px); the default render scale is the screen's point size: %s" % [moved, rs])
+	# An options file from before that default holds a 1 nobody chose: put right once; what was chosen since stays (WP-239).
+	var got := []
+	for row in [[1.0, 1, 2.0], [0.8, 1, 2.0], [1.0, OptionsConstants.VERSION, 2.0], [1.0, 1, 1.0]]:
+		var old := ConfigFile.new()
+		old.set_value(OptionsConstants.section_name, OptionsConstants.render_scale_key, row[0])
+		if row[1] > 1:
+			old.set_value(OptionsConstants.section_name, OptionsConstants.version_key, row[1])
+		OptionsConstants.repair(old, row[2])
+		got.append(old.get_value(OptionsConstants.section_name, OptionsConstants.render_scale_key))
+	check(got == [0.5, 0.8, 1.0, 1.0], "an old options file's full sharpness is put right on a Retina screen, a chosen one stays: %s" % [got])
