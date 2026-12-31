@@ -1,0 +1,10 @@
+TEST START res://tools/qa/tests/test_eft_fp_weapon.gd
+  ok   the player has a weapon rig with catalog arms in a viewmodel space (hidden while nothing is wielded)
+  ok   wielding the flashlight shows the arms with the right hand on its grip (0.000 m)
+  ok   ADS: FOV 75 -> 55, weapon moves to the centre, sensitivity x0.6, crosshair hidden (no ADS without opting in)
+  ok   releasing ADS restores FOV, sensitivity, crosshair and weapon position
+  ok   mouse sway tilts the weapon (0.066 rad) and settles; walking bobs it (0.015 m)
+  ok   the aim ray hits the target at the crosshair (5.86 m) and an infected's hit zone (torso), not the player
+  ok   recoil hook: view kicks up 3.0 deg, the weapon kicks back 0.035 m and settles
+  ok   putting the item away hides the arms
+TEST PASS res://tools/qa/tests/test_eft_fp_weapon.gd

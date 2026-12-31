@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="home"]
+script = ExtResource("2_obj")
+id = &"home"
+text = "The lit kitchen in the lane behind the fence"
+kind = 0
+flag = "side_rice_home"
+marker_id = &"side_rice_door"
+
+[sub_resource type="Resource" id="empty"]
+script = ExtResource("2_obj")
+id = &"empty"
+text = "Find Hao"
+kind = 0
+flag = "side_rice_empty"
+marker_id = &"side_rice_kitchen"
+
+[sub_resource type="Resource" id="meals"]
+script = ExtResource("2_obj")
+id = &"meals"
+text = "Three cases from the catering truck"
+kind = 0
+flag = "side_rice_meals"
+marker_id = &"side_rice_truck"
+
+[sub_resource type="Resource" id="done"]
+script = ExtResource("2_obj")
+id = &"done"
+text = "Eat"
+kind = 0
+flag = "side_rice_done"
+marker_id = &"side_rice_door"
+
+[resource]
+script = ExtResource("1_def")
+id = &"side_rice"
+title = "There's Rice"
+description = "Hao went home to eat the rice. Go and see if he got there."
+giver = "Side story"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("home"), SubResource("empty"), SubResource("meals"), SubResource("done")])

@@ -1,0 +1,149 @@
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="PackedScene" path="res://framework/player/player.tscn" id="1_base"]
+[ext_resource type="Script" path="res://game/player/eft_player.gd" id="2_eftp"]
+[ext_resource type="Resource" path="res://game/player/eft_player_inventory.tres" id="3_inv"]
+[ext_resource type="Resource" path="res://game/player/eft_movement_settings.tres" id="4_move"]
+[ext_resource type="Script" path="res://modules/wieldables/wieldable_player_interaction_component.gd" id="5_wpic"]
+[ext_resource type="PackedScene" path="res://framework/attributes/HealthAttribute.tscn" id="6_health"]
+[ext_resource type="PackedScene" path="res://framework/attributes/StaminaAttribute.tscn" id="7_stam"]
+[ext_resource type="PackedScene" path="res://modules/wieldables/flashlight.tscn" id="8_flash"]
+[ext_resource type="Script" path="res://game/systems/inventory/eft_carry.gd" id="9_carry"]
+[ext_resource type="Script" path="res://game/systems/inventory/equipment.gd" id="10_equip"]
+[ext_resource type="Script" path="res://game/systems/combat/damageable.gd" id="11_dmg"]
+[ext_resource type="Script" path="res://game/systems/noise/player_noise.gd" id="12_noise"]
+[ext_resource type="Script" path="res://game/player/fp_arms/fp_weapon_rig.gd" id="13_rig"]
+[ext_resource type="Script" path="res://game/items/weapons/melee_wieldable.gd" id="14_melee"]
+[ext_resource type="Script" path="res://game/systems/survival/need_attribute.gd" id="20_need"]
+[ext_resource type="Texture2D" path="res://game/systems/survival/icons/hunger.png" id="21_hicon"]
+[ext_resource type="Texture2D" path="res://game/systems/survival/icons/thirst.png" id="22_ticon"]
+[ext_resource type="Texture2D" path="res://game/systems/survival/icons/rest.png" id="30_ricon"]
+[ext_resource type="Script" path="res://game/systems/survival/fatigue.gd" id="31_fat"]
+[ext_resource type="Script" path="res://game/systems/combat/combat_feedback.gd" id="33_cfb"]
+[ext_resource type="Script" path="res://game/items/weapons/throwing.gd" id="34_throw"]
+[ext_resource type="Resource" path="res://game/systems/survival/fatigue_default.tres" id="32_fatset"]
+[ext_resource type="Script" path="res://game/systems/survival/survival_needs.gd" id="23_surv"]
+[ext_resource type="Resource" path="res://game/systems/survival/survival_default.tres" id="24_survset"]
+[ext_resource type="Script" path="res://game/systems/status/status_effects.gd" id="25_status"]
+[ext_resource type="PackedScene" path="res://game/ui/hud/mission_tracker.tscn" id="26_mtrack"]
+[ext_resource type="PackedScene" path="res://game/ui/hud/standing_panel.tscn" id="40_stand"]
+[ext_resource type="PackedScene" path="res://game/ui/hud/routes_panel.tscn" id="41_routes"]
+[ext_resource type="Script" path="res://game/systems/infection/infection.gd" id="28_inf"]
+[ext_resource type="Resource" path="res://game/systems/infection/infection_default.tres" id="29_infset"]
+[ext_resource type="Script" path="res://game/systems/respawn/player_death.gd" id="27_death"]
+[ext_resource type="Script" path="res://game/items/weapons/ranged_wieldable.gd" id="28_ranged"]
+[ext_resource type="Script" path="res://game/systems/powers/power_caster.gd" id="35_powers"]
+[ext_resource type="Texture2D" path="res://game/systems/powers/icons/serum.png" id="36_sicon"]
+
+[node name="Player" instance=ExtResource("1_base")]
+script = ExtResource("2_eftp")
+collision_mask = 11
+inventory_data = ExtResource("3_inv")
+movement_settings = ExtResource("4_move")
+
+[node name="PlayerInteractionComponent" parent="." node_paths=PackedStringArray("wieldable_nodes")]
+script = ExtResource("5_wpic")
+wieldable_nodes = [NodePath("../Neck/Head/Wieldables/Flashlight"), NodePath("../Neck/Head/Wieldables/Melee"), NodePath("../Neck/Head/Wieldables/Ranged")]
+
+[node name="Wieldables" type="Node3D" parent="Neck/Head"]
+
+[node name="Flashlight" parent="Neck/Head/Wieldables" instance=ExtResource("8_flash")]
+metadata/fp_grip = Vector3(0.09, 0.02, 0)
+
+[node name="Melee" type="Node3D" parent="Neck/Head/Wieldables"]
+script = ExtResource("14_melee")
+
+[node name="Ranged" type="Node3D" parent="Neck/Head/Wieldables"]
+script = ExtResource("28_ranged")
+
+[node name="FPRig" type="Node3D" parent="Neck/Head"]
+script = ExtResource("13_rig")
+
+[node name="HealthAttribute" parent="." instance=ExtResource("6_health")]
+
+[node name="StaminaAttribute" parent="." instance=ExtResource("7_stam")]
+
+[node name="HungerAttribute" type="Node" parent="."]
+script = ExtResource("20_need")
+attribute_name = "hunger"
+attribute_display_name = "Hunger"
+attribute_color = Color(0.85, 0.55, 0.2, 1)
+attribute_icon = ExtResource("21_hicon")
+value_max = 100.0
+value_start = 100.0
+
+[node name="ThirstAttribute" type="Node" parent="."]
+script = ExtResource("20_need")
+attribute_name = "thirst"
+attribute_display_name = "Thirst"
+attribute_color = Color(0.3, 0.65, 0.95, 1)
+attribute_icon = ExtResource("22_ticon")
+value_max = 100.0
+value_start = 100.0
+
+[node name="FatigueAttribute" type="Node" parent="."]
+script = ExtResource("20_need")
+attribute_name = "fatigue"
+attribute_display_name = "Rest"
+attribute_color = Color(0.62, 0.5, 0.9, 1)
+attribute_icon = ExtResource("30_ricon")
+value_max = 100.0
+value_start = 100.0
+
+[node name="SerumAttribute" type="Node" parent="."]
+script = ExtResource("20_need")
+attribute_name = "serum"
+attribute_display_name = "Serum"
+attribute_color = Color(0.2, 0.85, 0.8, 1)
+attribute_icon = ExtResource("36_sicon")
+value_max = 100.0
+value_start = 50.0
+
+[node name="SurvivalNeeds" type="Node" parent="."]
+script = ExtResource("23_surv")
+settings = ExtResource("24_survset")
+
+[node name="Fatigue" type="Node" parent="."]
+script = ExtResource("31_fat")
+settings = ExtResource("32_fatset")
+
+[node name="Throwing" type="Node3D" parent="."]
+script = ExtResource("34_throw")
+
+[node name="PowerCaster" type="Node" parent="."]
+script = ExtResource("35_powers")
+
+[node name="CombatFeedback" type="Node" parent="."]
+script = ExtResource("33_cfb")
+
+[node name="StatusEffects" type="Node" parent="."]
+script = ExtResource("25_status")
+
+[node name="Infection" type="Node" parent="."]
+script = ExtResource("28_inf")
+settings = ExtResource("29_infset")
+
+[node name="MissionTracker" parent="." instance=ExtResource("26_mtrack")]
+
+[node name="StandingPanel" parent="." instance=ExtResource("40_stand")]
+
+[node name="RoutesPanel" parent="." instance=ExtResource("41_routes")]
+
+[node name="PlayerDeath" type="Node" parent="."]
+script = ExtResource("27_death")
+
+[node name="Carry" type="Node" parent="."]
+script = ExtResource("9_carry")
+
+[node name="Equipment" type="Node" parent="."]
+script = ExtResource("10_equip")
+
+[node name="Damageable" type="Node" parent="."]
+script = ExtResource("11_dmg")
+invulnerability_window = 0.25
+
+[node name="Noise" type="Node" parent="."]
+script = ExtResource("12_noise")
+
+[node name="CameraController" parent="."]
+enabled_modes = Array[int]([0])

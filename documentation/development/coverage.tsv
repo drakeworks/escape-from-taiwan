@@ -1,0 +1,739 @@
+region	kind	path	name	prompts	x	y	z	named_by_tests	kind_tested_by	pictured_in
+keelung	interact:BasicInteraction	Discovery_n_memo_manifest	Discovery_n_memo_manifest	Read	-543	0.9	0		1	
+keelung	interact:BasicInteraction	Discovery_p_docker	Discovery_p_docker	Look at the phone	-543	0.9	0		1	
+keelung	interact:BasicInteraction	Keelung/Departure_freighter/Post	Post	The way out: The freighter Orient Star	62	0	-222		1	keelung__noon__g04_01_n.jpg
+keelung	interact:BasicInteraction	Keelung/Departure_ship/Post	Post	The way out: The evacuation ship	-66.2	0	-293.5		1	
+keelung	TravelExit	Keelung/ExitToTaipei	ExitToTaipei		-553	1.5	0		11	
+keelung	FuelPump	Keelung/FreewayPump	FreewayPump	Fill a fuel can	-524	0	-9		2	
+keelung	DrivableCar	Keelung/KeelungCar	KeelungCar	Drive	-532	0.4	6		13	
+keelung	LootContainer	Keelung/KeelungCar/Boot	Boot	Open boot	-534.1	1.2	6		33	
+keelung	StoreInstance	Keelung/Navigation/Geometry/FamiWayServiceArea	FamiWayServiceArea		-480	0	44		8	keelung__noon__i_store_famiway_keelung_service_area_out.jpg
+keelung	StoreAppliance	Keelung/Navigation/Geometry/FamiWayServiceArea/ATM	ATM	ATM (card / force)	-484.5	0.9	51.3		6	keelung__noon__i_store_famiway_keelung_service_area_in.jpg
+keelung	StoreControl	Keelung/Navigation/Geometry/FamiWayServiceArea/Breaker	Breaker	Breaker: switch off	-475.3	1.5	54.4		1	keelung__noon__g00_03_w.jpg
+keelung	StoreAppliance	Keelung/Navigation/Geometry/FamiWayServiceArea/CoffeeMachine	CoffeeMachine	Coffee machine (coffee / hot water)	-484.6	1.2	46.9		6	keelung__noon__i_store_famiway_keelung_service_area_in.jpg
+keelung	StoreDoorLeaf	Keelung/Navigation/Geometry/FamiWayServiceArea/DoorLeaf0	DoorLeaf0	Pry open / smash	-480.6	0	44.1		2	keelung__noon__i_store_famiway_keelung_service_area_out.jpg
+keelung	StoreDoorLeaf	Keelung/Navigation/Geometry/FamiWayServiceArea/DoorLeaf1	DoorLeaf1	Pry open / smash	-483.4	0	44.1		2	keelung__noon__i_store_famiway_keelung_service_area_out.jpg
+keelung	StoreControl	Keelung/Navigation/Geometry/FamiWayServiceArea/Generator	Generator	Generator: refuel	-484.3	0.4	55.4	test_eft_safehouse_upgrades test_eft_store_power test_t101_access	1	keelung__noon__i_store_famiway_keelung_service_area_in.jpg
+keelung	StoreAppliance	Keelung/Navigation/Geometry/FamiWayServiceArea/Kiosk	Kiosk	Kiosk	-484.5	0.8	50.4	test_eft_money	6	keelung__noon__i_store_famiway_keelung_service_area_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/FamiWayServiceArea/Loot_back_room_0	Loot_back_room_0	Open	-476.2	1	55.5		33	keelung__noon__g00_03_w.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/FamiWayServiceArea/Loot_back_room_1	Loot_back_room_1	Search	-477.8	1	55.5		33	keelung__noon__g00_03_w.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/FamiWayServiceArea/Loot_counter_0	Loot_counter_0	Search	-482.9	0.5	47.2		33	keelung__noon__i_store_famiway_keelung_service_area_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/FamiWayServiceArea/Loot_drinks_0	Loot_drinks_0	Search	-475.9	1	52.6		33	keelung__noon__g00_03_w.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/FamiWayServiceArea/Loot_drinks_1	Loot_drinks_1	Search	-477	1	52.6		33	keelung__noon__g00_03_w.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/FamiWayServiceArea/Loot_drinks_2	Loot_drinks_2	Search	-478.2	1	52.6		33	keelung__noon__g00_03_w.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/FamiWayServiceArea/Loot_drinks_3	Loot_drinks_3	Search	-479.5	1	52.6		33	keelung__noon__g00_03_w.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/FamiWayServiceArea/Loot_drinks_4	Loot_drinks_4	Search	-480.6	1	52.6		33	keelung__noon__i_store_famiway_keelung_service_area_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/FamiWayServiceArea/Loot_drinks_5	Loot_drinks_5	Open	-481.9	1	52.6		33	keelung__noon__i_store_famiway_keelung_service_area_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/FamiWayServiceArea/Loot_fresh_0	Loot_fresh_0	Open	-475.6	0.9	46.5		33	keelung__noon__g00_03_w.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/FamiWayServiceArea/Loot_fresh_1	Loot_fresh_1	Search	-475.6	0.9	47.7		33	keelung__noon__g00_03_w.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/FamiWayServiceArea/Loot_fresh_2	Loot_fresh_2	Open	-475.6	0.9	48.9		33	keelung__noon__g00_03_w.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/FamiWayServiceArea/Loot_fresh_3	Loot_fresh_3	Search	-475.6	0.9	50.1		33	keelung__noon__g00_03_w.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/FamiWayServiceArea/Loot_parcel_shelf_0	Loot_parcel_shelf_0	Open	-484.5	0.9	48.6		33	keelung__noon__i_store_famiway_keelung_service_area_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/FamiWayServiceArea/Loot_snacks_household_0	Loot_snacks_household_0	Search	-478.2	0.9	49.2		33	keelung__noon__g00_03_w.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/FamiWayServiceArea/Loot_snacks_household_1	Loot_snacks_household_1	Open	-480.3	0.9	49.2		33	keelung__noon__i_store_famiway_keelung_service_area_in.jpg
+keelung	StoreAppliance	Keelung/Navigation/Geometry/FamiWayServiceArea/Microwave	Microwave	Microwave	-484.6	1.1	47.5	test_eft_store_power	6	keelung__noon__i_store_famiway_keelung_service_area_in.jpg
+keelung	StoreOutpost	Keelung/Navigation/Geometry/FamiWayServiceArea/Outpost	Outpost	Claim this store as an outpost	-482.7	1	46.4	test_eft_outpost test_eft_outpost_travel test_eft_store_harbour test_eft_store_night_market test_eft_store_service_area	4	keelung__noon__i_store_famiway_keelung_service_area_in.jpg
+keelung	RouteMap	Keelung/Navigation/Geometry/FamiWayServiceArea/Outpost/RouteMap	RouteMap	Open	-482.7	1	47	test_eft_outpost_travel	2	keelung__noon__i_store_famiway_keelung_service_area_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/FamiWayServiceArea/OutpostLocker	OutpostLocker	Open	-480	0	55.4		33	keelung__noon__i_store_famiway_keelung_service_area_in.jpg
+keelung	ParcelLocker	Keelung/Navigation/Geometry/FamiWayServiceArea/ParcelLocker	ParcelLocker	Open parcel locker	-484.5	0	52.3	test_eft_parcels test_eft_store_harbour test_eft_store_night_market test_eft_store_service_area test_eft_store_station	7	keelung__noon__i_store_famiway_keelung_service_area_in.jpg
+keelung	StoreKiosk	Keelung/Navigation/Geometry/FamiWayServiceArea/Power/Kiosk	Kiosk		0	0	0	test_eft_money	2	
+keelung	ParcelLocker	Keelung/Navigation/Geometry/ParcelLocker	ParcelLocker	Open parcel locker	125.4	0	-51	test_eft_parcels test_eft_store_harbour test_eft_store_night_market test_eft_store_service_area test_eft_store_station	7	keelung__noon__i_crew_office_v.jpg
+keelung	StoreInstance	Keelung/Navigation/Geometry/SevenGoHarbour	SevenGoHarbour		25	0	16		8	keelung__noon__i_store_7go_keelung_harbour_out.jpg
+keelung	StoreAppliance	Keelung/Navigation/Geometry/SevenGoHarbour/ATM	ATM	ATM (card / force)	20.6	0.9	22.8		6	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	StoreControl	Keelung/Navigation/Geometry/SevenGoHarbour/Breaker	Breaker	Breaker: switch off	29.7	1.5	26.4		1	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	StoreAppliance	Keelung/Navigation/Geometry/SevenGoHarbour/CoffeeMachine	CoffeeMachine	Coffee machine (coffee / hot water)	20.4	1.2	18.9		6	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	StoreDoorLeaf	Keelung/Navigation/Geometry/SevenGoHarbour/DoorLeaf0	DoorLeaf0	Pry open / smash	24.4	0	16.1		2	keelung__noon__i_store_7go_keelung_harbour_out.jpg
+keelung	StoreDoorLeaf	Keelung/Navigation/Geometry/SevenGoHarbour/DoorLeaf1	DoorLeaf1	Pry open / smash	21.6	0	16.1		2	keelung__noon__i_store_7go_keelung_harbour_out.jpg
+keelung	StoreControl	Keelung/Navigation/Geometry/SevenGoHarbour/Generator	Generator	Generator: refuel	20.7	0.3	27.4	test_eft_safehouse_upgrades test_eft_store_power test_t101_access	1	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	StoreAppliance	Keelung/Navigation/Geometry/SevenGoHarbour/Kiosk	Kiosk	Kiosk	20.5	0.8	21.9	test_eft_money	6	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/SevenGoHarbour/Loot_back_room_0	Loot_back_room_0	Search	28.8	1	27.5		33	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/SevenGoHarbour/Loot_back_room_1	Loot_back_room_1	Open	27.2	1	27.5		33	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/SevenGoHarbour/Loot_counter_0	Loot_counter_0	Open	22.1	0.5	19.2		33	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/SevenGoHarbour/Loot_drinks_0	Loot_drinks_0	Search	29.2	1	24.1		33	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/SevenGoHarbour/Loot_drinks_1	Loot_drinks_1	Search	28	1	24.1		33	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/SevenGoHarbour/Loot_drinks_2	Loot_drinks_2	Open	26.8	1	24.1		33	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/SevenGoHarbour/Loot_drinks_3	Loot_drinks_3	Search	25.6	1	24.1		33	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/SevenGoHarbour/Loot_drinks_4	Loot_drinks_4	Search	24.4	1	24.1		33	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/SevenGoHarbour/Loot_drinks_5	Loot_drinks_5	Search	23.1	1	24.1		33	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/SevenGoHarbour/Loot_fresh_0	Loot_fresh_0	Search	29.4	0.9	18.5		33	keelung__noon__i_store_7go_keelung_harbour_out.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/SevenGoHarbour/Loot_fresh_1	Loot_fresh_1	Search	29.4	0.9	19.7		33	keelung__noon__i_store_7go_keelung_harbour_out.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/SevenGoHarbour/Loot_fresh_2	Loot_fresh_2	Search	29.4	0.9	20.9		33	keelung__noon__i_store_7go_keelung_harbour_out.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/SevenGoHarbour/Loot_parcel_shelf_0	Loot_parcel_shelf_0	Search	20.5	0.9	20.6		33	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/SevenGoHarbour/Loot_snacks_household_0	Loot_snacks_household_0	Open	26.8	0.9	20.3		33	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/SevenGoHarbour/Loot_snacks_household_1	Loot_snacks_household_1	Search	24.8	0.9	20.3		33	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	StoreAppliance	Keelung/Navigation/Geometry/SevenGoHarbour/Microwave	Microwave	Microwave	20.4	1	19.5	test_eft_store_power	6	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	StoreOutpost	Keelung/Navigation/Geometry/SevenGoHarbour/Outpost	Outpost	Claim this store as an outpost	22.3	1	18.4	test_eft_outpost test_eft_outpost_travel test_eft_store_harbour test_eft_store_night_market test_eft_store_service_area	4	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	RouteMap	Keelung/Navigation/Geometry/SevenGoHarbour/Outpost/RouteMap	RouteMap	Open	22.3	1	19	test_eft_outpost_travel	2	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/SevenGoHarbour/OutpostLocker	OutpostLocker	Open	25	0	27.4		33	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	ParcelLocker	Keelung/Navigation/Geometry/SevenGoHarbour/ParcelLocker	ParcelLocker	Open parcel locker	20.5	0	23.8	test_eft_parcels test_eft_store_harbour test_eft_store_night_market test_eft_store_service_area test_eft_store_station	7	keelung__noon__i_store_7go_keelung_harbour_in.jpg
+keelung	StoreKiosk	Keelung/Navigation/Geometry/SevenGoHarbour/Power/Kiosk	Kiosk		0	0	0	test_eft_money	2	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_authority_locker	kl_authority_locker	Search	-71	0	-196		33	keelung__noon__g03_01_s.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_berth_bag	kl_berth_bag	Search	-80	0	-240		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_bus	kl_bus	Search	-436	0	-9		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_car_1	kl_car_1	Search	-512	0	0		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_car_2	kl_car_2	Search	-452	0	-4.8		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_car_3	kl_car_3	Search	-398	0	10.2		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_car_4	kl_car_4	Search	-282	0	5.6		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_corner_shop	kl_corner_shop	Search	84.4	0	31		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_crew_locker	kl_crew_locker	Search	125.4	0	-48		33	keelung__noon__i_crew_office_v.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_crew_tools	kl_crew_tools	Search	125.4	0	-54		33	keelung__noon__i_crew_office_v.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_dingbian	kl_dingbian	Search	45.6	0	53		33	keelung__noon__g04_03_w.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_fort_store	kl_fort_store	Search	-174.6	8	-384		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_herbal	kl_herbal	Search	45.6	0	31		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_hill_kitchen	kl_hill_kitchen	Search	120	8	159.4		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_lookout	kl_lookout	Search	91	12	163.6		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_plaza_stall	kl_plaza_stall	Search	30	0	-20		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_stall	kl_stall	Search	61.4	0	21.5		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_station_kiosk	kl_station_kiosk	Search	-64	0	17		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_step_house	kl_step_house	Search	88	4	143.4		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_tea	kl_tea	Search	45.6	0	71		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_temple_drawer	kl_temple_drawer	Search	69.6	0	119.4		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_tempura	kl_tempura	Search	84.4	0	61		33	keelung__noon__g04_03_e.jpg
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_terminal_desk	kl_terminal_desk	Search	-120	0	-198.6		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_tunnel_cabinet	kl_tunnel_cabinet	Search	-260	0	-6.6	test_eft_power_regen	33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_yard_crates	kl_yard_crates	Search	-160	0	-36.4		33	
+keelung	LootContainer	Keelung/Navigation/Geometry/kl_yard_parcels	kl_yard_parcels	Search	104	0	-230		33	
+new_taipei	interact:BasicInteraction	Discovery_n_memo_collection	Discovery_n_memo_collection	Read	95	5	0		1	
+new_taipei	interact:BasicInteraction	Discovery_p_student	Discovery_p_student	Look at the phone	95	5	0		1	
+new_taipei	TravelExit	Landing/ExitFuheBridge	ExitFuheBridge		105	6.5	0		11	
+new_taipei	TravelExit	Landing/ExitTamsui	ExitTamsui		-152	1.5	63		11	new_taipei__noon__g02_02_e.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_er_closet	zhonghe_s_er_closet	Search	-127.3	0	-130.8		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_fude_drawer	zhonghe_s_fude_drawer	Search	-270	12	-210.6		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_house_0	zhonghe_s_house_0	Search	-271.8	4	-173.3		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_house_1	zhonghe_s_house_1	Search	-226.8	4	-173.3		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_house_2	zhonghe_s_house_2	Search	-257.8	8	-191.3		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_lot_car	zhonghe_s_lot_car	Search	-122.4	0	-84.5		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_nurse_cabinet	zhonghe_s_nurse_cabinet	Search	-257.4	0	-144.6		33	new_taipei__noon__i_south_classroom_v.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_pharmacy_0	zhonghe_s_pharmacy_0	Search	-95.3	0	-129.5		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_pharmacy_1	zhonghe_s_pharmacy_1	Search	-90.7	0	-129.5		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_pharmacy_cabinet	zhonghe_s_pharmacy_cabinet	Search	-93	0	-131.3		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_reception	zhonghe_s_reception	Search	-121.6	0	-122		33	new_taipei__noon__i_south_er_hall_v.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_shelter_crate_0	zhonghe_s_shelter_crate_0	Search	-201.5	0	-136		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_shelter_crate_1	zhonghe_s_shelter_crate_1	Search	-172.5	0	-136		33	new_taipei__noon__g02_00_w.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_shelter_desk	zhonghe_s_shelter_desk	Search	-189	0	-117.4		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_shelter_food	zhonghe_s_shelter_food	Search	-201.6	0	-127		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_shelter_kitchen	zhonghe_s_shelter_kitchen	Search	-201.6	0	-119		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_teacher_desk	zhonghe_s_teacher_desk	Search	-269.4	0	-137.2		33	new_taipei__noon__i_south_classroom_v.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_tunnel_cabinet	zhonghe_s_tunnel_cabinet	Search	-158.4	0	-176		33	new_taipei__noon__i_south_tunnel_v.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_tunnel_car_0	zhonghe_s_tunnel_car_0	Search	-154.8	0	-172.5		33	new_taipei__noon__i_south_tunnel_v.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/SouthGeometry/zhonghe_s_tunnel_car_1	zhonghe_s_tunnel_car_1	Search	-149.3	0	-184.5		33	
+new_taipei	StoreInstance	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot	FamiWayYongheLot		-283.6	0	-52		8	new_taipei__noon__g01_01_s.jpg
+new_taipei	StoreAppliance	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/ATM	ATM	ATM (card / force)	-290.9	0.9	-57		6	new_taipei__noon__g01_01_w.jpg
+new_taipei	StoreControl	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Breaker	Breaker	Breaker: switch off	-294	1.5	-46.8		1	new_taipei__noon__g01_01_s.jpg
+new_taipei	StoreAppliance	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/CoffeeMachine	CoffeeMachine	Coffee machine (coffee / hot water)	-286.5	1.2	-57.1		6	new_taipei__noon__g01_01_s.jpg
+new_taipei	StoreDoorLeaf	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/DoorLeaf0	DoorLeaf0	Pry open / smash	-283.7	0	-51.9		2	new_taipei__noon__g01_01_s.jpg
+new_taipei	StoreDoorLeaf	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/DoorLeaf1	DoorLeaf1	Pry open / smash	-283.7	0	-55.1		2	new_taipei__noon__g01_01_s.jpg
+new_taipei	StoreControl	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Generator	Generator	Generator: refuel	-295	0.3	-56.8	test_eft_safehouse_upgrades test_eft_store_power test_t101_access	1	new_taipei__noon__g01_01_w.jpg
+new_taipei	StoreAppliance	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Kiosk	Kiosk	Kiosk	-290	0.8	-57	test_eft_money	6	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Loot_back_room_0	Loot_back_room_0	Open	-295.1	1	-47.7		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Loot_back_room_1	Loot_back_room_1	Search	-295.1	1	-49.3		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Loot_counter_0	Loot_counter_0	Search	-286.7	0.5	-55.4		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Loot_drinks_0	Loot_drinks_0	Open	-292.2	1	-47.3		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Loot_drinks_1	Loot_drinks_1	Search	-292.2	1	-48.5		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Loot_drinks_2	Loot_drinks_2	Open	-292.2	1	-49.7		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Loot_drinks_3	Loot_drinks_3	Search	-292.2	1	-51		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Loot_drinks_4	Loot_drinks_4	Search	-292.2	1	-52.2		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Loot_drinks_5	Loot_drinks_5	Open	-292.2	1	-53.3		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Loot_drinks_6	Loot_drinks_6	Open	-292.2	1	-54.5		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Loot_fresh_0	Loot_fresh_0	Search	-286.1	0.9	-47.1		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Loot_fresh_1	Loot_fresh_1	Search	-287.3	0.9	-47.1		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Loot_fresh_2	Loot_fresh_2	Open	-288.5	0.9	-47.1		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Loot_fresh_3	Loot_fresh_3	Open	-289.7	0.9	-47.1		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Loot_parcel_shelf_0	Loot_parcel_shelf_0	Search	-288.2	0.9	-57		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Loot_snacks_household_0	Loot_snacks_household_0	Search	-288.8	0.9	-50.2		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Loot_snacks_household_1	Loot_snacks_household_1	Open	-288.8	0.9	-52.3		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	StoreAppliance	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Microwave	Microwave	Microwave	-287.1	1	-57.1	test_eft_store_power	6	new_taipei__noon__g01_01_s.jpg
+new_taipei	StoreOutpost	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Outpost	Outpost	Claim this store as an outpost	-286	1	-55.2	test_eft_outpost test_eft_outpost_travel test_eft_store_harbour test_eft_store_night_market test_eft_store_service_area	4	new_taipei__noon__g01_01_s.jpg
+new_taipei	RouteMap	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Outpost/RouteMap	RouteMap	Open	-286.5	1	-55.2	test_eft_outpost_travel	2	new_taipei__noon__g01_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/OutpostLocker	OutpostLocker	Open	-295	0	-52		33	new_taipei__noon__g01_01_s.jpg
+new_taipei	ParcelLocker	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/ParcelLocker	ParcelLocker	Open parcel locker	-291.9	0	-57	test_eft_parcels test_eft_store_harbour test_eft_store_night_market test_eft_store_service_area test_eft_store_station	7	new_taipei__noon__g01_01_w.jpg
+new_taipei	StoreKiosk	Landing/Navigation/Geometry/YongheGeometry/FamiWayYongheLot/Power/Kiosk	Kiosk		0	0	0	test_eft_money	2	
+new_taipei	ParcelLocker	Landing/Navigation/Geometry/YongheGeometry/ParcelLocker	ParcelLocker	Open parcel locker	-248.5	0	33.3	test_eft_parcels test_eft_store_harbour test_eft_store_night_market test_eft_store_service_area test_eft_store_station	7	
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_breakfast_drawers	yonghe_breakfast_drawers	Search	-245.3	0	19.3		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_breakfast_fridge	yonghe_breakfast_fridge	Search	-236.7	0	19.3		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_car_0	yonghe_car_0	Search	-197.5	0	-4		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_car_1	yonghe_car_1	Search	-268.9	0	-3.4		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_car_2	yonghe_car_2	Search	-150.2	0	-42.5		33	new_taipei__noon__g02_01_e.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_fireworks_cabinet	yonghe_fireworks_cabinet	Search	-254	0	-19.4		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_grocery_counter	yonghe_grocery_counter	Search	-167.2	0	23.4		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_grocery_fridge	yonghe_grocery_fridge	Search	-171.3	0	23.3		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_grocery_shelf	yonghe_grocery_shelf	Search	-168	0	12.6		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_hardware_shelf_0	yonghe_hardware_shelf_0	Search	-283.4	0	-16		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_hardware_shelf_1	yonghe_hardware_shelf_1	Search	-272.6	0	-16		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_incense_cabinet	yonghe_incense_cabinet	Search	-171.4	0	58.6		33	new_taipei__noon__g02_02_w.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_lot_car_0	yonghe_lot_car_0	Search	-278.9	0	-64		33	new_taipei__noon__g01_01_e.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_lot_car_1	yonghe_lot_car_1	Search	-233.9	0	-64		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_pharmacy_cabinet	yonghe_pharmacy_cabinet	Search	-224.8	0	19.4		33	new_taipei__noon__i_yonghe_pharmacy_v.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_pharmacy_shelf_0	yonghe_pharmacy_shelf_0	Search	-225.4	0	14		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_pharmacy_shelf_1	yonghe_pharmacy_shelf_1	Search	-214.6	0	14		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_produce_crate	yonghe_produce_crate	Search	-264.5	0	29.2		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_stall_box	yonghe_stall_box	Search	-256.6	0	24.4		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_stall_crate	yonghe_stall_crate	Search	-256.6	0	19.4		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/YongheGeometry/yonghe_temple_drawer	yonghe_temple_drawer	Search	-227.4	0.4	78.5		33	new_taipei__noon__i_yonghe_temple_hall_v.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/ZhongheGeometry/zhonghe_container_bag	zhonghe_container_bag	Search	-352.6	0.1	-30		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/ZhongheGeometry/zhonghe_garage_desk	zhonghe_garage_desk	Search	-309	0	32.4		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/ZhongheGeometry/zhonghe_garage_parts_0	zhonghe_garage_parts_0	Search	-319	0	33.3		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/ZhongheGeometry/zhonghe_garage_parts_1	zhonghe_garage_parts_1	Search	-315	0	33.3		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/ZhongheGeometry/zhonghe_garage_tools_0	zhonghe_garage_tools_0	Search	-331	0	33.3		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/ZhongheGeometry/zhonghe_garage_tools_1	zhonghe_garage_tools_1	Search	-327.8	0	33.3		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/ZhongheGeometry/zhonghe_gate_booth	zhonghe_gate_booth	Search	-303	0	11.6		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/ZhongheGeometry/zhonghe_gatehouse	zhonghe_gatehouse	Search	-362	0	-16		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/ZhongheGeometry/zhonghe_pump_house	zhonghe_pump_house	Search	-432	0	-23.2		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/ZhongheGeometry/zhonghe_truck_0	zhonghe_truck_0	Search	-394.4	0	-52.6		33	new_taipei__noon__g00_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/ZhongheGeometry/zhonghe_truck_1	zhonghe_truck_1	Search	-378.4	0	-52.6		33	new_taipei__noon__g00_01_s.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/ZhongheGeometry/zhonghe_wh_bench	zhonghe_wh_bench	Search	-341	0	38.6		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/ZhongheGeometry/zhonghe_wh_office	zhonghe_wh_office	Search	-393.4	0	58.9		33	new_taipei__noon__i_industrial_office_v.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/ZhongheGeometry/zhonghe_wh_rack_0	zhonghe_wh_rack_0	Search	-387.2	0	28		33	new_taipei__noon__g00_02_n.jpg
+new_taipei	LootContainer	Landing/Navigation/Geometry/ZhongheGeometry/zhonghe_wh_rack_1	zhonghe_wh_rack_1	Search	-345.2	0	34		33	
+new_taipei	LootContainer	Landing/Navigation/Geometry/ZhongheGeometry/zhonghe_wh_rack_2	zhonghe_wh_rack_2	Search	-387.2	0	52		33	new_taipei__noon__g00_02_s.jpg
+new_taipei	DrivableCar	Landing/ZhongheIndustrial/YardTruck	YardTruck	Drive	-372.5	0.5	-48		13	new_taipei__noon__g00_01_s.jpg
+new_taipei	LootContainer	Landing/ZhongheIndustrial/YardTruck/Boot	Boot	Open boot	-372.5	1.2	-50.4		33	new_taipei__noon__g00_01_s.jpg
+songshan	interact:BasicInteraction	Discovery_n_fuel_log	Discovery_n_fuel_log	Read	-40	0	97		1	
+songshan	interact:BasicInteraction	Songshan/Departure_plane/Post	Post	The way out: The light aircraft	124.5	0	-17		1	
+songshan	TravelExit	Songshan/ExitDunhuaSouth	ExitDunhuaSouth		-40	1.5	104		11	
+songshan	LootContainer	Songshan/Navigation/Geometry/ss_car_1	ss_car_1	Search	46	0	37		33	
+songshan	LootContainer	Songshan/Navigation/Geometry/ss_car_2	ss_car_2	Search	-120	0	41		33	
+songshan	LootContainer	Songshan/Navigation/Geometry/ss_counter_1	ss_counter_1	Search	-88	0	12.6		33	
+songshan	LootContainer	Songshan/Navigation/Geometry/ss_counter_2	ss_counter_2	Search	-44	0	12.6		33	
+songshan	LootContainer	Songshan/Navigation/Geometry/ss_fuel_office	ss_fuel_office	Search	203.3	0	-9		33	
+songshan	LootContainer	Songshan/Navigation/Geometry/ss_hangar_locker	ss_hangar_locker	Search	152.6	0	-30		33	
+songshan	LootContainer	Songshan/Navigation/Geometry/ss_hangar_tools	ss_hangar_tools	Search	152.6	0	-14	test_eft_act4_plane	33	
+songshan	LootContainer	Songshan/Navigation/Geometry/ss_lost_bag_1	ss_lost_bag_1	Search	-118	0.1	6	test_eft_power_puppet	33	
+songshan	LootContainer	Songshan/Navigation/Geometry/ss_lost_bag_2	ss_lost_bag_2	Search	-30	0.1	22		33	
+songshan	LootContainer	Songshan/Navigation/Geometry/ss_pharmacy	ss_pharmacy	Search	-134	0	20		33	
+songshan	LootContainer	Songshan/Navigation/Geometry/ss_store_fridge	ss_store_fridge	Search	-1	0	26.6		33	songshan__noon__g02_01_w.jpg
+songshan	LootContainer	Songshan/Navigation/Geometry/ss_store_shelf	ss_store_shelf	Search	-6	0	24.5		33	
+taipei	interact:BasicInteraction	AnheLanes/ExitShutterChain	ExitShutterChain	Pull the shutter's chain	-554.1	1.5	106.7		1	
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_breakfast_drawers	anhe_breakfast_drawers	Search	-661.6	0.2	111		33	taipei__noon__i_anhe_breakfast_v.jpg
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_breakfast_fridge	anhe_breakfast_fridge	Search	-661.6	0.2	108		33	
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_car_0	anhe_car_0	Search	-631.6	0.2	154.9		33	
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_car_1	anhe_car_1	Search	-578.6	0.2	154.9		33	
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_garage_booth	anhe_garage_booth	Search	-667.2	0.2	160.6		33	
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_garage_camp_bag	anhe_garage_camp_bag	Search	-687.5	6.2	204.5		33	
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_garage_camp_supplies	anhe_garage_camp_supplies	Search	-690.2	6.2	199		33	
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_garage_car_0	anhe_garage_car_0	Search	-677.2	0.2	182.3		33	
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_garage_car_1	anhe_garage_car_1	Search	-667	3.2	171.5		33	taipei__noon__i_anhe_garage_v.jpg
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_garage_car_3	anhe_garage_car_3	Search	-677.2	9.1	190.4		33	
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_grocery_counter	anhe_grocery_counter	Search	-617	0.2	112.5		33	
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_grocery_fridge	anhe_grocery_fridge	Search	-611.6	0.2	109		33	
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_grocery_shelf	anhe_grocery_shelf	Search	-622.4	0.2	109		33	
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_hardware_cabinet	anhe_hardware_cabinet	Search	-576.2	0.2	140.5		33	
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_hardware_shelf_0	anhe_hardware_shelf_0	Search	-584.4	0.2	144		33	
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_hardware_shelf_1	anhe_hardware_shelf_1	Search	-574.6	0.2	144		33	
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_laundry_bag_0	anhe_laundry_bag_0	Search	-651	0.2	145.5		33	taipei__noon__i_anhe_laundromat_v.jpg
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_laundry_bag_1	anhe_laundry_bag_1	Search	-651	0.2	143		33	taipei__noon__i_anhe_laundromat_v.jpg
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_laundry_cabinet	anhe_laundry_cabinet	Search	-655.5	0.2	140.5		33	taipei__noon__i_anhe_laundromat_v.jpg
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_park_bag	anhe_park_bag	Search	-631	0.2	178.6		33	taipei__noon__i_anhe_walkup_stair_v.jpg
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_scooter_0	anhe_scooter_0	Search	-640	0.2	148.9		33	
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_scooter_1	anhe_scooter_1	Search	-590	0.2	157.1		33	
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_walkup_roof_bag	anhe_walkup_roof_bag	Search	-618.5	13.2	178.5		33	taipei__noon__i_anhe_walkup_stair_v.jpg
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_walkup_roof_cabinet	anhe_walkup_roof_cabinet	Search	-614	13.2	175		33	taipei__noon__i_anhe_walkup_stair_v.jpg
+taipei	LootContainer	AnheLanes/Navigation/Geometry/anhe_walkup_shoes	anhe_walkup_shoes	Search	-625.1	3.3	159.3		33	taipei__noon__i_anhe_walkup_stair_v.jpg
+taipei	interact:BasicInteraction	Departure_stay/Post	Post	The way out: Stay for the cure	440.5	0.2	-59.5		1	taipei__noon__i_lab_hall_v.jpg
+taipei	interact:BasicInteraction	Discovery_n_clinic_flyer	Discovery_n_clinic_flyer	Read	-636.6	11.1	-0.1		1	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	interact:BasicInteraction	Discovery_n_stairwell	Discovery_n_stairwell	Read	-32.6	0.1	160.1		1	
+taipei	interact:BasicInteraction	Discovery_p_rider	Discovery_p_rider	Look at the phone	-520	0	-678		1	
+taipei	T101Button	Elevators/Lift_L1/Cab/Button_Close doors	Button_Close doors	Close doors	10.3	1.1	-9.7		2	
+taipei	T101Button	Elevators/Lift_L1/Cab/Button_Go to 1F	Button_Go to 1F	Go to 1F	10.4	1.2	-9.7		2	
+taipei	T101Button	Elevators/Lift_L1/Cab/Button_Go to 33F	Button_Go to 33F	Go to 33F	10.4	1.4	-9.7	test_eft_interaction	2	
+taipei	T101Button	Elevators/Lift_L1/Cab/Button_Open doors	Button_Open doors	Open doors	10.4	1.1	-9.7		2	
+taipei	T101Button	Elevators/Lift_L2/Cab/Button_Close doors	Button_Close doors	Close doors	10.3	1.1	-6.3		2	
+taipei	T101Button	Elevators/Lift_L2/Cab/Button_Go to 1F	Button_Go to 1F	Go to 1F	10.4	1.2	-6.3		2	
+taipei	T101Button	Elevators/Lift_L2/Cab/Button_Go to 33F	Button_Go to 33F	Go to 33F	10.4	1.4	-6.3	test_eft_interaction	2	
+taipei	T101Button	Elevators/Lift_L2/Cab/Button_Open doors	Button_Open doors	Open doors	10.4	1.1	-6.3		2	
+taipei	T101Button	Elevators/Lift_L3/Cab/Button_Close doors	Button_Close doors	Close doors	10.3	1.1	-2.9		2	
+taipei	T101Button	Elevators/Lift_L3/Cab/Button_Go to 1F	Button_Go to 1F	Go to 1F	10.4	1.2	-2.9		2	
+taipei	T101Button	Elevators/Lift_L3/Cab/Button_Go to 33F	Button_Go to 33F	Go to 33F	10.4	1.4	-2.9	test_eft_interaction	2	
+taipei	T101Button	Elevators/Lift_L3/Cab/Button_Open doors	Button_Open doors	Open doors	10.4	1.1	-2.9		2	
+taipei	T101Button	Elevators/Lift_L4/Cab/Button_Close doors	Button_Close doors	Close doors	10.3	1.1	0.5		2	
+taipei	T101Button	Elevators/Lift_L4/Cab/Button_Go to 1F	Button_Go to 1F	Go to 1F	10.4	1.2	0.5		2	
+taipei	T101Button	Elevators/Lift_L4/Cab/Button_Go to 33F	Button_Go to 33F	Go to 33F	10.4	1.4	0.5	test_eft_interaction	2	
+taipei	T101Button	Elevators/Lift_L4/Cab/Button_Open doors	Button_Open doors	Open doors	10.4	1.1	0.5		2	
+taipei	T101Button	Elevators/Lift_O1/Cab/Button_Close doors	Button_Close doors	Close doors	2.9	26.3	10.3		2	
+taipei	T101Button	Elevators/Lift_O1/Cab/Button_Go to 5F	Button_Go to 5F	Go to 5F	2.9	26.4	10.4		2	
+taipei	T101Button	Elevators/Lift_O1/Cab/Button_Go to 89F	Button_Go to 89F	Go to 89F	2.9	26.6	10.4		2	
+taipei	T101Button	Elevators/Lift_O1/Cab/Button_Open doors	Button_Open doors	Open doors	2.9	26.3	10.4		2	
+taipei	T101Button	Elevators/Lift_O2/Cab/Button_Close doors	Button_Close doors	Close doors	-0.5	26.3	10.3		2	
+taipei	T101Button	Elevators/Lift_O2/Cab/Button_Go to 5F	Button_Go to 5F	Go to 5F	-0.5	26.4	10.4		2	
+taipei	T101Button	Elevators/Lift_O2/Cab/Button_Go to 88F	Button_Go to 88F	Go to 88F	-0.5	26.6	10.4		2	
+taipei	T101Button	Elevators/Lift_O2/Cab/Button_Open doors	Button_Open doors	Open doors	-0.5	26.3	10.4		2	
+taipei	T101Button	Elevators/Lift_P1/Cab/Button_Close doors	Button_Close doors	Close doors	-10.3	-12.6	2.9		2	
+taipei	T101Button	Elevators/Lift_P1/Cab/Button_Go to 1F	Button_Go to 1F	Go to 1F	-10.4	-12.3	2.9		2	
+taipei	T101Button	Elevators/Lift_P1/Cab/Button_Go to 2F	Button_Go to 2F	Go to 2F	-10.3	-12.3	2.9		2	
+taipei	T101Button	Elevators/Lift_P1/Cab/Button_Go to 3F	Button_Go to 3F	Go to 3F	-10.2	-12.3	2.9		2	
+taipei	T101Button	Elevators/Lift_P1/Cab/Button_Go to 4F	Button_Go to 4F	Go to 4F	-10.4	-12.1	2.9		2	
+taipei	T101Button	Elevators/Lift_P1/Cab/Button_Go to 5F	Button_Go to 5F	Go to 5F	-10.3	-12.1	2.9		2	
+taipei	T101Button	Elevators/Lift_P1/Cab/Button_Go to B1	Button_Go to B1	Go to B1	-10.2	-12.4	2.9		2	
+taipei	T101Button	Elevators/Lift_P1/Cab/Button_Go to B2	Button_Go to B2	Go to B2	-10.3	-12.4	2.9		2	
+taipei	T101Button	Elevators/Lift_P1/Cab/Button_Go to B3	Button_Go to B3	Go to B3	-10.4	-12.4	2.9		2	
+taipei	T101Button	Elevators/Lift_P1/Cab/Button_Open doors	Button_Open doors	Open doors	-10.4	-12.6	2.9		2	
+taipei	T101Button	Elevators/Lift_P2/Cab/Button_Close doors	Button_Close doors	Close doors	-10.3	-12.6	-0.5		2	
+taipei	T101Button	Elevators/Lift_P2/Cab/Button_Go to 1F	Button_Go to 1F	Go to 1F	-10.4	-12.3	-0.5		2	
+taipei	T101Button	Elevators/Lift_P2/Cab/Button_Go to 2F	Button_Go to 2F	Go to 2F	-10.3	-12.3	-0.5		2	
+taipei	T101Button	Elevators/Lift_P2/Cab/Button_Go to 3F	Button_Go to 3F	Go to 3F	-10.2	-12.3	-0.5		2	
+taipei	T101Button	Elevators/Lift_P2/Cab/Button_Go to 4F	Button_Go to 4F	Go to 4F	-10.4	-12.1	-0.5		2	
+taipei	T101Button	Elevators/Lift_P2/Cab/Button_Go to 5F	Button_Go to 5F	Go to 5F	-10.3	-12.1	-0.5		2	
+taipei	T101Button	Elevators/Lift_P2/Cab/Button_Go to B1	Button_Go to B1	Go to B1	-10.2	-12.4	-0.5		2	
+taipei	T101Button	Elevators/Lift_P2/Cab/Button_Go to B2	Button_Go to B2	Go to B2	-10.3	-12.4	-0.5		2	
+taipei	T101Button	Elevators/Lift_P2/Cab/Button_Go to B3	Button_Go to B3	Go to B3	-10.4	-12.4	-0.5		2	
+taipei	T101Button	Elevators/Lift_P2/Cab/Button_Open doors	Button_Open doors	Open doors	-10.4	-12.6	-0.5		2	
+taipei	T101Button	Elevators/Lift_S1/Cab/Button_Close doors	Button_Close doors	Close doors	10.3	1.1	3.9		2	
+taipei	T101Button	Elevators/Lift_S1/Cab/Button_Go to 1F	Button_Go to 1F	Go to 1F	10.4	1.2	3.9		2	
+taipei	T101Button	Elevators/Lift_S1/Cab/Button_Go to 35F	Button_Go to 35F	Go to 35F	10.4	1.4	3.9		2	
+taipei	T101Button	Elevators/Lift_S1/Cab/Button_Open doors	Button_Open doors	Open doors	10.4	1.1	3.9		2	
+taipei	T101Button	Elevators/Lift_U1/Cab/Button_Close doors	Button_Close doors	Close doors	-5.7	382.9	-7.9		2	
+taipei	T101Button	Elevators/Lift_U1/Cab/Button_Go to 101F	Button_Go to 101F	Go to 101F	-5.8	383.4	-7.9		2	
+taipei	T101Button	Elevators/Lift_U1/Cab/Button_Go to 89F	Button_Go to 89F	Go to 89F	-5.8	383.1	-7.9		2	
+taipei	T101Button	Elevators/Lift_U1/Cab/Button_Go to 91F	Button_Go to 91F	Go to 91F	-5.8	383.2	-7.9		2	
+taipei	T101Button	Elevators/Lift_U1/Cab/Button_Open doors	Button_Open doors	Open doors	-5.8	382.9	-7.9		2	
+taipei	TravelExit	ExitEastKeelung	ExitEastKeelung		688	1.5	75	test_eft_keelung test_eft_travel	11	
+taipei	TravelExit	ExitNorthSongshan	ExitNorthSongshan		-520	1.5	-688		11	
+taipei	TravelExit	ExitWestXinyiRd	ExitWestXinyiRd		-688	1.5	75	test_eft_fuel test_eft_region_threat test_eft_travel test_eft_vehicle_boot test_eft_vehicle_travel	11	
+taipei	T101Button	Interiors/Floors/K_m2/Button_Fire stairs_ down to B3	Button_Fire stairs_ down to B3	Fire stairs: down to B3	-166	-8.8	-29.2		2	
+taipei	T101Button	Interiors/Floors/K_m2/Button_Open	Button_Open	Open	-160.1	-8.7	-68		2	
+taipei	T101Button	Interiors/Floors/K_m2/Landing_F1_-2/Button_Service lift	Button_Service lift	Service lift	-2.7	-8.8	-11.4		2	
+taipei	T101Button	Interiors/Floors/K_m2/Landing_P1_-2/Button_Call lift_ Mall and park	Button_Call lift_ Mall and park	Call lift: Mall and parking B5-5F	-11.4	-8.8	2.7		2	
+taipei	T101Button	Interiors/Floors/K_m2/Landing_P2_-2/Button_Call lift_ Mall and park	Button_Call lift_ Mall and park	Call lift: Mall and parking B5-5F	-11.4	-8.8	-0.8		2	
+taipei	LootContainer	Interiors/Floors/K_m2/t101_K_-2_0	t101_K_-2_0	Search	-115	-9.9	-18.8		33	
+taipei	LootContainer	Interiors/Floors/K_m2/t101_K_-2_1	t101_K_-2_1	Search	-64.1	-9.9	-10.2		33	
+taipei	T101Button	Interiors/Floors/K_m3/Button_Fire stairs_ down to B4	Button_Fire stairs_ down to B4	Fire stairs: down to B4	-166	-12.4	-29.2		2	
+taipei	T101Button	Interiors/Floors/K_m3/Button_Open	Button_Open	Open	-160.1	-12.3	-68		2	
+taipei	T101Button	Interiors/Floors/K_m3/Landing_F1_-3/Button_Service lift	Button_Service lift	Service lift	-2.7	-12.4	-11.4		2	
+taipei	T101Button	Interiors/Floors/K_m3/Landing_P1_-3/Button_Call lift_ Mall and park	Button_Call lift_ Mall and park	Call lift: Mall and parking B5-5F	-11.4	-12.4	2.7		2	
+taipei	T101Button	Interiors/Floors/K_m3/Landing_P2_-3/Button_Call lift_ Mall and park	Button_Call lift_ Mall and park	Call lift: Mall and parking B5-5F	-11.4	-12.4	-0.8		2	
+taipei	LootContainer	Interiors/Floors/K_m3/t101_K_-3_0	t101_K_-3_0	Search	-114.6	-13.5	-20.6		33	
+taipei	LootContainer	Interiors/Floors/K_m3/t101_K_-3_1	t101_K_-3_1	Search	-51.1	-13.5	-20.5		33	
+taipei	T101Button	Interiors/Floors/P_1/@StaticBody3D@5737	@StaticBody3D@5737	Open	-165.7	1.1	4.5		2	
+taipei	T101Button	Interiors/Floors/P_1/@StaticBody3D@5740	@StaticBody3D@5740	Open	-165.7	1.1	29.5		2	
+taipei	T101Button	Interiors/Floors/P_1/Button_Fire stairs_ down to B1	Button_Fire stairs_ down to B1	Fire stairs: down to B1	-165.7	1.1	-70.5		2	
+taipei	T101Button	Interiors/Floors/P_1/Button_Open	Button_Open	Open	-165.7	1.1	-45.5		2	
+taipei	LootContainer	Interiors/Floors/P_1/t101_P_1_0	t101_P_1_0	Search	-132.8	0	-36.1		33	
+taipei	LootContainer	Interiors/Floors/P_1/t101_P_1_1	t101_P_1_1	Search	-93.3	0	-2.9		33	
+taipei	T101Button	Interiors/Floors/P_2/@StaticBody3D@6771	@StaticBody3D@6771	Open	-165.7	7.4	4.5		2	
+taipei	T101Button	Interiors/Floors/P_2/@StaticBody3D@6774	@StaticBody3D@6774	Open	-165.7	7.4	29.5		2	
+taipei	T101Button	Interiors/Floors/P_2/Button_Fire stairs_ down to 1F	Button_Fire stairs_ down to 1F	Fire stairs: down to 1F	-165.7	7.4	-70.5		2	
+taipei	T101Button	Interiors/Floors/P_2/Button_Open	Button_Open	Open	-165.7	7.4	-45.5		2	
+taipei	LootContainer	Interiors/Floors/P_2/t101_P_2_0	t101_P_2_0	Search	-113.8	6.3	-33.5		33	
+taipei	LootContainer	Interiors/Floors/P_2/t101_P_2_1	t101_P_2_1	Search	-66.7	6.3	-4.2		33	
+taipei	LootContainer	Interiors/Floors/P_2/t101_P_2_10	t101_P_2_10	Search	-120	6.3	-36		33	
+taipei	T101Button	Interiors/Floors/P_3/@StaticBody3D@6854	@StaticBody3D@6854	Open	-165.7	13.7	4.5		2	
+taipei	T101Button	Interiors/Floors/P_3/@StaticBody3D@6857	@StaticBody3D@6857	Open	-165.7	13.7	29.5		2	
+taipei	T101Button	Interiors/Floors/P_3/Button_Fire stairs_ down to 2F	Button_Fire stairs_ down to 2F	Fire stairs: down to 2F	-165.7	13.7	-70.5		2	
+taipei	T101Button	Interiors/Floors/P_3/Button_Open	Button_Open	Open	-165.7	13.7	-45.5		2	
+taipei	LootContainer	Interiors/Floors/P_3/t101_P_3_0	t101_P_3_0	Search	-113.8	12.6	-37		33	
+taipei	LootContainer	Interiors/Floors/P_3/t101_P_3_1	t101_P_3_1	Search	-69	12.6	-6.2		33	
+taipei	T101Button	Interiors/Floors/P_4/@StaticBody3D@6936	@StaticBody3D@6936	Open	-165.7	20	4.5		2	
+taipei	T101Button	Interiors/Floors/P_4/@StaticBody3D@6939	@StaticBody3D@6939	Open	-165.7	20	29.5		2	
+taipei	T101Button	Interiors/Floors/P_4/Button_Fire stairs_ down to 3F	Button_Fire stairs_ down to 3F	Fire stairs: down to 3F	-165.7	20	-70.5		2	
+taipei	T101Button	Interiors/Floors/P_4/Button_Open	Button_Open	Open	-165.7	20	-45.5		2	
+taipei	LootContainer	Interiors/Floors/P_4/t101_P_4_0	t101_P_4_0	Search	-128.1	18.9	-37.2		33	
+taipei	LootContainer	Interiors/Floors/P_4/t101_P_4_1	t101_P_4_1	Search	-85.8	18.9	-3		33	
+taipei	T101Button	Interiors/Floors/P_5/@StaticBody3D@7018	@StaticBody3D@7018	Open	-165.7	26.3	4.5		2	
+taipei	T101Button	Interiors/Floors/P_5/@StaticBody3D@7021	@StaticBody3D@7021	Open	-165.7	26.3	29.5		2	
+taipei	T101Button	Interiors/Floors/P_5/Button_Fire stairs_ down to 4F	Button_Fire stairs_ down to 4F	Fire stairs: down to 4F	-165.7	26.3	-70.5		2	
+taipei	T101Button	Interiors/Floors/P_5/Button_Open	Button_Open	Open	-165.7	26.3	-45.5		2	
+taipei	LootContainer	Interiors/Floors/P_5/t101_P_5_0	t101_P_5_0	Search	-124.8	25.2	-34.2		33	
+taipei	LootContainer	Interiors/Floors/P_5/t101_P_5_1	t101_P_5_1	Search	-93.9	25.2	-5.5		33	
+taipei	T101Button	Interiors/Floors/P_m1/@StaticBody3D@6685	@StaticBody3D@6685	Open	-165.7	-5.2	4.5		2	
+taipei	T101Button	Interiors/Floors/P_m1/@StaticBody3D@6688	@StaticBody3D@6688	Open	-165.7	-5.2	29.5		2	
+taipei	T101Button	Interiors/Floors/P_m1/Button_Fire stairs_ down to B2	Button_Fire stairs_ down to B2	Fire stairs: down to B2	-165.7	-5.2	-70.5		2	
+taipei	T101Button	Interiors/Floors/P_m1/Button_Open	Button_Open	Open	-165.7	-5.2	-45.5		2	
+taipei	LootContainer	Interiors/Floors/P_m1/t101_P_-1_0	t101_P_-1_0	Search	-122.6	-6.3	-37.2		33	
+taipei	LootContainer	Interiors/Floors/P_m1/t101_P_-1_1	t101_P_-1_1	Search	-72.3	-6.3	-6		33	
+taipei	T101Button	Interiors/Floors/T_1/@StaticBody3D@5653	@StaticBody3D@5653	Open	-11.3	1.1	8.9		2	
+taipei	T101Button	Interiors/Floors/T_1/@StaticBody3D@5656	@StaticBody3D@5656	Open	-11.3	1.1	-8.1		2	
+taipei	T101Button	Interiors/Floors/T_1/Button_Fire stairs_ down to B1	Button_Fire stairs_ down to B1	Fire stairs: down to B1	8.1	1.1	-11.3		2	
+taipei	T101Button	Interiors/Floors/T_1/Button_Fire stairs_ up to 2F	Button_Fire stairs_ up to 2F	Fire stairs: up to 2F	-8.9	1.1	-11.3		2	
+taipei	T101Button	Interiors/Floors/T_1/Button_Open	Button_Open	Open	1.4	1.1	-11.3		2	
+taipei	T101Button	Interiors/Floors/T_1/Landing_F1_1/Button_Service lift	Button_Service lift	Service lift	-2.7	1.1	-11.4		2	
+taipei	T101Button	Interiors/Floors/T_1/Landing_L1_1/Button_Call lift_ Low zone 6-33	Button_Call lift_ Low zone 6-33	Call lift: Low zone 6-33F	11.4	1.1	-9.4		2	
+taipei	T101Button	Interiors/Floors/T_1/Landing_L2_1/Button_Call lift_ Low zone 6-33	Button_Call lift_ Low zone 6-33	Call lift: Low zone 6-33F	11.4	1.1	-6		2	
+taipei	T101Button	Interiors/Floors/T_1/Landing_L3_1/Button_Call lift_ Low zone 6-33	Button_Call lift_ Low zone 6-33	Call lift: Low zone 6-33F	11.4	1.1	-2.7		2	
+taipei	T101Button	Interiors/Floors/T_1/Landing_L4_1/Button_Call lift_ Low zone 6-33	Button_Call lift_ Low zone 6-33	Call lift: Low zone 6-33F	11.4	1.1	0.8		2	
+taipei	T101Button	Interiors/Floors/T_1/Landing_P1_1/Button_Call lift_ Mall and park	Button_Call lift_ Mall and park	Call lift: Mall and parking B5-5F	-11.4	1.1	2.7		2	
+taipei	T101Button	Interiors/Floors/T_1/Landing_P2_1/Button_Call lift_ Mall and park	Button_Call lift_ Mall and park	Call lift: Mall and parking B5-5F	-11.4	1.1	-0.8		2	
+taipei	T101Button	Interiors/Floors/T_1/Landing_S1_1/Button_Call lift_ Shuttle to Sk	Button_Call lift_ Shuttle to Sk	Call lift: Shuttle to Sky Lobby 35F	11.4	1.1	4.2		2	
+taipei	interact:BasicInteraction	Interiors/Floors/T_1/RadioNote	RadioNote	Read the note	22	0.2	6.5	test_eft_m2_playthrough test_t101_missions	1	
+taipei	LootContainer	Interiors/Floors/T_1/t101_T_1_0	t101_T_1_0	Search	30.1	0	2		33	
+taipei	LootContainer	Interiors/Floors/T_1/t101_T_1_1	t101_T_1_1	Search	15.5	0	2.6		33	
+taipei	LootContainer	Interiors/Floors/T_1/t101_T_1_10	t101_T_1_10	Search	22	0	9		33	
+taipei	T101Button	Interiors/Floors/T_2/@StaticBody3D@7140	@StaticBody3D@7140	Open	-11.3	7.4	8.9		2	
+taipei	T101Button	Interiors/Floors/T_2/@StaticBody3D@7143	@StaticBody3D@7143	Open	-11.3	7.4	-8.1		2	
+taipei	T101Button	Interiors/Floors/T_2/Button_Fire stairs_ down to 1F	Button_Fire stairs_ down to 1F	Fire stairs: down to 1F	8.1	7.4	-11.3		2	
+taipei	T101Button	Interiors/Floors/T_2/Button_Fire stairs_ up to 3F	Button_Fire stairs_ up to 3F	Fire stairs: up to 3F	-8.9	7.4	-11.3		2	
+taipei	T101Button	Interiors/Floors/T_2/Button_Open	Button_Open	Open	1.4	7.4	-11.3		2	
+taipei	T101Button	Interiors/Floors/T_2/Landing_F1_2/Button_Service lift	Button_Service lift	Service lift	-2.7	7.4	-11.4		2	
+taipei	T101Button	Interiors/Floors/T_2/Landing_P1_2/Button_Call lift_ Mall and park	Button_Call lift_ Mall and park	Call lift: Mall and parking B5-5F	-11.4	7.4	2.7		2	
+taipei	T101Button	Interiors/Floors/T_2/Landing_P2_2/Button_Call lift_ Mall and park	Button_Call lift_ Mall and park	Call lift: Mall and parking B5-5F	-11.4	7.4	-0.8		2	
+taipei	T101Button	Interiors/Floors/T_3/@StaticBody3D@7201	@StaticBody3D@7201	Open	-11.3	13.7	8.9		2	
+taipei	T101Button	Interiors/Floors/T_3/@StaticBody3D@7204	@StaticBody3D@7204	Open	-11.3	13.7	-8.1		2	
+taipei	T101Button	Interiors/Floors/T_3/Button_Fire stairs_ down to 2F	Button_Fire stairs_ down to 2F	Fire stairs: down to 2F	8.1	13.7	-11.3		2	
+taipei	T101Button	Interiors/Floors/T_3/Button_Fire stairs_ up to 4F	Button_Fire stairs_ up to 4F	Fire stairs: up to 4F	-8.9	13.7	-11.3		2	
+taipei	T101Button	Interiors/Floors/T_3/Button_Open	Button_Open	Open	1.4	13.7	-11.3		2	
+taipei	T101Button	Interiors/Floors/T_3/Landing_F1_3/Button_Service lift	Button_Service lift	Service lift	-2.7	13.7	-11.4		2	
+taipei	T101Button	Interiors/Floors/T_3/Landing_P1_3/Button_Call lift_ Mall and park	Button_Call lift_ Mall and park	Call lift: Mall and parking B5-5F	-11.4	13.7	2.7		2	
+taipei	T101Button	Interiors/Floors/T_3/Landing_P2_3/Button_Call lift_ Mall and park	Button_Call lift_ Mall and park	Call lift: Mall and parking B5-5F	-11.4	13.7	-0.8		2	
+taipei	T101Button	Interiors/Floors/T_35/@StaticBody3D@7262	@StaticBody3D@7262	Open	-11.3	154.7	8.9		2	
+taipei	T101Button	Interiors/Floors/T_35/@StaticBody3D@7265	@StaticBody3D@7265	Open	-11.3	154.7	-8.1		2	
+taipei	T101Button	Interiors/Floors/T_35/Button_Fire stairs_ down to 34F	Button_Fire stairs_ down to 34F	Fire stairs: down to 34F	8.1	154.7	-11.3		2	
+taipei	T101Button	Interiors/Floors/T_35/Button_Fire stairs_ up to 36F	Button_Fire stairs_ up to 36F	Fire stairs: up to 36F	-8.9	154.7	-11.3		2	
+taipei	T101Button	Interiors/Floors/T_35/Button_Open	Button_Open	Open	1.4	154.7	-11.3		2	
+taipei	T101Button	Interiors/Floors/T_35/Landing_F1_35/Button_Service lift	Button_Service lift	Service lift	-2.7	154.7	-11.4		2	
+taipei	T101Button	Interiors/Floors/T_35/Landing_S1_35/Button_Call lift_ Shuttle to Sk	Button_Call lift_ Shuttle to Sk	Call lift: Shuttle to Sky Lobby 35F	11.4	154.7	4.2		2	
+taipei	LootContainer	Interiors/Floors/T_35/t101_T_35_10	t101_T_35_10	Search	16	153.6	4		33	
+taipei	interact:BasicInteraction	Interiors/Floors/T_89/EmergencyRadio	EmergencyRadio	Use the emergency radio	12	382.1	12	test_eft_m2_playthrough test_t101_missions	1	
+taipei	T101Button	Interiors/Floors/T_89/Landing_F1_89/Button_Service lift	Button_Service lift	Service lift	-2.7	383.1	-11.4		2	
+taipei	T101Button	Interiors/Floors/T_89/Landing_O1_89/Button_Call lift_ Observatory 8	Button_Call lift_ Observatory 8	Call lift: Observatory 89F	2.7	383.1	11.4		2	
+taipei	T101Button	Interiors/Floors/T_89/Landing_U1_89/Button_Call lift_ Upper floors 	Button_Call lift_ Upper floors 	Call lift: Upper floors 91F, 101F	-7	383.1	-8.2		2	
+taipei	T101Button	Interiors/Floors/T_91/Landing_F1_91/Button_Service lift	Button_Service lift	Service lift	-2.7	392.9	-11.4		2	
+taipei	T101Button	Interiors/Floors/T_91/Landing_U1_91/Button_Call lift_ Upper floors 	Button_Call lift_ Upper floors 	Call lift: Upper floors 91F, 101F	-7	392.9	-8.2		2	
+taipei	T101Button	Interiors/Floors/T_m1/@StaticBody3D@7095	@StaticBody3D@7095	Open	-11.3	-5.2	8.9		2	
+taipei	T101Button	Interiors/Floors/T_m1/@StaticBody3D@7098	@StaticBody3D@7098	Open	-11.3	-5.2	-8.1		2	
+taipei	T101Button	Interiors/Floors/T_m1/Button_Fire stairs_ down to B2	Button_Fire stairs_ down to B2	Fire stairs: down to B2	8.1	-5.2	-11.3		2	
+taipei	T101Button	Interiors/Floors/T_m1/Button_Fire stairs_ up to 1F	Button_Fire stairs_ up to 1F	Fire stairs: up to 1F	-8.9	-5.2	-11.3		2	
+taipei	T101Button	Interiors/Floors/T_m1/Button_Open	Button_Open	Open	1.4	-5.2	-11.3		2	
+taipei	T101Button	Interiors/Floors/T_m1/Landing_F1_-1/Button_Service lift	Button_Service lift	Service lift	-2.7	-5.2	-11.4		2	
+taipei	T101Button	Interiors/Floors/T_m1/Landing_P1_-1/Button_Call lift_ Mall and park	Button_Call lift_ Mall and park	Call lift: Mall and parking B5-5F	-11.4	-5.2	2.7		2	
+taipei	T101Button	Interiors/Floors/T_m1/Landing_P2_-1/Button_Call lift_ Mall and park	Button_Call lift_ Mall and park	Call lift: Mall and parking B5-5F	-11.4	-5.2	-0.8		2	
+taipei	interact:BasicInteraction	MrtStation/GateControl0	GateControl0	Use the flood gate controls	-518.4	-11.6	63.2		1	
+taipei	interact:BasicInteraction	MrtStation/GateControl1	GateControl1	Use the flood gate controls	-518.4	-11.6	86.8		1	
+taipei	interact:BasicInteraction	MrtStation/GateWinch	GateWinch	Turn the winch	-517	-11.8	86.8	test_eft_act2_daan	1	
+taipei	interact:BasicInteraction	MrtStation/MaintenanceLog	MaintenanceLog	Read the log	-348.4	-12.2	75.4		1	taipei__noon__i_mrt_service_room_v.jpg
+taipei	LootContainer	MrtStation/Navigation/Geometry/mrt_kiosk_shelf_0	mrt_kiosk_shelf_0	Search	-158	-5	86.9		33	
+taipei	LootContainer	MrtStation/Navigation/Geometry/mrt_kiosk_shelf_1	mrt_kiosk_shelf_1	Search	-155.5	-5	86.9		33	taipei__noon__i_mrt_platform_v.jpg
+taipei	LootContainer	MrtStation/Navigation/Geometry/mrt_locker_0	mrt_locker_0	Search	-222	-5	62.5		33	
+taipei	LootContainer	MrtStation/Navigation/Geometry/mrt_locker_1	mrt_locker_1	Search	-220.8	-5	62.5		33	
+taipei	LootContainer	MrtStation/Navigation/Geometry/mrt_platform_bag	mrt_platform_bag	Search	-224	-12	74.2		33	
+taipei	LootContainer	MrtStation/Navigation/Geometry/mrt_service_cabinet	mrt_service_cabinet	Search	-343.2	-13.1	78.7		33	
+taipei	LootContainer	MrtStation/Navigation/Geometry/mrt_service_desk	mrt_service_desk	Search	-183.5	-5	82.4		33	
+taipei	LootContainer	MrtStation/Navigation/Geometry/mrt_service_locker	mrt_service_locker	Search	-345.6	-13.1	78.8		33	
+taipei	LootContainer	MrtStation/Navigation/Geometry/mrt_train_bag	mrt_train_bag	Search	-150	-12	78.6		33	taipei__noon__i_mrt_platform_v.jpg
+taipei	LootContainer	MrtStation/Navigation/Geometry/mrt_train_cab_bag	mrt_train_cab_bag	Search	-236.9	-12	83		33	
+taipei	LootContainer	MrtStation/Navigation/Geometry/mrt_train_seat_bag_0	mrt_train_seat_bag_0	Search	-205	-12	83		33	taipei__noon__i_mrt_train_v.jpg
+taipei	LootContainer	MrtStation/Navigation/Geometry/mrt_train_seat_bag_1	mrt_train_seat_bag_1	Search	-186	-12	81.2		33	
+taipei	LootContainer	MrtStation/Navigation/Geometry/mrt_tunnel_bag_0	mrt_tunnel_bag_0	Search	-302	-12.8	63.6		33	
+taipei	LootContainer	MrtStation/Navigation/Geometry/mrt_tunnel_bag_1	mrt_tunnel_bag_1	Search	-418	-12.8	86.4		33	
+taipei	interact:BasicInteraction	NangangLab/BioreactorPanel	BioreactorPanel	Read the panel	439.1	1.4	-57		1	taipei__noon__i_lab_hall_v.jpg
+taipei	interact:BasicInteraction	NangangLab/Generator	Generator	The bioreactor's generator	446	1	-40.6	test_eft_safehouse_upgrades test_eft_store_power test_t101_access	1	
+taipei	PenglaiGuard	NangangLab/Guard_dock_a	Guard_dock_a		427	0.2	-38.5		7	
+taipei	PenglaiGuard	NangangLab/Guard_dock_b	Guard_dock_b		440	0.2	-24		7	
+taipei	PenglaiGuard	NangangLab/Guard_gate_a	Guard_gate_a		350	0.2	-27.5		7	
+taipei	PenglaiGuard	NangangLab/Guard_gate_b	Guard_gate_b		350.9	0.2	-17.8		7	
+taipei	PenglaiGuard	NangangLab/Guard_lobby	Guard_lobby		388	0.2	-49		7	taipei__noon__i_lab_lobby_v.jpg
+taipei	PenglaiGuard	NangangLab/Guard_upper	Guard_upper		402.9	4.7	-63		7	
+taipei	PenglaiGuard	NangangLab/Guard_yard_a	Guard_yard_a		361.8	0.2	-66.8		7	
+taipei	PenglaiGuard	NangangLab/Guard_yard_b	Guard_yard_b		451.6	0.2	-10		7	
+taipei	LootContainer	NangangLab/Navigation/Geometry/lab_cold_1	lab_cold_1	Search	437.3	0.2	-79		33	taipei__noon__i_lab_containment_v.jpg
+taipei	LootContainer	NangangLab/Navigation/Geometry/lab_cold_2	lab_cold_2	Search	437.3	0.2	-73		33	taipei__noon__i_lab_containment_v.jpg
+taipei	LootContainer	NangangLab/Navigation/Geometry/lab_gatehouse	lab_gatehouse	Search	348	0.2	-33.5		33	
+taipei	LootContainer	NangangLab/Navigation/Geometry/lab_guard_locker	lab_guard_locker	Search	395.4	0.2	-46		33	
+taipei	LootContainer	NangangLab/Navigation/Geometry/lab_lab_a_cabinet	lab_lab_a_cabinet	Search	396.6	0.2	-76		33	
+taipei	LootContainer	NangangLab/Navigation/Geometry/lab_lab_a_fridge	lab_lab_a_fridge	Search	415.3	0.2	-78		33	taipei__noon__i_lab_containment_v.jpg
+taipei	LootContainer	NangangLab/Navigation/Geometry/lab_lab_b_cabinet	lab_lab_b_cabinet	Search	396.6	0.2	-50		33	taipei__noon__i_lab_lobby_v.jpg
+taipei	LootContainer	NangangLab/Navigation/Geometry/lab_meeting	lab_meeting	Search	396.6	4.7	-48		33	
+taipei	LootContainer	NangangLab/Navigation/Geometry/lab_open_1	lab_open_1	Search	420	4.7	-45.2		33	
+taipei	LootContainer	NangangLab/Navigation/Geometry/lab_open_2	lab_open_2	Search	430	4.7	-45.2		33	
+taipei	LootContainer	NangangLab/Navigation/Geometry/lab_packing_shelf	lab_packing_shelf	Search	437.3	0.2	-55		33	taipei__noon__i_lab_hall_v.jpg
+taipei	LootContainer	NangangLab/Navigation/Geometry/lab_reception	lab_reception	Search	391	0.2	-54		33	taipei__noon__i_lab_lobby_v.jpg
+taipei	LootContainer	NangangLab/Navigation/Geometry/lab_records	lab_records	Search	396.6	4.7	-79		33	
+taipei	LootContainer	NangangLab/Navigation/Geometry/lab_truck_1	lab_truck_1	Search	422	0.2	-40.4		33	
+taipei	LootContainer	NangangLab/Navigation/Geometry/lab_tsai_desk	lab_tsai_desk	Search	434.5	4.7	-79.6		33	taipei__noon__i_lab_containment_v.jpg
+taipei	SerumBench	NangangLab/SerumBench	SerumBench	Open	401	1.1	-73.7	test_eft_power_upgrades	2	
+taipei	interact:BasicInteraction	NangangLab/ServerTerminal	ServerTerminal	A server terminal	417	5.7	-70.7		1	taipei__noon__i_lab_containment_v.jpg
+taipei	interact:BasicInteraction	NangangLab/TrialSchedule	TrialSchedule	Read the binder	403	5.4	-74		1	
+taipei	interact:BasicInteraction	NangangLab/VictorLaptop	VictorLaptop	Open the laptop	431	5.5	-76		1	taipei__noon__i_lab_containment_v.jpg
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_ambush_massage	market_ambush_massage	Search	-566.3	0.2	-24.9		33	
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_ambush_stinky	market_ambush_stinky	Search	-592	0.2	5.1	test_eft_market_encounters	33	
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_ambush_west	market_ambush_west	Search	-628.5	0.2	-25.1	test_eft_market_encounters	33	taipei__noon__i_market_pharmacy_v.jpg
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_car_0	market_car_0	Search	-660	0.2	27.6		33	
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_car_1	market_car_1	Search	-641	0.2	39.6		33	
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_clothes_drawers	market_clothes_drawers	Search	-578.4	0.2	-21.5		33	
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_clothes_shelf	market_clothes_shelf	Search	-567.6	0.2	-21.5		33	
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_noodle_cabinet	market_noodle_cabinet	Search	-575.2	0.2	5.1		33	
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_noodle_fridge	market_noodle_fridge	Search	-585	0.2	5		33	
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_pharmacy_cabinet	market_pharmacy_cabinet	Search	-639	0.2	-25.1		33	taipei__noon__i_market_pharmacy_v.jpg
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_pharmacy_shelf_0	market_pharmacy_shelf_0	Search	-644.3	0.2	-21.5		33	taipei__noon__i_market_pharmacy_v.jpg
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_pharmacy_shelf_1	market_pharmacy_shelf_1	Search	-633.7	0.2	-21.5		33	taipei__noon__i_market_pharmacy_v.jpg
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_stall_0	market_stall_0	Search	-631.9	0.2	-10		33	taipei__noon__i_store_7go_linjiang_out.jpg
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_stall_1	market_stall_1	Search	-608.9	0.2	-10		33	
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_stall_2	market_stall_2	Search	-585.9	0.2	-10		33	
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_stall_3	market_stall_3	Search	-562.9	0.2	-10		33	
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_tea_drawers	market_tea_drawers	Search	-604	0.2	-25		33	
+taipei	LootContainer	NightMarket/Navigation/Geometry/market_tea_fridge	market_tea_fridge	Search	-611	0.2	-24.9		33	
+taipei	StoreInstance	NightMarket/Navigation/SevenGoLinjiang	SevenGoLinjiang		-638	0.2	-2.5		8	taipei__noon__i_store_7go_linjiang_out.jpg
+taipei	StoreAppliance	NightMarket/Navigation/SevenGoLinjiang/ATM	ATM	ATM (card / force)	-641.2	1	3.8		6	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	StoreControl	NightMarket/Navigation/SevenGoLinjiang/Breaker	Breaker	Breaker: switch off	-634.5	1.7	6.9		1	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	StoreAppliance	NightMarket/Navigation/SevenGoLinjiang/CoffeeMachine	CoffeeMachine	Coffee machine (coffee / hot water)	-641.3	1.3	0.4		6	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	StoreDoorLeaf	NightMarket/Navigation/SevenGoLinjiang/DoorLeaf0	DoorLeaf0	Pry open / smash	-636.6	0.2	-2.4		2	taipei__noon__i_store_7go_linjiang_out.jpg
+taipei	StoreDoorLeaf	NightMarket/Navigation/SevenGoLinjiang/DoorLeaf1	DoorLeaf1	Pry open / smash	-639.4	0.2	-2.4		2	taipei__noon__i_store_7go_linjiang_out.jpg
+taipei	StoreControl	NightMarket/Navigation/SevenGoLinjiang/Generator	Generator	Generator: refuel	-641	0.5	7.9	test_eft_safehouse_upgrades test_eft_store_power test_t101_access	1	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	StoreAppliance	NightMarket/Navigation/SevenGoLinjiang/Kiosk	Kiosk	Kiosk	-641.2	1	2.9	test_eft_money	6	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	LootContainer	NightMarket/Navigation/SevenGoLinjiang/Loot_back_room_0	Loot_back_room_0	Open	-635.5	1.2	8		33	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	LootContainer	NightMarket/Navigation/SevenGoLinjiang/Loot_back_room_1	Loot_back_room_1	Open	-637	1.2	8		33	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	LootContainer	NightMarket/Navigation/SevenGoLinjiang/Loot_counter_0	Loot_counter_0	Search	-639.7	0.7	0.7		33	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	LootContainer	NightMarket/Navigation/SevenGoLinjiang/Loot_drinks_0	Loot_drinks_0	Open	-635.1	1.2	5.1		33	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	LootContainer	NightMarket/Navigation/SevenGoLinjiang/Loot_drinks_1	Loot_drinks_1	Open	-636.3	1.2	5.1		33	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	LootContainer	NightMarket/Navigation/SevenGoLinjiang/Loot_drinks_2	Loot_drinks_2	Search	-637.5	1.2	5.1		33	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	LootContainer	NightMarket/Navigation/SevenGoLinjiang/Loot_drinks_3	Loot_drinks_3	Open	-638.7	1.2	5.1		33	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	LootContainer	NightMarket/Navigation/SevenGoLinjiang/Loot_fresh_0	Loot_fresh_0	Search	-634.8	1.1	0		33	taipei__noon__i_store_7go_linjiang_out.jpg
+taipei	LootContainer	NightMarket/Navigation/SevenGoLinjiang/Loot_fresh_1	Loot_fresh_1	Search	-634.8	1.1	1.2		33	taipei__noon__i_store_7go_linjiang_out.jpg
+taipei	LootContainer	NightMarket/Navigation/SevenGoLinjiang/Loot_fresh_2	Loot_fresh_2	Open	-634.8	1.1	2.4		33	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	LootContainer	NightMarket/Navigation/SevenGoLinjiang/Loot_parcel_shelf_0	Loot_parcel_shelf_0	Open	-641.3	1.1	2.1		33	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	LootContainer	NightMarket/Navigation/SevenGoLinjiang/Loot_snacks_household_0	Loot_snacks_household_0	Open	-637.2	1.1	1.3		33	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	StoreAppliance	NightMarket/Navigation/SevenGoLinjiang/Microwave	Microwave	Microwave	-641.3	1.2	1	test_eft_store_power	6	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	StoreOutpost	NightMarket/Navigation/SevenGoLinjiang/Outpost	Outpost	Claim this store as an outpost	-639.4	1.2	-0.1	test_eft_outpost test_eft_outpost_travel test_eft_store_harbour test_eft_store_night_market test_eft_store_service_area	4	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	RouteMap	NightMarket/Navigation/SevenGoLinjiang/Outpost/RouteMap	RouteMap	Open	-639.4	1.2	0.5	test_eft_outpost_travel	2	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	LootContainer	NightMarket/Navigation/SevenGoLinjiang/OutpostLocker	OutpostLocker	Open	-638	0.2	7.9		33	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	ParcelLocker	NightMarket/Navigation/SevenGoLinjiang/ParcelLocker	ParcelLocker	Open parcel locker	-641.3	0.2	4.8	test_eft_parcels test_eft_store_harbour test_eft_store_night_market test_eft_store_service_area test_eft_store_station	7	taipei__noon__i_store_7go_linjiang_in.jpg
+taipei	StoreKiosk	NightMarket/Navigation/SevenGoLinjiang/Power/Kiosk	Kiosk		0	0	0	test_eft_money	2	
+taipei	T101Button	OutbreakDressing/BarricadePrompt_car_ramp	BarricadePrompt_car_ramp	Barricaded entrance	-135.5	1.5	-108.5		2	
+taipei	T101Button	OutbreakDressing/BarricadePrompt_mall_south	BarricadePrompt_mall_south	Barricaded entrance	-100	2	45		2	
+taipei	T101Button	OutbreakDressing/BarricadePrompt_mall_west	BarricadePrompt_mall_west	Barricaded entrance	-179	2	-20		2	
+taipei	T101Button	OutbreakDressing/BarricadePrompt_tower_east	BarricadePrompt_tower_east	Barricaded entrance	36	2	0		2	
+taipei	T101Button	Surroundings/Neighbours/@Node3D@3825/Button_Open	Button_Open	Open	-226.8	7.7	-21.4		2	
+taipei	interact:BasicInteraction	T101Access/BuildingGenerator	BuildingGenerator	Building generator: fuel and start	-138	-9.9	-77		1	
+taipei	SurvivalDoor	XinyiHospital/AmbushDoor_hospital_ambush_treatment	AmbushDoor_hospital_ambush_treatment	Unlock | Force open	-149.8	25.5	230.6		6	taipei__noon__i_hospital_ward_8f_v.jpg
+taipei	SurvivalDoor	XinyiHospital/AmbushDoor_hospital_ambush_utility	AmbushDoor_hospital_ambush_utility	Unlock | Force open	-134.2	0.3	230.6		6	taipei__noon__i_hospital_ward_8f_v.jpg
+taipei	interact:BasicInteraction	XinyiHospital/CareHomeReport	CareHomeReport	Read the report	-128	26.2	241.4	test_eft_hospital	1	
+taipei	interact:BasicInteraction	XinyiHospital/FireDoor2F	FireDoor2F	Try the fire door	-122	4.8	230.8		1	
+taipei	interact:BasicInteraction	XinyiHospital/FireDoor3F	FireDoor3F	Try the fire door	-122	8.4	230.8		1	
+taipei	interact:BasicInteraction	XinyiHospital/FireDoor4F	FireDoor4F	Try the fire door	-122	12.1	230.8		1	
+taipei	interact:BasicInteraction	XinyiHospital/FireDoor5F	FireDoor5F	Try the fire door	-122	15.6	230.8		1	
+taipei	interact:BasicInteraction	XinyiHospital/FireDoor6F	FireDoor6F	Try the fire door	-122	19.3	230.8		1	
+taipei	interact:BasicInteraction	XinyiHospital/FireDoor7F	FireDoor7F	Try the fire door	-122	22.9	230.8		1	
+taipei	interact:BasicInteraction	XinyiHospital/FireDoor9F	FireDoor9F	Try the fire door	-122	30	230.8		1	
+taipei	SurvivalDoor	XinyiHospital/Navigation/Geometry/PharmacyDoor	PharmacyDoor	Unlock | Force open	-147	0.3	230.6		6	taipei__noon__i_hospital_ward_8f_v.jpg
+taipei	SurvivalDoor	XinyiHospital/Navigation/Geometry/XrayDoor	XrayDoor	Unlock | Force open	-164.5	0.3	234		6	taipei__noon__i_hospital_lobby_v.jpg
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_8f_bedside_0	hospital_8f_bedside_0	Search	-165.4	25.5	215		33	taipei__noon__i_hospital_lobby_v.jpg
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_8f_bedside_1	hospital_8f_bedside_1	Search	-153.1	25.5	215		33	taipei__noon__i_hospital_er_v.jpg
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_8f_bedside_2	hospital_8f_bedside_2	Search	-142.3	25.5	215		33	taipei__noon__i_hospital_er_v.jpg
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_8f_records_0	hospital_8f_records_0	Search	-135.3	25.5	236		33	taipei__noon__i_hospital_ward_8f_v.jpg
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_8f_records_1	hospital_8f_records_1	Search	-135.3	25.5	239		33	taipei__noon__i_hospital_ward_8f_v.jpg
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_8f_staff_locker	hospital_8f_staff_locker	Search	-137	25.5	243.1		33	taipei__noon__i_hospital_ward_8f_v.jpg
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_8f_station	hospital_8f_station	Search	-124	25.5	221		33	
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_8f_treatment	hospital_8f_treatment	Search	-148	25.5	243.1		33	
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_8f_trial_fridge	hospital_8f_trial_fridge	Search	-168.9	25.5	233.5		33	
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_ambulance_0	hospital_ambulance_0	Search	-139.5	0.2	203.2		33	taipei__noon__i_hospital_er_v.jpg
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_ambulance_1	hospital_ambulance_1	Search	-128	0.2	198.6		33	
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_er_cabinet	hospital_er_cabinet	Search	-146	0.3	220		33	taipei__noon__i_hospital_er_v.jpg
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_er_station	hospital_er_station	Search	-139.6	0.3	225.3		33	taipei__noon__i_hospital_ward_8f_v.jpg
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_lobby_desk	hospital_lobby_desk	Search	-152.4	0.3	224.3		33	taipei__noon__i_hospital_lobby_v.jpg
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_pharmacy_fridge	hospital_pharmacy_fridge	Search	-142.5	0.3	243.1		33	taipei__noon__i_hospital_ward_8f_v.jpg
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_pharmacy_shelf_0	hospital_pharmacy_shelf_0	Search	-153.2	0.3	236		33	
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_pharmacy_shelf_1	hospital_pharmacy_shelf_1	Search	-140	0.3	236		33	taipei__noon__i_hospital_ward_8f_v.jpg
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_pharmacy_shelf_2	hospital_pharmacy_shelf_2	Search	-146	0.3	243.1		33	
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_radiology_desk	hospital_radiology_desk	Search	-157.8	0.3	233.2		33	taipei__noon__i_hospital_lobby_v.jpg
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_security_locker	hospital_security_locker	Search	-117	0.3	216		33	
+taipei	LootContainer	XinyiHospital/Navigation/Geometry/hospital_utility_shelf	hospital_utility_shelf	Search	-125.2	0.3	238		33	
+taipei	DrivableCar	XinyiSouth/Car	Car	Drive	-22	0.6	140		13	
+taipei	LootContainer	XinyiSouth/Car/Boot	Boot	Open boot	-22	1.3	142.1		33	
+taipei	StoreClerk	XinyiSouth/Clerk	Clerk	Talk to Ah-Bing	-71.8	0.2	105.6	test_eft_store_clerk	2	taipei__noon__i_store_7go_xinyi_rd_in.jpg
+taipei	TruckSwitch	XinyiSouth/GarbageTruck/MusicSwitch	MusicSwitch	Switch off the music	-55.5	1.3	92.9		1	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	SurvivalDoor	XinyiSouth/Navigation/ApartmentInterior/Door_2E	Door_2E	Open | Barricade	-88.3	3.2	155.5		6	
+taipei	SurvivalDoor	XinyiSouth/Navigation/ApartmentInterior/Door_2W	Door_2W	Open | Barricade	-91.7	3.2	155.5		6	
+taipei	SurvivalDoor	XinyiSouth/Navigation/ApartmentInterior/Door_3E	Door_3E	Open | Barricade	-88.3	6.2	155.5		6	
+taipei	SurvivalDoor	XinyiSouth/Navigation/ApartmentInterior/Door_3W	Door_3W	Unlock | Force open	-91.7	6.2	155.5		6	
+taipei	SurvivalDoor	XinyiSouth/Navigation/ApartmentInterior/Door_4E	Door_4E	Unlock | Force open	-88.3	9.1	155.5		6	
+taipei	SurvivalDoor	XinyiSouth/Navigation/ApartmentInterior/Door_4W	Door_4W	Open | Barricade	-91.7	9.1	155.5		6	
+taipei	SurvivalDoor	XinyiSouth/Navigation/ApartmentInterior/Door_5E	Door_5E	Open | Barricade	-88.3	12.1	155.5		6	
+taipei	SurvivalDoor	XinyiSouth/Navigation/ApartmentInterior/Door_5W	Door_5W	Unlock | Force open	-91.7	12.1	155.5		6	
+taipei	SurvivalDoor	XinyiSouth/Navigation/ApartmentInterior/RoofDoor	RoofDoor	Open | Barricade	-88.3	15.4	155.5		6	
+taipei	SurvivalDoor	XinyiSouth/Navigation/ApartmentInterior/StreetGate	StreetGate	Open | Barricade	-89.4	0.2	155.1	test_eft_regions_save_1_write test_eft_regions_save_2_read test_eft_save_full_1_write test_eft_save_full_2_read	6	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_1F_bag_0	apartment_1F_bag_0	Search	-104	0.2	165.8		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_1F_bag_1	apartment_1F_bag_1	Search	-101	0.2	165.8		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_2E_bathroom	apartment_2E_bathroom	Search	-88.1	4.3	162.4		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_2E_bedside	apartment_2E_bedside	Search	-81.6	3.2	166.6		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_2E_fridge	apartment_2E_fridge	Search	-87.8	3.2	161.4		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_2E_shelf	apartment_2E_shelf	Search	-76.2	3.2	158.9		33	
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_2E_wardrobe	apartment_2E_wardrobe	Search	-76.3	3.2	162.1		33	
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_2W_bathroom	apartment_2W_bathroom	Search	-91.9	4.3	162.4		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_2W_bedside	apartment_2W_bedside	Search	-99.3	3.2	166.6		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_2W_fridge	apartment_2W_fridge	Search	-92.2	3.2	161.4		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_2W_shelf	apartment_2W_shelf	Search	-107.5	3.2	158.9		33	
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_2W_wardrobe	apartment_2W_wardrobe	Search	-107.4	3.2	162.1		33	
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_3E_bathroom	apartment_3E_bathroom	Search	-88.1	7.3	162.4		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_3E_bedside	apartment_3E_bedside	Search	-81.6	6.2	166.6		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_3E_fridge	apartment_3E_fridge	Search	-87.8	6.2	161.4		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_3E_shelf	apartment_3E_shelf	Search	-76.2	6.2	158.9		33	
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_3E_wardrobe	apartment_3E_wardrobe	Search	-76.3	6.2	162.1		33	
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_3W_bathroom	apartment_3W_bathroom	Search	-91.9	7.3	162.4		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_3W_bedside	apartment_3W_bedside	Search	-99.3	6.2	166.6		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_3W_fridge	apartment_3W_fridge	Search	-92.2	6.2	161.4		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_3W_shelf	apartment_3W_shelf	Search	-107.5	6.2	158.9		33	
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_3W_wardrobe	apartment_3W_wardrobe	Search	-107.4	6.2	162.1		33	
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_4E_bathroom	apartment_4E_bathroom	Search	-88.1	10.4	162.4		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_4E_bedside	apartment_4E_bedside	Search	-81.6	9.1	166.6		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_4E_fridge	apartment_4E_fridge	Search	-87.8	9.1	161.4		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_4E_shelf	apartment_4E_shelf	Search	-76.2	9.1	158.9		33	
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_4E_wardrobe	apartment_4E_wardrobe	Search	-76.3	9.1	162.1		33	
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_4W_bathroom	apartment_4W_bathroom	Search	-91.9	10.4	162.4		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_4W_bedside	apartment_4W_bedside	Search	-99.3	9.1	166.6		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_4W_fridge	apartment_4W_fridge	Search	-92.2	9.1	161.4		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_4W_shelf	apartment_4W_shelf	Search	-107.5	9.1	158.9		33	
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_4W_wardrobe	apartment_4W_wardrobe	Search	-107.4	9.1	162.1		33	
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_5E_bathroom	apartment_5E_bathroom	Search	-88.1	13.4	162.4		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_5E_bedside	apartment_5E_bedside	Search	-81.6	12.1	166.6		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_5E_fridge	apartment_5E_fridge	Search	-87.8	12.1	161.4		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_5E_shelf	apartment_5E_shelf	Search	-76.2	12.1	158.9		33	
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_5E_wardrobe	apartment_5E_wardrobe	Search	-76.3	12.1	162.1		33	
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_5W_bathroom	apartment_5W_bathroom	Search	-91.9	13.4	162.4		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_5W_bedside	apartment_5W_bedside	Search	-99.3	12.1	166.6		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_5W_fridge	apartment_5W_fridge	Search	-92.2	12.1	161.4		33	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_5W_shelf	apartment_5W_shelf	Search	-107.5	12.1	158.9		33	
+taipei	LootContainer	XinyiSouth/Navigation/ApartmentInterior/apartment_5W_wardrobe	apartment_5W_wardrobe	Search	-107.4	12.1	162.1		33	
+taipei	SurvivalDoor	XinyiSouth/Navigation/CommercialInterior/AlleyDoor	AlleyDoor	Open | Barricade	-82.1	0.2	127.4		6	taipei__noon__i_commercial_corridor_v.jpg
+taipei	SurvivalDoor	XinyiSouth/Navigation/CommercialInterior/DispensaryDoor	DispensaryDoor	Unlock | Force open	-90	0.2	111		6	taipei__noon__i_commercial_pharmacy_v.jpg
+taipei	SurvivalDoor	XinyiSouth/Navigation/CommercialInterior/FrontDoor	FrontDoor	Open | Barricade	-95.8	0.2	102.6		6	
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_1F_consultation_desk	commercial_1F_consultation_desk	Search	-100.9	0.2	113.4		33	
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_1F_counter	commercial_1F_counter	Search	-88	0.2	110		33	taipei__noon__i_store_7go_xinyi_rd_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_1F_dispensary_cabinet_0	commercial_1F_dispensary_cabinet_0	Search	-93.8	1.3	113		33	taipei__noon__i_commercial_pharmacy_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_1F_dispensary_cabinet_1	commercial_1F_dispensary_cabinet_1	Search	-93.8	1.3	114		33	taipei__noon__i_commercial_pharmacy_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_1F_dispensary_locker	commercial_1F_dispensary_locker	Search	-86.5	0.2	118.9		33	taipei__noon__i_commercial_pharmacy_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_1F_pharmacy_shelf_0	commercial_1F_pharmacy_shelf_0	Search	-82.5	0.2	104.6		33	taipei__noon__i_commercial_pharmacy_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_1F_pharmacy_shelf_1	commercial_1F_pharmacy_shelf_1	Search	-82.5	0.2	106.2		33	taipei__noon__i_commercial_pharmacy_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_1F_pharmacy_shelf_2	commercial_1F_pharmacy_shelf_2	Search	-91	0.2	103		33	taipei__noon__i_commercial_pharmacy_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_1F_staff_locker	commercial_1F_staff_locker	Search	-86.4	0.2	124.9		33	taipei__noon__i_commercial_pharmacy_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_1F_store_bag	commercial_1F_store_bag	Search	-99	0.2	129		33	taipei__noon__i_commercial_corridor_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_1F_store_shelf_0	commercial_1F_store_shelf_0	Search	-106	0.2	130.8		33	taipei__noon__i_commercial_corridor_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_1F_store_shelf_1	commercial_1F_store_shelf_1	Search	-103	0.2	130.8		33	taipei__noon__i_commercial_corridor_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_1F_treatment_cabinet	commercial_1F_treatment_cabinet	Search	-96.2	1.3	120		33	taipei__noon__i_commercial_corridor_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_2F_desk_0	commercial_2F_desk_0	Search	-102.5	3.5	103		33	
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_2F_desk_1	commercial_2F_desk_1	Search	-102.5	3.5	110		33	
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_2F_desk_2	commercial_2F_desk_2	Search	-95.5	3.5	103		33	taipei__noon__i_commercial_pharmacy_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_2F_desk_3	commercial_2F_desk_3	Search	-95.5	3.5	110		33	taipei__noon__i_commercial_pharmacy_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_2F_manager_desk	commercial_2F_manager_desk	Search	-84.9	3.5	102		33	taipei__noon__i_commercial_pharmacy_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_2F_manager_locker	commercial_2F_manager_locker	Search	-82.6	3.5	105.5		33	taipei__noon__i_commercial_pharmacy_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_2F_pantry_fridge	commercial_2F_pantry_fridge	Search	-98.6	3.5	119		33	taipei__noon__i_commercial_corridor_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_2F_storage_shelf_0	commercial_2F_storage_shelf_0	Search	-106	3.5	130.8		33	taipei__noon__i_commercial_corridor_v.jpg
+taipei	LootContainer	XinyiSouth/Navigation/CommercialInterior/commercial_2F_storage_shelf_1	commercial_2F_storage_shelf_1	Search	-90	3.5	130.8		33	taipei__noon__i_commercial_corridor_v.jpg
+taipei	StoreInstance	XinyiSouth/Navigation/FamiWayStore	FamiWayStore		-44	0.2	110		8	taipei__noon__i_store_famiway_xinyi_south_out.jpg
+taipei	StoreAppliance	XinyiSouth/Navigation/FamiWayStore/ATM	ATM	ATM (card / force)	-51.3	1	106.1		6	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	StoreControl	XinyiSouth/Navigation/FamiWayStore/Breaker	Breaker	Breaker: switch off	-54.4	1.6	114.2		1	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	StoreAppliance	XinyiSouth/Navigation/FamiWayStore/CoffeeMachine	CoffeeMachine	Coffee machine (coffee / hot water)	-46.9	1.3	105.9		6	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	StoreDoorLeaf	XinyiSouth/Navigation/FamiWayStore/DoorLeaf0	DoorLeaf0	Pry open / smash	-44	0.2	111.3		2	taipei__noon__i_store_famiway_xinyi_south_out.jpg
+taipei	StoreDoorLeaf	XinyiSouth/Navigation/FamiWayStore/DoorLeaf1	DoorLeaf1	Pry open / smash	-44	0.2	108.7		2	taipei__noon__i_store_famiway_xinyi_south_out.jpg
+taipei	StoreControl	XinyiSouth/Navigation/FamiWayStore/Generator	Generator	Generator: refuel	-55.4	0.5	106.2	test_eft_safehouse_upgrades test_eft_store_power test_t101_access	1	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	StoreAppliance	XinyiSouth/Navigation/FamiWayStore/Kiosk	Kiosk	Kiosk	-50.4	1	106	test_eft_money	6	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/FamiWayStore/Loot_back_room_0	Loot_back_room_0	Search	-55.5	1.1	113.3		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/FamiWayStore/Loot_back_room_1	Loot_back_room_1	Search	-55.5	1.1	111.7		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/FamiWayStore/Loot_counter_0	Loot_counter_0	Search	-47.1	0.6	107.6		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/FamiWayStore/Loot_drinks_0	Loot_drinks_0	Search	-52.5	1.1	113.7		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/FamiWayStore/Loot_drinks_1	Loot_drinks_1	Search	-52.5	1.1	112.4		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/FamiWayStore/Loot_drinks_2	Loot_drinks_2	Search	-52.5	1.1	111.3		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/FamiWayStore/Loot_drinks_3	Loot_drinks_3	Search	-52.5	1.1	110.1		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/FamiWayStore/Loot_drinks_4	Loot_drinks_4	Search	-52.5	1.1	108.8		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/FamiWayStore/Loot_fresh_0	Loot_fresh_0	Search	-46.5	1	113.9		33	taipei__noon__i_store_famiway_xinyi_south_out.jpg
+taipei	LootContainer	XinyiSouth/Navigation/FamiWayStore/Loot_fresh_1	Loot_fresh_1	Search	-47.7	1	113.9		33	taipei__noon__i_store_famiway_xinyi_south_out.jpg
+taipei	LootContainer	XinyiSouth/Navigation/FamiWayStore/Loot_fresh_2	Loot_fresh_2	Open	-48.9	1	113.9		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/FamiWayStore/Loot_fresh_3	Loot_fresh_3	Search	-50.1	1	113.9		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/FamiWayStore/Loot_parcel_shelf_0	Loot_parcel_shelf_0	Search	-48.6	1	106		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/FamiWayStore/Loot_snacks_household_0	Loot_snacks_household_0	Open	-49.2	1	111.8		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/FamiWayStore/Loot_snacks_household_1	Loot_snacks_household_1	Search	-49.2	1	109.7		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	StoreAppliance	XinyiSouth/Navigation/FamiWayStore/Microwave	Microwave	Microwave	-47.5	1.2	105.9	test_eft_store_power	6	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	StoreOutpost	XinyiSouth/Navigation/FamiWayStore/Outpost	Outpost	Claim this store as an outpost	-46.4	1.1	107.8	test_eft_outpost test_eft_outpost_travel test_eft_store_harbour test_eft_store_night_market test_eft_store_service_area	4	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	RouteMap	XinyiSouth/Navigation/FamiWayStore/Outpost/RouteMap	RouteMap	Open	-46.9	1.1	107.8	test_eft_outpost_travel	2	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/FamiWayStore/OutpostLocker	OutpostLocker	Open	-55.4	0.2	110		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	ParcelLocker	XinyiSouth/Navigation/FamiWayStore/ParcelLocker	ParcelLocker	Open parcel locker	-52.2	0.2	105.9	test_eft_parcels test_eft_store_harbour test_eft_store_night_market test_eft_store_service_area test_eft_store_station	7	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	StoreKiosk	XinyiSouth/Navigation/FamiWayStore/Power/Kiosk	Kiosk		0	0	0	test_eft_money	2	
+taipei	SafehouseInterior	XinyiSouth/Navigation/SafehouseInterior	SafehouseInterior		0	0	0	test_eft_act1_prologue test_eft_act2_lin test_eft_entry test_eft_footsteps test_eft_household	10	
+taipei	SafehouseBed	XinyiSouth/Navigation/SafehouseInterior/Bed	Bed	Rest (save game) | Sleep	-20.9	9.1	165.9		4	
+taipei	Household	XinyiSouth/Navigation/SafehouseInterior/Household	Household		0	0	0	test_eft_household	1	
+taipei	interact:BasicInteraction	XinyiSouth/Navigation/SafehouseInterior/Household/HouseholdBoard	HouseholdBoard	Household: who does what	-21	10.8	161.1		1	
+taipei	RouteMap	XinyiSouth/Navigation/SafehouseInterior/RouteMap	RouteMap	Open	-21	10.8	161.1	test_eft_outpost_travel	2	
+taipei	SurvivalDoor	XinyiSouth/Navigation/SafehouseInterior/SafehouseDoor	SafehouseDoor	Open | Barricade	-27.1	9.1	155.5		6	
+taipei	SafehouseLock	XinyiSouth/Navigation/SafehouseInterior/SafehouseDoor/Bolt	Bolt	Bolt door	-27	10.2	156.4	test_eft_safehouse test_eft_sleep	2	
+taipei	SurvivalDoor	XinyiSouth/Navigation/SafehouseInterior/StreetDoor	StreetDoor	Open | Barricade	-33.9	0.2	159.4		6	
+taipei	interact:BasicInteraction	XinyiSouth/Navigation/SafehouseInterior/Upgrades/Upgrade_barricades	Upgrade_barricades	Build: Barricades (Wood Planks ×3, Scrap Wood ×2, Duct Tape ×1)	-24.5	9.1	155.8		1	
+taipei	interact:BasicInteraction	XinyiSouth/Navigation/SafehouseInterior/Upgrades/Upgrade_generator	Upgrade_generator	Build: Generator and lights (Car Parts ×1, Butane Canister ×2, AA Batteries ×2)	-15.2	9.1	155.9		1	
+taipei	interact:BasicInteraction	XinyiSouth/Navigation/SafehouseInterior/Upgrades/Upgrade_medical_station	Upgrade_medical_station	Build: Medical station (Cloth Rags ×3, Glass Bottle ×2, Kaoliang Liquor ×1)	-23.2	9.1	158.6		1	
+taipei	interact:BasicInteraction	XinyiSouth/Navigation/SafehouseInterior/Upgrades/Upgrade_rain_collector	Upgrade_rain_collector	Build: Rain collector (Wood Planks ×2, Duct Tape ×1, Cloth Rags ×2)	-13.6	9.1	155.9		1	
+taipei	Workbench	XinyiSouth/Navigation/SafehouseInterior/Workbench	Workbench	Workbench (craft)	-12.6	9.1	157.7	test_eft_skills	2	
+taipei	LootContainer	XinyiSouth/Navigation/SafehouseInterior/safehouse_fridge	safehouse_fridge	Open	-26.6	9.1	161.4		33	
+taipei	LootContainer	XinyiSouth/Navigation/SafehouseInterior/safehouse_storage	safehouse_storage	Open	-12.6	9.1	159.6		33	
+taipei	StoreInstance	XinyiSouth/Navigation/SevenGoStore	SevenGoStore		-67.5	0.2	102.5	test_eft_store_clerk	8	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	StoreAppliance	XinyiSouth/Navigation/SevenGoStore/ATM	ATM	ATM (card / force)	-72.4	1	111.3		6	taipei__noon__i_store_7go_xinyi_rd_in.jpg
+taipei	StoreControl	XinyiSouth/Navigation/SevenGoStore/Breaker	Breaker	Breaker: switch off	-62.3	1.6	114.9		1	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	StoreAppliance	XinyiSouth/Navigation/SevenGoStore/CoffeeMachine	CoffeeMachine	Coffee machine (coffee / hot water)	-72.6	1.3	105.4		6	taipei__noon__i_store_7go_xinyi_rd_out.jpg
+taipei	StoreDoorLeaf	XinyiSouth/Navigation/SevenGoStore/DoorLeaf0	DoorLeaf0	Pry open / smash	-66.1	0.2	102.5		2	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	StoreDoorLeaf	XinyiSouth/Navigation/SevenGoStore/DoorLeaf1	DoorLeaf1	Pry open / smash	-68.9	0.2	102.5		2	taipei__noon__i_store_7go_xinyi_rd_out.jpg
+taipei	StoreControl	XinyiSouth/Navigation/SevenGoStore/Generator	Generator	Generator: refuel	-72.3	0.5	115.9	test_eft_safehouse_upgrades test_eft_store_power test_t101_access	1	taipei__noon__i_store_7go_xinyi_rd_in.jpg
+taipei	StoreAppliance	XinyiSouth/Navigation/SevenGoStore/Kiosk	Kiosk	Kiosk	-72.5	1	110.4	test_eft_money	6	taipei__noon__i_store_7go_xinyi_rd_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_back_room_0	Loot_back_room_0	Open	-63.2	1.1	116		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_back_room_1	Loot_back_room_1	Search	-64.8	1.1	116		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_counter_0	Loot_counter_0	Open	-70.9	0.6	105.6		33	taipei__noon__i_store_7go_xinyi_rd_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_drinks_0	Loot_drinks_0	Search	-62.8	1.1	112.5		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_drinks_1	Loot_drinks_1	Open	-64.1	1.1	112.5		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_drinks_2	Loot_drinks_2	Search	-65.2	1.1	112.5		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_drinks_3	Loot_drinks_3	Open	-66.4	1.1	112.5		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_drinks_4	Loot_drinks_4	Search	-67.7	1.1	112.5		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_drinks_5	Loot_drinks_5	Search	-68.8	1.1	112.5		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_drinks_6	Loot_drinks_6	Open	-70.1	1.1	112.5		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_fresh_0	Loot_fresh_0	Search	-62.6	1	105		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_fresh_1	Loot_fresh_1	Open	-62.6	1	106.2		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_fresh_2	Loot_fresh_2	Open	-62.6	1	107.4		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_fresh_3	Loot_fresh_3	Open	-62.6	1	108.6		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_fresh_4	Loot_fresh_4	Open	-62.6	1	109.8		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_parcel_shelf_0	Loot_parcel_shelf_0	Search	-72.5	1	107.1		33	taipei__noon__i_store_7go_xinyi_rd_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_snacks_household_0	Loot_snacks_household_0	Open	-64.7	1	108.2		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_snacks_household_1	Loot_snacks_household_1	Search	-66.7	1	108.2		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/Loot_snacks_household_2	Loot_snacks_household_2	Search	-68.7	1	108.2		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	StoreAppliance	XinyiSouth/Navigation/SevenGoStore/Microwave	Microwave	Microwave	-72.6	1.2	106	test_eft_store_power	6	taipei__noon__i_store_7go_xinyi_rd_in.jpg
+taipei	StoreOutpost	XinyiSouth/Navigation/SevenGoStore/Outpost	Outpost	Claim this store as an outpost	-70.7	1.1	104.9	test_eft_outpost test_eft_outpost_travel test_eft_store_harbour test_eft_store_night_market test_eft_store_service_area	4	taipei__noon__i_store_7go_xinyi_rd_out.jpg
+taipei	RouteMap	XinyiSouth/Navigation/SevenGoStore/Outpost/RouteMap	RouteMap	Open	-70.7	1.1	105.4	test_eft_outpost_travel	2	taipei__noon__i_store_7go_xinyi_rd_in.jpg
+taipei	LootContainer	XinyiSouth/Navigation/SevenGoStore/OutpostLocker	OutpostLocker	Open	-67.5	0.2	115.9		33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+taipei	ParcelLocker	XinyiSouth/Navigation/SevenGoStore/ParcelLocker	ParcelLocker	Open parcel locker	-72.6	0.2	112.2	test_eft_parcels test_eft_store_harbour test_eft_store_night_market test_eft_store_service_area test_eft_store_station	7	taipei__noon__i_store_7go_xinyi_rd_in.jpg
+taipei	StoreKiosk	XinyiSouth/Navigation/SevenGoStore/Power/Kiosk	Kiosk		0	0	0	test_eft_money	2	
+taipei	DrivableCar	XinyiSouth/Scooter	Scooter	Ride	-19.4	0.5	140.6	test_eft_scooter	13	
+taipei	LootContainer	XinyiSouth/Scooter/Boot	Boot	Lift the seat	-19.4	1	140.9		33	
+taipei	Survivor	XinyiSouth/Survivor	Survivor	Talk to Survivor	-100	3.1	162	test_eft_dialogue test_eft_save_full_1_write test_eft_survivor	4	taipei__noon__i_apartment_stairs_v.jpg
+taipei	LootContainer	XinyiSouth/xinyi_rd_gang_stash	xinyi_rd_gang_stash	Search	-100	0.2	97.2		33	
+taipei	LootContainer	XinyiSouth/xinyi_rd_police_scooter_box	xinyi_rd_police_scooter_box	Search	-62	0.2	97.2	test_eft_ranged	33	taipei__noon__i_store_famiway_xinyi_south_in.jpg
+tamsui	interact:BasicInteraction	Discovery_n_tide_table	Discovery_n_tide_table	Read	176	0	0		1	
+tamsui	interact:BasicInteraction	Tamsui/Departure_boat/Post	Post	The way out: The fishing boat Golden Harvest	-278	-1	-9.7		1	
+tamsui	TravelExit	Tamsui/ExitToYonghe	ExitToYonghe		186	1.5	0		11	
+tamsui	StoreInstance	Tamsui/Navigation/Geometry/FamiWayTamsuiStation	FamiWayTamsuiStation		141.5	0	-26		8	tamsui__noon__i_store_famiway_tamsui_station_out.jpg
+tamsui	StoreAppliance	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/ATM	ATM	ATM (card / force)	145.4	0.9	-33.3		6	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	StoreControl	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Breaker	Breaker	Breaker: switch off	137.3	1.5	-36.4		1	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	StoreAppliance	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/CoffeeMachine	CoffeeMachine	Coffee machine (coffee / hot water)	145.6	1.2	-28.9		6	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	StoreDoorLeaf	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/DoorLeaf0	DoorLeaf0	Pry open / smash	142.1	0	-26.1		2	tamsui__noon__i_store_famiway_tamsui_station_out.jpg
+tamsui	StoreDoorLeaf	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/DoorLeaf1	DoorLeaf1	Pry open / smash	144.9	0	-26.1		2	tamsui__noon__i_store_famiway_tamsui_station_out.jpg
+tamsui	StoreControl	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Generator	Generator	Generator: refuel	145.3	0.4	-37.4	test_eft_safehouse_upgrades test_eft_store_power test_t101_access	1	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	StoreAppliance	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Kiosk	Kiosk	Kiosk	145.5	0.8	-32.4	test_eft_money	6	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Loot_back_room_0	Loot_back_room_0	Open	138.2	1	-37.5		33	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Loot_back_room_1	Loot_back_room_1	Search	139.8	1	-37.5		33	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Loot_counter_0	Loot_counter_0	Open	143.9	0.5	-29.1		33	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Loot_drinks_0	Loot_drinks_0	Search	137.9	1	-34.6		33	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Loot_drinks_1	Loot_drinks_1	Open	139.1	1	-34.6		33	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Loot_drinks_2	Loot_drinks_2	Search	140.3	1	-34.6		33	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Loot_drinks_3	Loot_drinks_3	Search	141.4	1	-34.6		33	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Loot_drinks_4	Loot_drinks_4	Search	142.6	1	-34.6		33	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Loot_fresh_0	Loot_fresh_0	Search	137.6	0.9	-28.5		33	tamsui__noon__i_store_famiway_tamsui_station_out.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Loot_fresh_1	Loot_fresh_1	Search	137.6	0.9	-29.7		33	tamsui__noon__i_store_famiway_tamsui_station_out.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Loot_fresh_2	Loot_fresh_2	Open	137.6	0.9	-30.9		33	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Loot_fresh_3	Loot_fresh_3	Search	137.6	0.9	-32.1		33	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Loot_parcel_shelf_0	Loot_parcel_shelf_0	Search	145.5	0.9	-30.6		33	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Loot_snacks_household_0	Loot_snacks_household_0	Search	139.7	0.9	-31.2		33	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Loot_snacks_household_1	Loot_snacks_household_1	Search	141.8	0.9	-31.2		33	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	StoreAppliance	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Microwave	Microwave	Microwave	145.6	1.1	-29.5	test_eft_store_power	6	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	StoreOutpost	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Outpost	Outpost	Claim this store as an outpost	143.7	1	-28.4	test_eft_outpost test_eft_outpost_travel test_eft_store_harbour test_eft_store_night_market test_eft_store_service_area	4	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	RouteMap	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Outpost/RouteMap	RouteMap	Open	143.7	1	-28.9	test_eft_outpost_travel	2	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/OutpostLocker	OutpostLocker	Open	141.5	0	-37.4		33	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	ParcelLocker	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/ParcelLocker	ParcelLocker	Open parcel locker	145.6	0	-34.2	test_eft_parcels test_eft_store_harbour test_eft_store_night_market test_eft_store_service_area test_eft_store_station	7	tamsui__noon__i_store_famiway_tamsui_station_in.jpg
+tamsui	StoreKiosk	Tamsui/Navigation/Geometry/FamiWayTamsuiStation/Power/Kiosk	Kiosk		0	0	0	test_eft_money	2	
+tamsui	LootContainer	Tamsui/Navigation/Geometry/ts_agei	ts_agei	Search	-17.6	0	-19.4		33	
+tamsui	LootContainer	Tamsui/Navigation/Geometry/ts_bench_bag	ts_bench_bag	Search	-54.6	0.5	40		33	
+tamsui	LootContainer	Tamsui/Navigation/Geometry/ts_cake	ts_cake	Search	76.6	0	19.4		33	tamsui__noon__g04_01_n.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/ts_car_1	ts_car_1	Search	-206	0	-51.5		33	
+tamsui	LootContainer	Tamsui/Navigation/Geometry/ts_car_2	ts_car_2	Search	-177.5	0	-19.5		33	
+tamsui	LootContainer	Tamsui/Navigation/Geometry/ts_chandlery	ts_chandlery	Search	-153	0	26	test_eft_power_shove	33	
+tamsui	LootContainer	Tamsui/Navigation/Geometry/ts_convenience	ts_convenience	Search	-0.4	0	19.4		33	tamsui__noon__g03_01_n.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/ts_convenience_drinks	ts_convenience_drinks	Search	-2.2	0	19.4		33	tamsui__noon__g03_01_n.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/ts_fishballs	ts_fishballs	Search	-113.3	0	19.4		33	tamsui__noon__g02_01_w.jpg
+tamsui	LootContainer	Tamsui/Navigation/Geometry/ts_fort_shop	ts_fort_shop	Search	-20	6	-66		33	
+tamsui	LootContainer	Tamsui/Navigation/Geometry/ts_iron_eggs	ts_iron_eggs	Search	85	0	-19.4		33	
+tamsui	LootContainer	Tamsui/Navigation/Geometry/ts_pharmacy	ts_pharmacy	Search	-104.2	0	-19.4		33	
+tamsui	LootContainer	Tamsui/Navigation/Geometry/ts_station_kiosk	ts_station_kiosk	Search	150	0	-24		33	
+tamsui	LootContainer	Tamsui/Navigation/Geometry/ts_tackle	ts_tackle	Search	-153	0	16		33	
+tamsui	FuelPump	Tamsui/StationPump	StationPump	Fill a fuel can	150	0	8		2	tamsui__noon__g05_01_e.jpg
+tamsui	DrivableCar	Tamsui/TamsuiTruck	TamsuiTruck	Drive	160	0.5	-2.6		13	
+tamsui	LootContainer	Tamsui/TamsuiTruck/Boot	Boot	Open boot	162.4	1.2	-2.6		33	

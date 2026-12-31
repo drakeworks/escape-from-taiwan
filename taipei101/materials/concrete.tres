@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Textures/Concrete034/Concrete034_Color.jpg" id="1_mg8n4"]
+[ext_resource type="Texture2D" path="res://assets/Textures/Concrete034/Concrete034_NormalGL.jpg" id="2_7f4ef"]
+
+[resource]
+resource_name = "Concrete034"
+albedo_color = Color(0.68, 0.67, 0.65, 1)
+albedo_texture = ExtResource("1_mg8n4")
+roughness = 0.92
+normal_enabled = true
+normal_scale = 0.45
+normal_texture = ExtResource("2_7f4ef")
+uv1_scale = Vector3(0.333333, 0.333333, 0.333333)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_world_triplanar = true
+texture_filter = 5

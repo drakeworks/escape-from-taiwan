@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="tamsui"]
+script = ExtResource("2_obj")
+id = &"tamsui"
+text = "Drive to Tamsui, where the river meets the sea (north up Zhulin Road)"
+kind = 0
+flag = "a3_tamsui_seen"
+marker_id = &"a3_chen"
+
+[sub_resource type="Resource" id="keelung"]
+script = ExtResource("2_obj")
+id = &"keelung"
+text = "Drive to Keelung, the harbour (the freeway, at Xinyi Road's east end in Taipei)"
+kind = 0
+flag = "a3_keelung_seen"
+marker_id = &"a3_harbour"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a3_roads"
+title = "Two Roads to the Sea"
+description = "There is a truck now. The last ships leave from Keelung, by the freeway east of Taipei. The fishing boats are at Tamsui, up Zhulin Road and down the river."
+giver = "Act 3"
+sequential = false
+objectives = Array[ExtResource("2_obj")]([SubResource("tamsui"), SubResource("keelung")])

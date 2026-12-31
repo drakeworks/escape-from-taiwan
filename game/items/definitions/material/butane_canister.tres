@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="ThrowableItemPD" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/items/types/throwable_item_pd.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/butane_canister.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"butane_canister"
+category = &"material"
+weight_kg = 0.35
+value = 55
+rarity = 1
+tags = Array[StringName]([&"fuel", &"convenience_store", &"throwable"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+kind = 2
+throw_speed = 12.0
+noise_radius = 6.0
+effect_radius = 4.0
+effect_damage = 70.0
+name = "Butane Canister"
+descpription = "Fuel for a camping stove. Handle with care."
+icon = ExtResource("2_icon")
+is_stackable = true
+stack_size = 4
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="InfectedSettings" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/characters/infected/infected_settings.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+voice_pitch = 0.92
+step_length = 0.45
+variant_id = &"crawler"
+catalog_id = &"character.infected_crawler"
+model_scale = 1.0
+collider_height = 0.8
+collider_radius = 0.3
+max_health = 60.0
+limb_multiplier = 0.8
+stagger_damage = 20.0
+walk_speed = 0.5
+run_speed = 3.8
+acceleration = 9.0
+turn_speed_deg = 300.0
+wander_radius = 0.0
+idle_time_min = 6.0
+idle_time_max = 14.0
+attack_damage = 10.0
+attack_range = 1.2
+attack_cooldown = 1.2
+attack_windup = 0.35
+attack_hit_radius = 0.55
+attack_reach = 0.8
+attack_height = 0.5
+bite_chance = 0.6
+sight_range = 8.0
+sight_fov_deg = 160.0
+sight_proximity = 2.5
+eye_height = 0.5
+awareness_gain = 2.0
+hearing = 1.2
+investigate_linger = 6.0
+leash_distance = 20.0
+scream_radius = 0.0
+flock_spread = 0.0
+separation_radius = 1.0
+avoidance_priority = 0.3

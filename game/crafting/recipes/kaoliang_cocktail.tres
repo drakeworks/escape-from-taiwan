@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/systems/crafting/recipe_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"kaoliang_cocktail"
+title = "Kaoliang Cocktail"
+inputs = {&"kaoliang": 1, &"cloth_rags": 1}
+tools = Array[StringName]([])
+output = &"kaoliang_cocktail"
+output_count = 1
+seconds = 3.0
+noise_radius = 0.0

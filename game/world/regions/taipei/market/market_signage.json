@@ -1,0 +1,401 @@
+{
+ "_comment": "Linjiang night market signs (WP-073): invented shops (the market's name is the real street's), Traditional Chinese + English. faces = the direction the text faces (n = -z, s = +z, e = +x, w = -x). tools/fonts/make_signage_font.py subsets the CJK font to these and Xinyi South's characters: rerun it after editing.",
+ "signs": [
+  {
+   "id": "pharmacy",
+   "kind": "shop",
+   "zh": "大安藥局",
+   "en": "DA-AN PHARMACY",
+   "pos": [
+    -639.0,
+    4.4,
+    -14.5
+   ],
+   "faces": "s",
+   "width": 8.0,
+   "color": [
+    0.1,
+    0.45,
+    0.25
+   ]
+  },
+  {
+   "id": "tea",
+   "kind": "shop",
+   "zh": "春水茶舖",
+   "en": "SPRING WATER TEA",
+   "pos": [
+    -607.0,
+    4.4,
+    -14.5
+   ],
+   "faces": "s",
+   "width": 8.0,
+   "color": [
+    0.45,
+    0.28,
+    0.12
+   ]
+  },
+  {
+   "id": "clothes",
+   "kind": "shop",
+   "zh": "小美服飾",
+   "en": "XIAO-MEI FASHION",
+   "pos": [
+    -573.0,
+    4.4,
+    -14.5
+   ],
+   "faces": "s",
+   "width": 8.0,
+   "color": [
+    0.75,
+    0.3,
+    0.5
+   ]
+  },
+  {
+   "id": "tofu",
+   "kind": "shop",
+   "zh": "老陳豆花",
+   "en": "OLD CHEN TOFU PUDDING",
+   "pos": [
+    -618.0,
+    4.4,
+    -14.5
+   ],
+   "faces": "s",
+   "width": 8.0,
+   "color": [
+    0.85,
+    0.75,
+    0.55
+   ]
+  },
+  {
+   "id": "pepper",
+   "kind": "shop",
+   "zh": "林記胡椒餅",
+   "en": "LIN'S PEPPER BUNS",
+   "pos": [
+    -584.5,
+    4.4,
+    -14.5
+   ],
+   "faces": "s",
+   "width": 8.0,
+   "color": [
+    0.7,
+    0.15,
+    0.1
+   ]
+  },
+  {
+   "id": "massage",
+   "kind": "shop",
+   "zh": "足體養生館",
+   "en": "FOOT MASSAGE",
+   "pos": [
+    -551.5,
+    4.4,
+    -14.5
+   ],
+   "faces": "s",
+   "width": 8.0,
+   "color": [
+    0.15,
+    0.35,
+    0.6
+   ]
+  },
+  {
+   "id": "eggs",
+   "kind": "shop",
+   "zh": "阿婆鐵蛋",
+   "en": "GRANNY'S IRON EGGS",
+   "pos": [
+    -650.5,
+    4.4,
+    -14.5
+   ],
+   "faces": "s",
+   "width": 8.0,
+   "color": [
+    0.25,
+    0.2,
+    0.18
+   ]
+  },
+  {
+   "id": "mart",
+   "kind": "shop",
+   "zh": "7GO 臨江店",
+   "en": "7GO LINJIANG · 24 HOURS",
+   "pos": [
+    -638.0,
+    4.4,
+    -5.5
+   ],
+   "faces": "n",
+   "width": 8.0,
+   "color": [
+    0.1,
+    0.4,
+    0.7
+   ]
+  },
+  {
+   "id": "noodle",
+   "kind": "shop",
+   "zh": "阿財擔仔麵",
+   "en": "A-CAI DANZI NOODLES",
+   "pos": [
+    -580.0,
+    4.4,
+    -5.5
+   ],
+   "faces": "n",
+   "width": 8.0,
+   "color": [
+    0.75,
+    0.12,
+    0.1
+   ]
+  },
+  {
+   "id": "oyster",
+   "kind": "shop",
+   "zh": "蚵仔煎",
+   "en": "OYSTER OMELETTE",
+   "pos": [
+    -604.0,
+    4.4,
+    -5.5
+   ],
+   "faces": "n",
+   "width": 8.0,
+   "color": [
+    0.9,
+    0.5,
+    0.1
+   ]
+  },
+  {
+   "id": "lottery",
+   "kind": "shop",
+   "zh": "彩券行",
+   "en": "LOTTERY",
+   "pos": [
+    -554.0,
+    4.4,
+    -5.5
+   ],
+   "faces": "n",
+   "width": 8.0,
+   "color": [
+    0.8,
+    0.1,
+    0.15
+   ]
+  },
+  {
+   "id": "bubbletea",
+   "kind": "shop",
+   "zh": "珍珠奶茶",
+   "en": "BUBBLE MILK TEA",
+   "pos": [
+    -650.0,
+    4.4,
+    -5.5
+   ],
+   "faces": "n",
+   "width": 8.0,
+   "color": [
+    0.55,
+    0.35,
+    0.2
+   ]
+  },
+  {
+   "id": "stinky",
+   "kind": "shop",
+   "zh": "臭豆腐",
+   "en": "STINKY TOFU",
+   "pos": [
+    -592.0,
+    4.4,
+    -5.5
+   ],
+   "faces": "n",
+   "width": 8.0,
+   "color": [
+    0.2,
+    0.5,
+    0.2
+   ]
+  },
+  {
+   "id": "balloons",
+   "kind": "shop",
+   "zh": "射氣球",
+   "en": "BALLOON DARTS",
+   "pos": [
+    -568.0,
+    4.4,
+    -5.5
+   ],
+   "faces": "n",
+   "width": 8.0,
+   "color": [
+    0.9,
+    0.75,
+    0.1
+   ]
+  },
+  {
+   "id": "hotel",
+   "kind": "vertical",
+   "zh": "臨江旅社",
+   "en": "",
+   "pos": [
+    -612.6,
+    9.5,
+    -13.9
+   ],
+   "faces": "e",
+   "width": 0.9,
+   "color": [
+    0.7,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "id": "karaoke",
+   "kind": "vertical",
+   "zh": "歡唱",
+   "en": "",
+   "pos": [
+    -546.6,
+    8.0,
+    -13.9
+   ],
+   "faces": "e",
+   "width": 0.9,
+   "color": [
+    0.3,
+    0.15,
+    0.55
+   ]
+  },
+  {
+   "id": "arch_e",
+   "kind": "arch",
+   "zh": "臨江街觀光夜市",
+   "en": "LINJIANG NIGHT MARKET",
+   "pos": [
+    -547.25,
+    6.7,
+    -10.0
+   ],
+   "faces": "e",
+   "width": 8.6,
+   "color": [
+    0.72,
+    0.08,
+    0.06
+   ]
+  },
+  {
+   "id": "arch_w",
+   "kind": "arch",
+   "zh": "臨江街觀光夜市",
+   "en": "LINJIANG NIGHT MARKET",
+   "pos": [
+    -547.75,
+    6.7,
+    -10.0
+   ],
+   "faces": "w",
+   "width": 8.6,
+   "color": [
+    0.72,
+    0.08,
+    0.06
+   ]
+  },
+  {
+   "id": "temple",
+   "kind": "plaque",
+   "zh": "福德宮",
+   "en": "FUDE TEMPLE",
+   "pos": [
+    -679.0,
+    4.15,
+    -23.95
+   ],
+   "faces": "s",
+   "width": 3.2,
+   "color": [
+    0.6,
+    0.06,
+    0.04
+   ]
+  },
+  {
+   "id": "clinic",
+   "kind": "banner",
+   "zh": "醫療站",
+   "en": "CLINIC",
+   "pos": [
+    -687.0,
+    4.4,
+    -5.5
+   ],
+   "faces": "n",
+   "width": 5.0,
+   "color": [
+    0.95,
+    0.93,
+    0.88
+   ]
+  },
+  {
+   "id": "survivors",
+   "kind": "graffiti",
+   "zh": "活人在此 勿射",
+   "en": "SURVIVORS HERE - DON'T SHOOT",
+   "pos": [
+    -655.8,
+    1.85,
+    -14.0
+   ],
+   "faces": "e",
+   "width": 3.0,
+   "color": [
+    0.72,
+    0.06,
+    0.04
+   ]
+  },
+  {
+   "id": "lights",
+   "kind": "notice",
+   "zh": "燈光會引來牠們 保持安靜",
+   "en": "LIGHTS DRAW THEM IN. KEEP QUIET.",
+   "pos": [
+    -655.8,
+    1.75,
+    -6.6
+   ],
+   "faces": "e",
+   "width": 0.8,
+   "color": [
+    0.95,
+    0.93,
+    0.88
+   ]
+  }
+ ]
+}

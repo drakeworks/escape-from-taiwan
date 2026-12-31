@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://game/systems/loot/loot_table.gd" id="1_lt"]
+[ext_resource type="Script" path="res://game/systems/loot/loot_entry.gd" id="2_le"]
+
+[sub_resource type="Resource" id="e0"]
+script = ExtResource("2_le")
+item_id = &"batteries"
+weight = 3.0
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("2_le")
+item_id = &"duct_tape"
+weight = 3.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("2_le")
+item_id = &"cloth_rags"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("2_le")
+item_id = &"crowbar"
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("2_le")
+item_id = &"metal_pipe"
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("2_le")
+item_id = &"nails"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("2_le")
+item_id = &"fire_extinguisher"
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("2_le")
+item_id = &"flare_cartridge"
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e8"]
+script = ExtResource("2_le")
+item_id = &"mrt_hammer"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e9"]
+script = ExtResource("2_le")
+item_id = &"bottled_water"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[resource]
+script = ExtResource("1_lt")
+guaranteed = Array[ExtResource("2_le")]([])
+entries = Array[ExtResource("2_le")]([SubResource("e0"), SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e6"), SubResource("e7"), SubResource("e8"), SubResource("e9")])
+rolls_min = 2
+rolls_max = 4
+empty_chance = 0.05

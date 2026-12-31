@@ -1,0 +1,11 @@
+TEST START res://tools/qa/tests/test_eft_assets.gd
+  ok   catalog loads, validates and has 9 entries (errors [])
+  ok   assets/LICENSES.md covers every entry and every imported model, with the pack licences alongside [] []
+  ok   characters load with skeleton, hand_r/hand_l/head sockets, all required clips, pack props hidden, height [1.77, 1.77, 1.94, 1.75] m []
+  ok   clips play: idle loops, the death clip lowers the head (0.98 -> 0.27 m), walking swings the hands
+  ok   infected placeholder has a shambling walk, a rise-from-the-floor and a lying pose
+  ok   improvised weapon models with grip and tip sockets, grip-to-tip { "weapon.baseball_bat": 0.73, "weapon.chef_cleaver": 0.28, "weapon.steering_wheel_lock": 0.57, "weapon.steel_pipe": 0.8 } []
+  ok   first-person arms placeholder with hand_r / hand_l sockets
+  ok   a missing entry or model gives a primitive placeholder with the same sockets
+  ok   changing one catalog entry swaps the model; changing a wrapper's ID rebuilds it in place
+TEST PASS res://tools/qa/tests/test_eft_assets.gd

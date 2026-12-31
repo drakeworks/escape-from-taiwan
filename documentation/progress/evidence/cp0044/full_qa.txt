@@ -1,0 +1,80 @@
+== import
+   import errors: 0
+== script parse + resource load check
+CHECK scripts=354 scenes=226 resources=214 failures=0
+CHECK OK
+== run scenes
+   res://game/menus/eft_main_menu.tscn                          errors=0
+   res://game/world/regions/taipei/taipei_region.tscn           errors=0
+   res://demo/demo_main_menu.tscn                               errors=0
+   res://demo/demo_world.tscn                                   errors=0
+   res://demo/demo_interior.tscn                                errors=0
+   res://modules/cogito_kit/demo_scenes/COGITO_MainMenu.tscn    errors=0
+   res://modules/cogito_kit/demo_scenes/COGITO_01_Demo.tscn     errors=0
+   res://modules/cogito_kit/demo_scenes/COGITO_02_SceneTransitionsA.tscn errors=0
+   res://modules/cogito_kit/demo_scenes/COGITO_03_SceneTransitionsB.tscn errors=0
+   res://modules/cogito_kit/demo_scenes/COGITO_04_Demo_Lobby.tscn errors=0
+   res://modules/cogito_kit/demo_scenes/COGITO_05_Demo_Laboratory.tscn errors=0
+   res://taipei101/scenes/taipei101.tscn                        errors=0
+   res://game/world/stores/brand_preview.tscn                   errors=0
+== functional tests
+   PASS test_ai (16 checks)
+   PASS test_camera (19 checks)
+   PASS test_camera_orbit (12 checks)
+   PASS test_cogito_kit (20 checks)
+   PASS test_eft_assets (9 checks)
+   PASS test_eft_buildings (16 checks)
+   PASS test_eft_damage (13 checks)
+   PASS test_eft_death (10 checks)
+   PASS test_eft_debug (13 checks)
+   PASS test_eft_district_encounters (8 checks)
+   PASS test_eft_entry (23 checks)
+   PASS test_eft_equipment (24 checks)
+   PASS test_eft_fp_weapon (8 checks)
+   PASS test_eft_free_roam (32 checks)
+   PASS test_eft_humanoid (9 checks)
+   PASS test_eft_hunger_thirst (12 checks)
+   PASS test_eft_infected_attack (7 checks)
+   PASS test_eft_infected_base (10 checks)
+   PASS test_eft_infected_fsm (10 checks)
+   PASS test_eft_injuries (11 checks)
+   PASS test_eft_input (13 checks)
+   PASS test_eft_interaction (34 checks)
+   PASS test_eft_inventory_ui (28 checks)
+   PASS test_eft_items (15 checks)
+   PASS test_eft_loot (23 checks)
+   PASS test_eft_melee (10 checks)
+   PASS test_eft_mission_supply_run (9 checks)
+   PASS test_eft_missions (13 checks)
+   PASS test_eft_mvp_playthrough (12 checks)
+   PASS test_eft_noise (9 checks)
+   PASS test_eft_objectives (9 checks)
+   PASS test_eft_outbreak_state (27 checks)
+   PASS test_eft_perception (8 checks)
+   PASS test_eft_player (20 checks)
+   PASS test_eft_population (11 checks)
+   PASS test_eft_ranged (10 checks)
+   PASS test_eft_safehouse (17 checks)
+   PASS test_eft_save_full_1_write (2 checks)
+   PASS test_eft_save_full_2_read (16 checks)
+   PASS test_eft_save_version (6 checks)
+   PASS test_eft_store (40 checks)
+   PASS test_eft_store_brands (16 checks)
+   PASS test_eft_weight (21 checks)
+   PASS test_eft_xinyi_south (13 checks)
+   PASS test_interaction (29 checks)
+   PASS test_menus_settings (16 checks)
+   PASS test_player_movement (29 checks)
+   PASS test_save_load (30 checks)
+   PASS test_save_restart_1_write (1 checks)
+   PASS test_save_restart_2_read (5 checks)
+   PASS test_scene_transition (11 checks)
+   PASS test_streaming (16 checks)
+   PASS test_t101_elevators (26 checks)
+   PASS test_t101_level (13 checks)
+   PASS test_t101_life (17 checks)
+   PASS test_t101_mall_parking (14 checks)
+   PASS test_t101_offices (25 checks)
+   PASS test_t101_upper (24 checks)
+   PASS test_world_systems (29 checks)
+ALL CHECKS PASSED

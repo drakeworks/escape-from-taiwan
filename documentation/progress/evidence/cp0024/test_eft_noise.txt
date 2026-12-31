@@ -1,0 +1,11 @@
+TEST START res://tools/qa/tests/test_eft_noise.gd
+  ok   NoiseSystem autoload (no per-frame processing); the EFT player has a PlayerNoise
+  ok   10 m noise: heard at 6 m, not at 12 m; a listener with hearing 2 hears it at 15 m
+  ok   behind a wall the 10 m noise reaches 5 m (heard at 4 m, not at 6 m); in the open it is heard at 6 m
+  ok   at most 8 occlusion rays per event (8 cast); the nearest listeners get them
+  ok   footsteps: 4 crouching (radius 2.0 m), 6 sprinting (radius 14.0 m)
+  ok   a jump makes noise (1); a 9 m drop lands (1) with a 18.0 m noise (louder than walking)
+  ok   opening a door makes an 8 m door noise
+  ok   noise overlay has a dev key (dev_noise_overlay, F11)
+  ok   overlay shows a sphere per noise and removes it after 1.5 s
+TEST PASS res://tools/qa/tests/test_eft_noise.gd

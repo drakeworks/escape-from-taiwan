@@ -1,0 +1,49 @@
+TEST START res://tools/qa/tests/test_eft_district_encounters.gd
+  ok   7 zones inside the navmesh and away from the safehouse []; caps sum 16 over a budget of 12; store, alley and clinic never respawn
+ENCOUNTERS alive by route stop: ["Lane A x Lane B (start): 12", "FamiWay front (quiet route): 12", "Lane B west (dangerous route): 12", "Alley C mouth: 12"]
+  ok   along the route at most 12 alive (max 12), no zone over its cap, no spawn within 14 m, none in the safehouse ["Lane A x Lane B (start): 12", "FamiWay front (quiet route): 12", "Lane B west (dangerous route): 12", "Alley C mouth: 12"]
+  ok   40 spawn attempts in a zone over the safehouse flat place nobody (safe-zone rule)
+  ok   15 door links: infected can path into the safehouse stairwell only while its street door is open
+ENCOUNTERS player-size bake 2035 ms, 2714 polygons
+ENCOUNTERS reachable on the player-size navmesh: 48 of 81
+ENCOUNTERS not proven: famiway_xinyi_south/fresh/1 (spot (-46.4, 0.3, 113.2), path ends 1.5 m short)
+ENCOUNTERS not proven: famiway_xinyi_south/fresh/2 (spot (-47.5, 0.3, 113.2), path ends 2.1 m short)
+ENCOUNTERS not proven: famiway_xinyi_south/fresh/3 (spot (-48.7, 0.3, 113.2), path ends 2.3 m short)
+ENCOUNTERS not proven: famiway_xinyi_south/snacks_household/0 (spot (-46.9, 0.3, 112.4), path ends 1.1 m short)
+ENCOUNTERS not proven: famiway_xinyi_south/back_room/0 (spot (-54.1, 0.3, 113.3), path ends 1.6 m short)
+ENCOUNTERS not proven: famiway_xinyi_south/back_room/1 (spot (-54.1, 0.4, 111.7), path ends 3.3 m short)
+ENCOUNTERS not proven: apartment/2W/fridge (spot (-93.6, 3.3, 161.4), path ends 1.6 m short)
+ENCOUNTERS not proven: apartment/2W/bathroom (spot (-93.3, 3.3, 162.4), path ends 2.3 m short)
+ENCOUNTERS not proven: apartment/2W/wardrobe (spot (-106, 3.3, 162.1), path ends 1.9 m short)
+ENCOUNTERS not proven: apartment/2E/fridge (spot (-86.4, 3.3, 161.4), path ends 1.6 m short)
+ENCOUNTERS not proven: apartment/2E/bathroom (spot (-86.7, 3.3, 162.4), path ends 2.3 m short)
+ENCOUNTERS not proven: apartment/2E/wardrobe (spot (-77.7, 3.3, 162.1), path ends 1.3 m short)
+ENCOUNTERS not proven: apartment/3W/fridge (spot (-93.6, 6.3, 161.4), path ends 1.6 m short)
+ENCOUNTERS not proven: apartment/3W/bathroom (spot (-93.3, 6.3, 162.4), path ends 2.3 m short)
+ENCOUNTERS not proven: apartment/3W/wardrobe (spot (-106, 6.3, 162.1), path ends 1.9 m short)
+ENCOUNTERS not proven: apartment/3E/fridge (spot (-86.4, 6.3, 161.4), path ends 1.6 m short)
+ENCOUNTERS not proven: apartment/3E/bathroom (spot (-86.7, 6.3, 162.4), path ends 2.3 m short)
+ENCOUNTERS not proven: apartment/3E/wardrobe (spot (-77.7, 6.3, 162.1), path ends 1.3 m short)
+ENCOUNTERS not proven: apartment/4W/fridge (spot (-93.6, 9.3, 161.4), path ends 1.6 m short)
+ENCOUNTERS not proven: apartment/4W/bathroom (spot (-93.3, 9.3, 162.4), path ends 2.3 m short)
+ENCOUNTERS not proven: apartment/4W/wardrobe (spot (-106, 9.3, 162.1), path ends 1.9 m short)
+ENCOUNTERS not proven: apartment/4E/fridge (spot (-86.4, 9.3, 161.4), path ends 1.6 m short)
+ENCOUNTERS not proven: apartment/4E/bathroom (spot (-86.7, 9.3, 162.4), path ends 2.3 m short)
+ENCOUNTERS not proven: apartment/4E/wardrobe (spot (-77.7, 9.3, 162.1), path ends 1.3 m short)
+ENCOUNTERS not proven: apartment/5W/fridge (spot (-93.6, 12.3, 161.4), path ends 1.6 m short)
+ENCOUNTERS not proven: apartment/5W/bathroom (spot (-93.3, 12.3, 162.4), path ends 2.3 m short)
+ENCOUNTERS not proven: apartment/5W/wardrobe (spot (-106, 12.3, 162.1), path ends 1.9 m short)
+ENCOUNTERS not proven: apartment/5E/fridge (spot (-86.4, 12.3, 161.4), path ends 1.6 m short)
+ENCOUNTERS not proven: apartment/5E/bathroom (spot (-86.7, 12.3, 162.4), path ends 2.3 m short)
+ENCOUNTERS not proven: apartment/5E/wardrobe (spot (-77.7, 12.3, 162.1), path ends 1.3 m short)
+ENCOUNTERS not proven: commercial/2F/storage_shelf_0 (spot (-106, 3.6, 129.4), path ends 3.3 m short)
+ENCOUNTERS not proven: commercial/2F/storage_shelf_1 (spot (-90, 3.6, 129.4), path ends 3.3 m short)
+ENCOUNTERS not proven: safehouse/fridge (spot (-25.2, 9.3, 161.4), path ends 1.8 m short)
+  ok   every loot-plan container (Supply Run supplies) is reachable on foot from the start (player-size navmesh, doors open) []
+  ok   48 of 81 containers are proven reachable (at least 48; the rest are listed for a manual walk, KI-038)
+  ok   the 6 loot-plan containers carry their guaranteed items (searching the first drinks fridge gives 2 water) []
+BALANCE (50 seeds) store: water min 10 mean 22.6 max 41, food min 5 mean 19.4 max 38, medical min 0 mean 2.3 max 9
+BALANCE (50 seeds) clinic: water min 0 mean 1.2 max 5, food min 0 mean 0.5 max 4, medical min 19 mean 33.6 max 54
+BALANCE (50 seeds) district: water min 25 mean 39.8 max 61, food min 24 mean 39.7 max 58, medical min 49 mean 69.5 max 92
+  ok   Supply Run needs are met for every seed: store water and food at least 2, clinic medical at least 3 (recorded)
+TEST PASS res://tools/qa/tests/test_eft_district_encounters.gd

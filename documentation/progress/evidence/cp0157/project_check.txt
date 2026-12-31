@@ -1,0 +1,1 @@
+CHECK scripts=677 scenes=317 resources=377 failures=0

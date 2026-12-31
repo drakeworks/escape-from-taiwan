@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="WeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/systems/combat/weapon_definition.gd" id="1_w"]
+
+[resource]
+script = ExtResource("1_w")
+kind = 1
+catalog_model_id = &"weapon.pvc_cannon"
+two_handed = true
+damage_type = 1
+fire_mode = 1
+ranged_damage = 90.0
+fire_interval = 1.0
+magazine = 1
+ammo_item_id = &"rebar"
+reload_time = 6.0
+spread_hip_deg = 2.0
+spread_ads_deg = 0.5
+recoil_deg = 7.0
+ads_fov = 0.0
+max_range = 60.0
+falloff_start = 30.0
+falloff_min = 0.6
+shot_noise_radius = 30.0
+impact_noise_radius = 10.0
+projectile_speed = 22.0
+projectile_gravity = 9.8

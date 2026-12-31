@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_obj")
+id = &"open_door"
+text = "Open the door"
+kind = 0
+flag = "qa_door_opened"
+flag_value = true
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("2_obj")
+id = &"collect"
+text = "Collect 3 supplies"
+kind = 1
+goal = 3
+
+[sub_resource type="Resource" id="o3"]
+script = ExtResource("2_obj")
+id = &"bonus"
+text = "Find the bonus (optional)"
+kind = 1
+goal = 1
+optional = true
+
+[resource]
+script = ExtResource("1_def")
+id = &"qa_intro"
+title = "QA Intro"
+description = "Test mission: a flag objective, a counted objective and an optional one."
+giver = "QA"
+objectives = Array[ExtResource("2_obj")]([SubResource("o1"), SubResource("o2"), SubResource("o3")])
+reward_items = {"bandage": 2}
+reward_flags = Array[String](["qa_intro_done"])

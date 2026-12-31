@@ -1,0 +1,87 @@
+{
+  "attributes": {
+    "fatigue": 99.8456282308269,
+    "health": 80,
+    "hunger": 99.8713530443263,
+    "serum": 50,
+    "stamina": 30,
+    "thirst": 99.7941633450425
+  },
+  "committed": "freighter",
+  "engine": "4.2.2-stable (official)",
+  "equipment": {
+
+  },
+  "factions": {
+    "harbour_crew": 25,
+    "penglai": -80,
+    "port_authority": -5,
+    "temple_watch": 30
+  },
+  "flags": {
+    "a1_done": true,
+    "a1_prologue_done": true,
+    "a2_daan_done": true,
+    "a2_done": true,
+    "a2_lab_done": true,
+    "a3_amy_met": true,
+    "a3_authority_done": true,
+    "a3_chen_joined": true,
+    "a3_crew_done": true,
+    "a3_done": true,
+    "a3_fei_met": true,
+    "a3_fireworks_done": true,
+    "a3_industrial_done": true,
+    "a3_keelung_reached": true,
+    "a3_road_done": true,
+    "a3_route_boat": true,
+    "a3_tamsui_done": true,
+    "a3_temple_in": true,
+    "chapter_1_unlocked": true,
+    "supply_run_done": true
+  },
+  "inventory": {
+    "first_aid_kit": 2,
+    "fuel_can": 2
+  },
+  "missions": {
+    "a1_prologue": 3,
+    "a1_raid": 3,
+    "a2_daan": 3,
+    "a2_lab": 3,
+    "a2_lin": 3,
+    "a3_authority": 3,
+    "a3_crew": 3,
+    "a3_fireworks": 3,
+    "a3_industrial": 3,
+    "a3_lastship": 3,
+    "a3_road": 3,
+    "a3_tamsui": 3,
+    "a3_temple": 3,
+    "a4_freighter": 2,
+    "a4_papers": 2,
+    "a4_plane": 2,
+    "a4_pump": 2,
+    "a4_stay": 2,
+    "supply_run": 3
+  },
+  "position": [
+    -540,
+    0.800171852111816,
+    3
+  ],
+  "routes_known": [
+    "ship",
+    "freighter",
+    "boat",
+    "plane",
+    "stay"
+  ],
+  "scene": "res://game/world/regions/keelung/keelung_region.tscn",
+  "scene_states": [
+    "KeelungRegion",
+    "TaipeiRegion"
+  ],
+  "slot": "fx0159_act4",
+  "version": 2
+}

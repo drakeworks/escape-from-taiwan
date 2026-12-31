@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://taipei101/site/neighbours_builder.gd" id="1_xw7fd"]
+
+[node name="Neighbours" type="Node3D"]
+script = ExtResource("1_xw7fd")
+build_on_ready = true
+generic_seed = 101
+generic_radius = 650.0

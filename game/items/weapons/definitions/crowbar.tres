@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="WeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/systems/combat/weapon_definition.gd" id="1_w"]
+
+[resource]
+script = ExtResource("1_w")
+kind = 0
+catalog_model_id = &"weapon.crowbar"
+two_handed = false
+damage_type = 0
+light_damage = 21.0
+light_time = 0.6
+light_stamina = 5.0
+light_stagger = false
+heavy_damage = 36.0
+heavy_time = 0.9
+heavy_stamina = 10.0
+heavy_stagger = true
+heavy_hold = 0.35
+active_start = 0.3
+active_end = 0.65
+reach = 1.5
+sweep_radius = 0.25
+durability = 160.0
+durability_per_hit = 1.0
+can_block = true
+block_reduction = 0.45
+block_stamina = 4.0
+block_durability = 1.0
+noise_radius = 10.0

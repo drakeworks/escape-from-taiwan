@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/reach_area_objective.gd" id="3_reach"]
+
+[sub_resource type="Resource" id="up"]
+script = ExtResource("3_reach")
+area_id = &"a2_studio"
+id = &"up"
+text = "Go up to the studio on the top floor"
+
+[sub_resource type="Resource" id="lulu"]
+script = ExtResource("2_obj")
+id = &"lulu"
+text = "Talk to DJ Lulu"
+kind = 0
+flag = "a2_studio_met"
+marker_id = &"a4_lulu"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a2_studio"
+title = "Midnight Taipei"
+description = "Lulu's studio is at the top of No. 9's stair."
+giver = "Act 2"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("up"), SubResource("lulu")])
+reward_flags = Array[String](["a2_studio_done"])

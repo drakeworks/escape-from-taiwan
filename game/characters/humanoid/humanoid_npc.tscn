@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://framework/ai/ai_agent.tscn" id="1_agent"]
+[ext_resource type="PackedScene" path="res://game/characters/humanoid/humanoid_character.tscn" id="2_hc"]
+
+[node name="HumanoidNPC" instance=ExtResource("1_agent")]
+
+[node name="Body" parent="Model" index="0"]
+visible = false
+
+[node name="Facing" parent="Model" index="1"]
+visible = false
+
+[node name="Humanoid" parent="Model" instance=ExtResource("2_hc")]

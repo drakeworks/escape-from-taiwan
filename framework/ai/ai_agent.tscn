@@ -1,0 +1,86 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://framework/ai/ai_agent.gd" id="1_ktgki"]
+[ext_resource type="Material" path="res://assets/Materials/Prototype_DarkGrey.tres" id="2_r08lo"]
+[ext_resource type="Script" path="res://framework/core/state_machine/state_machine.gd" id="3_nw36m"]
+[ext_resource type="Script" path="res://framework/ai/states/ai_idle_state.gd" id="4_4nfj3"]
+[ext_resource type="Script" path="res://framework/ai/states/ai_wander_state.gd" id="5_w1c5x"]
+[ext_resource type="Script" path="res://framework/ai/states/ai_follow_state.gd" id="6_7tjec"]
+[ext_resource type="Script" path="res://framework/animation/locomotion_animator.gd" id="7_ooss1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nkd8w"]
+radius = 0.35
+height = 1.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d6pes"]
+albedo_color = Color(0.35, 0.5, 0.75, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_jgjid"]
+radius = 0.35
+height = 1.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_x3c6y"]
+size = Vector3(0.3, 0.12, 0.25)
+
+[node name="AIAgent" type="CharacterBody3D" node_paths=PackedStringArray("facing_node")]
+collision_layer = 9
+collision_mask = 11
+script = ExtResource("1_ktgki")
+settings = null
+registry_categories = Array[StringName]([&"ai"])
+facing_node = NodePath("Model")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_nkd8w")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+material_override = SubResource("StandardMaterial3D_d6pes")
+mesh = SubResource("CapsuleMesh_jgjid")
+
+[node name="Facing" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -0.32)
+material_override = ExtResource("2_r08lo")
+mesh = SubResource("BoxMesh_x3c6y")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_max_distance = 3.0
+height = 1.7
+radius = 0.4
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_nw36m")
+initial_state = NodePath("Idle")
+debug_log = false
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("4_4nfj3")
+next_state = &"Wander"
+follow_state = &"Follow"
+
+[node name="Wander" type="Node" parent="StateMachine"]
+script = ExtResource("5_w1c5x")
+next_state = &"Idle"
+follow_state = &"Follow"
+timeout = 15.0
+
+[node name="Follow" type="Node" parent="StateMachine"]
+script = ExtResource("6_7tjec")
+next_state = &"Idle"
+
+[node name="LocomotionAnimator" type="Node" parent="." node_paths=PackedStringArray("bob_target")]
+script = ExtResource("7_ooss1")
+walk_speed = 2.0
+run_speed = 4.5
+blend_parameter = "parameters/locomotion/blend_position"
+idle_animation = &"idle"
+walk_animation = &"walk"
+run_animation = &"run"
+air_animation = &""
+blend_time = 0.2
+bob_target = NodePath("../Model")
+bob_height = 0.06
+bob_frequency = 2.2

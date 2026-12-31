@@ -1,0 +1,170 @@
+diff --git a/modules/inventory/ui/inventory_player_hud.gd b/modules/inventory/ui/inventory_player_hud.gd
+index 9ce4c28..b3dc9d1 100644
+--- a/modules/inventory/ui/inventory_player_hud.gd
++++ b/modules/inventory/ui/inventory_player_hud.gd
+@@ -33,6 +33,53 @@ func _ready():
+ 		pic.updated_wieldable_data.connect(_on_update_wieldable_data)
+ 
+ 	connect_to_external_inventories.call_deferred()
++	# EFT (WP-164, KI-029): containers made while playing (the bag after a death, outposts) are connected
++	# as they join the tree, not only when the HUD starts or a save loads.
++	get_tree().node_added.connect(_on_node_added)
++
++
++func _exit_tree() -> void:
++	if get_tree().node_added.is_connected(_on_node_added):
++		get_tree().node_added.disconnect(_on_node_added)
++
++
++func _on_node_added(node: Node) -> void:
++	if node.has_signal(&"toggle_inventory"):
++		_connect_external.call_deferred(node)   # its group is set in its _ready, after node_added
++
++
++func _connect_external(node: Node) -> void:
++	if is_instance_valid(node) and node.is_inside_tree() and node.is_in_group("external_inventory") \
++			and !node.is_connected("toggle_inventory", toggle_inventory_interface):
++		node.toggle_inventory.connect(toggle_inventory_interface)
++
++
++## EFT (WP-164, KI-029): the open container left the tree (freed, or its region unloaded): close the
++## screen while the container is still valid, so nothing later reaches a freed container.
++func _on_external_owner_exiting(owner_node: Node) -> void:
++	if _watched_owner == owner_node:
++		owner_node.tree_exiting.disconnect(_watch_cb)
++		_watched_owner = null
++	if inventory_interface.external_inventory_owner != owner_node:
++		return
++	if inventory_interface.is_inventory_open:
++		toggle_inventory_interface(owner_node)
++	else:
++		inventory_interface.clear_external_inventory()
++
++
++var _watched_owner : Node
++var _watch_cb : Callable
++
++
++func _watch_owner(owner_node: Node) -> void:
++	if _watched_owner == owner_node:
++		return
++	if is_instance_valid(_watched_owner) and _watched_owner.tree_exiting.is_connected(_watch_cb):
++		_watched_owner.tree_exiting.disconnect(_watch_cb)
++	_watched_owner = owner_node
++	_watch_cb = _on_external_owner_exiting.bind(owner_node)
++	owner_node.tree_exiting.connect(_watch_cb)
+ 
+ 
+ func connect_to_external_inventories(): # Grabbing external inventories in scene.
+@@ -79,6 +126,7 @@ func toggle_inventory_interface(external_inventory_owner = null):
+ 
+ 	if external_inventory_owner and inventory_interface.is_inventory_open:
+ 		inventory_interface.set_external_inventory(external_inventory_owner)
++		_watch_owner(external_inventory_owner)   # EFT (WP-164)
+ 	else:
+ 		inventory_interface.clear_external_inventory()
+ 	is_inventory_open = inventory_interface.is_inventory_open
+diff --git a/tools/qa/tests/test_eft_runtime_containers.gd b/tools/qa/tests/test_eft_runtime_containers.gd
+new file mode 100644
+index 0000000..636637f
+--- /dev/null
++++ b/tools/qa/tests/test_eft_runtime_containers.gd
+@@ -0,0 +1,98 @@
++extends "res://tools/qa/test_case.gd"
++## WP-164 (KI-029): containers made while playing open in the inventory screen, and freeing a container
++## while its screen is open closes the screen instead of leaving it pointing at a freed node.
++## Before the fix a container added after the HUD started was never connected (its search opened nothing).
++
++const REGION := "res://game/world/regions/taipei/taipei_region.tscn"
++const BAG_SCENE := "res://game/world/objects/containers/bag.tscn"
++
++var p : EFTPlayer
++var hud : Node
++var iface : Control
++
++
++func _bag(item: StringName) -> LootContainer:
++	var c := (load(BAG_SCENE) as PackedScene).instantiate() as LootContainer
++	c.loot_table = null
++	c.slots = 4
++	c.inventory_name = "Runtime Bag"
++	(p.get_parent() as Node).add_child(c)
++	c.remove_from_group("save_object_state")
++	c.searched = true
++	c.global_position = p.global_position + Vector3(1.0, 0.0, 0.0)
++	c.inventory_data.pick_up_slot_data(ItemDatabase.make_slot(item, 1))
++	return c
++
++
++func run() -> void:
++	GameMode.set_mode(GameMode.Mode.STORY)
++	CogitoSceneManager.start_new_game(REGION)
++	await wait_for_scene("TaipeiRegion", 60.0)
++	await frames(20)
++	p = find_player() as EFTPlayer
++	hud = p.get_node(p.player_hud)
++	iface = hud.inventory_interface
++
++	# A container in the level still opens the screen (COGITO's own hookup).
++	var level_box : Node = null
++	for n in get_tree().get_nodes_in_group("external_inventory"):
++		if n.has_signal(&"toggle_inventory") and n.is_inside_tree():
++			level_box = n
++			break
++	if level_box:
++		level_box.toggle_inventory.emit(level_box)
++		await frames(3)
++		check(iface.is_inventory_open and iface.external_inventory_owner == level_box, "a container in the level opens the screen")
++		await tap("inventory")
++		await frames(3)
++	else:
++		check(false, "the region has a container")
++
++	# A container made after the HUD started (KI-029, first half).
++	var c := _bag(&"bandage")
++	await frames(3)
++	check(c.toggle_inventory.is_connected(hud.toggle_inventory_interface), "a container added while playing is connected to the HUD")
++	c.toggle_inventory.emit(c)
++	await frames(3)
++	check(iface.is_inventory_open and iface.external_inventory_owner == c and iface.external_inventory_ui.visible,
++		"its search opens the screen with its items (open %s)" % iface.is_inventory_open)
++
++	# Freed while open (KI-029, second half): the screen closes and lets go of it.
++	c.queue_free()
++	await frames(5)
++	check(!iface.is_inventory_open and iface.external_inventory_owner == null and !iface.external_inventory_ui.visible,
++		"freeing the open container closes the screen (open %s)" % iface.is_inventory_open)
++	await tap("inventory")
++	await frames(3)
++	check(iface.is_inventory_open and iface.external_inventory_owner == null, "the inventory still opens on its own afterwards")
++	await tap("inventory")
++	await frames(3)
++	check(!iface.is_inventory_open, "and closes")
++
++	# A second runtime container: opened, closed, then freed while closed: nothing reopens, nothing stale.
++	var c2 := _bag(&"canned_food")
++	await frames(3)
++	c2.toggle_inventory.emit(c2)
++	await frames(3)
++	check(iface.is_inventory_open and iface.external_inventory_owner == c2, "a second runtime container opens")
++	await tap("inventory")
++	await frames(3)
++	c2.queue_free()
++	await frames(5)
++	check(!iface.is_inventory_open and iface.external_inventory_owner == null, "freeing a closed container leaves the screen closed")
++
++	# The death bag (a runtime container in play) is connected too.
++	var bag_c := _bag(&"bandage")
++	bag_c.name = "DeathBagLike"
++	await frames(3)
++	bag_c.toggle_inventory.emit(bag_c)
++	await frames(3)
++	check(iface.is_inventory_open and iface.external_inventory_owner == bag_c, "a bag dropped after a death opens like any container")
++	# Freed while open through a region change: the whole level goes; no crash, and the next region's screen works.
++	var old_p := p
++	CogitoSceneManager.load_next_scene(REGION, "", "temp", CogitoSceneManager.CogitoSceneLoadMode.RESET)
++	await wait_until(func(): return !is_instance_valid(old_p) and find_player() != null, 60.0)
++	await frames(20)
++	var p2 := find_player() as EFTPlayer
++	var hud2 : Node = p2.get_node(p2.player_hud) if p2 else null
++	check(hud2 != null and !hud2.inventory_interface.is_inventory_open, "after the level is unloaded with a container open, the new HUD starts closed")

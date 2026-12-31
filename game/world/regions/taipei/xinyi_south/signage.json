@@ -1,0 +1,364 @@
+{
+ "_comment": "Xinyi South signs (WP-037, D-066; vertical signs and lane plates added by WP-133): invented shops and notices, Traditional Chinese + English. faces = the direction the text faces (n = -z, s = +z, e = +x, w = -x). tools/fonts/make_signage_font.py subsets the CJK font to exactly these characters: rerun it after editing. Signs with \"stage\": \"later\" are kept for later chapters and not built on the first day (WP-134, D-095).",
+ "signs": [
+  {
+   "id": "noodles",
+   "kind": "shop",
+   "zh": "阿明牛肉麵",
+   "en": "A-MING BEEF NOODLES",
+   "pos": [
+    -103.0,
+    4.7,
+    98.9
+   ],
+   "faces": "n",
+   "width": 7.0,
+   "color": [
+    0.75,
+    0.12,
+    0.1
+   ]
+  },
+  {
+   "id": "clinic",
+   "kind": "shop",
+   "zh": "仁心診所",
+   "en": "REN-XIN CLINIC",
+   "pos": [
+    -95.0,
+    4.7,
+    98.9
+   ],
+   "faces": "n",
+   "width": 6.0,
+   "color": [
+    0.1,
+    0.45,
+    0.35
+   ]
+  },
+  {
+   "id": "lottery",
+   "kind": "shop",
+   "zh": "好運彩券行",
+   "en": "LUCKY LOTTERY",
+   "pos": [
+    -86.8,
+    4.7,
+    98.9
+   ],
+   "faces": "n",
+   "width": 6.0,
+   "color": [
+    0.85,
+    0.55,
+    0.05
+   ]
+  },
+  {
+   "id": "soymilk",
+   "kind": "shop",
+   "zh": "永福豆漿",
+   "en": "YONG-FU SOY MILK",
+   "pos": [
+    -72.5,
+    4.7,
+    98.9
+   ],
+   "faces": "n",
+   "width": 7.0,
+   "color": [
+    0.9,
+    0.85,
+    0.75
+   ]
+  },
+  {
+   "id": "scooters",
+   "kind": "shop",
+   "zh": "金順機車行",
+   "en": "JIN-SHUN SCOOTER REPAIR",
+   "pos": [
+    -53.0,
+    4.7,
+    98.9
+   ],
+   "faces": "n",
+   "width": 8.0,
+   "color": [
+    0.1,
+    0.25,
+    0.6
+   ]
+  },
+  {
+   "id": "hotel",
+   "kind": "vertical",
+   "zh": "福星旅社",
+   "en": "HOTEL",
+   "pos": [
+    -83.0,
+    6.0,
+    98.2
+   ],
+   "faces": "w",
+   "width": 0.9,
+   "color": [
+    0.55,
+    0.05,
+    0.15
+   ]
+  },
+  {
+   "id": "karaoke",
+   "kind": "vertical",
+   "zh": "歡唱KTV",
+   "en": "KTV",
+   "pos": [
+    -46.0,
+    6.5,
+    98.2
+   ],
+   "faces": "e",
+   "width": 0.9,
+   "color": [
+    0.4,
+    0.1,
+    0.55
+   ]
+  },
+  {
+   "id": "clinic_closed",
+   "kind": "notice",
+   "zh": "暫停看診",
+   "en": "CLINIC CLOSED UNTIL FURTHER NOTICE",
+   "pos": [
+    -97.6,
+    1.6,
+    102.44
+   ],
+   "faces": "n",
+   "width": 0.6
+  },
+  {
+   "id": "evacuation",
+   "kind": "notice",
+   "zh": "疏散通知\n請前往市政府避難所",
+   "en": "EVACUATION NOTICE\nGo to the City Hall shelter",
+   "pos": [
+    -34.04,
+    1.6,
+    164.0
+   ],
+   "faces": "w",
+   "width": 0.7
+  },
+  {
+   "id": "curfew",
+   "kind": "notice",
+   "zh": "夜間宵禁\n晚上八點後禁止外出",
+   "en": "CURFEW\nNo one outside after 8 pm",
+   "pos": [
+    -43.96,
+    1.6,
+    125.0
+   ],
+   "faces": "e",
+   "width": 0.7
+  },
+  {
+   "id": "missing",
+   "kind": "notice",
+   "zh": "尋人 陳小美",
+   "en": "MISSING: CHEN XIAO-MEI\nLast seen Lane B",
+   "pos": [
+    -60.0,
+    1.7,
+    154.96
+   ],
+   "faces": "n",
+   "width": 0.6,
+   "stage": "later"
+  },
+  {
+   "id": "rent",
+   "kind": "poster",
+   "zh": "租",
+   "en": "FOR RENT",
+   "pos": [
+    -100.0,
+    1.8,
+    154.96
+   ],
+   "faces": "n",
+   "width": 0.5
+  },
+  {
+   "id": "help",
+   "kind": "graffiti",
+   "zh": "救命",
+   "en": "HELP",
+   "pos": [
+    -75.0,
+    2.3,
+    154.94
+   ],
+   "faces": "n",
+   "width": 3.0,
+   "stage": "later"
+  },
+  {
+   "id": "dont_go_in",
+   "kind": "graffiti",
+   "zh": "別進去",
+   "en": "DON'T GO IN",
+   "pos": [
+    -81.94,
+    2.0,
+    112.0
+   ],
+   "faces": "e",
+   "width": 3.0,
+   "stage": "later"
+  },
+  {
+   "id": "infected",
+   "kind": "graffiti",
+   "zh": "感染區",
+   "en": "INFECTED",
+   "pos": [
+    -79.06,
+    2.4,
+    136.0
+   ],
+   "faces": "w",
+   "width": 3.0,
+   "stage": "later"
+  },
+  {
+   "id": "alive",
+   "kind": "graffiti",
+   "zh": "還有人活著",
+   "en": "STILL ALIVE",
+   "pos": [
+    -24.0,
+    2.2,
+    154.94
+   ],
+   "faces": "n",
+   "width": 4.0,
+   "stage": "later"
+  },
+  {
+   "id": "dentist",
+   "kind": "vertical",
+   "zh": "美齒牙醫",
+   "en": "DENTAL",
+   "pos": [
+    -99.0,
+    7.0,
+    98.2
+   ],
+   "faces": "e",
+   "width": 0.9,
+   "color": [
+    0.05,
+    0.32,
+    0.62
+   ]
+  },
+  {
+   "id": "cram_school",
+   "kind": "vertical",
+   "zh": "明日補習班",
+   "en": "CRAM SCHOOL",
+   "pos": [
+    -91.0,
+    7.6,
+    98.2
+   ],
+   "faces": "w",
+   "width": 0.9,
+   "color": [
+    0.88,
+    0.52,
+    0.05
+   ]
+  },
+  {
+   "id": "pawn",
+   "kind": "vertical",
+   "zh": "大興當舖",
+   "en": "PAWN",
+   "pos": [
+    -66.0,
+    7.0,
+    98.2
+   ],
+   "faces": "e",
+   "width": 0.9,
+   "color": [
+    0.5,
+    0.05,
+    0.06
+   ]
+  },
+  {
+   "id": "massage",
+   "kind": "vertical",
+   "zh": "養生按摩",
+   "en": "MASSAGE",
+   "pos": [
+    -58.0,
+    7.0,
+    98.2
+   ],
+   "faces": "w",
+   "width": 0.9,
+   "color": [
+    0.05,
+    0.45,
+    0.3
+   ]
+  },
+  {
+   "id": "plate_lane_a",
+   "kind": "plate",
+   "zh": "信義路五段150巷",
+   "en": "Ln. 150, Sec. 5, Xinyi Rd.",
+   "pos": [
+    -43.96,
+    2.7,
+    104.5
+   ],
+   "faces": "e",
+   "width": 1.0
+  },
+  {
+   "id": "plate_lane_b",
+   "kind": "plate",
+   "zh": "150巷22弄",
+   "en": "Aly. 22, Ln. 150",
+   "pos": [
+    -47.2,
+    2.7,
+    154.96
+   ],
+   "faces": "n",
+   "width": 1.0
+  },
+  {
+   "id": "plate_alley_c",
+   "kind": "plate",
+   "zh": "信義路五段138巷",
+   "en": "Ln. 138, Sec. 5, Xinyi Rd.",
+   "pos": [
+    -81.94,
+    2.7,
+    104.5
+   ],
+   "faces": "e",
+   "width": 1.0
+  }
+ ]
+}

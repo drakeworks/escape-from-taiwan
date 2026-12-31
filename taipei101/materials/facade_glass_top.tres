@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://taipei101/materials/t101_facade_glass.gdshader" id="1_4gybs"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4gybs")
+shader_parameter/tint = null
+shader_parameter/deep_tint = null
+shader_parameter/outside_alpha = null
+shader_parameter/inside_alpha = null
+shader_parameter/mullion_spacing = null
+shader_parameter/mullion_width = null
+shader_parameter/mullion_color = null
+shader_parameter/floor_height = null
+shader_parameter/lit_fraction = 0.0
+shader_parameter/window_light = null
+shader_parameter/window_light_energy = null

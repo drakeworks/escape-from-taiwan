@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="FoodItemPD" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/items/types/food_item_pd.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/a_gei.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"a_gei"
+category = &"food"
+weight_kg = 0.3
+value = 45
+rarity = 1
+tags = Array[StringName]([&"hot", &"tamsui"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+attribute_name = "health"
+attribute_change_amount = 6.0
+value_to_change = 0
+hunger_restore = 28.0
+thirst_restore = 6.0
+name = "A-gei"
+descpription = "Fried tofu stuffed with glass noodles, closed with fish paste, under red sauce. Everybody wants the sauce."
+icon = ExtResource("2_icon")
+is_stackable = true
+stack_size = 3
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+hint_text_on_use = "You ate the a-gei. The sauce is the best part."
+metadata/eft = SubResource("EFTItemData_1")

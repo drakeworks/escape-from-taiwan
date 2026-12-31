@@ -1,0 +1,272 @@
+{
+ "chips_taro": {
+  "area": "snacks",
+  "brand": "*",
+  "wide": 0.17
+ },
+ "chips_shrimp": {
+  "area": "snacks",
+  "brand": "*",
+  "wide": 0.17
+ },
+ "chips_corn": {
+  "area": "snacks",
+  "brand": "*",
+  "wide": 0.17
+ },
+ "seaweed": {
+  "area": "snacks",
+  "brand": "7",
+  "wide": 0.16
+ },
+ "sesame_bun": {
+  "area": "snacks",
+  "brand": "f",
+  "wide": 0.17
+ },
+ "dried_tofu": {
+  "area": "snacks",
+  "brand": "*",
+  "wide": 0.13
+ },
+ "plum_candy": {
+  "area": "snacks",
+  "brand": "*",
+  "wide": 0.13
+ },
+ "peanuts": {
+  "area": "snacks",
+  "brand": "*",
+  "wide": 0.13
+ },
+ "cup_noodles": {
+  "area": "snacks",
+  "brand": "7",
+  "wide": 0.12
+ },
+ "cup_curry": {
+  "area": "snacks",
+  "brand": "*",
+  "wide": 0.12
+ },
+ "bowl_beef": {
+  "area": "snacks",
+  "brand": "7",
+  "wide": 0.17
+ },
+ "bowl_pork": {
+  "area": "snacks",
+  "brand": "*",
+  "wide": 0.17
+ },
+ "pineapple_cake": {
+  "area": "snacks",
+  "brand": "*",
+  "wide": 0.2
+ },
+ "biscuits": {
+  "area": "snacks",
+  "brand": "*",
+  "wide": 0.19
+ },
+ "choco_sticks": {
+  "area": "snacks",
+  "brand": "*",
+  "wide": 0.1
+ },
+ "pineapple_bread": {
+  "area": "snacks",
+  "brand": "*",
+  "wide": 0.17
+ },
+ "red_bean_bread": {
+  "area": "snacks",
+  "brand": "*",
+  "wide": 0.17
+ },
+ "onigiri_tuna": {
+  "area": "fresh",
+  "brand": "*",
+  "wide": 0.105
+ },
+ "onigiri_floss": {
+  "area": "fresh",
+  "brand": "*",
+  "wide": 0.105
+ },
+ "onigiri_salmon": {
+  "area": "fresh",
+  "brand": "f",
+  "wide": 0.105
+ },
+ "sandwich": {
+  "area": "fresh",
+  "brand": "*",
+  "wide": 0.13
+ },
+ "bento_pork": {
+  "area": "fresh",
+  "brand": "7",
+  "wide": 0.21
+ },
+ "bento_chicken": {
+  "area": "fresh",
+  "brand": "*",
+  "wide": 0.21
+ },
+ "cold_noodles": {
+  "area": "fresh",
+  "brand": "*",
+  "wide": 0.2
+ },
+ "salad": {
+  "area": "fresh",
+  "brand": "f",
+  "wide": 0.17
+ },
+ "pudding": {
+  "area": "fresh",
+  "brand": "f",
+  "wide": 0.09
+ },
+ "mango_jelly": {
+  "area": "fresh",
+  "brand": "*",
+  "wide": 0.09
+ },
+ "milk_tea_cup": {
+  "area": "fresh",
+  "brand": "*",
+  "wide": 0.09
+ },
+ "green_tea": {
+  "area": "drinks",
+  "brand": "7",
+  "wide": 0.085
+ },
+ "milk_tea": {
+  "area": "drinks",
+  "brand": "7",
+  "wide": 0.085
+ },
+ "oolong": {
+  "area": "drinks",
+  "brand": "*",
+  "wide": 0.085
+ },
+ "spring_water": {
+  "area": "drinks",
+  "brand": "*",
+  "wide": 0.085
+ },
+ "soda": {
+  "area": "drinks",
+  "brand": "*",
+  "wide": 0.085
+ },
+ "lychee_tea": {
+  "area": "drinks",
+  "brand": "f",
+  "wide": 0.085
+ },
+ "sports_drink": {
+  "area": "drinks",
+  "brand": "*",
+  "wide": 0.085
+ },
+ "coffee_can": {
+  "area": "drinks",
+  "brand": "7",
+  "wide": 0.072
+ },
+ "latte_can": {
+  "area": "drinks",
+  "brand": "f",
+  "wide": 0.072
+ },
+ "sarsaparilla": {
+  "area": "drinks",
+  "brand": "*",
+  "wide": 0.08
+ },
+ "island_beer": {
+  "area": "drinks",
+  "brand": "*",
+  "wide": 0.08
+ },
+ "energy_drink": {
+  "area": "drinks",
+  "brand": "*",
+  "wide": 0.068
+ },
+ "soy_milk": {
+  "area": "drinks",
+  "brand": "*",
+  "wide": 0.085
+ },
+ "fresh_milk": {
+  "area": "drinks",
+  "brand": "*",
+  "wide": 0.085
+ },
+ "guava_juice": {
+  "area": "drinks",
+  "brand": "*",
+  "wide": 0.085
+ },
+ "tissues": {
+  "area": "household",
+  "brand": "*",
+  "wide": 0.2
+ },
+ "shampoo": {
+  "area": "household",
+  "brand": "*",
+  "wide": 0.095
+ },
+ "masks": {
+  "area": "household",
+  "brand": "*",
+  "wide": 0.2
+ },
+ "raincoat": {
+  "area": "household",
+  "brand": "*",
+  "wide": 0.15
+ },
+ "batteries": {
+  "area": "household",
+  "brand": "*",
+  "wide": 0.1
+ },
+ "toothpaste": {
+  "area": "household",
+  "brand": "*",
+  "wide": 0.18
+ },
+ "washing_powder": {
+  "area": "household",
+  "brand": "*",
+  "wide": 0.15
+ },
+ "heat_packs": {
+  "area": "household",
+  "brand": "*",
+  "wide": 0.12
+ },
+ "mag_weekly": {
+  "area": "magazines",
+  "brand": "*",
+  "wide": 0.22
+ },
+ "mag_travel": {
+  "area": "magazines",
+  "brand": "*",
+  "wide": 0.22
+ },
+ "mag_comic": {
+  "area": "magazines",
+  "brand": "*",
+  "wide": 0.22
+ }
+}

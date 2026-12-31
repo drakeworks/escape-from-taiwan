@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/systems/combat/weapon_definition.gd" id="1_w"]
+
+[resource]
+script = ExtResource("1_w")
+kind = 1
+catalog_model_id = &"weapon.flare_gun"
+two_handed = false
+damage_type = 6
+fire_mode = 1
+ranged_damage = 10.0
+fire_interval = 0.5
+magazine = 1
+ammo_item_id = &"flare_cartridge"
+reload_time = 2.0
+spread_hip_deg = 2.0
+spread_ads_deg = 1.0
+recoil_deg = 3.0
+ads_fov = 0.0
+max_range = 60.0
+falloff_start = 60.0
+falloff_min = 1.0
+shot_noise_radius = 25.0
+impact_noise_radius = 0.0
+projectile_speed = 30.0
+projectile_gravity = 6.0
+impact_fire_radius = 1.0
+impact_fire_dps = 4.0
+impact_fire_time = 20.0
+impact_flare = true

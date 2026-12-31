@@ -1,0 +1,463 @@
+id,character,text,notes
+a1_look.01,customer_ting,Zhen? Your arm.,Not loud. She has understood it before he has.
+a1_look.02,customer_wu,"Don't look back, kid. Go!",Pulling her out by the sleeve.
+a1_rules.01,dr_lin_room,Three rules. Your own cup. Your own towel. And nobody touches your blood. Not with one finger.,
+a1_rules.02,zhen,And what do I tell people?,
+a1_rules.03,dr_lin_room,"Nothing, if you want to be here tomorrow. Frightened people don't ask twice.",
+a1_rules.04,dr_lin_room,"Promise me, Zhen.",
+a1_rules.05,zhen,"My cup, my towel, my blood. I promise.",
+a1_cup.01,ah_hui,Why does this cup have tape on it?,
+a1_cup.02,zhen,It's cracked.,
+a1_cup.03,ah_hui,Then throw it away!,
+a1_cup.04,zhen,I like it.,
+a1_cup.05,ah_hui,He likes it. A cracked cup. Sit down. Eat.,"She puts it back on the shelf, exactly where it was."
+a1_oil.01,ah_hui,You're holding that arm funny. Come here. I've got the green oil.,
+a1_oil.02,zhen,"It's fine, Auntie. I slept on it.",
+a1_oil.03,ah_hui,"Green oil is for everything. Headache, mosquito, broken heart. Give me the arm.",
+a1_oil.04,zhen,Uncle Kao's knees are much worse.,
+a1_oil.05,ah_hui,Kao! Sit down! Trousers up!,
+a1_oil.06,uncle_kao,What did I do?,
+a1_sleeve.01,uncle_kao,"Long sleeves, Su. It's twenty-eight degrees.",
+a1_sleeve.02,zhen,I feel the cold.,
+a1_sleeve.03,uncle_kao,Hm. At your age I slept in a river.,He looks at the sleeve a little longer than he needs to.
+a1_tower.02,zhen,"A note. Old Kao, the radio is on eighty-nine, the generator is in B2. Signed, Old Lu.",REPLACES the present a1_tower.02: the note is now written to Uncle Kao by name.
+a1_lu.01,zhen,"He wrote, I'm still on duty. On duty where?",
+a1_stool.01,zhen,Uncle. Your stool.,
+a1_stool.02,uncle_kao,Somebody passed.,Flat. He does not turn round.
+a1_stool.03,zhen,Are you hurt?,
+a1_stool.04,uncle_kao,I said what I said. Is there tea?,
+a1_stool.05,zhen,I'll bring you some. Then we're even.,What he said to Zhen on the first morning (a1_morning.09).
+a1_stool.06,uncle_kao,That's not my stool.,Only if a stool is brought.
+a1_stool.07,uncle_kao,Leave it there. I'll watch it for you.,Only if a stool is brought.
+a2_victor_call.01,dj_lulu_room,"Zhen, wait. There's a man on the emergency band. He knows your name, and he said please. I don't like either.",
+a2_victor_call.02,zhen,Which company?,
+a2_victor_call.03,dr_lin_room,"That was Victor. When he's kind to you, count your fingers.",
+a2_victor_call.04,zhen,How does he know my name?,
+a2_victor_call.05,dj_lulu_room,"You said it on my show, honey. From the eighty-ninth floor.",Sorry about it.
+a2_maya_bite.01,maya,Sit. Who tied this?,
+a2_maya_bite.02,zhen,I did. With one hand.,
+a2_maya_bite.03,maya,I can see that.,
+a2_maya_bite.04,maya,Keep it dry. Change it every morning. Long sleeves suit you.,
+a2_maya_bite.05,zhen,Thank you.,
+a2_maya_bite.06,maya,For what? I tied a bandage.,
+a2_bea.01,zhen,What's her name?,
+a2_bea.02,maya,Bea. With every message she sends me a sum. To see if I'm still awake.,
+a2_bea.03,zhen,What's the last one?,
+a2_bea.04,maya,"Forty people, and a boat that holds twelve. How many trips?",
+a2_bea.05,zhen,Four.,
+a2_bea.06,maya,I know it's four. I can't send it.,
+a2_power.01,dj_lulu,"Listen, everybody. The generator at Xinyi General runs dry tonight. The doors in there have electric locks. When the power goes, they open.",
+a2_power.02,dj_lulu,"If you've got somebody inside, you have ten hours. Not eleven, honey. Ten.",
+a2_power.03,ah_hui,That's Jun's hospital. I'm going. Come or don't come.,She has her coat on already.
+a2_power.04,dj_lulu,Xinyi General. Five hours.,At five hours left.
+a2_power.05,dj_lulu,"One hour, honey. If you're going, run.",At one hour left.
+a2_power.06,dj_lulu,Those were the lights at Xinyi General. I'm sorry.,"At nought, if a2_jun_found is not set."
+a2_lift.01,zhen,"One, two, three, five. They left out four. Bad luck, in a hospital.",
+a2_arm.01,jun,"Ma, wait. His arm. Look at his arm.",
+a2_arm.02,ah_hui,What is that? Zhen. What is that?,
+a2_arm.03,zhen,The first night. At the store.,
+a2_arm.04,ah_hui,"You let me cook for you all week, and you said nothing?",
+a2_arm.05,zhen,I kept my own cup.,
+a2_arm.06,ah_hui,The cup with the tape.,
+a2_arm.07,zhen,I take something for it. Doctor Lin gives it to me. It holds.,
+a2_arm.08,ah_hui,"He stays, Jun. I'm angry with him, and he stays.","To Jun, who has stepped back."
+a2_arm.09,ah_hui,I came here for one boy. I'm not going home with none.,Very quiet. She does up his cuff.
+a2_jun.01,jun,"The porter, that night. A-Cai. The eighth floor wanted somebody to move a patient, and it was my turn.",
+a2_jun.02,jun,"I was eating. He said, finish your noodles, I'll go.",
+a2_jun.03,zhen,He got as far as my shop.,
+a2_jun.04,jun,Did he say anything?,
+a2_jun.05,zhen,He told us to lock the doors.,
+a2_jun.06,jun,"They all had a blue band on, up there. The trial patients. I thought it was for the meals.",
+a2_bowl.01,ah_hui,"This bowl's yours. Red thread, so nobody takes it by mistake. The cup is in the bin.",
+a2_bowl.02,zhen,I liked that cup.,
+a2_bowl.03,ah_hui,Nobody liked that cup. Eat.,
+a2_kitchen.01,maya,She's shut the kitchen. Nobody says a word about it today. There are crackers.,
+a2_kitchen.02,ah_hui,Sit. All of you. It's getting cold.,
+a2_kitchen.03,uncle_kao,There's one bowl too many.,
+a2_kitchen.04,ah_hui,"No, there isn't.",
+a2_kitchen.05,ah_hui,"And this one's yours, Zhen. With the red thread. Eat.",
+a2_truck.01,zhen,"The garbage truck. He did his round every evening, until the tank was empty. The keys are still in it.",
+a2_truck.02,ah_hui,Wait! Wait! I've got two bags!,
+a2_truck.03,zhen,"Auntie, this isn't. Fine. Throw them in.",
+a2_truck.04,ah_hui,And the kitchen waste? Where's the bucket for the kitchen waste?,
+a2_truck.05,zhen,Here they come. Everybody always comes.,
+a2_truck.06,dj_lulu,"Honey, is that you on Xinyi Road? I've had three calls. They want to know if you take glass.",
+a2_truck.07,dj_lulu,"That's the wrong tune, by the way. Where I grew up it's A Maiden's Prayer.",
+a2_truck.08,commander_ko,Unidentified vehicle. Stop there. Is that a garbage truck?,
+a2_truck.09,zhen,Evening collection.,
+a2_truck.10,commander_ko,It's Wednesday. There is no collection on Wednesday.,
+a2_truck.11,commander_ko,All teams to the gate. All teams to the gate!,
+a2_doses.01,zhen,"Batch fourteen. Three hundred and forty doses. Released. Doctor, it says your cure is finished.",
+a2_doses.02,dr_lin,That's impossible. There is no cure yet.,
+a2_doses.03,zhen,The racks are empty. So what went out on the trucks?,
+a2_doses.04,dr_lin,"I don't know. I don't know, Zhen.",The first time she has said that.
+a2_lin_flat.01,ah_hui,"She eats here, she washes up here. Doctor or not.",
+a2_lin_flat.02,dr_lin_room,I can wash up.,
+a2_lin_flat.03,ah_hui,That's how you wash a test tube. That's a wok. Move over.,
+a2_lin_leaves.01,dr_lin_room,They're sending a car at four. I've packed. It's mostly paper.,
+a2_lin_leaves.02,zhen,Will they believe you?,
+a2_lin_leaves.03,dr_lin_room,I didn't believe me. For fourteen months.,
+a2_lin_leaves.04,dr_lin_room,"Your doses, Zhen. Every few days. Don't be brave about it.",
+a2_lin_list.01,zhen,"She left me a list. Every dose, every day, up to New Year. Keep them cold, she says.",
+a2_lin_list.02,zhen,"And at the bottom. Don't be angry with yourself, it brings the fever up.",
+a2_kao.01,zhen,Uncle. We're crossing the river tonight.,
+a2_kao.02,uncle_kao,Leave the stool on the stairs. Let them think I'm coming back.,
+a2_kao.03,uncle_kao,"My post is here, Su. Cross your river. I'll look after the door, and your letters.",
+side_lu.01,uncle_kao,Su. You were in that tower. Did you see Old Lu?,
+side_lu.02,zhen,Only his note. It had your name on it.,
+side_lu.03,uncle_kao,"He owes me two hundred dollars, from the Mid-Autumn barbecue. Go and ask him for it.",He is not asking about the money.
+side_lu.04,zhen,"A patrol box. He signed it. The world ended, and he still signed it.","At the first box he opens, whichever it is."
+side_lu.05,zhen,"B2. Locked, from the inside. Signed.","At B2, the last."
+side_lu.06,zhen,Mr. Lu? Uncle Kao sent me. It's about two hundred dollars.,
+side_lu.07,zhen,Thirty years of this book. Nothing to report. Nothing to report. And then four days of everything.,
+side_lu.08,zhen,"He stayed at his desk, Uncle. He locked every door in that building. His own was the last.",
+side_lu.09,uncle_kao,From which side?,
+side_lu.10,zhen,From the inside.,
+side_lu.11,uncle_kao,This is the order to come home. This is the first night.,
+side_lu.12,uncle_kao,Fifty years I tell that story. He never laughed. I thought he was jealous.,
+side_lu.13,uncle_kao,"Three days, on a bridge nobody wanted. And that old devil had the paper in his pocket, and he stayed.",
+side_lu.14,uncle_kao,So. I'm relieved.,As a soldier says it.
+side_lu.15,uncle_kao,He was a terrible guard. He could sleep standing up.,
+side_lu.16,uncle_kao,Nobody passed?,
+side_lu.17,zhen,Nobody passed.,
+side_lu.18,uncle_kao,Good. Then one of us held.,
+side_lu.19,uncle_kao,Did I ever tell you about the bridge? One night. The rest was stubborn.,Only with side_lu_order.
+side_cat.01,ah_hui,"That cat on the third floor sang all night. Two of those things were on our stairs, listening. Go and see if it's starving.",
+side_cat.02,zhen,Mrs. Chou. The cat is fed until Friday. It isn't Friday any more.,
+side_cat.03,zhen,You're not starving. You're enormous.,
+side_cat.04,uncle_kao,Halt! Who goes there? Oh. It's you.,
+side_cat.05,zhen,I'm waiting to see who feeds the cat.,
+side_cat.06,uncle_kao,What cat?,
+side_cat.07,zhen,"Three floors, Uncle. With your knees.",
+side_cat.08,uncle_kao,Mrs. Chou asked me to watch the building. There's a cat in the building.,
+side_cat.09,zhen,It's singing them up the stairs. It can't stay here.,
+side_cat.10,uncle_kao,Your radio woman has a door that locks. Take him there. And don't say it was me.,
+side_cat.11,dj_lulu_room,"Oh no. No, honey. Mine doesn't like other cats. She doesn't like other anything.",
+side_cat.12,dj_lulu_room,Where is she? Is she under the desk? She has never been under the desk.,
+side_cat.13,dj_lulu_room,"Well, General. You're on in five minutes.",
+side_cat.14,dj_lulu,A message for Xinyi South. The General is eating well. He looks at the door at half past ten.,"A radio segment, after side_cat_done; title ""The General""."
+side_cat.15,uncle_kao,It's for the news.,Before anybody has asked. Only with side_cat_note_safe.
+side_cat.16,uncle_kao,Somebody wrote on Mrs. Chou's door. I have put it in the report.,Only with side_cat_note_kao.
+side_order.01,rider_mother_phone,"A-Jie, it's Ma. It says you're two minutes away. It has said that since Thursday.","The voice message on the phone. If the present phone has other words, hers may stay and this one comes after them."
+side_order.02,zhen,"Order twenty-two ninety-one. One congee, no scallions. Two weeks late.",
+side_order.03,zhen,Fourteen deliveries after the city went dark. Nobody paid for one of them.,At the second of the three doors.
+side_order.04,ah_hui,No scallions? What kind of person doesn't want scallions? Hold it straight. Both hands.,"He gets the item: a hot congee. It stays hot for two game hours; after that she makes another, and says nothing."
+side_order.05,zhen,Delivery. Order twenty-two ninety-one.,
+side_order.06,rider_mother,You're late. You're not my son.,
+side_order.07,zhen,"No, Auntie.",
+side_order.08,rider_mother,"I can cook, you know. I order it every night. If I order, he has to come by.",
+side_order.09,rider_mother,"No scallions, because he picks them out. He stays ten minutes, and he eats half. That's the order.",
+side_order.10,zhen,"He's not coming, Auntie. I found his scooter. He was on his way here.",
+side_order.11,rider_mother,I know. The little picture of the scooter stopped moving. I went on ordering.,
+side_order.12,zhen,He took food to fourteen houses first. That's why he was late.,
+side_order.13,rider_mother,Fourteen. He told me he was saving for a car.,
+side_order.14,zhen,I only found his phone. It was still on.,
+side_order.15,rider_mother,Then he'll want it back. I'll keep it charged.,She knows. She has decided.
+side_order.16,rider_mother,Sit down. It's too much for one. You have ten minutes.,He sits on the chair by the door. The bowl is between them.
+side_order.17,rider_mother,Leave me that list. Those people still have to eat.,
+side_order.18,rider_mother,Order twenty-two ninety-two! Mind the stairs!,"He may take it: a hot congee, once a day."
+side_class.01,watch_auntie,Class three-two of Yonghe High said they were coming. Thirty-one. I cooked for thirty-one. That was a week ago.,
+side_class.02,teacher_peng,"Good morning, class three-two. Phones away. Number one. Number two. Number three.",On the school's loudspeakers. Two seconds after every number.
+side_class.03,teacher_peng,"Number seven. Sit up straight, number seven.",
+side_class.04,zhen,Somebody's calling the register.,
+side_class.05,pei_shan,Shh. It's the register.,"Whispered. The class monitor, by the door."
+side_class.06,zhen,Where's your teacher?,
+side_class.07,pei_shan,"In the broadcast room. We were at evening study. He came in with a bite on his hand, and said it was only a precaution, and he locked the door.",
+side_class.08,pei_shan,"It's a tape. He coughs at number nineteen. Every morning, the same cough.",
+side_class.09,pei_shan,"We're not stupid. But if nobody answers, he's talking to an empty room.",
+side_class.10,pei_shan,"He said, wait, and be quiet, until somebody comes. Are you somebody?",
+side_class.11,zhen,I work in a shop. But I came.,
+side_class.12,teacher_peng,"Class three-two. If you can hear this side, somebody came. Go with them. Take your jackets, it's cold at night.",
+side_class.13,teacher_peng,"Number nineteen, your essay was good. I should have said so. That's all. Class dismissed.",
+side_class.14,zhen,"He did his job. Every one of you, every morning. Now it's time to go. Take your jackets.",
+side_class.15,pei_shan,Stand up. Bow.,The way every lesson ends. Thirty-one chairs. They bow to the loudspeaker.
+side_class.16,master_wang,Thirty-one is a lot of rice. I must ask the gods.,He throws them. Both land flat side up: the gods are laughing.
+side_class.17,master_wang,"There. Yes. You only have to be polite, and go on asking.",
+side_class.18,pei_shan,There was another side to that tape. You didn't tell us. I'd like to hear it. Not today.,Only with side_class_zhen. She is not angry.
+side_song.01,mrs_tseng,Not so loud! Forty. I counted them. I have had time.,
+side_song.02,mrs_tseng,"They only like noise. The loudest thing in Zhonghe is that idiot next door. And now, of course, he's quiet.",
+side_song.03,uncle_bao,Thirty-one complaints. All from her. I kept every one. She has beautiful handwriting.,
+side_song.04,zhen,"I need that machine, Uncle. As loud as it goes.",
+side_song.05,uncle_bao,With the echo?,
+side_song.06,zhen,All the echo you've got.,
+side_song.07,uncle_bao,"I don't sing for people. I sing with the door shut. All these years, she's the only one who heard me.",
+side_song.08,uncle_bao,"Good evening, Zhonghe. This one is for the lady on the third floor.",The echo says it three more times.
+side_song.09,uncle_bao,"Rain on the window, and rain on the door. Nobody asks me to sing any more.","Sung (tools/voice/sing.py), slow, an old ballad's tune; his own words. A little flat on ""door""."
+side_song.10,uncle_bao,"Rain, if you see her, then tell her from me. The lamp is still on, and there's water for tea.",Sung. The rest of the song is the same two verses with the accompaniment.
+side_song.11,mrs_tseng,He's flat. He's always flat on that word.,Zhen has not said anything.
+side_song.12,mrs_tseng,Be quiet. I'm listening.,
+side_song.13,uncle_bao,A hundred! Did you hear that? A hundred!,
+side_song.14,uncle_bao,Take it. And leave the echo on. She likes the echo. She'd never say so.,
+side_song.15,mrs_tseng,It's going to be very quiet now.,"Looking at his window, not at the yard."
+side_song.16,mrs_tseng,Complaint number thirty-two! It was too short!,Through her wall. Then he sings. Only with side_song_live.
+side_song.17,uncle_bao,"She knocked on the wall last night. I thought, here comes a letter. She said, well, go on, then.",Only with side_song_machine.
+side_agei.01,mrs_yeh,"One a-gei left. Sit, sit. You want the sauce? Everybody wants the sauce.",
+side_agei.02,zhen,"Aren't you eating, Auntie?",
+side_agei.03,mrs_yeh,I've eaten already.,She has not. Everybody knows this sentence.
+side_agei.04,mrs_yeh,That's my husband. Don't go up. He's not himself.,
+side_agei.05,mrs_yeh,"I bring the bowl, and I shut the door quickly. If I'm slow, he gets out.",
+side_agei.06,mr_yeh,There you are. Is the ferry in?,
+side_agei.07,zhen,Mr. Yeh. You're all right.,
+side_agei.08,mr_yeh,I'm meeting my wife. She sells a-gei on Old Street. She's twenty-four.,
+side_agei.09,mr_yeh,You've got tall. Did you come on the train?,
+side_agei.10,zhen,"Yes, Dad. It was full.",
+side_agei.11,mr_yeh,It's always full on a Sunday. Take this down to your mother. She gives me hers. She thinks I don't know.,He holds out the bowl. He has eaten exactly half.
+side_agei.12,zhen,"I'm not your son, sir. I work in a shop.",
+side_agei.13,mr_yeh,That's a good job. Then take this down to my wife. She gives me hers. She thinks I don't know.,The same half bowl.
+side_agei.14,zhen,He says you give him yours.,
+side_agei.15,mrs_yeh,He can't remember my name. How can he remember that?,
+side_agei.16,mrs_yeh,Every evening he goes to meet the ferry. With those things outside. So every evening I lock my husband in.,
+side_agei.17,mrs_yeh,"Three. Sit down, before it gets cold.",
+side_agei.18,mr_yeh,This is good. You should marry whoever made this.,"To Zhen, quite seriously."
+side_agei.19,mrs_yeh,"He asks for you. Come on a Sunday, if you can.",Only with side_agei_son.
+side_tickets.01,bride,Is that the ferry? No. You don't look like a ferry.,
+side_tickets.02,zhen,There hasn't been a ferry for two weeks.,
+side_tickets.03,bride,Then it's late. The banquet's on Saturday. Twenty tables.,
+side_tickets.04,bride,"He went over to fetch his mother, and he forgot his ticket. Look. Two. How can he come back without his ticket?",
+side_tickets.05,bride,"And there are looters over there. Every night, at nine, a light. So I put my lamp out, and I hide.",
+side_tickets.06,zhen,Two flashes. Then he waits. Then two again. Looters don't wait.,
+side_tickets.07,bride,Every night. And every night I put my lamp out.,
+side_tickets.08,bride,Everything in Tamsui will see it? Good. Then everything in Tamsui is invited.,
+side_tickets.09,captain_chen,"A wedding? Why didn't you say so? Take the small one. She leaks on the left, so sit on the right.",
+side_tickets.10,groom,You put your lamp out. Every night. I thought you'd changed your mind.,
+side_tickets.11,bride,I thought you were a looter.,
+side_tickets.12,bride,You forgot your ticket.,She gives it to him.
+side_tickets.13,groom,"My mother's still over there. She says, not in that boat, and not in her good shoes.",
+side_tickets.14,bride,Fourteen hundred? With a four in it? Are you trying to kill us?,Delighted. Only with side_tickets_1400.
+side_tickets.15,zhen,It's all the change I had.,Only with side_tickets_1400.
+side_tickets.16,groom,Put that away! I'm paying!,
+side_tickets.17,bride,Let go! My family's paying!,
+side_tickets.18,zhen,There isn't a bill.,
+side_table.01,uncle_hsieh,Don't whistle! Not at night! Do you want them to follow you home?,
+side_table.02,zhen,They already do.,
+side_table.03,uncle_hsieh,"This should have been in the seventh month. But the good brothers came late this year, so the table is late, too.",
+side_table.04,uncle_hsieh,"And it's our family's turn. Fifteen years, we wait for one turn. You think I'd miss it for this?",
+side_table.05,uncle_hsieh,Not standing up! Lay them flat! That's for funerals. These are guests.,
+side_table.06,uncle_hsieh,"At midnight you sit here. You don't run, you don't hit anybody, and you don't say that word.",
+side_table.07,zhen,What word?,
+side_table.08,uncle_hsieh,The one you were just going to say.,
+side_table.09,uncle_hsieh,Let them look. They only want what everybody wants.,"Whispered, without moving his lips."
+side_table.10,zhen,They followed the lanterns. Away from the houses.,
+side_table.11,uncle_hsieh,Every night the table stands one door further down. The neighbours say I'm mad. Let them say it. They sleep.,
+side_table.12,uncle_hsieh,This one's for whoever you like. Somebody who had no funeral.,
+side_table.13,zhen,"My grandpa. He'll say the fish is too salty, and then he'll finish it.",side_table_grandpa. He had a funeral; Zhen could not afford a good one.
+side_table.14,zhen,The porter. He told me to lock the doors. I never asked his name.,"side_table_porter, if a2_jun_told is not set."
+side_table.15,zhen,"A-Cai. He took a friend's shift, so that the friend could finish his noodles.","side_table_porter, if a2_jun_told is set."
+side_table.16,zhen,A-Ming. He asked the gods about breakfast once. They told him to wait.,side_table_ming.
+side_table.17,uncle_hsieh,"Then he's waited long enough. Say his name, and sit down. You eat, too. Nobody here asks about a sleeve.","He has seen it, and has laid a thirteenth bowl."
+side_table.18,uncle_hsieh,"The fish shop tonight. Six more doors, and then it's the sea.",After side_table_done.
+side_ferry.01,zhen,Is that your family?,
+side_ferry.02,a_zhu,No. That's me. One hundred and eighty-eight. Chang A-Zhu.,
+side_ferry.03,a_zhu,"I sold my ticket. Three thousand dollars, and this coat. I thought, there'll be another one on Saturday.",
+side_ferry.04,a_zhu,She didn't say her name. And I didn't ask her. I was counting the money.,
+side_ferry.05,zhen,What do you remember?,
+side_ferry.06,a_zhu,A plaster on her thumb. She smelled of fried squid. There's something in the pocket. I haven't looked.,She has carried it for two weeks.
+side_ferry.07,zhen,Stall fifty-six. Kuo Hsiu-feng. Fried squid. She washed the pan before she left.,
+side_ferry.08,zhen,Her name was Kuo Hsiu-feng.,
+side_ferry.09,a_zhu,Hsiu-feng. That's a much better name than mine.,
+side_ferry.10,a_zhu,"If I say it, everybody knows what I sold. If I don't, she isn't anybody. What would you do?",
+side_ferry.11,zhen,Colonel. Number one hundred and eighty-eight is standing behind me.,
+side_ferry.12,a_zhu,"I sold her my place, sir. Her name is Kuo Hsiu-feng.",
+side_ferry.13,colonel_ho,How do you write Hsiu?,What anybody in Taiwan asks about a name. He asks it as if it were the most important question of the day.
+side_ferry.14,a_zhu,Fried squid! Stall fifty-six! No pushing!,"Only with side_ferry_told. Hot food, once a day."
+side_ferry.15,zhen,Keep the name. Look after it. She paid for it.,
+side_ferry.16,a_zhu,Then I'll be the two of us. I'll bring two oranges.,
+side_ferry.17,colonel_ho,"Two oranges, every morning, under one eighty-eight. Nobody can tell me why.",Only with side_ferry_kept.
+side_rice.01,zhen,The door's unlocked.,
+side_rice.02,grandma_lin,Shoes! Shoes off! I don't care what's out there!,
+side_rice.03,grandma_lin,Another Hao! Sit. You're too thin.,
+side_rice.04,hao,I'm in the kitchen! There's nowhere to sit!,From the kitchen.
+side_rice.05,rice_guest,"I heard it on the radio, every night. The door's unlocked, and there's rice. I'm not Hao. I was hungry. She gave me a bowl before I could explain.",
+side_rice.06,grandma_lin,"I said to myself, that boy has a lot of friends.",
+side_rice.07,hao,"I came home, and a man I'd never seen before asked me if I'd eaten.",
+side_rice.08,hao,Look. One cup left. She's been putting in more water. She thinks nobody has noticed.,
+side_rice.09,zhen,Hao. Forty chicken with rice.,
+side_rice.10,hao,No. No! I said I never want to see another one.,
+side_rice.11,hao,And nine vegetarian.,
+side_rice.12,grandma_lin,Nine vegetarian? Good. That's for the first and the fifteenth.,
+side_rice.13,hao,"If Lulu says it again tonight, there'll be twenty more tomorrow. What do we tell her?",
+side_rice.14,zhen,"The truth. The door's unlocked, and there's chicken.",
+side_rice.15,zhen,Tell her Hao's home. Let your grandma sleep.,
+side_rice.16,grandma_lin,And if there's another boy called Hao? Leave the door.,She does not lock it. Only with side_rice_closed.
+home_hui_kao_sugar.01,ah_hui,Who put sugar in my noodles?,
+home_hui_kao_sugar.02,uncle_kao,He's from Tainan. It's not his fault.,
+home_hui_kao_sugar.03,ah_hui,There was sugar on the tomatoes. With soy sauce. And ginger!,
+home_hui_kao_sugar.04,zhen,That's how you eat tomatoes.,
+home_hui_kao_sugar.05,ah_hui,Kao. Hide the sugar.,
+home_hui_kao_stool.01,ah_hui,Give me that stool. I've got tape.,
+home_hui_kao_stool.02,uncle_kao,It's not for sitting on any more.,
+home_hui_kao_stool.03,ah_hui,"Everything is for sitting on, if there's enough tape.",
+home_hui_kao_stool.04,uncle_kao,Not the yellow tape.,
+home_hui_kao_stool.05,ah_hui,It's red. What do you think I am?,
+home_hui_maya_eaten.01,ah_hui,Have you eaten?,
+home_hui_maya_eaten.02,maya,"We say that at home, too. The same words. It doesn't mean food.",
+home_hui_maya_eaten.03,ah_hui,Of course it means food.,
+home_hui_maya_eaten.04,maya,"Yes, Auntie. I've eaten.",
+home_hui_maya_eaten.05,ah_hui,You haven't. Sit.,
+home_hui_kao_quake.01,uncle_kao,Four point two.,
+home_hui_kao_quake.02,ah_hui,Four point five. The lamp went round twice.,
+home_hui_kao_quake.03,zhen,Shouldn't we get under the table?,
+home_hui_kao_quake.04,uncle_kao,For a four point two?,
+home_hui_kao_quake.05,ah_hui,Hold the soup.,
+home_kao_maya_bowl.01,uncle_kao,Why has the boy got his own bowl?,
+home_kao_maya_bowl.02,maya,He eats a lot.,
+home_kao_maya_bowl.03,uncle_kao,In the army there was one who had his own bowl. Nobody asked. We took turns to wash it.,
+home_kao_maya_bowl.04,maya,And how was he?,
+home_kao_maya_bowl.05,uncle_kao,Hungry. Like everybody.,
+home_kao_jun_army.01,uncle_kao,You did your service?,
+home_kao_jun_army.02,jun,"Four months, Uncle. I looked after the projector.",
+home_kao_jun_army.03,uncle_kao,Four months! I've had colds that were longer than that.,
+home_kao_jun_army.04,jun,It was a very old projector.,
+home_jun_kao_snack.01,jun,Where's the green bag? There was a green bag on the radio.,
+home_jun_kao_snack.02,uncle_kao,The coconut one? I was hungry.,
+home_jun_kao_snack.03,jun,Uncle. That wasn't food. That was maintenance.,
+home_jun_kao_snack.04,uncle_kao,It was working a minute ago.,
+home_hui_jun_married.01,ah_hui,That Maya is a nurse. She's sensible. She can carry a generator.,
+home_hui_jun_married.02,jun,Ma. It's the end of the world.,
+home_hui_jun_married.03,ah_hui,So what are you waiting for?,
+home_hui_jun_married.04,jun,Ma. She's in the next room.,
+home_maya_hui_place.01,maya,"I'll wash his bowl for you, if you like.",
+home_maya_hui_place.02,ah_hui,It's clean.,
+home_maya_hui_place.03,maya,"I know. I dust Bea's picture every day. It's clean, too.",
+home_maya_hui_place.04,ah_hui,"Take the towel, then. You dry.",
+home_kao_lin_stool.01,uncle_kao,"They came through my door because of you, Doctor.",
+home_kao_lin_stool.02,dr_lin_room,Yes.,
+home_kao_lin_stool.03,uncle_kao,Then you owe this building one stool. Red.,
+home_kao_lin_stool.04,dr_lin_room,I'll find you one.,
+home_kao_lin_stool.05,uncle_kao,No hurry. You'll have to stay until you do.,
+home_hui_lin_night.01,ah_hui,You don't sleep.,
+home_hui_lin_night.02,dr_lin_room,"I'm counting. How many I treated, and how many I told the truth.",
+home_hui_lin_night.03,ah_hui,And?,
+home_hui_lin_night.04,dr_lin_room,The second number is smaller.,
+home_hui_lin_night.05,ah_hui,Then tomorrow you tell one more. Now dry those bowls. Not the one with the thread.,
+home_maya_lin_names.01,maya,"When you dream about them, what do you call them?",
+home_maya_lin_names.02,dr_lin_room,By their numbers.,
+home_maya_lin_names.03,maya,"Learn the names. It gets worse, and then it gets better.",
+home_maya_lin_names.04,dr_lin_room,Number four was Mr. Pan. He kept pigeons.,
+radio_market.01,dj_lulu,"The Linjiang night market held its barricade last night. This morning they were selling milk tea again. Half sugar, less ice. We're going to be fine, Taipei.",
+radio_bea.01,dj_lulu,"This is for Bea, in Manila. I know you can't hear it. Your mother says the answer is four. She's still awake, honey.",
+radio_truck.01,dj_lulu,To whoever drove a garbage truck through Penglai's gate: forty people called to say thank you. Nine of them want to know when you're coming back.,
+radio_class.01,dj_lulu,"Class three-two of Yonghe High. Thirty-one on the list, and thirty-one at breakfast. I've never read out anything I liked better.",
+radio_wharf.01,dj_lulu,"There was a wedding in Tamsui. One table, and the groom came by water. The bride says you're all invited to the next one. The groom says, what next one?",
+radio_rice.01,dj_lulu,"Grandma Lin in Songshan again. Hao is home. The door's still unlocked, and now there's chicken. Bring your own bowl.",
+radio_rice.02,dj_lulu,"Grandma Lin in Songshan says thank you. Her Hao is home. All the other Haos can go home, too. You know who you are.",
+radio_tune.01,dj_lulu,"Tonight's question. What does the garbage truck play? Half of you say Für Elise. I say A Maiden's Prayer. This is how wars start, honey.",
+radio_typhoon.01,dj_lulu,"An official announcement. Tomorrow, work and classes are suspended in every district. All your life you've waited for me to say that. I'm sorry it's like this.",
+side_parcel.01,zhen,Parcels nobody came for. This one's for Auntie Hui. It's from Jun.,
+side_parcel.02,zhen,"Last three numbers of your phone, please.",
+side_parcel.03,ah_hui,"What? Seven, seven, two. Why?",
+side_parcel.04,zhen,Parcel for you. Sign here.,
+side_parcel.05,ah_hui,A warm belt. For my back. How much did you spend?,
+side_parcel.06,jun,"It was on sale, Ma.",
+side_parcel.07,ah_hui,Stupid boy. Which way up does it go?,
+side_parcel.08,ah_hui,He never called. But he remembered my back.,"She puts it on, over her apron, and goes on cooking."
+side_snack.01,zhen,"Green bag. Coconut. Best before August. Well, no wonder.","At the generator in B2, before it runs. Not needed for the mission."
+side_snack.02,dj_lulu_room,"Don't touch the bag, honey. That bag is my engineer.",If Zhen looks at the one on the transmitter; after a2_studio_done.
+side_snack.03,zhen,Green bag. In date. At least somebody here was a scientist.,"At the bioreactor, after a2_doses."
+side_snack.04,dr_lin_room,"Leave the bag where it is, Zhen. I'm serious.",If he takes one off a machine while Dr. Lin is with him.
+side_welcome.01,zhen,Welcome to FamiWay. Sorry. Habit.,
+side_welcome.02,zhen,"Welcome. No. No, no, no.",When it is an infected.
+side_welcome.03,zhen,Welcome. We're closed.,"When it is an infected, the next time."
+side_umbrella.01,zhen,"Somebody took my umbrella. The world ends, and somebody still takes my umbrella.",
+side_umbrella.02,zhen,That's my umbrella. It has my name on it.,
+side_umbrella.03,rice_guest,Is it? I took it from a man in Keelung. Somebody had taken mine.,
+side_umbrella.04,rice_guest,"Take it, take it. Is it raining?",It is.
+side_receipt.01,zhen,"Mr. Wu's receipt. For a tea I gave him. He'll want that, for the draw.",
+side_receipt.02,dj_lulu,"The machine at the tax office is still printing, bless it. So, the receipt lottery. Last three numbers: two, nine, one.",
+side_receipt.03,zhen,"Two, nine, one. Mr. Wu, you've won two hundred dollars. Now we only need a shop that's open.",
+side_mrt.01,zhen,"Eating in the MRT. If the world ever comes back, that's a fine.",
+side_milktea.01,ah_hui,Large iced milk tea. Drink it slowly.,
+side_milktea.02,zhen,I should have drunk it slowly.,
+side_envelope.01,zhen,"A red envelope, on the pavement. No. No, no, no.","Who knows, knows. Who does not, sees a prompt."
+side_envelope.02,mrs_liao,He picked it up! He picked it up!,
+side_envelope.03,mr_liao,Son-in-law!,
+side_envelope.04,zhen,I was only going to hand it in.,
+side_envelope.05,mrs_liao,They all say that. How old are you? Have you eaten?,
+side_envelope.06,mr_liao,Our daughter's name is Shu-fen. She left us when she was twenty-four. That's a long time ago now.,
+side_envelope.07,mrs_liao,A girl who never married has no place on the family altar. There's nobody to light a stick for her. And we're old.,
+side_envelope.08,mr_liao,Four young men have picked it up this year. They ran. The last one ran very fast.,
+side_envelope.09,zhen,What would I have to do?,
+side_envelope.10,mrs_liao,Keep her picture. One stick of incense at New Year. And say her name.,
+side_envelope.11,zhen,Shu-fen. I'm Zhen. I work nights. I hope that's all right.,To the picture. He means it.
+side_envelope.12,mrs_liao,She was never in bed before two. You'll get on.,
+side_envelope.13,zhen,"I'm not well, sir. It wouldn't be fair to her.",
+side_envelope.14,mr_liao,That's an honest answer. The others only ran.,"He shakes his hand, and puts the envelope back on the pavement, and straightens it."
+side_envelope.15,ah_hui,Who is this girl on my shelf?,Only with side_envelope_yes.
+side_envelope.16,zhen,My wife.,Only with side_envelope_yes.
+side_envelope.17,ah_hui,Has she eaten?,Only with side_envelope_yes. From then on a very small bowl stands in front of the picture.
+side_screens.01,uncle_chiu_tape,Fix your window screens! Screen doors! Change your glass!,"The tape. Every twelve seconds, always the same."
+side_screens.02,uncle_chiu_tape,Fix your window. Fix your. Fix.,"The tape, when Zhen is within 15 m: slower and deeper each time."
+side_screens.03,zhen,Uncle! Your loudspeaker's dying!,
+side_screens.04,uncle_chiu,"Thirty-eight years, and it dies now. Have you got batteries?",
+side_screens.05,zhen,Don't they come after you?,
+side_screens.06,uncle_chiu,They walk behind. Nobody ever stops me. It was the same before.,
+side_screens.07,uncle_chiu,"That's me, you know. On the tape.",
+side_screens.08,zhen,"Everybody in Taiwan knows that tape, Uncle.",Kindly. He does not believe a word.
+side_screens.09,uncle_chiu,It's me! Nineteen eighty-eight. I had a cold.,
+side_screens.10,zhen,They had the same one in my grandpa's street. In Tainan.,
+side_screens.11,uncle_chiu,I lent it to my cousin. He never gave it back.,
+side_screens.12,uncle_chiu,Fix your window screens! Screen doors! Change your glass!,"By himself, without the machine. It is exactly the same, cold and all."
+side_screens.13,zhen,It is you.,
+side_screens.14,uncle_chiu,Thirty-eight years. You're the first one who let me finish.,
+side_screens.15,ah_hui,At last. Those mosquitoes were eating better than we were.,
+side_tofu.01,auntie_kuei,Can you smell anything? No? Then we've got a problem.,
+side_tofu.02,zhen,What problem?,
+side_tofu.03,auntie_kuei,My oil's cold. All week we had no trouble at this end. Now look.,
+side_tofu.04,zhen,They stay away because of the stinky tofu?,
+side_tofu.05,auntie_kuei,The man upstairs moved out because of it. Now he wants the table next to me.,
+side_tofu.06,auntie_kuei,After rain it's best. The air's wet. It sits in the street all night.,
+side_tofu.07,auntie_kuei,Don't drop the jar! That jar's older than you are!,
+side_tofu.08,zhen,My eyes are watering.,
+side_tofu.09,auntie_kuei,Good. Then it's ready.,
+side_tofu.10,zhen,"It's better than it smells. Everybody says so, and everybody's right.",
+side_tofu.11,ah_hui,Take that outside!,
+side_tofu.12,ah_hui,Did you get the pickled cabbage?,
+side_tofu.13,maya,I was a nurse for twelve years. I need to stand by the window.,"Straight after her, if Maya lives there."
+side_vote.01,mr_hung_mega,"Dear neighbours! Number three! Please, please, please! Number three!","Through the megaphone, bowing to every closed door."
+side_vote.02,zhen,Mr. Hung. I don't think there's an election.,
+side_vote.03,mr_hung,Nobody has told me officially.,
+side_vote.04,mr_hung,I lost to the same man four times. He left on the first day. This is my chance.,
+side_vote.05,zhen,And what will you do for us?,
+side_vote.06,mr_hung,The streetlamp. It's been broken since before you moved in.,
+side_vote.07,mr_hung_mega,Dear neighbours! Number three has mended the streetlamp!,"Through the megaphone, before Zhen is off the ladder."
+side_vote.08,zhen,Number three held the ladder.,
+side_vote.09,mr_hung,I won? By how many?,
+side_vote.10,zhen,By all of them.,
+side_vote.11,mr_hung,I only have the speech for losing. I never wrote the other one.,He has it in his hand. It is very worn at the folds.
+side_vote.12,mr_hung,I lost to a man who wasn't even standing.,
+side_vote.13,uncle_kao,No. I was sitting.,
+side_vote.14,mr_hung_mega,"Good morning, neighbours! Your chief reports. The lane is quiet. Mind the scooter by number nine.",With side_vote_three.
+side_vote.15,mr_hung_mega,"Good morning, neighbours! Your deputy chief reports. The chief is having his tea.",With side_vote_kao.
+side_roach.01,ah_hui,Kao. Don't move. There's one on the wall.,
+side_roach.02,uncle_kao,One what? Where's my stool?,
+side_roach.03,ah_hui,It's only a cockroach.,
+side_roach.04,uncle_kao,Ha! In the army we used to,
+side_roach.05,uncle_kao,It flies! It flies!,
+side_roach.06,ah_hui,Zhen! Slipper!,
+side_roach.07,zhen,Grandpa. This is the big one.,As he throws the first time.
+side_roach.08,ah_hui,Where did it go? Nobody sleeps until I've seen it.,Only if it gets away.
+side_roach.09,ah_hui,Get off my table.,
+side_roach.10,uncle_kao,I was guarding the ceiling.,
+side_dice.01,a_tu,"One sausage, one tin. Or we roll for it. You win, you get two. I win, I keep the tin.",
+side_dice.02,a_tu,"Eighteen! Come on, eighteen!","Each time he rolls. He gets it, or whatever he needs."
+side_dice.03,zhen,You always win.,
+side_dice.04,a_tu,Forty years. The gods like me.,
+side_dice.05,zhen,She's won four nights running. With those dice.,
+side_dice.06,a_tu,Lucky woman.,
+side_dice.07,a_tu,You've got a jacket and a job. You lose. She's got nothing. She wins. That's how my dice work.,
+side_dice.08,a_tu,"Eighteen! Bad luck! And if you tell anybody, I'll have to be honest.",
+side_dice.09,a_tu,"There. Honest dice. She'll lose, too, now. Happy?",Only with side_dice_honest.
+side_greenman.01,zhen,Red. I know. I know nobody's coming.,
+side_greenman.02,zhen,"All right, all right. I'm going.",
+side_pineapple.01,jun,Where did you get those?,
+side_pineapple.02,zhen,The nurses' station. Eighth floor.,
+side_pineapple.03,jun,Somebody brought pineapple cakes. To a night shift.,
+side_pop.01,zhen,Cover your ears! It's going to bang!,"Always, just before. Everybody of the living in earshot puts their hands over their ears."
+side_pop.02,zhen,And now they all look the same way.,"The first time, after the bang."
+side_claw.01,zhen,Ten dollars. How hard can it be?,The first go.
+side_claw.02,zhen,It had it. You saw that. It had it.,The fifth go. To nobody.
+side_claw.03,zhen,I'm not stopping now. That's how they get you.,The twelfth go.
+side_claw.04,zhen,"Two hundred dollars, for a first aid kit. It's the best one I've ever had.",The twentieth.
+side_claw.05,zhen,Sorry. I would have paid.,Only if he breaks it.
+side_noodles.01,zhen,"Crush it, shake it, done. Every schoolbag in Taiwan had one of these.",
+side_noodles.02,ah_hui,That's not food! Come here! Sit!,Only if she is near.

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="met"]
+script = ExtResource("2_obj")
+id = &"met"
+text = "Somebody is laying a table in the night market"
+kind = 0
+flag = "side_table_met"
+marker_id = &"side_table_lane"
+
+[sub_resource type="Resource" id="laid"]
+script = ExtResource("2_obj")
+id = &"laid"
+text = "Rice in twelve bowls, and seven lanterns"
+kind = 0
+flag = "side_table_laid"
+marker_id = &"side_table_lane"
+
+[sub_resource type="Resource" id="done"]
+script = ExtResource("2_obj")
+id = &"done"
+text = "Sit beside him at midnight"
+kind = 0
+flag = "side_table_done"
+marker_id = &"side_table_lane"
+
+[resource]
+script = ExtResource("1_def")
+id = &"side_table"
+title = "A Table for the Hungry"
+description = "Uncle Hsieh is laying a table in the street for guests who come at midnight. He needs somebody who can sit still."
+giver = "Side story"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("met"), SubResource("laid"), SubResource("done")])

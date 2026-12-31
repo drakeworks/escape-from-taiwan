@@ -1,0 +1,1 @@
+SOAK DONE 6 min { "steps": 37, "saves": 1, "loads": 1, "swings": 8, "shots": 5, "searches": 4, "spawned": 8, "max_alive": 14, "travels": 9, "visited": { "new_taipei": 3, "tamsui": 1, "taipei": 3, "keelung": 1, "songshan": 1 }, "region_mismatch": 0 }

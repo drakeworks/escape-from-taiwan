@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://taipei101/materials/t101_city_facade.gdshader" id="1_xrgy2"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_xrgy2")
+shader_parameter/base_color = Color(0.46, 0.46, 0.45, 1)
+shader_parameter/window_color = null
+shader_parameter/base_metallic = 0.0
+shader_parameter/base_roughness = 0.8
+shader_parameter/storey = null
+shader_parameter/bay = null
+shader_parameter/window_size = Vector2(0.62, 0.55)
+shader_parameter/lit_fraction = null
+shader_parameter/lit_warm = null
+shader_parameter/lit_cool = null
+shader_parameter/lit_energy = null

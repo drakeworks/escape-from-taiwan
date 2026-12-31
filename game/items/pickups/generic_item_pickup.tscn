@@ -1,0 +1,35 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://framework/objects/Cogito_Object.gd" id="1_obj"]
+[ext_resource type="PackedScene" path="res://modules/inventory/components/PickupComponent.tscn" id="2_pick"]
+[ext_resource type="PackedScene" path="res://framework/interaction/components/CarryableComponent.tscn" id="3_carry"]
+[ext_resource type="Script" path="res://game/items/pickups/item_look.gd" id="4_look"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_box"]
+albedo_color = Color(0.55, 0.48, 0.36, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_item"]
+material = SubResource("Mat_box")
+size = Vector3(0.22, 0.14, 0.16)
+
+[sub_resource type="BoxShape3D" id="BoxShape_item"]
+size = Vector3(0.22, 0.14, 0.16)
+
+[node name="GenericItemPickup" type="RigidBody3D"]
+collision_layer = 3
+mass = 0.5
+script = ExtResource("1_obj")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_item")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape_item")
+
+[node name="PickupComponent" parent="." instance=ExtResource("2_pick")]
+
+[node name="CarryableComponent" parent="." instance=ExtResource("3_carry")]
+
+[node name="ItemLook" type="Node" parent="."]
+script = ExtResource("4_look")

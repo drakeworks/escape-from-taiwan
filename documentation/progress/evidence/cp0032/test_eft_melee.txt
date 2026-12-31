@@ -1,0 +1,12 @@
+TEST START res://tools/qa/tests/test_eft_melee.gd
+  ok   the four MVP melee weapons are MeleeWeaponItemPD with a definition, a catalog model and the melee slot []
+  ok   the bat goes to the melee slot and is wielded by the melee node: catalog model, both arms (two-handed)
+  ok   a light swing hits the infected once (20, torso zone) and makes a 8 m impact noise
+  ok   it costs 5 stamina and 1 durability (80 -> 79)
+  ok   holding primary makes a heavy swing (22) that staggers the infected
+  ok   a swing at nothing costs no durability
+  ok   with no stamina the player cannot swing
+  ok   at 0 durability the bat breaks: removed from the melee slot and put away
+  ok   blocking with the pipe: 20 from the front -> 8 (stamina and 1 durability spent), from behind -> 20
+  ok   the cleaver is one-handed and cannot block
+TEST PASS res://tools/qa/tests/test_eft_melee.gd

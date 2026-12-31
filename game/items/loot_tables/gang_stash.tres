@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://game/systems/loot/loot_table.gd" id="1_lt"]
+[ext_resource type="Script" path="res://game/systems/loot/loot_entry.gd" id="2_le"]
+
+[sub_resource type="Resource" id="g1"]
+script = ExtResource("2_le")
+item_id = &"gang_pistol"
+weight = 1.0
+chance = 0.5
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="g2"]
+script = ExtResource("2_le")
+item_id = &"ammo_9mm"
+weight = 2.0
+chance = 0.7
+min_count = 3
+max_count = 8
+
+[sub_resource type="Resource" id="g3"]
+script = ExtResource("2_le")
+item_id = &"painkillers"
+weight = 1.0
+chance = 0.6
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="g4"]
+script = ExtResource("2_le")
+item_id = &"duct_tape"
+weight = 1.0
+chance = 0.5
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="g5"]
+script = ExtResource("2_le")
+item_id = &"crowbar"
+weight = 0.5
+chance = 0.4
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_serum_vial"]
+script = ExtResource("2_le")
+item_id = &"serum_vial"
+weight = 0.6
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[resource]
+script = ExtResource("1_lt")
+guaranteed = Array[ExtResource("2_le")]([])
+entries = Array[ExtResource("2_le")]([SubResource("g1"), SubResource("g2"), SubResource("g3"), SubResource("g4"), SubResource("g5"), SubResource("e_serum_vial")])
+rolls_min = 2
+rolls_max = 3
+empty_chance = 0.1

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="lulu"]
+script = ExtResource("2_obj")
+id = &"lulu"
+text = "Take the four pieces of evidence to DJ Lulu's studio (Daan, Anhe Road, No. 9's top floor)"
+kind = 0
+flag = "a4_evidence_lulu"
+marker_id = &"a4_lulu"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a4_broadcast"
+title = "Midnight Taipei"
+description = "The payoff, the care-home report, the trial schedule and Victor's own orders: all four pieces. DJ Lulu can read them to the whole island."
+giver = "Act 4"
+start_message = "All four pieces of the evidence. DJ Lulu can read them to the whole island: her studio in Daan."
+completion_message = "Lulu has the evidence. Whatever happens now, Penglai is exposed."
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("lulu")])
+reward_flags = Array[String](["a4_broadcast_done"])

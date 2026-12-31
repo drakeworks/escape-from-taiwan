@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="find"]
+script = ExtResource("2_obj")
+id = &"find"
+text = "A fuel pump: the spares crate in the Zhonghe diesel depot's pump house"
+kind = 0
+flag = "a4_pump_found"
+marker_id = &"a4_pump_crate"
+
+[sub_resource type="Resource" id="show"]
+script = ExtResource("2_obj")
+id = &"show"
+text = "Show it to Captain Chen at the Golden Harvest (Tamsui)"
+kind = 0
+flag = "a4_pump_shown"
+marker_id = &"a3_chen"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a4_pump"
+title = "The Fuel Pump"
+description = "The Golden Harvest needs one more part. The diesel depot in the Zhonghe industrial park kept spares for its pumps."
+giver = "Act 4"
+start_message = "Captain Chen's fuel pump: the Zhonghe diesel depot kept spares in its pump house."
+completion_message = "Captain Chen has seen the pump. Keep it with you: it goes in when the Golden Harvest sails."
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("find"), SubResource("show")])
+reward_flags = Array[String](["a4_pump_done"])

@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="call"]
+script = ExtResource("2_obj")
+id = &"call"
+text = "Someone on the emergency band is asking for you: back to Lulu's studio"
+kind = 0
+flag = "a2_lin_call"
+marker_id = &"a4_lulu"
+
+[sub_resource type="Resource" id="answer"]
+script = ExtResource("2_obj")
+id = &"answer"
+text = "Answer Commander Ko"
+kind = 0
+flag = "a2_lin_decided"
+marker_id = &""
+
+[sub_resource type="Resource" id="home"]
+script = ExtResource("2_obj")
+id = &"home"
+text = "Get home to the safehouse"
+kind = 0
+flag = "a2_lin_home"
+marker_id = &"home"
+
+[sub_resource type="Resource" id="radio"]
+script = ExtResource("2_obj")
+id = &"radio"
+text = "Midnight Taipei: listen to Lulu's broadcast"
+kind = 0
+flag = "a2_bridges_heard"
+marker_id = &""
+
+[sub_resource type="Resource" id="kao"]
+script = ExtResource("2_obj")
+id = &"kao"
+text = "Tell Uncle Kao, down in the lobby"
+kind = 0
+flag = "a2_kao_asked"
+marker_id = &"a1_kao"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a2_lin"
+title = "Commander Ko's Offer"
+description = "Penglai wants Dr. Lin. They know where the safehouse is."
+giver = "Act 2"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("call"), SubResource("answer"), SubResource("home"), SubResource("radio"), SubResource("kao")])
+reward_flags = Array[String](["a2_done"])

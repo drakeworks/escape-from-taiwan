@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MedicalItemPD" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/items/types/medical_item_pd.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/first_aid_kit.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"first_aid_kit"
+category = &"medical"
+weight_kg = 0.6
+value = 180
+rarity = 2
+tags = Array[StringName]([&"heal_bleeding", &"first_aid"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+attribute_name = "health"
+attribute_change_amount = 40.0
+value_to_change = 0
+cures = Array[StringName]([&"bleeding", &"limp"])
+name = "First Aid Kit"
+descpription = "Dressings, splint and antiseptic. Heals, stops bleeding and treats a hurt leg."
+icon = ExtResource("2_icon")
+is_stackable = true
+stack_size = 2
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+hint_text_on_use = "You patched yourself up."
+metadata/eft = SubResource("EFTItemData_1")

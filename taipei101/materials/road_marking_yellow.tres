@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://assets/street/walls/road_paint.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/street/walls/grime.png" id="2"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/grime = ExtResource("2")
+shader_parameter/paint = Color(0.86, 0.64, 0.14, 1)
+shader_parameter/keeps = 0.62
+shader_parameter/wet = 0.0
+shader_parameter/lit = 0.0

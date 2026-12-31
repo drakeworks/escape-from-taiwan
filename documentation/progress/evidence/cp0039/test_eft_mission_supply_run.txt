@@ -1,0 +1,11 @@
+TEST START res://tools/qa/tests/test_eft_mission_supply_run.gd
+  ok   a new story game starts in the safehouse and starts the Supply Run (loaded from game/missions/)
+  ok   the HUD shows the first step and the optional key, and marks the FamiWay ["• Find 2 drinks (FamiWay on Lane A)  0/2", "• Find the key to flat 4E  (optional)"]
+  ok   looting two drinks fridges and the first fresh fridge (8 + 7 items) completes drinks and meals; the marker moves to the clinic
+  ok   after a save and load the mission continues at the medicine step
+  ok   the clinic's pharmacy shelf and treatment cabinet (6 items) complete the medicine step; the safehouse is marked
+  ok   the optional key to flat 4E is found in the apartment lobby bag (the mission still waits for the return)
+  ok   entering the safehouse completes the Supply Run: flags set, completion message shown, tracker hidden
+  ok   re-entering the safehouse does not start it again
+  ok   a new game in free roam starts no mission
+TEST PASS res://tools/qa/tests/test_eft_mission_supply_run.gd

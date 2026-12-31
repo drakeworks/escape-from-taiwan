@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/collect_items_objective.gd" id="3_col"]
+
+[sub_resource type="Resource" id="find"]
+script = ExtResource("2_obj")
+id = &"find"
+text = "Look for Ah-Hui at the FamiWay"
+kind = 0
+flag = "a1_hui_met"
+marker_id = &"a1_hui"
+
+[sub_resource type="Resource" id="home"]
+script = ExtResource("2_obj")
+id = &"home"
+text = "Get the supplies home"
+kind = 0
+flag = "a1_hui_home"
+marker_id = &"home"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a1_ah_hui"
+title = "Ah-Hui"
+description = "Ah-Hui ran out the back of the FamiWay with the others last night. The store is the first place to look."
+giver = "Act 1"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("find"), SubResource("home")])

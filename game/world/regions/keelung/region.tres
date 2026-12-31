@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RegionDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/world/regions/region_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"keelung"
+title = "Keelung"
+scene_path = "res://game/world/regions/keelung/keelung_region.tscn"
+connectors = {
+"FreewayWest": "Keelung, Freeway 3's last kilometre, west of the tunnel (the road from Taipei; WP-080 stage 1)"
+}
+default_connector = &"FreewayWest"
+neighbours = Array[StringName]([&"taipei"])
+threat = 1.4
+loot_scale = 1.15
+map_rect = Rect2(-560, -420, 860, 548)

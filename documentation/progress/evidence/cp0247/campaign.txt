@@ -1,0 +1,13 @@
+BOT Acts 1 and 2: 50 objectives played, 81 saves loaded (20 in the middle of a scene), 0 problems
+BOT Act 3: 33 objectives played, 55 saves loaded (12 in the middle of a scene), 0 problems
+BOT ENDING ship: good, score 11
+BOT Act 4, by the ship: 5 objectives played, 8 saves loaded (0 in the middle of a scene), 0 problems
+BOT ENDING freighter: bitter, score 6
+BOT Act 4, by the freighter: 4 objectives played, 7 saves loaded (0 in the middle of a scene), 0 problems
+BOT ENDING boat: bitter, score 8
+BOT Act 4, by the boat: 4 objectives played, 7 saves loaded (0 in the middle of a scene), 0 problems
+BOT ENDING plane: good, score 10
+BOT Act 4, by the plane: 8 objectives played, 12 saves loaded (0 in the middle of a scene), 0 problems
+BOT ENDING stay: good, score 9
+BOT Act 4, by the stay: 6 objectives played, 10 saves loaded (0 in the middle of a scene), 0 problems
+CAMPAIGN PASS

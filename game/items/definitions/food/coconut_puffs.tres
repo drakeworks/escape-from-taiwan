@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="FoodItemPD" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/items/types/food_item_pd.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/coconut_puffs.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"coconut_puffs"
+category = &"food"
+weight_kg = 0.06
+value = 25
+rarity = 1
+tags = Array[StringName]([&"snack", &"green"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+attribute_name = "health"
+attribute_change_amount = 0.0
+value_to_change = 0
+hunger_restore = 9.0
+thirst_restore = -3.0
+name = "Good Good Coconut Puffs"
+descpription = "Corn puffs in a green bag. There is a date on it."
+icon = ExtResource("2_icon")
+is_stackable = true
+stack_size = 4
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+hint_text_on_use = "You ate the puffs. Somewhere, something hums a little less happily."
+metadata/eft = SubResource("EFTItemData_1")

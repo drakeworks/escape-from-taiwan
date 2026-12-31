@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://taipei101/exterior/podium_exterior.gd" id="1_pqpi0"]
+
+[node name="PodiumExterior" type="Node3D"]
+script = ExtResource("1_pqpi0")
+build_on_ready = true
+south_entrance_width = 16.0
+west_entrance_width = 10.0

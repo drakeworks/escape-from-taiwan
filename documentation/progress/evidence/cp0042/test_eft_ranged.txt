@@ -1,0 +1,12 @@
+TEST START res://tools/qa/tests/test_eft_ranged.gd
+  ok   three ranged weapons, their ammo items and the player's ranged node exist
+  ok   the pistol goes to the sidearm slot and is wielded by the ranged node (can aim); with an empty magazine it only clicks
+  ok   reloading takes 12 of the 17 carried rounds into the magazine; a full magazine does not reload
+  ok   shots hit the zone under the crosshair: torso 34.0, head 85.0 (head multiplier)
+  ok   each shot spends a round (12 -> 10) and the pistol is heard 45 m away
+  ok   the nail gun swaps into the sidearm slot, hits (sharp), is heard 10 m away, and loses damage with range (22 -> 8.8 at 18 m)
+  ok   the slingshot ball flies a ballistic arc (34 steps, drop matches g t^2/2 within 0.10 m) and lands 18.3 m away
+  ok   the slingshot is silent where it is shot, the impact is heard 9 m away (a distraction), and it reloads itself from the carried balls
+  ok   the pistol is only in the police_locker table ["police_locker"], used by the police scooter box on Xinyi Rd
+  ok   after a save and load the equipped pistol has 11 rounds and the carried slingshot is loaded
+TEST PASS res://tools/qa/tests/test_eft_ranged.gd

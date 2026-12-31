@@ -1,0 +1,125 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://game/systems/loot/loot_table.gd" id="1_lt"]
+[ext_resource type="Script" path="res://game/systems/loot/loot_entry.gd" id="2_le"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/tracking_slips.tres" id="9_slp"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("2_le")
+item_id = &"duct_tape"
+weight = 3.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("2_le")
+item_id = &"painkillers"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("2_le")
+item_id = &"instant_noodles"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("2_le")
+item_id = &"bottled_water"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("2_le")
+item_id = &"ammo_9mm"
+weight = 0.3
+chance = 0.5
+min_count = 3
+max_count = 8
+
+[sub_resource type="Resource" id="e_cof"]
+script = ExtResource("2_le")
+item_id = &"canned_coffee"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e_golf_umbrella"]
+script = ExtResource("2_le")
+item_id = &"golf_umbrella"
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_mrt_hammer"]
+script = ExtResource("2_le")
+item_id = &"mrt_hammer"
+weight = 0.5
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_fire_extinguisher"]
+script = ExtResource("2_le")
+item_id = &"fire_extinguisher"
+weight = 0.6
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_pvc_cannon"]
+script = ExtResource("2_le")
+item_id = &"pvc_cannon"
+weight = 0.2
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_wp119_cash"]
+script = ExtResource("2_le")
+item_id = &"cash"
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 3
+
+[sub_resource type="Resource" id="e_wp119_card"]
+script = ExtResource("2_le")
+item_id = &"bank_card"
+weight = 0.5
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_wp119_receipt"]
+script = ExtResource("2_le")
+item_id = &"receipt"
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 3
+
+[sub_resource type="Resource" id="e_wp117_slip"]
+script = ExtResource("2_le")
+table = ExtResource("9_slp")
+weight = 0.4
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[resource]
+script = ExtResource("1_lt")
+guaranteed = Array[ExtResource("2_le")]([])
+entries = Array[ExtResource("2_le")]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e_cof"), SubResource("e_golf_umbrella"), SubResource("e_mrt_hammer"), SubResource("e_fire_extinguisher"), SubResource("e_pvc_cannon"), SubResource("e_wp119_cash"), SubResource("e_wp119_card"), SubResource("e_wp119_receipt"), SubResource("e_wp117_slip")])
+rolls_min = 1
+rolls_max = 2
+empty_chance = 0.35

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="roll"]
+script = ExtResource("2_obj")
+id = &"roll"
+text = "Roll for a sausage"
+kind = 0
+flag = "side_dice_seen"
+marker_id = &"side_dice_cart"
+
+[sub_resource type="Resource" id="talk"]
+script = ExtResource("2_obj")
+id = &"talk"
+text = "Talk to A-Tu"
+kind = 0
+flag = "side_dice_done"
+marker_id = &"side_dice_cart"
+
+[resource]
+script = ExtResource("1_def")
+id = &"side_dice"
+title = "Dice for Sausages"
+description = "A-Tu rolls dice for his sausages. He has never lost."
+giver = "Side story"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("roll"), SubResource("talk")])

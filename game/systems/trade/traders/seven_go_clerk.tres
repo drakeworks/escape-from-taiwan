@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="TraderDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/systems/trade/trader_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"seven_go_clerk"
+faction = &""
+display_name = "Ah-Bing, the 7GO's night clerk"
+note = "\"The till's dead but the shelves aren't, not all of them. Medicine I'll always take. Cash? Cash is paper now.\""
+stock = {
+&"bandage": 3,
+&"batteries": 4,
+&"bottled_water": 8,
+&"duct_tape": 2,
+&"instant_noodles": 8,
+&"onigiri": 4,
+&"painkillers": 2,
+&"tea_egg": 6
+}
+sell_markup = 1.2
+buy_rate = 0.6
+wanted_rate = 1.0
+wanted_ids = Array[StringName]([])
+wanted_categories = Array[StringName]([&"medical"])

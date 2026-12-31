@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="RouteDefinition" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/systems/routes/route_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/routes/route_requirement.gd" id="2_req"]
+
+[sub_resource type="Resource" id="r0"]
+script = ExtResource("2_req")
+kind = 2
+text = "Standing with the Port Authority: friendly"
+key = "port_authority"
+value = "25"
+at_departure = false
+consumed = false
+
+[sub_resource type="Resource" id="r1"]
+script = ExtResource("2_req")
+kind = 0
+text = "Boarding papers from Colonel Ho, for you and each companion"
+key = "a4_ship_papers"
+value = ""
+at_departure = false
+consumed = false
+
+[sub_resource type="Resource" id="r2"]
+script = ExtResource("2_req")
+kind = 3
+text = "At the gangway: no fever (a suppressant just before), or Colonel Ho's trust"
+key = "port_authority"
+value = ""
+at_departure = true
+consumed = false
+
+[resource]
+script = ExtResource("1_def")
+id = &"ship"
+title = "The evacuation ship"
+from_text = "Keelung harbour, the Port Authority's berth"
+region = &"keelung"
+faction = &"port_authority"
+known_flags = Array[String](["a3_authority_done"])
+mission = &"a4_papers"
+seats = 0
+note = "Not enough places. The check may turn companions away. Victor's people are in the queue."
+requirements = Array[ExtResource("2_req")]([SubResource("r0"), SubResource("r1"), SubResource("r2")])

@@ -1,0 +1,57 @@
+﻿character,name,subtitle_name,voice,speed,pitch,filter,notes
+zhen,"Su Zhen-wen (Zhen), 26",Zhen,v11_65,1.0,0,none,"The player. English; Mandarin slips in when scared, angry or with elders (bible 4)."
+ah_hui,"Ah-Hui (阿惠), 58",Ah-Hui,v11_13,1.08,0,none,"Breakfast-shop auntie. Fierce, practical, scolds out of love."
+uncle_kao,"Uncle Kao (高伯), 71",Uncle Kao,v11_68,0.9,0,none,"Retired security guard. Boasts about the army; proud, stubborn, kind."
+survivor,Survivor (current game; becomes Uncle Kao in WP-071),Survivor,v11_68,0.9,0,none,survivor_intro.tres
+dr_lin,"Dr. Lin Yu-ting (林玉婷), 45",Dr. Lin,v11_33,1.05,0,phone,"PB-7's lead researcher. Guilty, sharp, always short on time. Mostly by phone."
+dr_lin_room,Dr. Lin in person,Dr. Lin,v11_33,1.05,0,none,"Same voice as dr_lin, without the phone filter."
+dj_lulu,DJ Lulu (露露),DJ Lulu,v11_50,1.08,0,radio,"Host of Midnight Taipei. Warm, wry, calls everyone honey."
+dj_lulu_room,DJ Lulu in person,DJ Lulu,v11_50,1.08,0,none,"Same voice as dj_lulu, in her studio."
+mother,Zhen's mother (Los Angeles),Mom,v11_25,0.95,0,phone,"Voice messages. Guilty, loving, a little formal."
+victor_tsai,"Victor Tsai (蔡維德), 55",Victor Tsai,v11_83,0.95,0,phone,"Penglai's CEO. Charming in public, cold in private. Calls and recordings."
+victor_room,Victor Tsai in person,Victor Tsai,v11_83,0.95,0,none,"Same voice as victor_tsai, in person (Act 3-4)."
+commander_ko,Commander Ko (柯隊長),Commander Ko,v11_67,1.0,0,loudhailer,Penglai Security. Clipped and professional.
+ko_room,Commander Ko in person,Commander Ko,v11_67,1.0,0,none,"Same voice as commander_ko, face to face."
+penglai_soldier,Penglai Security soldier,Penglai soldier,v11_86,1.1,0,none,Combat barks.
+maya,"Maya Santos, 34",Maya,af_aoede,1.0,0,none,"Filipina caregiver and nurse. Calm, direct."
+captain_chen,"Captain Chen (陳船長), 62",Captain Chen,v11_71,0.95,-1,none,"Fishing-boat captain. Loud, sings, grieving his crew."
+amy_lo,"Amy Lo (羅艾美), 31",Amy Lo,v11_5,1.05,0,none,Cargo-airline first officer. Dry humour.
+amy_radio,Amy Lo over the handheld,Amy Lo,v11_5,1.05,0,radio,
+master_wang,Master Wang (王師父),Master Wang,v11_84,0.9,0,none,"Temple Watch leader. Generous, suspicious, devout."
+colonel_ho,Colonel Ho (何上校),Colonel Ho,v11_60,0.97,0,none,Keelung Port Authority. Fair but ruthless.
+colonel_ho_pa,Colonel Ho on the harbour speakers,Colonel Ho,v11_60,0.97,0,pa,"Same voice as colonel_ho, public address."
+boss_fei,Boss Fei (飛哥),Boss Fei,v11_88,1.05,0,none,Harbour Crew boss. Business only.
+grandpa,"Grandpa (阿公), in the fever dream",Grandpa,v11_101,0.88,-1,dream,Zhen's grandfather in Tainan. Speaks Taiwanese (placeholder reads Mandarin).
+porter,Hospital porter,Porter,v11_69,0.9,0,none,"Bitten, terrified, dying."
+customer_wu,"Mr. Wu, a regular",Mr. Wu,v11_59,1.0,0,none,"Office worker, night-shift regular at the FamiWay."
+customer_ting,"Ting, a student",Ting,v11_40,1.08,0,none,University student buying instant noodles.
+jun,"Jun (阿俊), Ah-Hui's son",Jun,v11_96,1.0,0,none,Radiology tech at Xinyi General.
+news_anchor,TV news anchor,News,v11_22,1.0,0,pa,"Kiosk TV news, in Mandarin."
+announcer,Emergency broadcast,Broadcast,bf_emma,1.0,0,pa,"Kiosk and public-address announcements, in English."
+a_ming,"A-Ming (阿明), 27",A-Ming,v11_90,1.12,0,none,"Master Wang's son. Keeps the Temple Watch's gate; cheerful, talks too much."
+watch_auntie,"Auntie Chin (陳阿姨), the Temple Watch",Auntie Chin,v11_29,1.0,0,none,"Of the Watch's aunties, the one who says it."
+hao,"Hao (阿豪), 19",Hao,v11_78,1.08,0,none,Grandma Lin's grandson. Loads the airline meals. Talks as if somebody had left him alone for two weeks.
+hao_truck,Hao inside the catering truck,Hao,v11_78,1.08,0,door,Through a steel door.
+bus_driver,"Chen Mei-hui (陳美惠), 57",Mei-hui,v11_57,0.95,0,none,Drove Keelung's 103 for nineteen years. Runs her bed as she ran her bus.
+rice_guest,"A guest at Grandma Lin's table, 45",Guest,v11_72,1.0,0,none,An office worker who heard the radio. Polite with his mouth full.
+rider_mother,"Auntie Fang (方阿姨), 60",Auntie Fang,v11_8,0.95,0,none,"The rider's mother. Small, tidy, exact. Says the hardest things as if she were reading out a bill."
+rider_mother_phone,Auntie Fang on her son's phone,Auntie Fang,v11_8,0.95,0,phone,"Same voice as rider_mother, a voice message."
+pei_shan,"Pei-shan (佩珊), 17",Pei-shan,v11_12,1.0,0,none,Class monitor. Whispers. Very correct; braver than she thinks.
+mrs_tseng,"Mrs. Tseng (曾太太), 61",Mrs. Tseng,v11_17,1.03,0,none,"Complains for a living. Sharp, quick, lonely, and would deny all three."
+teacher_peng,"Mr. Peng (彭老師), 52",Mr. Peng,v11_93,0.92,0,pa,"Teacher of class 3-2, on the school's loudspeakers. Unhurried and dry; never shows that he is frightened."
+uncle_bao,"Uncle Bao (包伯), 66",Uncle Bao,v11_79,0.95,0,none,"Shy man with a very loud machine. Speaks softly; sings his own two verses (tools/voice/sing.py), a little flat."
+mr_yeh,"Mr. Yeh (葉先生), 81",Mr. Yeh,v11_74,0.85,0,none,"Courteous, cheerful, and forty or fifty years ago. Never confused in his voice, only in his facts."
+mrs_yeh,"Mrs. Yeh (葉太太), 78",Mrs. Yeh,v11_46,0.9,0,none,Has sold a-gei on Old Street for fifty years. Gives orders by offering food.
+bride,"Yi-chun (怡君), 29",Yi-chun,v11_53,1.05,0,none,"The bride. Talks fast, so as not to stop. Funny when she is frightened."
+groom,"Po-han (柏翰), 31",Po-han,v11_98,1.0,0,none,"The groom. Mild, out of breath, forgets things."
+uncle_hsieh,"Uncle Hsieh (謝伯), 74",Uncle Hsieh,v11_63,0.9,0,none,"Keeps the old customs of Keelung. Strict about manners, kind about everything else."
+a_zhu,"Chang A-Zhu (張阿珠), 49",A-Zhu,v11_4,0.95,0,none,"Sold her ticket for the ferry. Plain, tired; does not ask to be forgiven."
+grandma_lin,"Grandma Lin (林阿嬤), 76",Grandma Lin,v11_15,0.92,0,none,"Hao's grandmother in Songshan. Loud, happy, hears what she likes to hear."
+mr_liao,"Mr. Liao (廖先生), 84",Mr. Liao,v11_70,0.88,0,none,"Formal, hopeful, quick on his feet when it matters. Still speaks of his daughter in the present."
+mrs_liao,"Mrs. Liao (廖太太), 82",Mrs. Liao,v11_10,0.95,0,none,Talks to a stranger as if he had been family for years. Practical about grief.
+uncle_chiu,"Uncle Chiu (邱伯), 63",Uncle Chiu,v11_94,1.0,0,none,"Drives the window-screen van. Flat, nasal, tireless; proud of one thing only."
+uncle_chiu_tape,"Uncle Chiu's tape, 1988",The van,v11_94,1.0,0,pa,"Same voice as uncle_chiu, from the loudspeaker: nasal, sing-song, every word the same length."
+auntie_kuei,"Auntie Kuei (桂姨), 55",Auntie Kuei,v11_32,1.05,0,none,"Sells stinky tofu. Cannot smell it any more. Cheerful, loud, never sorry."
+mr_hung,"Mr. Hung (洪先生), 52",Mr. Hung,v11_97,1.03,0,none,"Candidate for neighbourhood chief. Polite, tireless, has lost four times. No party."
+mr_hung_mega,Mr. Hung with the megaphone,Mr. Hung,v11_97,1.08,0,loudhailer,"Same voice as mr_hung, campaigning."
+a_tu,"A-Tu (阿土), 58",A-Tu,v11_82,1.05,0,none,Sausage man. Showman; hides a kindness as if it were a crime.

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/reach_area_objective.gd" id="2_r"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/return_to_safehouse_objective.gd" id="3_s"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="4_m"]
+
+[sub_resource type="Resource" id="o1"]
+script = ExtResource("2_r")
+area_id = &"qa_area"
+id = &"go"
+text = "Go to the lot"
+kind = 1
+
+[sub_resource type="Resource" id="o2"]
+script = ExtResource("3_s")
+id = &"back"
+text = "Return to the safehouse"
+kind = 1
+
+[resource]
+script = ExtResource("1_def")
+id = &"qa_obj_trip"
+title = "QA Trip"
+sequential = true
+objectives = Array[ExtResource("4_m")]([SubResource("o1"), SubResource("o2")])

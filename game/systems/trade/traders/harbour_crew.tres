@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="TraderDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/systems/trade/trader_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"harbour_crew"
+faction = &"harbour_crew"
+display_name = "Ah-Kuan, the Harbour Crew's storekeeper"
+note = "\"Rounds, batteries, tins off the ships. The Crew eats and bleeds like anyone: bring food and medicine and I pay what they're worth.\""
+stock = {
+&"ammo_9mm": 24,
+&"ammo_12gauge": 8,
+&"batteries": 3,
+&"bottled_water": 8,
+&"canned_food": 8,
+&"duct_tape": 2,
+&"instant_noodles": 6
+}
+sell_markup = 1.3
+buy_rate = 0.55
+wanted_rate = 1.0
+wanted_ids = Array[StringName]([])
+wanted_categories = Array[StringName]([&"medical", &"food"])

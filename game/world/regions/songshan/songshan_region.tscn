@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://framework/world/world_root.gd" id="1_root"]
+[ext_resource type="PackedScene" path="res://taipei101/scenes/parts/lighting.tscn" id="2_light"]
+[ext_resource type="Script" path="res://game/world/regions/songshan/songshan_region.gd" id="3_ss"]
+[ext_resource type="Script" path="res://game/systems/population/population_manager.gd" id="4_pop"]
+[ext_resource type="PackedScene" path="res://game/player/eft_player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://game/ui/eft_player_hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://framework/ui/menus/Scenes/PauseMenu.tscn" id="7_pause"]
+
+[node name="SongshanRegion" type="Node3D" node_paths=PackedStringArray("connectors", "environment_controller")]
+script = ExtResource("1_root")
+connectors = [NodePath("Connectors/DunhuaNorth")]
+environment_controller = NodePath("Lighting")
+
+[node name="Lighting" parent="." instance=ExtResource("2_light")]
+
+[node name="Population" type="Node" parent="."]
+script = ExtResource("4_pop")
+
+[node name="Songshan" type="Node3D" parent="."]
+script = ExtResource("3_ss")
+
+[node name="Connectors" type="Node3D" parent="."]
+
+[node name="DunhuaNorth" type="Marker3D" parent="Connectors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 1, 96)
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 1, 96)
+pause_menu = NodePath("../PauseMenu")
+player_hud = NodePath("../Player_HUD")
+
+[node name="Player_HUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("6_hud")]
+player = NodePath("../Player")
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_pause")]
+main_menu_scene = "res://game/menus/eft_main_menu.tscn"

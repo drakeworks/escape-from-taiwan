@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/systems/crafting/recipe_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"nailed_bat"
+title = "Nailed Bat"
+inputs = {&"baseball_bat": 1, &"nails": 12}
+tools = Array[StringName]([])
+output = &"nailed_bat"
+output_count = 1
+seconds = 5.0
+noise_radius = 10.0

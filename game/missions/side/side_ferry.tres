@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="met"]
+script = ExtResource("2_obj")
+id = &"met"
+text = "The list by the terminal's door"
+kind = 0
+flag = "side_ferry_met"
+marker_id = &"side_ferry_wall"
+
+[sub_resource type="Resource" id="key"]
+script = ExtResource("2_obj")
+id = &"key"
+text = "Look in the coat's pocket"
+kind = 0
+flag = "side_ferry_key"
+marker_id = &"side_ferry_wall"
+
+[sub_resource type="Resource" id="name"]
+script = ExtResource("2_obj")
+id = &"name"
+text = "Find number 56"
+kind = 0
+flag = "side_ferry_name"
+marker_id = &"side_ferry_stall"
+
+[sub_resource type="Resource" id="done"]
+script = ExtResource("2_obj")
+id = &"done"
+text = "Go back to A-Zhu"
+kind = 0
+flag = "side_ferry_done"
+marker_id = &"side_ferry_wall"
+
+[resource]
+script = ExtResource("1_def")
+id = &"side_ferry"
+title = "The Ferry"
+description = "Colonel Ho has put up the list of the two hundred and twelve. Every morning a woman leaves an orange under number 188."
+giver = "Side story"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("met"), SubResource("key"), SubResource("name"), SubResource("done")])

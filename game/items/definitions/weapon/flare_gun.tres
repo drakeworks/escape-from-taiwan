@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="RangedWeaponItemPD" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/items/types/ranged_weapon_item_pd.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/flare_gun.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+[ext_resource type="Resource" path="res://game/items/weapons/definitions/flare_gun.tres" id="4_def"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"flare_gun"
+category = &"weapon"
+weight_kg = 0.6
+value = 180
+rarity = 2
+tags = Array[StringName]([&"ranged", &"flare", &"lure", &"light"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+weapon = ExtResource("4_def")
+charge_max = 1.0
+charge_current = 0.0
+ammo_item_name = "Flares"
+wieldable_damage = 0.0
+name = "Flare Gun"
+descpription = "A boat's signal pistol. The flare burns where it lands: light, a little fire, and every infected nearby comes to look."
+icon = ExtResource("2_icon")
+is_stackable = false
+stack_size = 1
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")

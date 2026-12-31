@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusEffect" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/systems/status/status_effect.gd" id="1"]
+[ext_resource type="Texture2D" path="res://game/systems/status/icons/painkillers.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"painkillers"
+display_name = "Painkillers"
+icon = ExtResource("2")
+duration = 180.0
+suppresses = Array[StringName]([&"limp"])
+hint_on_end = "The painkillers have worn off."

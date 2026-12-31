@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MeleeWeaponItemPD" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/items/types/melee_weapon_item_pd.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/fire_extinguisher.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+[ext_resource type="Resource" path="res://game/items/weapons/definitions/fire_extinguisher.tres" id="4_def"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"fire_extinguisher"
+category = &"weapon"
+weight_kg = 4.5
+value = 35
+rarity = 1
+tags = Array[StringName]([&"melee", &"blunt", &"heavy", &"spray"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+weapon = ExtResource("4_def")
+charge_max = 100.0
+charge_current = 100.0
+wieldable_damage = 24.0
+name = "Fire Extinguisher"
+descpription = "Heavy enough to cave a skull. Hold secondary to spray a cloud that stops infected for a few seconds."
+icon = ExtResource("2_icon")
+is_stackable = false
+stack_size = 1
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")

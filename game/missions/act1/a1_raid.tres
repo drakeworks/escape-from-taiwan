@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/reach_area_objective.gd" id="3_reach"]
+
+[sub_resource type="Resource" id="home"]
+script = ExtResource("2_obj")
+id = &"home"
+text = "Go home: Dr. Lin will want to hear what you found"
+kind = 0
+flag = "a1_raid_home"
+marker_id = &"home"
+
+[sub_resource type="Resource" id="warn"]
+script = ExtResource("2_obj")
+id = &"warn"
+text = "Penglai Security is outside"
+kind = 0
+flag = "a1_raid_warned"
+marker_id = &""
+
+[sub_resource type="Resource" id="escape"]
+script = ExtResource("3_reach")
+area_id = &"a1_escape"
+id = &"escape"
+text = "Get Dr. Lin to Songshou MRT station on Xinyi Road"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a1_raid"
+title = "The Raid"
+description = "Penglai Security has come to Xinyi South for Dr. Lin. They have given everyone ten minutes."
+giver = "Act 1"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("home"), SubResource("warn"), SubResource("escape")])
+reward_flags = Array[String](["a1_done"])

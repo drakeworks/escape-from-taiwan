@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/reach_area_objective.gd" id="3_reach"]
+
+[sub_resource type="Resource" id="park"]
+script = ExtResource("3_reach")
+area_id = &"a3_park"
+id = &"park"
+text = "Go to the Zhonghe industrial park (west along Yonghe Road)"
+
+[sub_resource type="Resource" id="diesel"]
+script = ExtResource("2_obj")
+id = &"diesel"
+text = "Diesel for the truck (the depot's pump, south of the road)"
+kind = 0
+flag = "a3_truck_diesel"
+marker_id = &"a3_pump"
+
+[sub_resource type="Resource" id="parts"]
+script = ExtResource("2_obj")
+id = &"parts"
+text = "Engine parts for the truck (Ta-Fa Auto Repair)"
+kind = 0
+flag = "a3_truck_parts"
+marker_id = &"a3_parts"
+
+[sub_resource type="Resource" id="battery"]
+script = ExtResource("2_obj")
+id = &"battery"
+text = "A battery for the truck (a crate on warehouse A's top rack: use the forklift)"
+kind = 0
+flag = "a3_truck_battery"
+marker_id = &"a3_forklift"
+
+[sub_resource type="Resource" id="start"]
+script = ExtResource("2_obj")
+id = &"start"
+text = "Start the truck in the truck yard"
+kind = 0
+flag = "a3_truck_started"
+marker_id = &"a3_truck"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a3_industrial"
+title = "The Shopping List"
+description = "Fuel, engine parts, a truck that starts. The Zhonghe industrial park has all three, if the dead left them."
+giver = "Act 3"
+sequential = false
+objectives = Array[ExtResource("2_obj")]([SubResource("park"), SubResource("diesel"), SubResource("parts"), SubResource("battery"), SubResource("start")])
+reward_flags = Array[String](["a3_industrial_done"])

@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://u6swek4a6qmf"
+path="res://.godot/imported/Bush_1.obj-5d35e3472b1d679a7fb449627180c0a1.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Bush_1.obj-5d35e3472b1d679a7fb449627180c0a1.mesh"]
+
+source_file="res://assets/Models/Quaternius/UltimateNature/Bush_1.obj"
+dest_files=["res://.godot/imported/Bush_1.obj-5d35e3472b1d679a7fb449627180c0a1.mesh", "res://.godot/imported/Bush_1.obj-5d35e3472b1d679a7fb449627180c0a1.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

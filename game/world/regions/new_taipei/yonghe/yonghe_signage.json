@@ -1,0 +1,311 @@
+{
+ "_comment": "Yonghe town signs (WP-077 stage 1, D-129), Traditional Chinese + English. faces = the direction the text faces (n = -z, s = +z, e = +x, w = -x). tools/fonts/make_signage_font.py subsets the CJK font to every *signage.json: rerun it after editing.",
+ "signs": [
+  {
+   "id": "yh_grocery",
+   "kind": "shop",
+   "zh": "金福柑仔店",
+   "en": "JIN-FU GROCERY",
+   "pos": [
+    -163.99,
+    4.15,
+    18.0
+   ],
+   "faces": "e",
+   "width": 7.0,
+   "color": [
+    0.85,
+    0.55,
+    0.1
+   ]
+  },
+  {
+   "id": "yh_incense",
+   "kind": "shop",
+   "zh": "福隆香舖",
+   "en": "INCENSE & JOSS PAPER",
+   "pos": [
+    -163.99,
+    4.15,
+    57.0
+   ],
+   "faces": "e",
+   "width": 7.0,
+   "color": [
+    0.6,
+    0.08,
+    0.06
+   ]
+  },
+  {
+   "id": "yh_pharmacy",
+   "kind": "shop",
+   "zh": "長安藥局",
+   "en": "CHANG-AN PHARMACY",
+   "pos": [
+    -220.0,
+    4.15,
+    11.99
+   ],
+   "faces": "n",
+   "width": 9.0,
+   "color": [
+    0.1,
+    0.45,
+    0.25
+   ]
+  },
+  {
+   "id": "yh_breakfast",
+   "kind": "shop",
+   "zh": "早安美好早餐",
+   "en": "GOOD MORNING BREAKFAST",
+   "pos": [
+    -241.0,
+    4.15,
+    11.99
+   ],
+   "faces": "n",
+   "width": 8.0,
+   "color": [
+    0.95,
+    0.75,
+    0.15
+   ]
+  },
+  {
+   "id": "yh_hardware",
+   "kind": "shop",
+   "zh": "永興五金行",
+   "en": "YONG-XING HARDWARE",
+   "pos": [
+    -278.0,
+    4.15,
+    -11.99
+   ],
+   "faces": "s",
+   "width": 9.0,
+   "color": [
+    0.15,
+    0.25,
+    0.5
+   ]
+  },
+  {
+   "id": "yh_fireworks",
+   "kind": "shop",
+   "zh": "旺來鞭炮煙火",
+   "en": "WANG-LAI FIREWORKS",
+   "pos": [
+    -254.0,
+    4.15,
+    -11.99
+   ],
+   "faces": "s",
+   "width": 9.0,
+   "color": [
+    0.85,
+    0.12,
+    0.1
+   ]
+  },
+  {
+   "id": "yh_produce",
+   "kind": "shop",
+   "zh": "阿梅菜行",
+   "en": "A-MEI VEGETABLES",
+   "pos": [
+    -261.99,
+    4.15,
+    25.5
+   ],
+   "faces": "e",
+   "width": 7.0,
+   "color": [
+    0.2,
+    0.55,
+    0.25
+   ]
+  },
+  {
+   "id": "yh_market",
+   "kind": "shop",
+   "zh": "永和市場",
+   "en": "YONGHE MARKET",
+   "pos": [
+    -259.0,
+    4.7,
+    11.88
+   ],
+   "faces": "n",
+   "width": 5.6,
+   "color": [
+    0.2,
+    0.35,
+    0.6
+   ]
+  },
+  {
+   "id": "yh_keep_out",
+   "kind": "plate",
+   "zh": "閒人勿進",
+   "en": "KEEP OUT",
+   "pos": [
+    -259.0,
+    1.7,
+    12.74
+   ],
+   "faces": "n",
+   "width": 2.2,
+   "color": [
+    0.92,
+    0.9,
+    0.82
+   ]
+  },
+  {
+   "id": "yh_watch",
+   "kind": "shop",
+   "zh": "福安宮守望隊",
+   "en": "TEMPLE WATCH",
+   "pos": [
+    -186.2,
+    3.3,
+    48.0
+   ],
+   "faces": "e",
+   "width": 5.2,
+   "color": [
+    0.75,
+    0.1,
+    0.08
+   ]
+  },
+  {
+   "id": "yh_temple",
+   "kind": "shop",
+   "zh": "福安宮",
+   "en": "FU'AN TEMPLE",
+   "pos": [
+    -230.0,
+    5.2,
+    68.99
+   ],
+   "faces": "n",
+   "width": 4.0,
+   "color": [
+    0.08,
+    0.1,
+    0.14
+   ]
+  },
+  {
+   "id": "yh_paifang",
+   "kind": "shop",
+   "zh": "福安宮",
+   "en": "FU'AN TEMPLE",
+   "pos": [
+    -164.69,
+    6.05,
+    48.0
+   ],
+   "faces": "e",
+   "width": 4.2,
+   "color": [
+    0.1,
+    0.25,
+    0.45
+   ]
+  },
+  {
+   "id": "yh_zhulin_rd",
+   "kind": "plate",
+   "zh": "竹林路",
+   "en": "ZHULIN RD.",
+   "pos": [
+    -162.62,
+    3.0,
+    10.7
+   ],
+   "faces": "e",
+   "width": 1.6,
+   "color": [
+    0.1,
+    0.3,
+    0.55
+   ]
+  },
+  {
+   "id": "yh_yonghe_rd",
+   "kind": "plate",
+   "zh": "永和路",
+   "en": "YONGHE RD.",
+   "pos": [
+    -162.7,
+    2.4,
+    10.78
+   ],
+   "faces": "s",
+   "width": 1.6,
+   "color": [
+    0.1,
+    0.3,
+    0.55
+   ]
+  },
+  {
+   "id": "yh_to_industrial",
+   "kind": "plate",
+   "zh": "往 中和工業區",
+   "en": "To Zhonghe industrial park",
+   "pos": [
+    -292.94,
+    2.9,
+    -10.2
+   ],
+   "faces": "e",
+   "width": 2.6,
+   "color": [
+    0.9,
+    0.75,
+    0.1
+   ]
+  },
+  {
+   "id": "yh_to_honglu",
+   "kind": "plate",
+   "zh": "往 烘爐地",
+   "en": "To Honglu Mountain",
+   "pos": [
+    -144.6,
+    2.9,
+    -67.94
+   ],
+   "faces": "s",
+   "width": 2.2,
+   "color": [
+    0.9,
+    0.75,
+    0.1
+   ]
+  },
+  {
+   "id": "yh_festival",
+   "kind": "shop",
+   "zh": "福安宮 慶典",
+   "en": "FU'AN TEMPLE FESTIVAL",
+   "pos": [
+    -226.0,
+    5.0,
+    30.96
+   ],
+   "faces": "s",
+   "width": 6.0,
+   "color": [
+    0.75,
+    0.1,
+    0.08
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FactionDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/systems/factions/faction_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"temple_watch"
+display_name = "The Temple Watch"
+name_zh = "廟宇守望隊"
+leader = "Master Wang (王師父)"
+note = "A temple neighbourhood in New Taipei. Wants protection, medicine, fireworks powder, respect for the gods; offers sanctuary, trade, an outpost. Suspicious of outsiders and of anyone infected."
+start_standing = -15
+min_standing = -100
+max_standing = 100
+known_missions = Array[StringName]([&"a3_temple"])
+flag_changes = {
+"a3_bite_told": 10,
+"a3_bite_outed": -20,
+"a3_gate_back": 10
+}
+attack_penalty = -10
+kill_penalty = -15
+trade_gain = 1
+trade_cap = 24

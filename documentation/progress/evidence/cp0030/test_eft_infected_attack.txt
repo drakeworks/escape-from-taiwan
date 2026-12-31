@@ -1,0 +1,9 @@
+TEST START res://tools/qa/tests/test_eft_infected_attack.gd
+  ok   in reach it attacks: swipe after a 0.58 s wind-up does 15 blunt damage to the player (health 85), attack clip played, no exposure
+  ok   cooldown respected: 2 hits in 5 s, [2.22] s apart (cooldown 1.6 + wind-up 0.6)
+  ok   stepping back 4 m during the wind-up dodges the hit (attack_missed)
+  ok   after the miss it chases again (Chase)
+  ok   a bite does 18 bite damage and emits exposure 0.20 for the player
+  ok   a heavy hit during the wind-up staggers it and cancels the attack
+  ok   in god mode a bite lands but does no damage and no exposure
+TEST PASS res://tools/qa/tests/test_eft_infected_attack.gd

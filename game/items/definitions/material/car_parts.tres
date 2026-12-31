@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="InventoryItemPD" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://modules/inventory/CustomResources/InventoryItemPD.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/car_parts.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"car_parts"
+category = &"material"
+weight_kg = 3.0
+value = 140
+rarity = 2
+tags = Array[StringName]([&"vehicle"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+name = "Car Parts"
+descpription = "Spark plugs, belts, hoses and a filter: enough to put a damaged engine right. Needs a toolbox."
+icon = ExtResource("2_icon")
+is_stackable = true
+stack_size = 3
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")

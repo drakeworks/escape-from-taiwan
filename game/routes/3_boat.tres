@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="RouteDefinition" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/systems/routes/route_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/routes/route_requirement.gd" id="2_req"]
+
+[sub_resource type="Resource" id="r0"]
+script = ExtResource("2_req")
+kind = 0
+text = "Captain Chen alive and on your side"
+key = "a3_chen_joined"
+value = ""
+at_departure = false
+consumed = false
+
+[sub_resource type="Resource" id="r1"]
+script = ExtResource("2_req")
+kind = 1
+text = "Diesel for the voyage"
+key = "diesel_can"
+value = "1"
+at_departure = false
+consumed = true
+
+[sub_resource type="Resource" id="r2"]
+script = ExtResource("2_req")
+kind = 1
+text = "The fuel pump from the industrial park"
+key = "fuel_pump"
+value = "1"
+at_departure = false
+consumed = true
+
+[sub_resource type="Resource" id="r3"]
+script = ExtResource("2_req")
+kind = 4
+text = "Refloat her at high tide: dawn, 04:00 to 07:00"
+key = ""
+value = "4-7"
+at_departure = true
+consumed = false
+
+[resource]
+script = ExtResource("1_def")
+id = &"boat"
+title = "The fishing boat Golden Harvest"
+from_text = "Tamsui, the beach at the river mouth"
+region = &"tamsui"
+faction = &""
+known_flags = Array[String](["a3_route_boat"])
+mission = &"a4_pump"
+seats = 0
+note = "The sea in late October and the coast guard's blockade. A small boat holds few people."
+requirements = Array[ExtResource("2_req")]([SubResource("r0"), SubResource("r1"), SubResource("r2"), SubResource("r3")])

@@ -1,0 +1,31 @@
+[gd_resource type="ShaderMaterial" load_steps=8 format=3]
+
+[ext_resource type="Shader" path="res://taipei101/materials/district_facade.gdshader" id="1_0etdq"]
+[ext_resource type="Texture2D" path="res://assets/Textures/Leaking012C/Leaking012C_Color.jpg" id="2_m78n6"]
+[ext_resource type="Texture2D" path="res://assets/Textures/Concrete035/Concrete035_Color.jpg" id="3_p62gw"]
+[ext_resource type="Texture2D" path="res://assets/Textures/Concrete035/Concrete035_NormalGL.jpg" id="4_j520s"]
+[ext_resource type="Texture2D" path="res://assets/Textures/Tiles019/Tiles019_Color.jpg" id="5_rngen"]
+[ext_resource type="Texture2D" path="res://assets/Textures/Tiles019/Tiles019_NormalGL.jpg" id="6_6c46q"]
+[ext_resource type="Texture2D" path="res://assets/Textures/Tiles019/Tiles019_Roughness.jpg" id="7_ky82a"]
+
+[resource]
+resource_name = "Tiles019"
+render_priority = 0
+shader = ExtResource("1_0etdq")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/roof_tint = null
+shader_parameter/wall_size = 1.0
+shader_parameter/roof_size = null
+shader_parameter/grime_size = null
+shader_parameter/grime_strength = 0.45
+shader_parameter/ground_dirt = null
+shader_parameter/ground_y = null
+shader_parameter/rough_scale = 1.0
+shader_parameter/normal_strength = 0.5
+shader_parameter/wash = 0.4
+shader_parameter/wall_albedo = ExtResource("5_rngen")
+shader_parameter/wall_normal = ExtResource("6_6c46q")
+shader_parameter/wall_rough = ExtResource("7_ky82a")
+shader_parameter/roof_albedo = ExtResource("3_p62gw")
+shader_parameter/roof_normal = ExtResource("4_j520s")
+shader_parameter/grime = ExtResource("2_m78n6")

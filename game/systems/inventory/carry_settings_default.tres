@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CarrySettings" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/systems/inventory/carry_settings.gd" id="1_cs"]
+
+[resource]
+script = ExtResource("1_cs")
+base_limit_kg = 20.0
+burdened_at = 0.7
+burdened_speed = 0.85
+burdened_stamina_drain = 1.5
+over_speed = 0.6
+hard_limit_factor = 1.5
+default_item_weight_kg = 0.5

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MeleeWeaponItemPD" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/items/types/melee_weapon_item_pd.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/bamboo_spear.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+[ext_resource type="Resource" path="res://game/items/weapons/definitions/bamboo_spear.tres" id="4_def"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"bamboo_spear"
+category = &"weapon"
+weight_kg = 1.2
+value = 15
+rarity = 0
+tags = Array[StringName]([&"melee", &"sharp", &"long"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+weapon = ExtResource("4_def")
+charge_max = 25.0
+charge_current = 25.0
+wieldable_damage = 22.0
+name = "Bamboo Spear"
+descpription = "A length of bamboo cut to a point. Keeps them at arm's length — for a while."
+icon = ExtResource("2_icon")
+is_stackable = false
+stack_size = 1
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")

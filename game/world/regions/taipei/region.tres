@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RegionDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/world/regions/region_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"taipei"
+title = "Taipei"
+scene_path = "res://game/world/regions/taipei/taipei_region.tscn"
+connectors = {
+"EastPlaza": "Taipei 101 east plaza, by Songzhi Rd",
+"XinyiSouthSafehouse": "The safehouse flat, Xinyi South",
+"WestXinyiRd": "Xinyi Road at the city's west edge, back from New Taipei (WP-063)",
+"EastFreeway": "Freeway 3 at the city's east edge, back from Keelung (WP-080)",
+"KeelungRdNorth": "Keelung Road at the city's north edge, back from Songshan Airport (WP-082 stage 4a)"
+}
+default_connector = &"XinyiSouthSafehouse"
+neighbours = Array[StringName]([&"new_taipei", &"keelung", &"songshan"])
+threat = 1.0
+loot_scale = 1.0
+map_rect = Rect2(-700, -700, 1400, 1400)

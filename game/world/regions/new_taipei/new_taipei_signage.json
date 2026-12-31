@@ -1,0 +1,113 @@
+{
+ "_comment": "New Taipei landing signs (WP-063): Yonghe at the foot of the Fuhe Bridge, Traditional Chinese + English. faces = the direction the text faces (n = -z, s = +z, e = +x, w = -x). tools/fonts/make_signage_font.py subsets the CJK font to every *signage.json: rerun it after editing.",
+ "signs": [
+  {
+   "id": "nt_district",
+   "kind": "shop",
+   "zh": "永和區",
+   "en": "YONGHE DISTRICT",
+   "pos": [
+    34.06,
+    6.0,
+    20.0
+   ],
+   "faces": "e",
+   "width": 4.4,
+   "color": [
+    0.1,
+    0.3,
+    0.55
+   ]
+  },
+  {
+   "id": "nt_bridge",
+   "kind": "plate",
+   "zh": "福和橋",
+   "en": "FUHE BRIDGE",
+   "pos": [
+    39.0,
+    2.6,
+    -9.0
+   ],
+   "faces": "w",
+   "width": 2.6,
+   "color": [
+    0.08,
+    0.36,
+    0.2
+   ]
+  },
+  {
+   "id": "nt_soymilk",
+   "kind": "shop",
+   "zh": "永和豆漿",
+   "en": "YONGHE SOY MILK",
+   "pos": [
+    -6.0,
+    3.4,
+    11.94
+   ],
+   "faces": "n",
+   "width": 5.0,
+   "color": [
+    0.85,
+    0.2,
+    0.12
+   ]
+  },
+  {
+   "id": "nt_pharmacy",
+   "kind": "shop",
+   "zh": "綠禾藥局",
+   "en": "PHARMACY",
+   "pos": [
+    -60.0,
+    3.4,
+    -11.94
+   ],
+   "faces": "s",
+   "width": 4.6,
+   "color": [
+    0.1,
+    0.55,
+    0.35
+   ]
+  },
+  {
+   "id": "nt_famiway",
+   "kind": "shop",
+   "zh": "全家人便利商店",
+   "en": "FAMIWAY",
+   "pos": [
+    -88.0,
+    3.4,
+    11.94
+   ],
+   "faces": "n",
+   "width": 5.4,
+   "color": [
+    0.1,
+    0.45,
+    0.75
+   ]
+  },
+  {
+   "id": "nt_scooter",
+   "kind": "shop",
+   "zh": "機車行",
+   "en": "SCOOTER REPAIR",
+   "pos": [
+    22.0,
+    3.4,
+    -11.94
+   ],
+   "faces": "s",
+   "width": 4.0,
+   "color": [
+    0.9,
+    0.75,
+    0.1
+   ]
+  }
+ ]
+}

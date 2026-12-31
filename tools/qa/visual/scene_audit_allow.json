@@ -1,0 +1,202 @@
+{
+ "_doc": "WP-193 scene audit allow list. skip_subtrees: nodes (exact name) whose whole subtree is not audited. allow: a finding whose category is in 'categories' (empty = any), whose subtype equals 'subtype' (if given), in 'regions' (if given), and whose node path contains 'match' (case-insensitive; with 'either', the other node of a pair may match; with 'match_both', one path must contain 'match' and the other 'match_both') is moved to the report's allowed list with the reason. Allowed findings are still counted and listed, so nothing is hidden.",
+ "skip_subtrees": [
+  {
+   "name": "Player",
+   "reason": "the player's body and view model move with the camera"
+  },
+  {
+   "name": "Player_HUD",
+   "reason": "UI"
+  },
+  {
+   "name": "PauseMenu",
+   "reason": "UI"
+  },
+  {
+   "name": "Population",
+   "reason": "infected: animated characters, not placed props"
+  },
+  {
+   "name": "InfectedPool",
+   "reason": "infected: animated characters"
+  },
+  {
+   "name": "Weather",
+   "reason": "rain and puddle effects are particles and decals, not props"
+  },
+  {
+   "name": "Throwing",
+   "reason": "the player's thrown-item pool, parked out of sight until used"
+  },
+  {
+   "name": "ShaderWarmup",
+   "reason": "the shader warm-up's quads in front of the camera, freed after the first frames"
+  }
+ ],
+ "allow": [
+  {
+   "categories": [
+    "floating"
+   ],
+   "match": "Lamp",
+   "reason": "lamps hang from posts, walls and ceilings"
+  },
+  {
+   "categories": [
+    "floating"
+   ],
+   "match": "Light",
+   "reason": "light fittings hang"
+  },
+  {
+   "categories": [
+    "floating"
+   ],
+   "match": "Sign",
+   "reason": "signs are mounted on poles, walls and gantries"
+  },
+  {
+   "categories": [
+    "floating"
+   ],
+   "match": "Ceiling",
+   "reason": "ceiling fittings"
+  },
+  {
+   "categories": [
+    "floating"
+   ],
+   "match": "Wire",
+   "reason": "overhead wires"
+  },
+  {
+   "categories": [
+    "floating"
+   ],
+   "match": "Cable",
+   "reason": "overhead cables"
+  },
+  {
+   "categories": [
+    "floating"
+   ],
+   "match": "Canopy",
+   "reason": "tree canopies and shop canopies are above the ground by design"
+  },
+  {
+   "categories": [
+    "floating"
+   ],
+   "match": "Awning",
+   "reason": "awnings are mounted above shop fronts"
+  },
+  {
+   "categories": [
+    "floating"
+   ],
+   "match": "Damper",
+   "reason": "Taipei 101's tuned mass damper hangs from cables"
+  },
+  {
+   "categories": [
+    "floating",
+    "buried",
+    "overlap"
+   ],
+   "match": "Elevators",
+   "reason": "lift cabs run in shafts and are not resting on anything"
+  },
+  {
+   "categories": [
+    "invisible_collision"
+   ],
+   "match": "StoryBoundary",
+   "reason": "story-mode play-area boundary: invisible on purpose (D-046 style edge walls)"
+  },
+  {
+   "categories": [
+    "buried",
+    "floating",
+    "overlap"
+   ],
+   "match": "/Steps",
+   "reason": "escalator steps are a moving MultiMesh riding just above an invisible ramp collider (T101Escalator: 'walkable surface, collision only, just under the step noses'); their boxes sit in it by design"
+  },
+  {
+   "categories": [
+    "invisible_collision"
+   ],
+   "match": "Elevators/",
+   "reason": "lift cabs, doors and buttons are hidden while out of sight (closed shafts in the tower core): the player cannot reach them there"
+  },
+  {
+   "categories": [
+    "invisible_collision"
+   ],
+   "match": "Damper/",
+   "reason": "the tuned mass damper's body inside the sealed core is hidden from outside the 87F-92F storeys; the player cannot reach it while it is hidden"
+  },
+  {
+   "categories": [
+    "overlap"
+   ],
+   "match": "/Shell",
+   "either": true,
+   "reason": "a store or building shell is hollow: its doors, fixtures and stock sit inside its box by design"
+  },
+  {
+   "categories": [
+    "overlap"
+   ],
+   "match": "Glow",
+   "either": true,
+   "reason": "fridge/sign glow quads are drawn inside the fixture they light"
+  },
+  {
+   "categories": [
+    "texel_density"
+   ],
+   "subtype": "dense",
+   "match": "/Stock/",
+   "reason": "store stock boxes carry a product-label atlas: many texels on small boxes is the point (sharp labels), not a fault"
+  },
+  {
+   "categories": [
+    "coplanar"
+   ],
+   "subtype": "same_material",
+   "match": "/Steps#",
+   "reason": "escalator steps of one MultiMesh meet flat at the landings: same mesh, same material, so the overlap draws identically"
+  },
+    {"categories": ["coplanar"], "match": "Paint", "reason": "the road's paint is drawn a hair nearer to the eye than what it lies on (paint.gdshader), and two marks are one paint"},
+    {"categories": ["coplanar"], "subtype": "same_material", "match": "/Street_", "reason": "street parts that meet: a post two bays share, joints of pipes and cables, one material in one place, so nothing to flicker"},
+    {"categories": ["coplanar"], "match": "Street_win_", "match_both": "StreetWalls", "reason": "a window's sill on the wall's ledge, seen from above only"},
+    {"categories": ["coplanar"], "match": "Street_boat_small_shade", "reason": "a shadow's mesh: not drawn"},
+    {"categories": ["floating"], "match": "Street_laundry", "reason": "washing hangs"},
+    {"categories": ["floating"], "match": "Street_lantern", "reason": "lanterns hang"},
+    {"categories": ["floating"], "match": "Street_tarp", "reason": "a tarpaulin spread on poles"},
+    {"categories": ["floating"], "match": "Street_curtain_ward", "reason": "a curtain on its rail"},
+    {"categories": ["floating"], "match": "Banner", "reason": "banners stand on thin poles"},
+    {"categories": ["floating"], "match": "Street_tank", "reason": "on a roof that has no collider: nobody gets up there"},
+    {"categories": ["floating"], "match": "Street_antenna", "reason": "on a roof that has no collider: nobody gets up there"},
+    {"categories": ["floating"], "match": "Street_weeds", "reason": "beside a road, on ground without a collider"},
+    {"categories": ["invisible_collision"], "match": "CityFabric/", "reason": "the city's rows are drawn straight by the rendering server, not by nodes: their cars and scooters are seen (pictures of 0249)"},
+    {"categories": ["invisible_collision"], "match": "WorldEdge/Walls", "reason": "the world's end, behind the painted skyline"},
+    {"categories": ["texel_density"], "match": "/Poster", "reason": "a poster read from close by"},
+    {"categories": ["texel_density"], "match": "Sign", "reason": "a sign read from close by"},
+    {"categories": ["buried"], "match": "Vehicle_", "reason": "in its own solid boxes, which begin at a car's floor, 0.3 m up"},
+    {"categories": ["coplanar"], "match": "Street_clutter", "reason": "feet and bottoms on the ground, a few square centimetres"},
+    {"categories": ["coplanar"], "match": "Street_rack_bay", "reason": "foot plates on the floor, a few square centimetres"},
+    {"categories": ["buried"], "match": "Street_tank", "reason": "a block's collision ends at its parapet's top, 0.9 m over the roof this stands on; nobody gets up there"},
+    {"categories": ["buried"], "match": "Street_shed_tin", "reason": "a block's collision ends at its parapet's top, 0.9 m over the roof this stands on; nobody gets up there"},
+    {"categories": ["buried"], "match": "Street_roof_frame", "reason": "a block's collision ends at its parapet's top, 0.9 m over the roof this stands on; nobody gets up there"},
+    {"categories": ["buried"], "match": "Street_ac_split", "reason": "fixed to a wall whose solid block reaches past its middle"},
+    {"categories": ["buried"], "match": "Street_pipe", "reason": "fixed to a wall whose solid block reaches past its middle"},
+    {"categories": ["buried"], "match": "Street_cable_run", "reason": "fixed to a wall whose solid block reaches past its middle"},
+    {"categories": ["buried"], "match": "Street_vine", "reason": "rooted in its trough, its bank or its wall"},
+    {"categories": ["buried"], "match": "Street_hedge", "reason": "rooted in its trough, its bank or its wall"},
+    {"categories": ["buried"], "match": "Street_step", "reason": "set into the ground, or lying in a heap"},
+    {"categories": ["buried"], "match": "Street_tetrapod", "reason": "set into the ground, or lying in a heap"},
+    {"categories": ["buried"], "match": "Street_weeds", "reason": "rooted in its trough, its bank or its wall"}]
+}

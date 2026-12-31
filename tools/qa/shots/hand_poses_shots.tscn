@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tools/qa/shots/hand_poses_shots.gd" id="1_s"]
+
+[node name="HandPosesShots" type="Node"]
+script = ExtResource("1_s")

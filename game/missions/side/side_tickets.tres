@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="met"]
+script = ExtResource("2_obj")
+id = &"met"
+text = "Somebody is sitting at the end of the ferry pier"
+kind = 0
+flag = "side_tickets_met"
+marker_id = &"side_tickets_pier"
+
+[sub_resource type="Resource" id="light"]
+script = ExtResource("2_obj")
+id = &"light"
+text = "Wait with her until nine"
+kind = 0
+flag = "side_tickets_light"
+marker_id = &"side_tickets_pier"
+
+[sub_resource type="Resource" id="groom"]
+script = ExtResource("2_obj")
+id = &"groom"
+text = "Bring him over"
+kind = 0
+flag = "side_tickets_met_groom"
+marker_id = &"side_tickets_pier"
+
+[sub_resource type="Resource" id="done"]
+script = ExtResource("2_obj")
+id = &"done"
+text = "Saturday, at dusk, on the pier"
+kind = 0
+flag = "side_tickets_done"
+marker_id = &"side_tickets_pier"
+
+[resource]
+script = ExtResource("1_def")
+id = &"side_tickets"
+title = "Two Tickets"
+description = "A bride is waiting at the wharf for a ferry that does not come. Every night at nine there is a light on the other side."
+giver = "Side story"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("met"), SubResource("light"), SubResource("groom"), SubResource("done")])

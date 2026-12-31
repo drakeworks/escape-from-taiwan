@@ -1,0 +1,265 @@
+GAME DEVELOPMENT PROMPT: TAIWANESE ZOMBIE APOCALYPSE – CHARACTER SIGNATURE POWERS
+
+Overall Creative Direction
+
+We are creating a zombie-fighting game set in Taiwan. The game should have a distinctive Taiwanese identity, combining Taiwanese everyday culture, humor, food, folk traditions, and recognizable local objects with exaggerated supernatural combat.
+
+The visual style should be colorful, highly animated, exaggerated, and entertaining. Powers should feel powerful, ridiculous, satisfying, and visually memorable.
+
+Think arcade-style zombie combat with spectacular effects, exaggerated physics, and humorous character animations.
+
+IMPORTANT DESIGN RULES:
+
+- Each character has EXACTLY ONE signature ability.
+- Do not add extra abilities, secondary attacks, or additional powers.
+- Each ability must have a clearly defined activation, animation, visual effect, damage behavior, and ending.
+- Abilities should be immediately recognizable.
+- Preserve the Taiwanese cultural inspiration. Do not turn these characters into generic fantasy superheroes.
+- The powers must work against groups of zombies and feel satisfying to use.
+
+---
+
+CHARACTER 1: BEEHIVE FIREWORKS (蜂炮)
+
+Ability Name: BEEHIVE BLAST
+
+Concept:
+Inspired by Tainan's famous Yanshui Beehive Fireworks Festival (鹽水蜂炮).
+
+The character summons a giant traditional beehive fireworks structure that unleashes a spectacular swarm of rockets toward surrounding zombies.
+
+Visual Design
+
+- The fireworks structure should resemble a traditional Taiwanese beehive fireworks installation.
+- Use wooden framing, multiple rows of fireworks, and traditional red decorative elements.
+- Incorporate glowing fuses, sparks, smoke, and fiery orange lighting.
+- The structure should look oversized and slightly ridiculous.
+- Preserve the recognizable aesthetic of the actual Taiwanese festival.
+
+Activation Animation
+
+1. The character performs a dramatic activation animation.
+2. A giant beehive fireworks structure appears in front of them.
+3. Its fuses ignite, producing sparks and thick smoke.
+4. A brief anticipation moment builds tension.
+5. The entire structure erupts into a massive swarm of fireworks.
+
+Main Effect
+
+- Hundreds of supernatural fireworks streak across the surrounding area.
+- Rockets travel in different directions, creating a chaotic fireworks storm.
+- Each rocket produces a bright explosion when hitting a zombie.
+- Zombies should react dramatically to impacts, including knockback and ragdoll physics.
+- Fireworks should illuminate the surrounding environment.
+- Smoke and sparks should linger briefly after the attack.
+
+Visual and Audio Feel
+
+- Bright orange, red, yellow, and gold explosions.
+- Traditional festival-inspired sound design.
+- Loud firecracker sequences, whistles, explosive impacts, and distant festival drums.
+- The ability should feel like bringing the Yanshui Fireworks Festival directly into a zombie apocalypse.
+
+Gameplay Behavior
+
+- Area-of-effect damage.
+- Designed to hit multiple zombies simultaneously.
+- Fireworks should spread across a defined attack area.
+- The ability should have a satisfying burst of damage rather than a continuous weak effect.
+
+---
+
+CHARACTER 2: GRANDMA'S SLIPPER (阿嬤的拖鞋)
+
+Ability Name: DIVINE SLIPPER
+
+Concept:
+Inspired by the legendary Taiwanese grandmother slipper.
+
+Every Taiwanese person understands the fear of an angry grandma taking off her slipper.
+
+Turn this everyday household object into an absurdly powerful supernatural weapon.
+
+Visual Design
+
+- Use a recognizable traditional Taiwanese blue plastic slipper.
+- It should look ordinary at first glance.
+- Slightly exaggerate its size and proportions to make it visually readable.
+- Do not turn it into a magical sword or fantasy weapon.
+- The humor comes from the fact that an ordinary grandma slipper is incredibly powerful.
+
+Activation Animation
+
+1. The character takes off one slipper.
+2. She raises it dramatically.
+3. A brief targeting moment occurs.
+4. She throws the slipper with tremendous force.
+
+Main Effect
+
+- The slipper becomes a homing projectile.
+- It automatically seeks nearby zombies.
+- Upon hitting a zombie, it bounces toward another target.
+- It can chain between multiple zombies.
+- Every impact produces exaggerated knockback.
+- The slipper eventually returns to the character's hand or foot.
+
+Visual and Audio Feel
+
+- Add a subtle motion trail to the slipper.
+- Use exaggerated spinning animations.
+- Include a satisfying slap sound on every impact.
+- Add a small comedic sound accent when the slipper changes targets.
+- The slipper should move with impossible accuracy and supernatural speed.
+
+Gameplay Behavior
+
+- Single projectile with multiple chained impacts.
+- Automatically targets nearby zombies.
+- Prioritize enemies within the ability's targeting radius.
+- Each successful hit should feel impactful.
+- The slipper must never look like a conventional projectile or gun attack.
+
+The overall feeling should be funny, nostalgic, and surprisingly intimidating.
+
+---
+
+CHARACTER 3: BOBA BLACK HOLE (珍珠黑洞)
+
+Ability Name: TAPIOCA VORTEX
+
+Concept:
+Take Taiwan's iconic bubble milk tea and turn it into a supernatural black hole.
+
+The character creates an enormous swirling vortex made of milk tea and tapioca pearls that sucks nearby zombies toward its center.
+
+Visual Design
+
+- The vortex should resemble a giant swirling cup of Taiwanese brown sugar bubble milk tea.
+- Use creamy milk tea colors, caramel brown, dark tapioca pearls, and swirling liquid.
+- Tapioca pearls should be clearly recognizable as boba.
+- The vortex should have a circular black-hole-like center.
+- It should look delicious, absurd, and dangerous simultaneously.
+
+Activation Animation
+
+1. The character raises their hands.
+2. A small bubble tea vortex begins forming.
+3. Tapioca pearls start orbiting around the center.
+4. The vortex rapidly expands into a large swirling black hole.
+5. Nearby zombies begin getting pulled toward it.
+
+Main Effect
+
+- Zombies within the ability radius are pulled toward the center.
+- Enemies should visibly struggle against the suction.
+- Zombies should slide, stumble, and eventually get dragged through the air.
+- Tapioca pearls should orbit rapidly around the vortex.
+- At the end of the ability, release a final burst of milk tea energy that throws surviving zombies outward.
+
+Visual and Audio Feel
+
+- Thick swirling brown sugar milk tea.
+- Glossy tapioca pearls.
+- Strong circular motion and suction effects.
+- Bubbles, liquid splashes, and exaggerated slurping sounds.
+- A deep supernatural suction sound as zombies are pulled inward.
+
+Gameplay Behavior
+
+- Large-area crowd control.
+- Primarily pulls enemies rather than immediately killing them.
+- Zombies should cluster together at the center.
+- Finish with a satisfying outward explosion.
+- The effect should be visually clear and should not obscure the entire screen.
+
+The ability should feel like a gigantic bubble tea has become a weapon of mass destruction.
+
+---
+
+CHARACTER 4: THE TAIWANESE UNCLE (台灣阿伯)
+
+Ability Name: 阿伯發飆 – UNCLE RAGE
+
+Concept:
+Inspired by the stereotypical Taiwanese neighborhood uncle (阿伯).
+
+He is an ordinary-looking middle-aged Taiwanese man who has absolutely had enough of the zombie apocalypse.
+
+He does not need magic, supernatural weapons, or sophisticated technology.
+
+He fights with the confidence of a man who has spent decades arguing with people at the local breakfast shop.
+
+Visual Design
+
+- Middle-aged Taiwanese man.
+- Classic white sleeveless undershirt.
+- Casual shorts.
+- Flip-flops.
+- Slight belly.
+- Small crossbody pouch.
+- Authentic everyday neighborhood uncle appearance.
+- His expression should be extremely serious despite the ridiculous situation.
+
+Activation Animation
+
+1. The uncle becomes visibly irritated.
+2. He shouts angrily.
+3. He takes off his shirt or prepares himself for a fight.
+4. He grabs a classic red Taiwanese plastic stool.
+5. He winds up for one enormous spinning attack.
+
+Main Effect
+
+- The uncle performs one powerful spinning attack using the plastic stool.
+- The stool swings around him in a wide circular arc.
+- Any zombies caught within the attack radius receive massive knockback.
+- Zombies should fly backward with exaggerated ragdoll physics.
+- The attack should create a strong impact shockwave.
+- The stool remains visibly intact despite the ridiculous force.
+
+Visual and Audio Feel
+
+- Classic red Taiwanese plastic stool.
+- Exaggerated spinning animation.
+- Strong wind-up sound.
+- Loud plastic impact sounds.
+- Comedic angry shouting.
+- Heavy impact shockwave when the attack connects.
+
+Gameplay Behavior
+
+- Close-range circular area attack.
+- Strong knockback.
+- High damage against nearby zombies.
+- Designed to clear space when surrounded.
+- The attack should feel physical, heavy, and hilarious.
+
+The humor should come from an ordinary Taiwanese uncle performing an unbelievably powerful attack using an ordinary plastic stool.
+
+---
+
+GLOBAL IMPLEMENTATION REQUIREMENTS
+
+Apply the following standards to all four abilities:
+
+1. Every ability must have one clear activation animation.
+2. Every ability must have one main attack effect.
+3. Each ability must have a clearly defined area of effect and target behavior.
+4. Zombies must respond to attacks with appropriate hit reactions, knockback, and ragdoll physics.
+5. Effects should be visually spectacular without making gameplay unreadable.
+6. All animations and effects must be properly synchronized with damage application.
+7. Abilities must have a satisfying start, peak, and ending.
+8. Add appropriate sound effects and environmental lighting.
+9. Do not add additional attacks or powers.
+10. Make sure the abilities work with the existing game's camera, movement, combat system, and animation framework.
+
+Final Creative Goal
+
+When someone sees these four characters fighting zombies, they should immediately understand that this is a Taiwanese zombie apocalypse game.
+
+The abilities should make players laugh the first time they see them, but also feel powerful enough that they genuinely enjoy using them repeatedly.
+
+Prioritize strong visual identity, exaggerated physics, satisfying combat feedback, Taiwanese cultural authenticity, and memorable animations.
+
+Do not simplify the abilities into generic explosions, projectiles, or melee attacks. Preserve the unique identity of each concept.

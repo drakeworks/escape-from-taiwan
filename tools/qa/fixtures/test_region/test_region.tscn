@@ -1,0 +1,60 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://framework/world/world_root.gd" id="1_root"]
+[ext_resource type="PackedScene" path="res://game/player/eft_player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://game/ui/eft_player_hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://framework/ui/menus/Scenes/PauseMenu.tscn" id="4_pause"]
+[ext_resource type="Script" path="res://game/systems/population/population_manager.gd" id="5_pop"]
+[ext_resource type="PackedScene" path="res://game/world/objects/containers/cabinet.tscn" id="6_cab"]
+
+[sub_resource type="BoxShape3D" id="floor_shape"]
+size = Vector3(60, 1, 60)
+
+[sub_resource type="BoxMesh" id="floor_mesh"]
+size = Vector3(60, 1, 60)
+
+[sub_resource type="Environment" id="env"]
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.6, 0.62, 1)
+
+
+[node name="TestRegion" type="Node3D" node_paths=PackedStringArray("connectors")]
+script = ExtResource("1_root")
+connectors = [NodePath("Connectors/Arrival")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 10, 0)
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("floor_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("floor_mesh")
+
+[node name="Population" type="Node" parent="."]
+script = ExtResource("5_pop")
+
+[node name="Cabinet" parent="." instance=ExtResource("6_cab")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+
+[node name="Connectors" type="Node3D" parent="."]
+
+[node name="Arrival" type="Marker3D" parent="Connectors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+pause_menu = NodePath("../PauseMenu")
+player_hud = NodePath("../Player_HUD")
+
+[node name="Player_HUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_hud")]
+player = NodePath("../Player")
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_pause")]
+main_menu_scene = "res://game/menus/eft_main_menu.tscn"

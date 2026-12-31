@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="met"]
+script = ExtResource("2_obj")
+id = &"met"
+text = "There is a light on Old Street"
+kind = 0
+flag = "side_agei_met"
+marker_id = &"side_agei_shop"
+
+[sub_resource type="Resource" id="up"]
+script = ExtResource("2_obj")
+id = &"up"
+text = "Carry the tray upstairs"
+kind = 0
+flag = "side_agei_up"
+marker_id = &"side_agei_room"
+
+[sub_resource type="Resource" id="told"]
+script = ExtResource("2_obj")
+id = &"told"
+text = "Take the half bowl down to her"
+kind = 0
+flag = "side_agei_told"
+marker_id = &"side_agei_shop"
+
+[sub_resource type="Resource" id="done"]
+script = ExtResource("2_obj")
+id = &"done"
+text = "Bring something to cook for three"
+kind = 0
+flag = "side_agei_done"
+marker_id = &"side_agei_shop"
+
+[resource]
+script = ExtResource("1_def")
+id = &"side_agei"
+title = "A-gei for One"
+description = "Mrs. Yeh on Old Street still cooks. She sets one bowl, and carries it upstairs to a locked door."
+giver = "Side story"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("met"), SubResource("up"), SubResource("told"), SubResource("done")])

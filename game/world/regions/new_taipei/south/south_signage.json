@@ -1,0 +1,221 @@
+{
+ "_comment": "Zhonghe south signs (WP-077 stage 3, D-131), Traditional Chinese + English. faces = the direction the text faces (n = -z, s = +z, e = +x, w = -x). tools/fonts/make_signage_font.py subsets the CJK font to every *signage.json: rerun it after editing.",
+ "signs": [
+  {
+   "id": "zs_school_gate",
+   "kind": "shop",
+   "zh": "竹安國小",
+   "en": "ZHU-AN ELEMENTARY SCHOOL",
+   "pos": [
+    -164.09,
+    3.9,
+    -100.0
+   ],
+   "faces": "e",
+   "width": 7.6,
+   "color": [
+    0.55,
+    0.22,
+    0.15
+   ]
+  },
+  {
+   "id": "zs_shelter",
+   "kind": "plate",
+   "zh": "避難收容處所",
+   "en": "EVACUATION SHELTER",
+   "pos": [
+    -187.0,
+    3.6,
+    -113.99
+   ],
+   "faces": "s",
+   "width": 3.4,
+   "color": [
+    0.1,
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "id": "zs_gym",
+   "kind": "shop",
+   "zh": "竹安國小 活動中心",
+   "en": "ACTIVITY CENTRE",
+   "pos": [
+    -187.0,
+    6.4,
+    -113.99
+   ],
+   "faces": "s",
+   "width": 9.0,
+   "color": [
+    0.55,
+    0.22,
+    0.15
+   ]
+  },
+  {
+   "id": "zs_hospital",
+   "kind": "shop",
+   "zh": "安和醫院",
+   "en": "AN-HE HOSPITAL",
+   "pos": [
+    -104.0,
+    18.5,
+    -117.99
+   ],
+   "faces": "s",
+   "width": 14.0,
+   "color": [
+    0.2,
+    0.55,
+    0.45
+   ]
+  },
+  {
+   "id": "zs_er",
+   "kind": "shop",
+   "zh": "急診",
+   "en": "EMERGENCY",
+   "pos": [
+    -106.0,
+    5.3,
+    -109.66
+   ],
+   "faces": "s",
+   "width": 5.0,
+   "color": [
+    0.8,
+    0.1,
+    0.08
+   ]
+  },
+  {
+   "id": "zs_zhulin_rd",
+   "kind": "plate",
+   "zh": "竹林路",
+   "en": "ZHULIN RD.",
+   "pos": [
+    -162.52,
+    2.9,
+    -144.6
+   ],
+   "faces": "e",
+   "width": 1.6,
+   "color": [
+    0.1,
+    0.3,
+    0.55
+   ]
+  },
+  {
+   "id": "zs_nanshan_rd",
+   "kind": "plate",
+   "zh": "南山路",
+   "en": "NANSHAN RD.",
+   "pos": [
+    -162.6,
+    2.4,
+    -144.52
+   ],
+   "faces": "s",
+   "width": 1.6,
+   "color": [
+    0.1,
+    0.3,
+    0.55
+   ]
+  },
+  {
+   "id": "zs_honglu",
+   "kind": "shop",
+   "zh": "烘爐地 南山福德宮",
+   "en": "HONGLU MOUNTAIN, FUDE TEMPLE",
+   "pos": [
+    -230.0,
+    4.8,
+    -149.19
+   ],
+   "faces": "s",
+   "width": 5.4,
+   "color": [
+    0.6,
+    0.09,
+    0.06
+   ]
+  },
+  {
+   "id": "zs_tunnel",
+   "kind": "shop",
+   "zh": "烘爐地隧道",
+   "en": "HONGLU TUNNEL",
+   "pos": [
+    -152.0,
+    8.2,
+    -155.69
+   ],
+   "faces": "s",
+   "width": 8.0,
+   "color": [
+    0.1,
+    0.3,
+    0.55
+   ]
+  },
+  {
+   "id": "zs_phone",
+   "kind": "plate",
+   "zh": "緊急電話",
+   "en": "EMERGENCY PHONE",
+   "pos": [
+    -158.95,
+    2.4,
+    -177.2
+   ],
+   "faces": "e",
+   "width": 1.6,
+   "color": [
+    0.1,
+    0.6,
+    0.3
+   ]
+  },
+  {
+   "id": "zs_fude",
+   "kind": "shop",
+   "zh": "福德宮",
+   "en": "FUDE TEMPLE",
+   "pos": [
+    -274.0,
+    15.55,
+    -201.79
+   ],
+   "faces": "s",
+   "width": 3.6,
+   "color": [
+    0.08,
+    0.1,
+    0.14
+   ]
+  },
+  {
+   "id": "zs_community",
+   "kind": "plate",
+   "zh": "南山社區",
+   "en": "NANSHAN COMMUNITY",
+   "pos": [
+    -225.0,
+    2.6,
+    -155.99
+   ],
+   "faces": "s",
+   "width": 3.0,
+   "color": [
+    0.92,
+    0.9,
+    0.82
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/reach_area_objective.gd" id="3_reach"]
+
+[sub_resource type="Resource" id="camp"]
+script = ExtResource("3_reach")
+area_id = &"a2_camp"
+id = &"camp"
+text = "Go to the survivors' camp at the Linjiang night market"
+
+[sub_resource type="Resource" id="maya"]
+script = ExtResource("2_obj")
+id = &"maya"
+text = "Find the nurse in the camp's clinic"
+kind = 0
+flag = "a2_maya_met"
+marker_id = &"a2_maya"
+
+[sub_resource type="Resource" id="raid"]
+script = ExtResource("2_obj")
+id = &"raid"
+text = "Hold the barricade through the night"
+kind = 0
+flag = "a2_raid_won"
+marker_id = &"a2_barricade"
+
+[sub_resource type="Resource" id="join"]
+script = ExtResource("2_obj")
+id = &"join"
+text = "Talk to Maya"
+kind = 0
+flag = "a2_maya_joined"
+marker_id = &"a2_maya"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a2_market"
+title = "Under the Tarps"
+description = "A nurse at the Linjiang night market keeps calling Lulu: the survivors hold the market, and every night the dead come for the lights."
+giver = "Act 2"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("camp"), SubResource("maya"), SubResource("raid"), SubResource("join")])
+reward_flags = Array[String](["a2_market_done"])

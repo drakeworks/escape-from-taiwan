@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RegionDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/world/regions/region_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"test_region"
+title = "Test region (QA fixture)"
+scene_path = "res://tools/qa/fixtures/test_region/test_region.tscn"
+connectors = {
+"Arrival": "The middle of the test yard"
+}
+default_connector = &"Arrival"
+neighbours = Array[StringName]([&"taipei"])
+threat = 0.5
+loot_scale = 2.0
+map_rect = Rect2(-30, -30, 60, 60)

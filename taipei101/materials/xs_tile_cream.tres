@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" load_steps=8 format=3]
+
+[ext_resource type="Shader" path="res://taipei101/materials/district_facade.gdshader" id="1_re010"]
+[ext_resource type="Texture2D" path="res://assets/Textures/Leaking012C/Leaking012C_Color.jpg" id="2_f0uw8"]
+[ext_resource type="Texture2D" path="res://assets/Textures/Concrete035/Concrete035_Color.jpg" id="3_nhswh"]
+[ext_resource type="Texture2D" path="res://assets/Textures/Concrete035/Concrete035_NormalGL.jpg" id="4_8y7df"]
+[ext_resource type="Texture2D" path="res://assets/Textures/ErDingGua_Cream/ErDingGua_Cream_Color.jpg" id="5_ewok7"]
+[ext_resource type="Texture2D" path="res://assets/Textures/ErDingGua_Cream/ErDingGua_Cream_NormalGL.jpg" id="6_hmisf"]
+[ext_resource type="Texture2D" path="res://assets/Textures/ErDingGua_Cream/ErDingGua_Cream_Roughness.jpg" id="7_2xlma"]
+
+[resource]
+resource_name = "ErDingGua_Cream"
+render_priority = 0
+shader = ExtResource("1_re010")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/roof_tint = null
+shader_parameter/wall_size = 1.14
+shader_parameter/roof_size = null
+shader_parameter/grime_size = null
+shader_parameter/grime_strength = 0.55
+shader_parameter/ground_dirt = null
+shader_parameter/ground_y = null
+shader_parameter/rough_scale = 1.0
+shader_parameter/normal_strength = 0.35
+shader_parameter/wall_albedo = ExtResource("5_ewok7")
+shader_parameter/wall_normal = ExtResource("6_hmisf")
+shader_parameter/wall_rough = ExtResource("7_2xlma")
+shader_parameter/roof_albedo = ExtResource("3_nhswh")
+shader_parameter/roof_normal = ExtResource("4_8y7df")
+shader_parameter/grime = ExtResource("2_f0uw8")

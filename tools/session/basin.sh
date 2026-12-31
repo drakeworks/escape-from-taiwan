@@ -1,0 +1,1 @@
+cd /home/claude/wt219; rm -f /tmp/look/basin_*.jpg; BASIN_VIEWS="$1" bash /tmp/shotw.sh res://tools/qa/shots/basin_view.gd basin ${RES:-1920x1080}; grep -E "SCRIPT|Parse|BASIN|SHADER|ERROR.*hader" -A2 /tmp/sweep/logs/basin.log | grep -v "never freed" | head -30

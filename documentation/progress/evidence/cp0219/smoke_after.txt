@@ -1,0 +1,5 @@
+Linux release build smoke run after the catalog fix (0219):
+  smoke (the Linux build): SMOKE OK: 0 failed, 5.4 s; 8 steps, 0 script errors, 170 engine errors, exit 0
+      169  ERROR: Parameter "m" is null. | at: mesh_get_surface_count (dummy renderer; KI-041, headless only)
+        1  ERROR: Resources still in use at exit
+  No bone_pose_changed errors (about 270 before).

@@ -1,0 +1,80 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="PackedScene" path="res://framework/objects/prefabs/lamp_standing.tscn" id="1_lamp"]
+[ext_resource type="PackedScene" path="res://framework/objects/prefabs/carriable_box.tscn" id="2_box"]
+[ext_resource type="Script" path="res://framework/objects/Cogito_Object.gd" id="3_obj"]
+[ext_resource type="PackedScene" path="res://framework/interaction/components/ReadableComponent.tscn" id="4_read"]
+[ext_resource type="PackedScene" path="res://framework/objects/prefabs/generic_button.tscn" id="5_btn"]
+[ext_resource type="PackedScene" path="res://framework/objects/prefabs/door.tscn" id="6_door"]
+[ext_resource type="Resource" path="res://modules/inventory/Items/Cogito_Key.tres" id="7_key"]
+[ext_resource type="PackedScene" path="res://modules/inventory/pickups/pickup_key.tscn" id="8_keyp"]
+[ext_resource type="PackedScene" path="res://modules/inventory/pickups/pickup_health_potion.tscn" id="9_potion"]
+[ext_resource type="PackedScene" path="res://modules/wieldables/pickups/pickup_flashlight.tscn" id="10_flp"]
+[ext_resource type="PackedScene" path="res://modules/inventory/prefabs/container.tscn" id="11_cont"]
+[ext_resource type="Script" path="res://modules/inventory/InventoryPD.gd" id="12_inv"]
+[ext_resource type="Script" path="res://modules/inventory/CustomResources/InventorySlotPD.gd" id="13_slot"]
+[ext_resource type="Resource" path="res://modules/wieldables/items/Cogito_Battery.tres" id="14_bat"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_board"]
+size = Vector3(1, 0.7, 0.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_board"]
+size = Vector3(1, 0.7, 0.1)
+
+[sub_resource type="Resource" id="Resource_slot_bat"]
+script = ExtResource("13_slot")
+inventory_item = ExtResource("14_bat")
+quantity = 2
+
+[sub_resource type="Resource" id="Resource_cont_inv"]
+resource_local_to_scene = true
+script = ExtResource("12_inv")
+inventory_slots = Array[ExtResource("13_slot")]([SubResource("Resource_slot_bat"), null, null, null])
+
+[node name="EFTInteractionFixture" type="Node3D"]
+
+[node name="Lamp" parent="." instance=ExtResource("1_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="Box" parent="." instance=ExtResource("2_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, -3)
+
+[node name="Notice" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.4, -3)
+collision_layer = 3
+script = ExtResource("3_obj")
+
+[node name="Board" type="MeshInstance3D" parent="Notice"]
+mesh = SubResource("BoxMesh_board")
+
+[node name="Shape" type="CollisionShape3D" parent="Notice"]
+shape = SubResource("BoxShape3D_board")
+
+[node name="ReadableComponent" parent="Notice" instance=ExtResource("4_read")]
+readable_title = "Xinyi South notice"
+readable_content = "Evacuation buses leave from Taipei City Hall. Do not use the MRT."
+
+[node name="Button" parent="." instance=ExtResource("5_btn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.05, -3)
+usable_interaction_text = "Ring the lamp"
+objects_call_interact = Array[NodePath]([NodePath("../Lamp")])
+
+[node name="Door" parent="." instance=ExtResource("6_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -3)
+is_locked = true
+key = ExtResource("7_key")
+key_hint = "Needs the apartment key."
+
+[node name="KeyPickup" parent="." instance=ExtResource("8_keyp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.3, 1)
+
+[node name="Potion" parent="." instance=ExtResource("9_potion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.3, 1)
+
+[node name="FlashlightPickup" parent="." instance=ExtResource("10_flp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 1)
+
+[node name="Container" parent="." instance=ExtResource("11_cont")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 1)
+inventory_name = "Scooter seat box"
+inventory_data = SubResource("Resource_cont_inv")

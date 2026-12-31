@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="InventoryItemPD" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://modules/inventory/CustomResources/InventoryItemPD.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/magnet_tower.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"magnet_tower"
+category = &"quest"
+weight_kg = 0.02
+value = 0
+rarity = 1
+tags = Array[StringName]([&"collectible", &"magnets"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+name = "Magnet: The Tower"
+descpription = "A fridge magnet of Taipei's tallest tower, glitter on the tip."
+icon = ExtResource("2_icon")
+is_stackable = false
+stack_size = 1
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")

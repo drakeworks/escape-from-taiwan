@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" load_steps=8 format=3]
+
+[ext_resource type="Shader" path="res://taipei101/materials/district_facade.gdshader" id="1_eiurq"]
+[ext_resource type="Texture2D" path="res://assets/Textures/Leaking012C/Leaking012C_Color.jpg" id="2_wplfn"]
+[ext_resource type="Texture2D" path="res://assets/Textures/Concrete035/Concrete035_Color.jpg" id="3_yyt6j"]
+[ext_resource type="Texture2D" path="res://assets/Textures/Concrete035/Concrete035_NormalGL.jpg" id="4_pp1gb"]
+[ext_resource type="Texture2D" path="res://assets/Textures/Plaster001/Plaster001_Color.jpg" id="5_mc08a"]
+[ext_resource type="Texture2D" path="res://assets/Textures/Plaster001/Plaster001_NormalGL.jpg" id="6_cgnyh"]
+[ext_resource type="Texture2D" path="res://assets/Textures/Plaster001/Plaster001_Roughness.jpg" id="7_6bacd"]
+
+[resource]
+resource_name = "Plaster001"
+render_priority = 0
+shader = ExtResource("1_eiurq")
+shader_parameter/tint = Color(0.96, 0.94, 0.9, 1)
+shader_parameter/roof_tint = null
+shader_parameter/wall_size = 2.5
+shader_parameter/roof_size = null
+shader_parameter/grime_size = null
+shader_parameter/grime_strength = 0.7
+shader_parameter/ground_dirt = null
+shader_parameter/ground_y = null
+shader_parameter/rough_scale = 1.0
+shader_parameter/normal_strength = 0.2
+shader_parameter/wall_albedo = ExtResource("5_mc08a")
+shader_parameter/wall_normal = ExtResource("6_cgnyh")
+shader_parameter/wall_rough = ExtResource("7_6bacd")
+shader_parameter/roof_albedo = ExtResource("3_yyt6j")
+shader_parameter/roof_normal = ExtResource("4_pp1gb")
+shader_parameter/grime = ExtResource("2_wplfn")

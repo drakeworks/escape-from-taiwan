@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="amy"]
+script = ExtResource("2_obj")
+id = &"amy"
+text = "Find Amy Lo at Songshan Airport: the flight school's hangar"
+kind = 0
+flag = "a4_amy_hangar"
+marker_id = &"a4_amy"
+
+[sub_resource type="Resource" id="fuel"]
+script = ExtResource("2_obj")
+id = &"fuel"
+text = "Aviation fuel: two drums from the fuel farm's hand pump"
+kind = 0
+flag = "a4_avgas"
+marker_id = &"a4_avgas_pump"
+
+[sub_resource type="Resource" id="cage"]
+script = ExtResource("2_obj")
+id = &"cage"
+text = "The parts in the hangar's padlocked cage (a crowbar)"
+kind = 0
+flag = "a4_cage_open"
+marker_id = &"a4_parts_cage"
+
+[sub_resource type="Resource" id="repair"]
+script = ExtResource("2_obj")
+id = &"repair"
+text = "The repair: help Amy at the engine, and hold the hangar while she runs it up"
+kind = 0
+flag = "a4_plane_repaired"
+marker_id = &"a4_engine"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a4_plane"
+title = "The Light Aircraft"
+description = "Amy Lo's plane waits in the flight school's hangar at Songshan: four seats, a dead magneto, dry tanks. The runway comes after."
+giver = "Act 4"
+start_message = "Amy Lo has gone ahead to Songshan Airport, to the flight school's hangar. Keelung Road north leads there."
+completion_message = "The plane is repaired and you have the fuel. What's left is the runway."
+sequential = false
+objectives = Array[ExtResource("2_obj")]([SubResource("amy"), SubResource("fuel"), SubResource("cage"), SubResource("repair")])
+reward_flags = Array[String](["a4_plane_done"])

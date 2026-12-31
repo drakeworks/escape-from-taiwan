@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="InventoryItemPD" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://modules/inventory/CustomResources/InventoryItemPD.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/formula_beehive_blast.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"formula_beehive_blast"
+category = &"quest"
+weight_kg = 0.01
+value = 0
+rarity = 1
+tags = Array[StringName]([&"formula", &"research"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+name = "Research Note: Beehive Blast"
+descpription = "Lab notes on the Beehive Blast line: the hive response can be primed: rocket yield up by a third. File it at a serum bench to upgrade Beehive Blast."
+icon = ExtResource("2_icon")
+is_stackable = false
+stack_size = 1
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")

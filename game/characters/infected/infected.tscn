@@ -1,0 +1,61 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://game/characters/humanoid/humanoid_npc.tscn" id="1_npc"]
+[ext_resource type="Script" path="res://game/characters/infected/infected.gd" id="2_inf"]
+[ext_resource type="Resource" path="res://game/characters/infected/walker.tres" id="3_set"]
+[ext_resource type="Script" path="res://framework/attributes/CogitoHealthAttribute.gd" id="4_hp"]
+[ext_resource type="Script" path="res://game/systems/combat/damageable.gd" id="5_dmg"]
+[ext_resource type="Script" path="res://game/characters/infected/states/investigate_state.gd" id="s_investigate"]
+[ext_resource type="Script" path="res://game/characters/infected/states/chase_state.gd" id="s_chase"]
+[ext_resource type="Script" path="res://game/characters/infected/states/search_state.gd" id="s_search"]
+[ext_resource type="Script" path="res://game/characters/infected/states/return_state.gd" id="s_return"]
+[ext_resource type="Script" path="res://game/characters/infected/states/stunned_state.gd" id="s_stunned"]
+[ext_resource type="Script" path="res://game/characters/infected/states/dead_state.gd" id="s_dead"]
+[ext_resource type="Script" path="res://game/characters/infected/states/attack_state.gd" id="s_attack"]
+[ext_resource type="Script" path="res://game/characters/infected/states/break_door_state.gd" id="s_breakdoor"]
+
+[node name="Infected" instance=ExtResource("1_npc")]
+script = ExtResource("2_inf")
+settings = ExtResource("3_set")
+registry_categories = Array[StringName]([])
+collision_layer = 8
+
+[node name="Humanoid" parent="Model" index="2"]
+catalog_id = &"character.infected_base"
+
+[node name="NavigationAgent3D" parent="."]
+avoidance_enabled = true
+
+[node name="Health" type="Node" parent="." index="5"]
+script = ExtResource("4_hp")
+attribute_name = "health"
+attribute_display_name = "Health"
+value_max = 100.0
+value_start = 100.0
+
+[node name="Damageable" type="Node" parent="." index="6"]
+script = ExtResource("5_dmg")
+
+[node name="Investigate" type="Node" parent="StateMachine"]
+script = ExtResource("s_investigate")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("s_chase")
+
+[node name="Search" type="Node" parent="StateMachine"]
+script = ExtResource("s_search")
+
+[node name="Return" type="Node" parent="StateMachine"]
+script = ExtResource("s_return")
+
+[node name="Stunned" type="Node" parent="StateMachine"]
+script = ExtResource("s_stunned")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("s_dead")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("s_attack")
+
+[node name="BreakDoor" type="Node" parent="StateMachine"]
+script = ExtResource("s_breakdoor")

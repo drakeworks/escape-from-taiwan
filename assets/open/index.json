@@ -1,0 +1,7879 @@
+{
+ "animations/universal_1.glb": {
+  "source": "quaternius_animations",
+  "package": "WP-168, WP-203"
+ },
+ "animations/universal_2.glb": {
+  "source": "quaternius_animations",
+  "package": "WP-168, WP-203"
+ },
+ "boats/boat_fishing_small.gltf": {
+  "triangles": 237,
+  "was": 237,
+  "size": [
+   1.785,
+   2.6,
+   3.87
+  ],
+  "source": "kenney_watercraft",
+  "package": "WP-205"
+ },
+ "boats/boat_row_small.gltf": {
+  "triangles": 168,
+  "was": 168,
+  "size": [
+   2.749,
+   0.848,
+   2.372
+  ],
+  "source": "kenney_watercraft",
+  "package": "WP-205"
+ },
+ "boats/boat_tow_a.gltf": {
+  "triangles": 576,
+  "was": 576,
+  "size": [
+   2.88,
+   3.327,
+   6.122
+  ],
+  "source": "kenney_watercraft",
+  "package": "WP-205"
+ },
+ "boats/boat_tug_a.gltf": {
+  "triangles": 471,
+  "was": 471,
+  "size": [
+   1.785,
+   2.237,
+   3.47
+  ],
+  "source": "kenney_watercraft",
+  "package": "WP-205"
+ },
+ "boats/boat_tug_b.gltf": {
+  "triangles": 371,
+  "was": 371,
+  "size": [
+   1.785,
+   2.237,
+   2.87
+  ],
+  "source": "kenney_watercraft",
+  "package": "WP-205"
+ },
+ "boats/buoy.gltf": {
+  "triangles": 118,
+  "was": 118,
+  "size": [
+   0.928,
+   1.844,
+   0.928
+  ],
+  "source": "kenney_watercraft",
+  "package": "WP-205"
+ },
+ "boats/buoy_flag.gltf": {
+  "triangles": 218,
+  "was": 218,
+  "size": [
+   0.928,
+   2.718,
+   1.289
+  ],
+  "source": "kenney_watercraft",
+  "package": "WP-205"
+ },
+ "boats/cargo_container_a.gltf": {
+  "triangles": 160,
+  "was": 160,
+  "size": [
+   1.38,
+   1.104,
+   2.76
+  ],
+  "source": "kenney_watercraft",
+  "package": "WP-205"
+ },
+ "boats/cargo_container_b.gltf": {
+  "triangles": 160,
+  "was": 160,
+  "size": [
+   1.38,
+   1.104,
+   2.76
+  ],
+  "source": "kenney_watercraft",
+  "package": "WP-205"
+ },
+ "boats/cargo_container_c.gltf": {
+  "triangles": 160,
+  "was": 160,
+  "size": [
+   1.38,
+   1.104,
+   2.76
+  ],
+  "source": "kenney_watercraft",
+  "package": "WP-205"
+ },
+ "boats/cargo_pile_a.gltf": {
+  "triangles": 176,
+  "was": 176,
+  "size": [
+   2.54,
+   1.2,
+   2.752
+  ],
+  "source": "kenney_watercraft",
+  "package": "WP-205"
+ },
+ "boats/ship_cargo_a.gltf": {
+  "triangles": 1060,
+  "was": 1060,
+  "size": [
+   3.917,
+   3.38,
+   10.549
+  ],
+  "source": "kenney_watercraft",
+  "package": "WP-205"
+ },
+ "boats/ship_cargo_b.gltf": {
+  "triangles": 850,
+  "was": 850,
+  "size": [
+   3.917,
+   3.301,
+   10.549
+  ],
+  "source": "kenney_watercraft",
+  "package": "WP-205"
+ },
+ "boats/ship_large.gltf": {
+  "triangles": 1790,
+  "was": 1790,
+  "size": [
+   4.8,
+   9.964,
+   13.1
+  ],
+  "source": "kenney_watercraft",
+  "package": "WP-205"
+ },
+ "boats/ship_small.gltf": {
+  "triangles": 1723,
+  "was": 1723,
+  "size": [
+   4.8,
+   9.964,
+   10.6
+  ],
+  "source": "kenney_watercraft",
+  "package": "WP-205"
+ },
+ "decals/asphaltdamageset001": {
+  "maps": [
+   "alpha",
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "decals/asphaltdamageset002": {
+  "maps": [
+   "alpha",
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "decals/graffitiset001": {
+  "maps": [
+   "alpha",
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "decals/leaking012a": {
+  "maps": [
+   "color",
+   "metal",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "decals/leaking013a": {
+  "maps": [
+   "color",
+   "metal",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "decals/leaking019c": {
+  "maps": [
+   "color",
+   "metal",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "decals/manholecover010": {
+  "maps": [
+   "alpha",
+   "color",
+   "metal",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "decals/manholecover011": {
+  "maps": [
+   "alpha",
+   "color",
+   "metal",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "effects/blood_overlay.png": {
+  "source": "blood_overlay",
+  "package": "WP-206"
+ },
+ "effects/circle_05.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/dirt_01.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/dirt_02.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/dirt_03.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/flame_01.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/flame_02.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/flame_03.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/flame_04.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/flame_05.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/flame_06.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/light_01.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/muzzle_01.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/muzzle_02.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/muzzle_03.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/muzzle_04.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/muzzle_05.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/scorch_01.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/scorch_02.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/scorch_03.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/smoke_01.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/smoke_02.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/smoke_03.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/smoke_04.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/smoke_05.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/smoke_06.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/smoke_07.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/smoke_08.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/smoke_09.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/smoke_10.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/spark_01.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/spark_02.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/spark_03.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/spark_04.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/spark_05.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/spark_06.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/spark_07.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "effects/trace_01.png": {
+  "source": "kenney_particles",
+  "package": "WP-206"
+ },
+ "food/apple.gltf": {
+  "triangles": 136,
+  "was": 136,
+  "size": [
+   0.196,
+   0.191,
+   0.196
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/bag.gltf": {
+  "triangles": 46,
+  "was": 46,
+  "size": [
+   0.22,
+   0.6,
+   0.412
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/bag_flat.gltf": {
+  "triangles": 114,
+  "was": 114,
+  "size": [
+   0.65,
+   0.191,
+   0.468
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/banana.gltf": {
+  "triangles": 104,
+  "was": 104,
+  "size": [
+   0.138,
+   0.196,
+   0.63
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/bottle_oil.gltf": {
+  "triangles": 96,
+  "was": 96,
+  "size": [
+   0.14,
+   0.622,
+   0.14
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/bowl.gltf": {
+  "triangles": 84,
+  "was": 84,
+  "size": [
+   0.502,
+   0.214,
+   0.58
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/bowl_broth.gltf": {
+  "triangles": 210,
+  "was": 210,
+  "size": [
+   0.526,
+   0.29,
+   0.58
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/bowl_soup.gltf": {
+  "triangles": 132,
+  "was": 132,
+  "size": [
+   0.502,
+   0.214,
+   0.58
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/bread.gltf": {
+  "triangles": 116,
+  "was": 116,
+  "size": [
+   0.442,
+   0.04,
+   0.366
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/cabbage.gltf": {
+  "triangles": 140,
+  "was": 140,
+  "size": [
+   0.379,
+   0.307,
+   0.404
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/can.gltf": {
+  "triangles": 156,
+  "was": 156,
+  "size": [
+   0.3,
+   0.32,
+   0.3
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/can_open.gltf": {
+  "triangles": 216,
+  "was": 216,
+  "size": [
+   0.3,
+   0.407,
+   0.3
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/can_small.gltf": {
+  "triangles": 154,
+  "was": 154,
+  "size": [
+   0.3,
+   0.161,
+   0.3
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/candy_bar.gltf": {
+  "triangles": 72,
+  "was": 72,
+  "size": [
+   0.292,
+   0.065,
+   0.075
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/carton.gltf": {
+  "triangles": 94,
+  "was": 94,
+  "size": [
+   0.23,
+   0.591,
+   0.23
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/carton_small.gltf": {
+  "triangles": 74,
+  "was": 74,
+  "size": [
+   0.23,
+   0.391,
+   0.23
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/chinese.gltf": {
+  "triangles": 162,
+  "was": 162,
+  "size": [
+   0.454,
+   0.567,
+   0.558
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/chocolate.gltf": {
+  "triangles": 140,
+  "was": 140,
+  "size": [
+   0.292,
+   0.034,
+   0.146
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/chopstic_decorative.gltf": {
+  "triangles": 36,
+  "was": 36,
+  "size": [
+   0.02,
+   0.02,
+   0.45
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/chopstick.gltf": {
+  "triangles": 12,
+  "was": 12,
+  "size": [
+   0.02,
+   0.02,
+   0.45
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/cookie.gltf": {
+  "triangles": 68,
+  "was": 68,
+  "size": [
+   0.22,
+   0.05,
+   0.19
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/cooking_knife.gltf": {
+  "triangles": 39,
+  "was": 39,
+  "size": [
+   0.716,
+   0.04,
+   0.133
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/cooking_knife_chopping.gltf": {
+  "triangles": 80,
+  "was": 80,
+  "size": [
+   0.6,
+   0.04,
+   0.223
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/cup.gltf": {
+  "triangles": 112,
+  "was": 112,
+  "size": [
+   0.23,
+   0.2,
+   0.292
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/cup_coffee.gltf": {
+  "triangles": 108,
+  "was": 108,
+  "size": [
+   0.216,
+   0.14,
+   0.287
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/cup_tea.gltf": {
+  "triangles": 144,
+  "was": 144,
+  "size": [
+   0.237,
+   0.2,
+   0.292
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/cutting_board.gltf": {
+  "triangles": 120,
+  "was": 120,
+  "size": [
+   0.58,
+   0.06,
+   0.82
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/dim_sum.gltf": {
+  "triangles": 56,
+  "was": 56,
+  "size": [
+   0.161,
+   0.12,
+   0.186
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/egg.gltf": {
+  "triangles": 44,
+  "was": 44,
+  "size": [
+   0.116,
+   0.165,
+   0.134
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/egg_cooked.gltf": {
+  "triangles": 92,
+  "was": 92,
+  "size": [
+   0.414,
+   0.028,
+   0.382
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/fish.gltf": {
+  "triangles": 233,
+  "was": 233,
+  "size": [
+   0.198,
+   0.322,
+   0.621
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/frappe.gltf": {
+  "triangles": 320,
+  "was": 320,
+  "size": [
+   0.254,
+   0.499,
+   0.254
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/loaf.gltf": {
+  "triangles": 116,
+  "was": 116,
+  "size": [
+   0.58,
+   0.442,
+   0.366
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/maki_salmon.gltf": {
+  "triangles": 56,
+  "was": 56,
+  "size": [
+   0.12,
+   0.07,
+   0.104
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/meat_raw.gltf": {
+  "triangles": 110,
+  "was": 110,
+  "size": [
+   0.478,
+   0.064,
+   0.575
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/mug.gltf": {
+  "triangles": 232,
+  "was": 232,
+  "size": [
+   0.344,
+   0.273,
+   0.285
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/orange.gltf": {
+  "triangles": 120,
+  "was": 120,
+  "size": [
+   0.17,
+   0.167,
+   0.17
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/pan.gltf": {
+  "triangles": 236,
+  "was": 236,
+  "size": [
+   0.657,
+   0.175,
+   0.762
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/pizza_box.gltf": {
+  "triangles": 84,
+  "was": 84,
+  "size": [
+   0.942,
+   0.882,
+   0.952
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/plate.gltf": {
+  "triangles": 140,
+  "was": 140,
+  "size": [
+   0.892,
+   0.09,
+   0.892
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/pot.gltf": {
+  "triangles": 228,
+  "was": 228,
+  "size": [
+   0.657,
+   0.361,
+   0.822
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/pudding.gltf": {
+  "triangles": 56,
+  "was": 56,
+  "size": [
+   0.25,
+   0.2,
+   0.289
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/rice_ball.gltf": {
+  "triangles": 104,
+  "was": 104,
+  "size": [
+   0.081,
+   0.131,
+   0.115
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/sandwich.gltf": {
+  "triangles": 176,
+  "was": 176,
+  "size": [
+   0.432,
+   0.168,
+   0.434
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/soda.gltf": {
+  "triangles": 188,
+  "was": 188,
+  "size": [
+   0.254,
+   0.432,
+   0.254
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/soda_bottle.gltf": {
+  "triangles": 100,
+  "was": 100,
+  "size": [
+   0.18,
+   0.58,
+   0.156
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/soda_can.gltf": {
+  "triangles": 164,
+  "was": 164,
+  "size": [
+   0.225,
+   0.351,
+   0.225
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/soda_can_crushed.gltf": {
+  "triangles": 212,
+  "was": 212,
+  "size": [
+   0.247,
+   0.181,
+   0.247
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/steamer.gltf": {
+  "triangles": 492,
+  "was": 492,
+  "size": [
+   0.64,
+   0.6,
+   0.64
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/styrofoam.gltf": {
+  "triangles": 152,
+  "was": 152,
+  "size": [
+   1.259,
+   0.822,
+   0.759
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/styrofoam_dinner.gltf": {
+  "triangles": 240,
+  "was": 240,
+  "size": [
+   1.259,
+   0.822,
+   0.759
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/sushi_egg.gltf": {
+  "triangles": 78,
+  "was": 78,
+  "size": [
+   0.118,
+   0.079,
+   0.174
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/sushi_salmon.gltf": {
+  "triangles": 96,
+  "was": 96,
+  "size": [
+   0.108,
+   0.089,
+   0.201
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/tomato.gltf": {
+  "triangles": 132,
+  "was": 132,
+  "size": [
+   0.17,
+   0.143,
+   0.17
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/utensil_spoon.gltf": {
+  "triangles": 46,
+  "was": 46,
+  "size": [
+   0.48,
+   0.028,
+   0.12
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "food/watermelon.gltf": {
+  "triangles": 1200,
+  "was": 1376,
+  "size": [
+   0.455,
+   0.476,
+   0.455
+  ],
+  "source": "kenney_food",
+  "package": "WP-200"
+ },
+ "gear/axe.glb": {
+  "triangles": 236,
+  "was": 236,
+  "size": [
+   1.262,
+   3.256,
+   0.19
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/axe_small.glb": {
+  "triangles": 176,
+  "was": 176,
+  "size": [
+   0.9,
+   2.463,
+   0.142
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/backpack.glb": {
+  "triangles": 1752,
+  "was": 1752,
+  "size": [
+   3.343,
+   3.119,
+   1.746
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/bandages.glb": {
+  "triangles": 156,
+  "was": 156,
+  "size": [
+   0.302,
+   0.361,
+   0.318
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/battery_big.glb": {
+  "triangles": 100,
+  "was": 100,
+  "size": [
+   0.3,
+   0.46,
+   0.3
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/battery_small.glb": {
+  "triangles": 132,
+  "was": 132,
+  "size": [
+   0.184,
+   0.457,
+   0.184
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/can_broken.glb": {
+  "triangles": 428,
+  "was": 428,
+  "size": [
+   0.473,
+   0.637,
+   0.473
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/can_closed.glb": {
+  "triangles": 428,
+  "was": 428,
+  "size": [
+   0.473,
+   0.637,
+   0.473
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/can_open.glb": {
+  "triangles": 452,
+  "was": 452,
+  "size": [
+   0.473,
+   0.637,
+   0.473
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/can_red.glb": {
+  "triangles": 332,
+  "was": 332,
+  "size": [
+   0.473,
+   0.637,
+   0.473
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/compass_closed.glb": {
+  "triangles": 484,
+  "was": 484,
+  "size": [
+   0.638,
+   0.805,
+   0.284
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/compass_open.glb": {
+  "triangles": 656,
+  "was": 656,
+  "size": [
+   0.908,
+   0.805,
+   0.703
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/firstaidkit.glb": {
+  "triangles": 754,
+  "was": 754,
+  "size": [
+   1.563,
+   1.359,
+   0.733
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/firstaidkit_hard.glb": {
+  "triangles": 268,
+  "was": 268,
+  "size": [
+   1.884,
+   1.277,
+   0.677
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/flaregun.glb": {
+  "triangles": 540,
+  "was": 540,
+  "size": [
+   2.505,
+   1.656,
+   0.603
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/gascan.glb": {
+  "triangles": 788,
+  "was": 788,
+  "size": [
+   1.877,
+   2.473,
+   0.615
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/knife.glb": {
+  "triangles": 450,
+  "was": 450,
+  "size": [
+   0.265,
+   1.563,
+   0.078
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/match.glb": {
+  "triangles": 28,
+  "was": 28,
+  "size": [
+   0.041,
+   0.6,
+   0.038
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/match_burnt.glb": {
+  "triangles": 76,
+  "was": 76,
+  "size": [
+   0.057,
+   0.569,
+   0.082
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/match_fire.glb": {
+  "triangles": 80,
+  "was": 80,
+  "size": [
+   0.069,
+   0.685,
+   0.07
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/matchbox.glb": {
+  "triangles": 396,
+  "was": 396,
+  "size": [
+   0.54,
+   1.089,
+   0.165
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/pan.glb": {
+  "triangles": 246,
+  "was": 246,
+  "size": [
+   1.723,
+   0.342,
+   2.825
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/pan_small.glb": {
+  "triangles": 246,
+  "was": 246,
+  "size": [
+   1.175,
+   0.232,
+   2.187
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/phone.glb": {
+  "triangles": 224,
+  "was": 224,
+  "size": [
+   0.424,
+   0.908,
+   0.061
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/pot.glb": {
+  "triangles": 326,
+  "was": 326,
+  "size": [
+   1.723,
+   1.04,
+   2.031
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/pot_small.glb": {
+  "triangles": 326,
+  "was": 326,
+  "size": [
+   1.194,
+   0.418,
+   1.407
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/propanetank.glb": {
+  "triangles": 516,
+  "was": 516,
+  "size": [
+   2.155,
+   2.891,
+   2.05
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/radio.glb": {
+  "triangles": 481,
+  "was": 481,
+  "size": [
+   1.686,
+   2.102,
+   0.57
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/shovel.glb": {
+  "triangles": 322,
+  "was": 322,
+  "size": [
+   0.805,
+   3.874,
+   0.184
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/tent.glb": {
+  "triangles": 788,
+  "was": 788,
+  "size": [
+   14.58,
+   10.324,
+   24.868
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/torch.glb": {
+  "triangles": 610,
+  "was": 610,
+  "size": [
+   0.676,
+   2.512,
+   0.666
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/trashcan.glb": {
+  "triangles": 739,
+  "was": 739,
+  "size": [
+   3.717,
+   6.751,
+   4.859
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/waterbottle_1.glb": {
+  "triangles": 168,
+  "was": 168,
+  "size": [
+   0.551,
+   1.85,
+   0.551
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/waterbottle_2.glb": {
+  "triangles": 456,
+  "was": 456,
+  "size": [
+   0.551,
+   1.85,
+   0.551
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/waterbottle_3.glb": {
+  "triangles": 288,
+  "was": 288,
+  "size": [
+   0.499,
+   1.435,
+   0.499
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "gear/woodlog.glb": {
+  "triangles": 202,
+  "was": 202,
+  "size": [
+   3.769,
+   1.094,
+   1.109
+  ],
+  "source": "quaternius_survival",
+  "package": "WP-200"
+ },
+ "guns/assaultrifle2_1.glb": {
+  "triangles": 1930,
+  "was": 1930,
+  "size": [
+   5.169,
+   1.79,
+   0.346
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/assaultrifle2_2.glb": {
+  "triangles": 1796,
+  "was": 1796,
+  "size": [
+   4.826,
+   1.79,
+   0.269
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/assaultrifle2_3.glb": {
+  "triangles": 1614,
+  "was": 1614,
+  "size": [
+   3.753,
+   1.458,
+   0.346
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/assaultrifle2_4.glb": {
+  "triangles": 1372,
+  "was": 1372,
+  "size": [
+   2.957,
+   1.555,
+   0.245
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/assaultrifle_1.glb": {
+  "triangles": 1256,
+  "was": 1256,
+  "size": [
+   3.105,
+   1.26,
+   0.196
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/assaultrifle_2.glb": {
+  "triangles": 1306,
+  "was": 1306,
+  "size": [
+   5.422,
+   1.601,
+   0.196
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/assaultrifle_3.glb": {
+  "triangles": 1220,
+  "was": 1220,
+  "size": [
+   3.431,
+   1.601,
+   0.196
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/assaultrifle_4.glb": {
+  "triangles": 1390,
+  "was": 1390,
+  "size": [
+   5.494,
+   1.601,
+   0.196
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/assaultrifle_5.glb": {
+  "triangles": 1306,
+  "was": 1306,
+  "size": [
+   5.422,
+   1.601,
+   0.196
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/bullpup_1.glb": {
+  "triangles": 2782,
+  "was": 2782,
+  "size": [
+   5.248,
+   1.541,
+   0.31
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/bullpup_2.glb": {
+  "triangles": 2536,
+  "was": 2536,
+  "size": [
+   3.757,
+   1.518,
+   0.31
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/bullpup_3.glb": {
+  "triangles": 2390,
+  "was": 2390,
+  "size": [
+   4.305,
+   1.596,
+   0.31
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/parts/bayonet.glb": {
+  "triangles": 240,
+  "was": 240,
+  "size": [
+   1.167,
+   0.234,
+   0.132
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/parts/bayonet_2.glb": {
+  "triangles": 368,
+  "was": 368,
+  "size": [
+   1.168,
+   0.234,
+   0.132
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/parts/bipod.glb": {
+  "triangles": 476,
+  "was": 476,
+  "size": [
+   0.145,
+   1.331,
+   1.216
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/parts/flashlight.glb": {
+  "triangles": 156,
+  "was": 156,
+  "size": [
+   0.39,
+   0.227,
+   0.319
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/parts/grip.glb": {
+  "triangles": 796,
+  "was": 796,
+  "size": [
+   0.263,
+   0.667,
+   0.277
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/parts/scope_1.glb": {
+  "triangles": 412,
+  "was": 412,
+  "size": [
+   2.105,
+   0.384,
+   0.31
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/parts/scope_2.glb": {
+  "triangles": 468,
+  "was": 468,
+  "size": [
+   2.079,
+   0.398,
+   0.361
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/parts/scope_3.glb": {
+  "triangles": 428,
+  "was": 428,
+  "size": [
+   1.923,
+   0.419,
+   0.378
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/parts/silencer_1.glb": {
+  "triangles": 248,
+  "was": 248,
+  "size": [
+   1.745,
+   0.315,
+   0.331
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/parts/silencer_2.glb": {
+  "triangles": 608,
+  "was": 608,
+  "size": [
+   1.658,
+   0.316,
+   0.332
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/parts/silencer_3.glb": {
+  "triangles": 832,
+  "was": 832,
+  "size": [
+   1.772,
+   0.332,
+   0.349
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/parts/silencer_long.glb": {
+  "triangles": 248,
+  "was": 248,
+  "size": [
+   2.66,
+   0.315,
+   0.331
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/parts/silencer_short.glb": {
+  "triangles": 248,
+  "was": 248,
+  "size": [
+   0.876,
+   0.315,
+   0.331
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/parts/stock.glb": {
+  "triangles": 170,
+  "was": 170,
+  "size": [
+   1.62,
+   0.752,
+   0.114
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/parts/tripod.glb": {
+  "triangles": 648,
+  "was": 648,
+  "size": [
+   1.311,
+   1.181,
+   1.216
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/pistol_1.glb": {
+  "triangles": 1040,
+  "was": 1040,
+  "size": [
+   1.819,
+   1.162,
+   0.323
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/pistol_2.glb": {
+  "triangles": 1200,
+  "was": 1200,
+  "size": [
+   1.819,
+   1.162,
+   0.323
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/pistol_3.glb": {
+  "triangles": 1442,
+  "was": 1442,
+  "size": [
+   1.845,
+   1.293,
+   0.329
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/pistol_4.glb": {
+  "triangles": 1320,
+  "was": 1320,
+  "size": [
+   1.976,
+   1.628,
+   0.301
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/pistol_5.glb": {
+  "triangles": 968,
+  "was": 968,
+  "size": [
+   1.819,
+   1.199,
+   0.274
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/pistol_6.glb": {
+  "triangles": 1878,
+  "was": 1878,
+  "size": [
+   2.447,
+   1.162,
+   0.309
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/revolver_1.glb": {
+  "triangles": 1046,
+  "was": 1046,
+  "size": [
+   1.982,
+   0.89,
+   0.294
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/revolver_2.glb": {
+  "triangles": 1252,
+  "was": 1252,
+  "size": [
+   1.982,
+   0.944,
+   0.294
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/revolver_3.glb": {
+  "triangles": 1438,
+  "was": 1438,
+  "size": [
+   1.985,
+   0.982,
+   0.294
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/revolver_4.glb": {
+  "triangles": 966,
+  "was": 966,
+  "size": [
+   1.473,
+   0.915,
+   0.294
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/revolver_5.glb": {
+  "triangles": 1334,
+  "was": 1334,
+  "size": [
+   1.901,
+   0.963,
+   0.294
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/shotgun_1.glb": {
+  "triangles": 1270,
+  "was": 1270,
+  "size": [
+   5.215,
+   0.943,
+   0.247
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/shotgun_2.glb": {
+  "triangles": 746,
+  "was": 746,
+  "size": [
+   5.785,
+   0.949,
+   0.247
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/shotgun_3.glb": {
+  "triangles": 978,
+  "was": 978,
+  "size": [
+   5.785,
+   0.943,
+   0.247
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/shotgun_4.glb": {
+  "triangles": 668,
+  "was": 668,
+  "size": [
+   5.449,
+   0.927,
+   0.199
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/shotgun_sawedoff.glb": {
+  "triangles": 956,
+  "was": 956,
+  "size": [
+   3.688,
+   1.02,
+   0.422
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/shotgun_shortstock.glb": {
+  "triangles": 1612,
+  "was": 1612,
+  "size": [
+   4.471,
+   0.967,
+   0.247
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/sniperrifle_1.glb": {
+  "triangles": 1382,
+  "was": 1382,
+  "size": [
+   7.295,
+   1.484,
+   0.459
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/sniperrifle_2.glb": {
+  "triangles": 1732,
+  "was": 1732,
+  "size": [
+   7.414,
+   1.507,
+   0.485
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/sniperrifle_3.glb": {
+  "triangles": 1722,
+  "was": 1722,
+  "size": [
+   7.245,
+   1.201,
+   0.446
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/sniperrifle_4.glb": {
+  "triangles": 1346,
+  "was": 1346,
+  "size": [
+   6.336,
+   1.348,
+   0.459
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/sniperrifle_5.glb": {
+  "triangles": 1690,
+  "was": 1690,
+  "size": [
+   6.336,
+   1.899,
+   1.248
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/sniperrifle_6.glb": {
+  "triangles": 1370,
+  "was": 1370,
+  "size": [
+   7.206,
+   1.518,
+   0.494
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/submachinegun_1.glb": {
+  "triangles": 1164,
+  "was": 1164,
+  "size": [
+   2.771,
+   1.709,
+   0.319
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/submachinegun_2.glb": {
+  "triangles": 1374,
+  "was": 1374,
+  "size": [
+   4.044,
+   1.847,
+   0.319
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/submachinegun_3.glb": {
+  "triangles": 1566,
+  "was": 1566,
+  "size": [
+   3.998,
+   1.523,
+   0.319
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/submachinegun_4.glb": {
+  "triangles": 1024,
+  "was": 1024,
+  "size": [
+   2.549,
+   1.638,
+   0.319
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "guns/submachinegun_5.glb": {
+  "triangles": 1440,
+  "was": 1440,
+  "size": [
+   5.029,
+   1.731,
+   0.319
+  ],
+  "source": "quaternius_guns",
+  "package": "WP-200"
+ },
+ "materials/aerial_beach_01": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/asphalt033": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/beige_wall_001": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/bricks105": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/bricks113a": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/ceiling_interior": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/concrete048": {
+  "maps": [
+   "color",
+   "metal",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/concrete049": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/concrete_floor_worn_001": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/corrugated_iron": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/corrugated_iron_02": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/corrugatedsteel008c": {
+  "maps": [
+   "color",
+   "metal",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/corrugatedsteel009": {
+  "maps": [
+   "color",
+   "metal",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/fabric087": {
+  "maps": [
+   "alpha",
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-204"
+ },
+ "materials/facade021a": {
+  "maps": [
+   "color",
+   "glow",
+   "metal",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/facade022a": {
+  "maps": [
+   "color",
+   "glow",
+   "metal",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/facade023a": {
+  "maps": [
+   "color",
+   "glow",
+   "metal",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/facade024a": {
+  "maps": [
+   "color",
+   "glow",
+   "metal",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/floor_tiles_06": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/granite_tile": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/green_metal_rust": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/grey_plaster": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/ground054": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/ground080": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/metal063": {
+  "maps": [
+   "color",
+   "metal",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/metal064": {
+  "maps": [
+   "color",
+   "metal",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/metalplates006": {
+  "maps": [
+   "color",
+   "metal",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/old_linoleum_flooring_01": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/painted_plaster_wall": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/paper005": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-204"
+ },
+ "materials/pavement_02": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/pavement_03": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/red_brick_03": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/road012a": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/roof_09": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/rust_coarse_01": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/sign031a": {
+  "maps": [
+   "color",
+   "metal",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/stone_tiles_02": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/tiles141": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/tiles143": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "ambientcg",
+  "package": "WP-201"
+ },
+ "materials/white_plaster_02": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "materials/wood_table_worn": {
+  "maps": [
+   "color",
+   "normal",
+   "rough"
+  ],
+  "source": "polyhaven",
+  "package": "WP-201"
+ },
+ "props/ammo_box.gltf": {
+  "triangles": 3000,
+  "was": 4382,
+  "size": [
+   0.087,
+   0.177,
+   0.258
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/barrel_01.gltf": {
+  "triangles": 2500,
+  "was": 2682,
+  "pieces": {
+   "Barrel_01": [
+    0.56,
+    0.88,
+    0.56,
+    2500
+   ]
+  },
+  "source": "polyhaven",
+  "package": "WP-169"
+ },
+ "props/barrel_02.gltf": {
+  "triangles": 2500,
+  "was": 2688,
+  "size": [
+   0.488,
+   0.88,
+   0.485
+  ],
+  "source": "polyhaven",
+  "package": "WP-169"
+ },
+ "props/barrel_03.gltf": {
+  "triangles": 1473,
+  "was": 1473,
+  "size": [
+   0.634,
+   0.93,
+   0.639
+  ],
+  "source": "polyhaven",
+  "package": "WP-169"
+ },
+ "props/baseball_bat.gltf": {
+  "triangles": 1800,
+  "was": 2672,
+  "size": [
+   0.064,
+   0.913,
+   0.064
+  ],
+  "source": "polyhaven",
+  "package": "WP-200"
+ },
+ "props/bench_vice_01.gltf": {
+  "triangles": 2863,
+  "was": 2863,
+  "size": [
+   0.2,
+   0.285,
+   0.396
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/binder_notebook.gltf": {
+  "triangles": 1799,
+  "was": 18077,
+  "size": [
+   0.583,
+   0.025,
+   0.2
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/boombox.gltf": {
+  "triangles": 2500,
+  "was": 10168,
+  "size": [
+   0.723,
+   0.47,
+   0.186
+  ],
+  "source": "polyhaven",
+  "package": "WP-169"
+ },
+ "props/cardboard_box_01.gltf": {
+  "triangles": 2500,
+  "was": 16952,
+  "size": [
+   0.387,
+   0.342,
+   0.516
+  ],
+  "source": "polyhaven",
+  "package": "WP-169"
+ },
+ "props/classic_laptop.gltf": {
+  "triangles": 1800,
+  "was": 14450,
+  "size": [
+   0.654,
+   0.546,
+   0.489
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/coffeecart_01.gltf": {
+  "triangles": 2499,
+  "was": 27659,
+  "size": [
+   2.167,
+   1.724,
+   1.071
+  ],
+  "source": "polyhaven",
+  "package": "WP-169"
+ },
+ "props/concrete_road_barrier.gltf": {
+  "triangles": 3000,
+  "was": 60928,
+  "size": [
+   1.544,
+   0.833,
+   0.636
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/concrete_road_barrier_02.gltf": {
+  "triangles": 2998,
+  "was": 23822,
+  "size": [
+   1.564,
+   1.11,
+   0.438
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/covered_car.gltf": {
+  "triangles": 3000,
+  "was": 12592,
+  "size": [
+   1.798,
+   1.417,
+   4.381
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/crowbar_01.gltf": {
+  "triangles": 1800,
+  "was": 2300,
+  "size": [
+   0.04,
+   0.555,
+   0.128
+  ],
+  "source": "polyhaven",
+  "package": "WP-200"
+ },
+ "props/desk_lamp_arm_01.gltf": {
+  "triangles": 1800,
+  "was": 24102,
+  "size": [
+   0.205,
+   0.893,
+   0.616
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/drill_01.gltf": {
+  "triangles": 2500,
+  "was": 2926,
+  "size": [
+   0.183,
+   0.185,
+   0.052
+  ],
+  "source": "polyhaven",
+  "package": "WP-169"
+ },
+ "props/exterior_aircon_unit.gltf": {
+  "triangles": 1800,
+  "was": 18986,
+  "size": [
+   1.795,
+   0.926,
+   0.375
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/fire_alarm.gltf": {
+  "triangles": 1800,
+  "was": 2705,
+  "size": [
+   0.099,
+   0.144,
+   0.026
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/fire_hydrant.gltf": {
+  "triangles": 6990,
+  "was": 86316,
+  "pieces": {
+   "fire_hydrant": [
+    0.25,
+    0.8,
+    0.28,
+    1856
+   ],
+   "fire_hydrant_cap_01": [
+    0.25,
+    0.25,
+    0.09,
+    178
+   ],
+   "fire_hydrant_cap_02": [
+    0.06,
+    0.07,
+    0.07,
+    146
+   ],
+   "fire_hydrant_cap_03": [
+    0.07,
+    0.1,
+    0.09,
+    147
+   ],
+   "fire_hydrant_chain": [
+    0.25,
+    0.38,
+    0.12,
+    1169
+   ],
+   "fire_hydrant_aged": [
+    0.25,
+    0.8,
+    0.28,
+    1855
+   ],
+   "fire_hydrant_cap_01_aged": [
+    0.25,
+    0.25,
+    0.08,
+    178
+   ],
+   "fire_hydrant_cap_02_aged": [
+    0.06,
+    0.07,
+    0.07,
+    146
+   ],
+   "fire_hydrant_cap_03_aged": [
+    0.07,
+    0.1,
+    0.09,
+    147
+   ],
+   "fire_hydrant_chain_aged": [
+    0.25,
+    0.38,
+    0.12,
+    1168
+   ]
+  },
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/industrial_pastic_container.gltf": {
+  "triangles": 7000,
+  "was": 7118,
+  "size": [
+   0.457,
+   0.419,
+   0.631
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/korean_fire_extinguisher_01.gltf": {
+  "triangles": 1800,
+  "was": 9913,
+  "size": [
+   0.28,
+   0.659,
+   0.367
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/korean_public_payphone_01.gltf": {
+  "triangles": 1800,
+  "was": 48132,
+  "size": [
+   0.401,
+   0.74,
+   0.301
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/long_life_food.gltf": {
+  "triangles": 1800,
+  "was": 4712,
+  "size": [
+   0.524,
+   0.238,
+   0.115
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/machete.gltf": {
+  "triangles": 1799,
+  "was": 3032,
+  "size": [
+   0.044,
+   0.755,
+   0.061
+  ],
+  "source": "polyhaven",
+  "package": "WP-200"
+ },
+ "props/medical_tape.gltf": {
+  "triangles": 1408,
+  "was": 1408,
+  "size": [
+   0.045,
+   0.025,
+   0.045
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/metal_jerrycan_green.gltf": {
+  "triangles": 3000,
+  "was": 9636,
+  "size": [
+   0.361,
+   0.5,
+   0.172
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/metal_stool_03.gltf": {
+  "triangles": 1800,
+  "was": 6576,
+  "size": [
+   0.462,
+   1.023,
+   0.471
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/metal_trash_can.gltf": {
+  "triangles": 2500,
+  "was": 13960,
+  "size": [
+   1.778,
+   0.906,
+   0.561
+  ],
+  "source": "polyhaven",
+  "package": "WP-169"
+ },
+ "props/modular_chainlink_fence.gltf": {
+  "triangles": 15990,
+  "was": 89232,
+  "pieces": {
+   "modular_chainlink_fence_door_latch": [
+    0.26,
+    0.03,
+    0.07,
+    121
+   ],
+   "modular_chainlink_fence_door_gate": [
+    0.96,
+    1.82,
+    0.05,
+    816
+   ],
+   "modular_chainlink_fence_corner_outer": [
+    1.12,
+    2.52,
+    1.12,
+    2617
+   ],
+   "modular_chainlink_fence_start_01_corner_01": [
+    0.16,
+    2.52,
+    0.16,
+    916
+   ],
+   "modular_chainlink_post_middle": [
+    0.16,
+    2.52,
+    0.16,
+    907
+   ],
+   "modular_chainlink_fence_end_01": [
+    0.16,
+    2.52,
+    0.15,
+    719
+   ],
+   "modular_chainlink_fence_end_02": [
+    0.15,
+    2.52,
+    0.16,
+    719
+   ],
+   "modular_chainlink_fence_door_frame": [
+    1.92,
+    2.53,
+    0.16,
+    3575
+   ],
+   "modular_chainlink_fence_bar_bracket_01": [
+    0.12,
+    0.02,
+    0.08,
+    63
+   ],
+   "modular_chainlink_fence_post_bracket_02": [
+    0.15,
+    0.02,
+    0.08,
+    88
+   ],
+   "modular_chainlink_fence_bar_bracket_02": [
+    0.15,
+    0.02,
+    0.08,
+    87
+   ],
+   "modular_chainlink_fence_post_bracket_01": [
+    0.12,
+    0.02,
+    0.08,
+    66
+   ],
+   "modular_chainlink_fence_double": [
+    1.91,
+    2.37,
+    0.06,
+    547
+   ],
+   "modular_chainlink_fence": [
+    0.93,
+    2.37,
+    0.06,
+    542
+   ],
+   "modular_chainlink_fence_post_bracket_03": [
+    0.11,
+    0.02,
+    0.11,
+    88
+   ],
+   "modular_chainlink_fence_bar_bracket_03": [
+    0.11,
+    0.02,
+    0.12,
+    89
+   ],
+   "modular_chainlink_fence_post": [
+    0.16,
+    2.52,
+    0.16,
+    203
+   ],
+   "modular_chainlink_fence_corner_support": [
+    1.09,
+    0.91,
+    0.09,
+    307
+   ],
+   "modular_chainlink_fence_corner_inner": [
+    1.12,
+    2.52,
+    1.11,
+    2611
+   ],
+   "modular_chainlink_fence_start_01_corner_02": [
+    0.16,
+    2.52,
+    0.16,
+    909
+   ]
+  },
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/modular_factory_facade.gltf": {
+  "triangles": 60976,
+  "was": 175014,
+  "pieces": {
+   "cornice02_standard_standard_01": [
+    3.0,
+    0.16,
+    0.17,
+    28
+   ],
+   "cornice02_end_01": [
+    0.17,
+    0.16,
+    0.26,
+    60
+   ],
+   "cornice02_end_02": [
+    0.17,
+    0.16,
+    0.26,
+    60
+   ],
+   "cornice02_standard_corner_small_01": [
+    2.06,
+    0.16,
+    2.06,
+    60
+   ],
+   "cornice02_standard_corner_large_01": [
+    3.06,
+    0.16,
+    3.06,
+    60
+   ],
+   "cornice02_standard_corner_large_02": [
+    3.12,
+    0.16,
+    3.12,
+    60
+   ],
+   "cornice02_standard_corner_small_02": [
+    2.12,
+    0.16,
+    2.12,
+    60
+   ],
+   "cornice02_pier_corner_01": [
+    0.37,
+    0.2,
+    0.37,
+    172
+   ],
+   "cornice02_pier_corner_02": [
+    0.41,
+    0.2,
+    0.41,
+    127
+   ],
+   "cornice02_pier_standard_01": [
+    0.37,
+    0.2,
+    0.21,
+    105
+   ],
+   "window_centered_medium_03": [
+    1.56,
+    1.01,
+    0.22,
+    169
+   ],
+   "window_centered_medium_02": [
+    1.4,
+    1.62,
+    0.22,
+    233
+   ],
+   "window_centered_large_02": [
+    2.1,
+    1.62,
+    0.22,
+    324
+   ],
+   "window_centered_large_03": [
+    2.22,
+    1.01,
+    0.22,
+    218
+   ],
+   "window_centered_medium_04": [
+    1.4,
+    0.88,
+    0.22,
+    155
+   ],
+   "window_centered_large_04": [
+    2.1,
+    0.88,
+    0.22,
+    207
+   ],
+   "window_tall_large_01": [
+    2.84,
+    2.02,
+    0.27,
+    436
+   ],
+   "window_tall_small_01": [
+    2.04,
+    2.02,
+    0.27,
+    261
+   ],
+   "window_centered_small_03": [
+    0.91,
+    1.01,
+    0.22,
+    130
+   ],
+   "window_centered_small_04": [
+    0.91,
+    0.66,
+    0.22,
+    108
+   ],
+   "window_centered_small_01": [
+    0.91,
+    1.74,
+    0.22,
+    179
+   ],
+   "window_centered_medium_01": [
+    1.56,
+    1.74,
+    0.22,
+    251
+   ],
+   "window_centered_large_01": [
+    2.22,
+    1.74,
+    0.22,
+    350
+   ],
+   "window_centered_small_02": [
+    0.91,
+    1.38,
+    0.22,
+    154
+   ],
+   "window_tall_large_05": [
+    3.0,
+    2.63,
+    0.17,
+    1979
+   ],
+   "window_tall_large_010": [
+    3.0,
+    0.75,
+    0.17,
+    60
+   ],
+   "window_tall_large_08": [
+    3.0,
+    0.75,
+    0.17,
+    60
+   ],
+   "window_tall_large_03": [
+    3.0,
+    3.0,
+    0.17,
+    2273
+   ],
+   "window_tall_large_02": [
+    1.98,
+    3.0,
+    0.07,
+    559
+   ],
+   "window_tall_large_04": [
+    2.0,
+    2.62,
+    0.07,
+    533
+   ],
+   "window_tall_large_06": [
+    2.84,
+    0.16,
+    0.27,
+    85
+   ],
+   "window_tall_small_05": [
+    2.0,
+    2.62,
+    0.17,
+    269
+   ],
+   "window_tall_small_010": [
+    2.0,
+    0.75,
+    0.17,
+    58
+   ],
+   "window_tall_small_03": [
+    2.0,
+    3.0,
+    0.17,
+    287
+   ],
+   "window_tall_small_08": [
+    2.0,
+    0.75,
+    0.17,
+    58
+   ],
+   "window_tall_small_02": [
+    1.33,
+    3.0,
+    0.07,
+    351
+   ],
+   "window_tall_small_04": [
+    1.35,
+    2.62,
+    0.07,
+    343
+   ],
+   "window_tall_small_06": [
+    2.04,
+    0.16,
+    0.27,
+    59
+   ],
+   "window_centered_double_03": [
+    2.41,
+    1.01,
+    0.22,
+    260
+   ],
+   "window_centered_double_04": [
+    2.41,
+    0.66,
+    0.22,
+    215
+   ],
+   "window_centered_double_01": [
+    2.41,
+    1.74,
+    0.22,
+    359
+   ],
+   "window_centered_double_02": [
+    2.41,
+    1.38,
+    0.22,
+    309
+   ],
+   "window_offset_small_06": [
+    0.91,
+    1.01,
+    0.22,
+    130
+   ],
+   "window_offset_small_08": [
+    0.91,
+    0.66,
+    0.22,
+    108
+   ],
+   "window_offset_small_02": [
+    0.91,
+    1.74,
+    0.22,
+    179
+   ],
+   "window_offset_small_04": [
+    0.91,
+    1.38,
+    0.22,
+    154
+   ],
+   "window_offset_small_05": [
+    0.91,
+    1.01,
+    0.22,
+    130
+   ],
+   "window_offset_small_07": [
+    0.91,
+    0.66,
+    0.22,
+    108
+   ],
+   "window_offset_small_01": [
+    0.91,
+    1.74,
+    0.22,
+    179
+   ],
+   "window_offset_small_03": [
+    0.91,
+    1.38,
+    0.22,
+    154
+   ],
+   "dado_standard_corner_large_01": [
+    3.1,
+    0.55,
+    3.1,
+    30
+   ],
+   "dado_end_02": [
+    0.1,
+    0.55,
+    0.46,
+    23
+   ],
+   "dado_end_01": [
+    0.1,
+    0.55,
+    0.46,
+    23
+   ],
+   "dado_standard_standard_01": [
+    3.0,
+    0.55,
+    0.1,
+    6
+   ],
+   "dado_door_centered_large_01": [
+    3.0,
+    0.55,
+    0.46,
+    58
+   ],
+   "dado_door_recessed_large_01": [
+    3.0,
+    0.55,
+    0.46,
+    46
+   ],
+   "dado_garage_door_01": [
+    6.0,
+    0.55,
+    0.46,
+    60
+   ],
+   "dado_garage_centered_01": [
+    6.0,
+    0.55,
+    0.46,
+    59
+   ],
+   "dado_garage_door_02": [
+    6.0,
+    0.55,
+    0.46,
+    60
+   ],
+   "dado_door_recessed_small_01": [
+    3.0,
+    0.55,
+    0.46,
+    60
+   ],
+   "dado_garage_double_01": [
+    9.0,
+    0.55,
+    0.46,
+    65
+   ],
+   "dado_door_centered_small_01": [
+    3.0,
+    0.55,
+    0.46,
+    60
+   ],
+   "dado_standard_corner_small_01": [
+    2.1,
+    0.55,
+    2.1,
+    30
+   ],
+   "dado_standard_corner_large_02": [
+    3.0,
+    0.55,
+    3.0,
+    30
+   ],
+   "dado_standard_corner_small_02": [
+    2.0,
+    0.55,
+    2.0,
+    30
+   ],
+   "dado_pier_corner_01": [
+    0.4,
+    0.75,
+    0.4,
+    76
+   ],
+   "dado_pier_corner_02": [
+    0.43,
+    0.75,
+    0.43,
+    71
+   ],
+   "dado_pier_pedestal_01": [
+    0.4,
+    0.75,
+    0.23,
+    60
+   ],
+   "cornice03_standard_standard_01": [
+    3.0,
+    0.12,
+    0.18,
+    60
+   ],
+   "cornice03_standard_corner_small_01": [
+    2.03,
+    0.13,
+    2.03,
+    67
+   ],
+   "cornice03_standard_corner_large_01": [
+    3.03,
+    0.13,
+    3.03,
+    67
+   ],
+   "cornice03_standard_corner_large_02": [
+    3.18,
+    0.13,
+    3.15,
+    67
+   ],
+   "cornice03_standard_corner_small_02": [
+    2.18,
+    0.13,
+    2.15,
+    67
+   ],
+   "base_standard_corner_large_01": [
+    3.2,
+    0.75,
+    3.2,
+    40
+   ],
+   "base_end_02": [
+    0.2,
+    0.75,
+    0.2,
+    38
+   ],
+   "base_standard_standard_01": [
+    3.0,
+    0.75,
+    0.2,
+    8
+   ],
+   "base_end_01": [
+    0.2,
+    0.75,
+    0.2,
+    38
+   ],
+   "base_standard_corner_small_01": [
+    2.2,
+    0.75,
+    2.2,
+    40
+   ],
+   "base_standard_corner_large_02": [
+    3.0,
+    0.75,
+    3.0,
+    40
+   ],
+   "base_standard_corner_small_02": [
+    2.0,
+    0.75,
+    2.0,
+    40
+   ],
+   "cornice01_standard_standard_01": [
+    3.0,
+    0.15,
+    0.17,
+    48
+   ],
+   "cornice01_standard_corner_large_01": [
+    3.07,
+    0.15,
+    3.07,
+    60
+   ],
+   "cornice01_standard_corner_small_02": [
+    2.1,
+    0.15,
+    2.1,
+    60
+   ],
+   "cornice01_pier_standard_01": [
+    0.44,
+    0.15,
+    0.17,
+    64
+   ],
+   "cornice01_pier_corner_02": [
+    0.37,
+    0.14,
+    0.37,
+    60
+   ],
+   "cornice01_end_01": [
+    0.22,
+    0.15,
+    0.17,
+    60
+   ],
+   "cornice01_end_02": [
+    0.22,
+    0.15,
+    0.17,
+    60
+   ],
+   "cornice01_pier_corner_01": [
+    0.44,
+    0.15,
+    0.44,
+    97
+   ],
+   "cornice01_standard_corner_large_02": [
+    3.1,
+    0.15,
+    3.1,
+    60
+   ],
+   "cornice01_standard_corner_small_01": [
+    2.07,
+    0.15,
+    2.07,
+    60
+   ],
+   "crown_standard_standard_01": [
+    3.0,
+    0.32,
+    0.13,
+    32
+   ],
+   "crown_end_01": [
+    0.23,
+    0.32,
+    0.33,
+    60
+   ],
+   "crown_end_02": [
+    0.23,
+    0.32,
+    0.33,
+    60
+   ],
+   "crown_standard_corner_small_01": [
+    2.13,
+    0.32,
+    2.13,
+    60
+   ],
+   "crown_standard_corner_large_01": [
+    3.13,
+    0.32,
+    3.13,
+    60
+   ],
+   "crown_standard_corner_large_02": [
+    3.0,
+    0.33,
+    3.0,
+    60
+   ],
+   "crown_standard_corner_small_02": [
+    2.0,
+    0.33,
+    2.0,
+    60
+   ],
+   "crown_pier_corner_01": [
+    0.56,
+    0.32,
+    0.56,
+    184
+   ],
+   "crown_pier_corner_02": [
+    0.41,
+    0.33,
+    0.41,
+    138
+   ],
+   "crown_pier_pedestal_01": [
+    0.56,
+    0.32,
+    0.21,
+    106
+   ],
+   "wall_standard_standard_01": [
+    3.0,
+    3.0,
+    0.0,
+    394
+   ],
+   "wall_door_centered_large_01": [
+    3.0,
+    3.0,
+    0.0,
+    255
+   ],
+   "wall_window_tall_large_05": [
+    3.0,
+    3.0,
+    0.3,
+    659
+   ],
+   "wall_window_centered_large_01": [
+    3.0,
+    3.0,
+    0.2,
+    430
+   ],
+   "wall_window_centered_medium_01": [
+    3.0,
+    3.0,
+    0.2,
+    450
+   ],
+   "wall_window_centered_large_02": [
+    3.0,
+    3.0,
+    0.25,
+    527
+   ],
+   "wall_window_centered_medium_02": [
+    3.0,
+    3.0,
+    0.25,
+    543
+   ],
+   "wall_window_centered_small_02": [
+    3.0,
+    3.0,
+    0.2,
+    460
+   ],
+   "wall_window_centered_small_01": [
+    3.0,
+    3.0,
+    0.2,
+    464
+   ],
+   "wall_door_recessed_small_01": [
+    3.0,
+    3.0,
+    0.26,
+    515
+   ],
+   "wall_door_centered_small_01": [
+    3.0,
+    3.0,
+    0.0,
+    296
+   ],
+   "wall_door_recessed_large_01": [
+    3.0,
+    3.0,
+    0.26,
+    507
+   ],
+   "wall_window_centered_large_05": [
+    3.0,
+    3.0,
+    0.25,
+    700
+   ],
+   "wall_window_centered_medium_05": [
+    3.0,
+    3.0,
+    0.25,
+    658
+   ],
+   "wall_window_tall_large_06": [
+    3.0,
+    3.0,
+    0.17,
+    685
+   ],
+   "wall_window_tall_large_010": [
+    3.0,
+    3.0,
+    0.3,
+    857
+   ],
+   "wall_window_tall_large_08": [
+    3.0,
+    3.0,
+    0.17,
+    617
+   ],
+   "wall_window_tall_large_07": [
+    3.0,
+    3.0,
+    0.17,
+    691
+   ],
+   "wall_window_tall_large_01": [
+    3.0,
+    3.0,
+    0.17,
+    463
+   ],
+   "wall_window_tall_large_03": [
+    3.0,
+    3.0,
+    0.17,
+    394
+   ],
+   "wall_window_tall_large_02": [
+    3.0,
+    3.0,
+    0.17,
+    394
+   ],
+   "wall_window_tall_large_04": [
+    3.0,
+    3.0,
+    0.3,
+    659
+   ],
+   "wall_window_tall_large_09": [
+    3.0,
+    3.0,
+    0.3,
+    930
+   ],
+   "wall_window_tall_small_05": [
+    3.0,
+    3.0,
+    0.31,
+    717
+   ],
+   "wall_window_tall_small_010": [
+    3.0,
+    3.0,
+    0.3,
+    848
+   ],
+   "wall_window_tall_small_03": [
+    3.0,
+    3.0,
+    0.17,
+    493
+   ],
+   "wall_window_tall_small_08": [
+    3.0,
+    3.0,
+    0.17,
+    641
+   ],
+   "wall_window_tall_small_06": [
+    3.0,
+    3.0,
+    0.17,
+    656
+   ],
+   "wall_window_tall_small_01": [
+    3.0,
+    3.0,
+    0.17,
+    508
+   ],
+   "wall_window_tall_small_02": [
+    3.0,
+    3.0,
+    0.17,
+    493
+   ],
+   "wall_window_tall_small_07": [
+    3.0,
+    3.0,
+    0.17,
+    691
+   ],
+   "wall_window_tall_small_04": [
+    3.0,
+    3.0,
+    0.3,
+    717
+   ],
+   "wall_window_tall_small_09": [
+    3.0,
+    3.0,
+    0.3,
+    898
+   ],
+   "wall_door_garage_door_02": [
+    6.0,
+    3.0,
+    0.26,
+    803
+   ],
+   "wall_door_garage_door_01": [
+    6.0,
+    3.0,
+    0.26,
+    803
+   ],
+   "wall_door_garage_centered_01": [
+    6.0,
+    3.0,
+    0.26,
+    682
+   ],
+   "wall_window_centered_medium_03": [
+    3.0,
+    3.0,
+    0.2,
+    458
+   ],
+   "wall_window_centered_large_03": [
+    3.0,
+    3.0,
+    0.2,
+    462
+   ],
+   "wall_window_centered_medium_04": [
+    3.0,
+    3.0,
+    0.25,
+    537
+   ],
+   "wall_window_centered_large_04": [
+    3.0,
+    3.0,
+    0.25,
+    547
+   ],
+   "wall_window_centered_medium_06": [
+    3.0,
+    3.0,
+    0.25,
+    603
+   ],
+   "wall_window_centered_large_06": [
+    3.0,
+    3.0,
+    0.25,
+    645
+   ],
+   "wall_window_centered_small_04": [
+    3.0,
+    3.0,
+    0.2,
+    452
+   ],
+   "wall_window_centered_small_03": [
+    3.0,
+    3.0,
+    0.2,
+    456
+   ],
+   "wall_window_centered_double_02": [
+    3.0,
+    3.0,
+    0.2,
+    526
+   ],
+   "wall_window_centered_double_01": [
+    3.0,
+    3.0,
+    0.2,
+    534
+   ],
+   "wall_window_centered_double_04": [
+    3.0,
+    3.0,
+    0.2,
+    510
+   ],
+   "wall_window_centered_double_03": [
+    3.0,
+    3.0,
+    0.2,
+    516
+   ],
+   "wall_window_offset_small_02": [
+    3.0,
+    3.0,
+    0.2,
+    463
+   ],
+   "wall_window_offset_small_04": [
+    3.0,
+    3.0,
+    0.2,
+    460
+   ],
+   "wall_window_offset_small_06": [
+    3.0,
+    3.0,
+    0.2,
+    455
+   ],
+   "wall_window_offset_small_08": [
+    3.0,
+    3.0,
+    0.2,
+    452
+   ],
+   "wall_window_offset_small_03": [
+    3.0,
+    3.0,
+    0.2,
+    460
+   ],
+   "wall_window_offset_small_01": [
+    3.0,
+    3.0,
+    0.2,
+    463
+   ],
+   "wall_window_offset_small_07": [
+    3.0,
+    3.0,
+    0.2,
+    452
+   ],
+   "wall_window_offset_small_05": [
+    3.0,
+    3.0,
+    0.2,
+    456
+   ],
+   "wall_door_centered_small_02": [
+    3.0,
+    3.0,
+    0.0,
+    296
+   ],
+   "wall_door_garage_double_01": [
+    9.0,
+    3.0,
+    0.26,
+    970
+   ],
+   "wall_door_window_small_01": [
+    3.0,
+    3.0,
+    0.2,
+    366
+   ],
+   "wall_door_window_small_03": [
+    3.0,
+    3.0,
+    0.2,
+    361
+   ],
+   "wall_door_window_small_05": [
+    3.0,
+    3.0,
+    0.2,
+    357
+   ],
+   "wall_door_window_small_07": [
+    3.0,
+    3.0,
+    0.2,
+    353
+   ],
+   "wall_door_window_small_04": [
+    3.0,
+    3.0,
+    0.2,
+    361
+   ],
+   "wall_door_window_small_06": [
+    3.0,
+    3.0,
+    0.2,
+    357
+   ],
+   "wall_door_window_small_08": [
+    3.0,
+    3.0,
+    0.2,
+    353
+   ],
+   "wall_door_window_small_02": [
+    3.0,
+    3.0,
+    0.2,
+    366
+   ],
+   "wall_door_recessed_small_02": [
+    3.0,
+    3.0,
+    0.26,
+    515
+   ],
+   "wall_standard_corner_large_01": [
+    3.0,
+    3.0,
+    3.0,
+    822
+   ],
+   "wall_standard_corner_large_02": [
+    3.0,
+    3.0,
+    3.0,
+    821
+   ],
+   "wall_standard_corner_small_01": [
+    2.0,
+    3.0,
+    2.0,
+    558
+   ],
+   "wall_standard_corner_small_02": [
+    2.0,
+    3.0,
+    2.0,
+    559
+   ],
+   "wall_pier_corner_01": [
+    0.3,
+    3.0,
+    0.3,
+    197
+   ],
+   "wall_pier_corner_02": [
+    0.28,
+    3.0,
+    0.28,
+    164
+   ],
+   "wall_pier_standard_01": [
+    0.3,
+    3.0,
+    0.08,
+    131
+   ],
+   "door_recessed_large_01": [
+    2.32,
+    2.74,
+    0.53,
+    276
+   ],
+   "door_centered_large_01": [
+    1.8,
+    2.33,
+    0.24,
+    229
+   ],
+   "door_recessed_small_01": [
+    1.32,
+    2.74,
+    0.53,
+    289
+   ],
+   "door_centered_small_01": [
+    1.26,
+    2.33,
+    0.24,
+    242
+   ],
+   "door_centered_small_02": [
+    1.26,
+    2.33,
+    0.24,
+    196
+   ],
+   "door_garage_door_02": [
+    5.32,
+    2.74,
+    0.53,
+    450
+   ],
+   "door_garage_door_01": [
+    5.32,
+    2.74,
+    0.53,
+    450
+   ],
+   "door_garage_centered_01": [
+    3.32,
+    2.74,
+    0.53,
+    160
+   ],
+   "door_garage_double_01": [
+    7.32,
+    2.74,
+    0.53,
+    320
+   ],
+   "door_window_small_01": [
+    2.59,
+    2.33,
+    0.24,
+    375
+   ],
+   "door_window_small_03": [
+    2.59,
+    2.33,
+    0.24,
+    350
+   ],
+   "door_window_small_05": [
+    2.59,
+    2.35,
+    0.24,
+    326
+   ],
+   "door_window_small_07": [
+    2.59,
+    2.36,
+    0.24,
+    305
+   ],
+   "door_recessed_small_02": [
+    1.32,
+    2.74,
+    0.53,
+    244
+   ],
+   "door_window_small_02": [
+    2.58,
+    2.33,
+    0.24,
+    376
+   ],
+   "door_window_small_04": [
+    2.58,
+    2.33,
+    0.24,
+    351
+   ],
+   "door_window_small_06": [
+    2.58,
+    2.35,
+    0.24,
+    326
+   ],
+   "door_window_small_08": [
+    2.58,
+    2.36,
+    0.24,
+    305
+   ]
+  },
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/modular_fire_escape.gltf": {
+  "triangles": 5995,
+  "was": 11322,
+  "pieces": {
+   "modular_fire_escape_railing_middle": [
+    4.71,
+    0.98,
+    1.39,
+    493
+   ],
+   "modular_fire_escape_platform_railing": [
+    2.23,
+    0.99,
+    0.73,
+    377
+   ],
+   "modular_fire_escape_platform_middle": [
+    4.79,
+    0.77,
+    1.36,
+    659
+   ],
+   "modular_fire_escape_stairs": [
+    2.99,
+    4.01,
+    1.37,
+    3077
+   ],
+   "modular_fire_escape_ladder_bottom": [
+    0.77,
+    6.47,
+    0.06,
+    334
+   ],
+   "modular_fire_escape_railing_bottom": [
+    4.71,
+    0.98,
+    1.41,
+    549
+   ],
+   "modular_fire_escape_platform_bottom": [
+    4.79,
+    0.77,
+    1.36,
+    506
+   ]
+  },
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/modular_industrial_pipes_01.gltf": {
+  "triangles": 5997,
+  "was": 12340,
+  "pieces": {
+   "modular_industrial_pipes_01_pipe01": [
+    0.21,
+    0.86,
+    0.21,
+    291
+   ],
+   "modular_industrial_pipes_01_pipe02": [
+    0.21,
+    1.95,
+    0.21,
+    315
+   ],
+   "modular_industrial_pipes_01_pipe03": [
+    0.62,
+    1.31,
+    0.21,
+    478
+   ],
+   "modular_industrial_pipes_01_pipe05": [
+    0.62,
+    0.43,
+    0.21,
+    478
+   ],
+   "modular_industrial_pipes_01_pipe06": [
+    0.32,
+    0.36,
+    0.21,
+    529
+   ],
+   "modular_industrial_pipes_01_pipe07": [
+    0.36,
+    0.41,
+    0.21,
+    684
+   ],
+   "modular_industrial_pipes_01_pipe08": [
+    0.27,
+    0.38,
+    0.31,
+    2814
+   ],
+   "modular_industrial_pipes_01_pipe04": [
+    0.43,
+    0.45,
+    0.21,
+    408
+   ]
+  },
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/modular_metal_gutter.gltf": {
+  "triangles": 5990,
+  "was": 16490,
+  "pieces": {
+   "modular_metal_gutter_outlet": [
+    0.15,
+    0.4,
+    0.26,
+    510
+   ],
+   "modular_metal_gutter_coupler": [
+    0.16,
+    0.15,
+    0.16,
+    264
+   ],
+   "modular_metal_gutter_funnel": [
+    0.34,
+    0.36,
+    0.34,
+    675
+   ],
+   "modular_metal_gutter_bend": [
+    0.16,
+    0.34,
+    0.35,
+    547
+   ],
+   "modular_metal_gutter_bracing": [
+    0.2,
+    0.1,
+    0.28,
+    934
+   ],
+   "modular_metal_gutter_gutter_plug": [
+    0.01,
+    0.15,
+    0.4,
+    195
+   ],
+   "modular_metal_gutter": [
+    1.51,
+    0.14,
+    0.39,
+    268
+   ],
+   "modular_metal_gutter_gutter_bracing": [
+    0.04,
+    0.48,
+    0.4,
+    262
+   ],
+   "modular_metal_gutter_corner": [
+    1.51,
+    0.14,
+    1.52,
+    314
+   ],
+   "modular_metal_gutter_shower_receiver": [
+    0.42,
+    0.31,
+    0.39,
+    1156
+   ],
+   "modular_metal_gutter_gutter_coupler": [
+    0.03,
+    0.15,
+    0.39,
+    541
+   ],
+   "modular_metal_gutter_section": [
+    0.16,
+    1.0,
+    0.16,
+    324
+   ]
+  },
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/modular_pipes.gltf": {
+  "triangles": 20999,
+  "was": 94856,
+  "pieces": {
+   "pipe_5cm_metal": [
+    0.1,
+    0.05,
+    0.1,
+    48
+   ],
+   "pipe_10cm_metal": [
+    0.1,
+    0.1,
+    0.1,
+    48
+   ],
+   "pipe_20cm_metal": [
+    0.1,
+    0.2,
+    0.1,
+    48
+   ],
+   "pipe_40cm_metal": [
+    0.1,
+    0.4,
+    0.1,
+    48
+   ],
+   "pipe_60cm_metal": [
+    0.1,
+    0.6,
+    0.1,
+    60
+   ],
+   "pipe_100cm_metal": [
+    0.1,
+    1.0,
+    0.1,
+    60
+   ],
+   "pipe_140cm_metal": [
+    0.1,
+    1.4,
+    0.1,
+    60
+   ],
+   "pipe_200cm_metal": [
+    0.11,
+    2.0,
+    0.11,
+    60
+   ],
+   "pipe_chamber_large_metal": [
+    0.2,
+    0.6,
+    0.21,
+    192
+   ],
+   "pipe_chamber_small_metal": [
+    0.14,
+    0.2,
+    0.14,
+    242
+   ],
+   "pipe_junction_t_2_metal": [
+    0.15,
+    0.2,
+    0.1,
+    79
+   ],
+   "pipe_junction_t_3_metal": [
+    0.2,
+    0.15,
+    0.11,
+    224
+   ],
+   "pipe_junction_t_metal": [
+    0.2,
+    0.15,
+    0.1,
+    63
+   ],
+   "pipe_junction_x_2_metal": [
+    0.2,
+    0.2,
+    0.1,
+    146
+   ],
+   "pipe_junction_x_metal": [
+    0.2,
+    0.2,
+    0.1,
+    104
+   ],
+   "pipe_s_curve_1_metal": [
+    0.2,
+    0.2,
+    0.1,
+    191
+   ],
+   "pipe_s_curve_2_metal": [
+    0.3,
+    0.3,
+    0.1,
+    253
+   ],
+   "pipe_s_curve_3_metal": [
+    0.3,
+    0.4,
+    0.1,
+    383
+   ],
+   "pipe_s_curve_4_metal": [
+    0.4,
+    0.5,
+    0.1,
+    373
+   ],
+   "pipe_support_crossover_metal": [
+    0.12,
+    0.12,
+    0.36,
+    135
+   ],
+   "pipe_support_double_metal": [
+    0.13,
+    0.03,
+    0.36,
+    135
+   ],
+   "pipe_support_extension_long_metal": [
+    0.02,
+    0.02,
+    0.3,
+    22
+   ],
+   "pipe_support_extension_short_metal": [
+    0.02,
+    0.02,
+    0.1,
+    22
+   ],
+   "pipe_support_long_metal": [
+    0.12,
+    0.03,
+    0.26,
+    59
+   ],
+   "pipe_support_metal": [
+    0.12,
+    0.03,
+    0.16,
+    58
+   ],
+   "pipe_thin_5cm_metal": [
+    0.05,
+    0.06,
+    0.06,
+    48
+   ],
+   "pipe_thin_10cm_metal": [
+    0.1,
+    0.06,
+    0.06,
+    48
+   ],
+   "pipe_thin_20cm_metal": [
+    0.2,
+    0.06,
+    0.06,
+    48
+   ],
+   "pipe_thin_40cm_metal": [
+    0.4,
+    0.06,
+    0.06,
+    48
+   ],
+   "pipe_thin_60cm_metal": [
+    0.6,
+    0.06,
+    0.06,
+    60
+   ],
+   "pipe_thin_100cm_metal": [
+    1.0,
+    0.06,
+    0.06,
+    60
+   ],
+   "pipe_thin_140cm_metal": [
+    1.4,
+    0.06,
+    0.06,
+    60
+   ],
+   "pipe_thin_200cm_metal": [
+    2.0,
+    0.07,
+    0.07,
+    60
+   ],
+   "pipe_thin_end_metal": [
+    0.08,
+    0.27,
+    0.14,
+    298
+   ],
+   "pipe_thin_junction_t_metal": [
+    0.2,
+    0.13,
+    0.06,
+    60
+   ],
+   "pipe_thin_junction_x_metal": [
+    0.2,
+    0.2,
+    0.06,
+    84
+   ],
+   "pipe_thin_s_curve_1_metal": [
+    0.16,
+    0.2,
+    0.06,
+    201
+   ],
+   "pipe_thin_s_curve_2_metal": [
+    0.26,
+    0.3,
+    0.06,
+    191
+   ],
+   "pipe_thin_support_crossover_metal": [
+    0.08,
+    0.07,
+    0.34,
+    135
+   ],
+   "pipe_thin_support_double_metal": [
+    0.03,
+    0.08,
+    0.34,
+    135
+   ],
+   "pipe_thin_support_long_metal": [
+    0.03,
+    0.08,
+    0.24,
+    58
+   ],
+   "pipe_thin_support_metal": [
+    0.03,
+    0.08,
+    0.14,
+    58
+   ],
+   "pipe_thin_turn_long_metal": [
+    0.23,
+    0.23,
+    0.06,
+    181
+   ],
+   "pipe_thin_turn_short_metal": [
+    0.13,
+    0.13,
+    0.06,
+    161
+   ],
+   "pipe_thin_valve_1_metal": [
+    0.08,
+    0.2,
+    0.24,
+    530
+   ],
+   "pipe_thin_valve_2_metal": [
+    0.11,
+    0.24,
+    0.14,
+    217
+   ],
+   "pipe_to_thin_metal": [
+    0.1,
+    0.05,
+    0.1,
+    70
+   ],
+   "pipe_turn_long_metal": [
+    0.25,
+    0.25,
+    0.1,
+    202
+   ],
+   "pipe_turn_short_metal": [
+    0.15,
+    0.15,
+    0.11,
+    182
+   ],
+   "pipe_uturn_metal": [
+    0.3,
+    0.15,
+    0.11,
+    344
+   ],
+   "pipe_valve_large_metal": [
+    0.24,
+    0.5,
+    0.47,
+    1777
+   ],
+   "pipe_valve_small_1_metal": [
+    0.15,
+    0.4,
+    0.25,
+    1034
+   ],
+   "pipe_valve_small_2_metal": [
+    0.15,
+    0.4,
+    0.25,
+    1035
+   ],
+   "pipe_5cm_pvc": [
+    0.1,
+    0.05,
+    0.1,
+    48
+   ],
+   "pipe_10cm_pvc": [
+    0.1,
+    0.1,
+    0.1,
+    48
+   ],
+   "pipe_20cm_pvc": [
+    0.1,
+    0.2,
+    0.1,
+    48
+   ],
+   "pipe_40cm_pvc": [
+    0.1,
+    0.4,
+    0.1,
+    48
+   ],
+   "pipe_60cm_pvc": [
+    0.1,
+    0.6,
+    0.1,
+    60
+   ],
+   "pipe_100cm_pvc": [
+    0.1,
+    1.0,
+    0.1,
+    60
+   ],
+   "pipe_140cm_pvc": [
+    0.1,
+    1.4,
+    0.1,
+    60
+   ],
+   "pipe_200cm_pvc": [
+    0.11,
+    2.0,
+    0.11,
+    60
+   ],
+   "pipe_chamber_large_pvc": [
+    0.2,
+    0.6,
+    0.21,
+    192
+   ],
+   "pipe_chamber_small_pvc": [
+    0.14,
+    0.2,
+    0.14,
+    242
+   ],
+   "pipe_junction_t_2_pvc": [
+    0.15,
+    0.2,
+    0.1,
+    79
+   ],
+   "pipe_junction_t_3_pvc": [
+    0.2,
+    0.15,
+    0.11,
+    224
+   ],
+   "pipe_junction_t_pvc": [
+    0.2,
+    0.15,
+    0.1,
+    62
+   ],
+   "pipe_junction_x_2_pvc": [
+    0.2,
+    0.2,
+    0.1,
+    146
+   ],
+   "pipe_junction_x_pvc": [
+    0.2,
+    0.2,
+    0.1,
+    104
+   ],
+   "pipe_s_curve_1_pvc": [
+    0.2,
+    0.2,
+    0.1,
+    192
+   ],
+   "pipe_s_curve_2_pvc": [
+    0.3,
+    0.3,
+    0.1,
+    253
+   ],
+   "pipe_s_curve_3_pvc": [
+    0.3,
+    0.4,
+    0.1,
+    384
+   ],
+   "pipe_s_curve_4_pvc": [
+    0.4,
+    0.5,
+    0.1,
+    374
+   ],
+   "pipe_support_crossover_pvc": [
+    0.12,
+    0.12,
+    0.36,
+    135
+   ],
+   "pipe_support_double_pvc": [
+    0.13,
+    0.03,
+    0.36,
+    135
+   ],
+   "pipe_support_extension_long_pvc": [
+    0.02,
+    0.02,
+    0.3,
+    22
+   ],
+   "pipe_support_extension_short_pvc": [
+    0.02,
+    0.02,
+    0.1,
+    22
+   ],
+   "pipe_support_long_pvc": [
+    0.12,
+    0.03,
+    0.26,
+    59
+   ],
+   "pipe_support_pvc": [
+    0.12,
+    0.03,
+    0.16,
+    59
+   ],
+   "pipe_thin_5cm_pvc": [
+    0.05,
+    0.06,
+    0.06,
+    48
+   ],
+   "pipe_thin_10cm_pvc": [
+    0.1,
+    0.06,
+    0.06,
+    48
+   ],
+   "pipe_thin_20cm_pvc": [
+    0.2,
+    0.06,
+    0.06,
+    48
+   ],
+   "pipe_thin_40cm_pvc": [
+    0.4,
+    0.06,
+    0.06,
+    48
+   ],
+   "pipe_thin_60cm_pvc": [
+    0.6,
+    0.06,
+    0.06,
+    60
+   ],
+   "pipe_thin_100cm_pvc": [
+    1.0,
+    0.06,
+    0.06,
+    60
+   ],
+   "pipe_thin_140cm_pvc": [
+    1.4,
+    0.06,
+    0.06,
+    60
+   ],
+   "pipe_thin_200cm_pvc": [
+    2.0,
+    0.07,
+    0.07,
+    60
+   ],
+   "pipe_thin_end_pvc": [
+    0.08,
+    0.27,
+    0.14,
+    298
+   ],
+   "pipe_thin_junction_t_pvc": [
+    0.2,
+    0.13,
+    0.06,
+    60
+   ],
+   "pipe_thin_junction_x_pvc": [
+    0.2,
+    0.2,
+    0.06,
+    84
+   ],
+   "pipe_thin_s_curve_1_pvc": [
+    0.16,
+    0.2,
+    0.06,
+    202
+   ],
+   "pipe_thin_s_curve_2_pvc": [
+    0.26,
+    0.3,
+    0.06,
+    191
+   ],
+   "pipe_thin_support_crossover_pvc": [
+    0.08,
+    0.07,
+    0.34,
+    134
+   ],
+   "pipe_thin_support_double_pvc": [
+    0.03,
+    0.08,
+    0.34,
+    134
+   ],
+   "pipe_thin_support_long_pvc": [
+    0.03,
+    0.08,
+    0.24,
+    59
+   ],
+   "pipe_thin_support_pvc": [
+    0.03,
+    0.08,
+    0.14,
+    58
+   ],
+   "pipe_thin_turn_long_pvc": [
+    0.23,
+    0.23,
+    0.06,
+    182
+   ],
+   "pipe_thin_turn_short_pvc": [
+    0.13,
+    0.13,
+    0.06,
+    161
+   ],
+   "pipe_thin_valve_1_pvc": [
+    0.08,
+    0.2,
+    0.24,
+    529
+   ],
+   "pipe_thin_valve_2_pvc": [
+    0.11,
+    0.24,
+    0.15,
+    217
+   ],
+   "pipe_to_thin_pvc": [
+    0.1,
+    0.05,
+    0.1,
+    70
+   ],
+   "pipe_turn_long_pvc": [
+    0.25,
+    0.25,
+    0.11,
+    201
+   ],
+   "pipe_turn_short_pvc": [
+    0.15,
+    0.15,
+    0.11,
+    182
+   ],
+   "pipe_uturn_pvc": [
+    0.3,
+    0.15,
+    0.11,
+    344
+   ],
+   "pipe_valve_large_pvc": [
+    0.25,
+    0.5,
+    0.47,
+    1777
+   ],
+   "pipe_valve_small_1_pvc": [
+    0.15,
+    0.4,
+    0.26,
+    1035
+   ],
+   "pipe_valve_small_2_pvc": [
+    0.15,
+    0.4,
+    0.26,
+    1035
+   ]
+  },
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/modular_street_seating.gltf": {
+  "triangles": 8026,
+  "was": 25156,
+  "pieces": {
+   "crossbar": [
+    1.86,
+    0.04,
+    0.04,
+    48
+   ],
+   "legs_double": [
+    0.19,
+    0.45,
+    0.6,
+    1109
+   ],
+   "legs_single": [
+    0.13,
+    0.45,
+    0.6,
+    837
+   ],
+   "suspended_support_01": [
+    0.11,
+    0.2,
+    0.57,
+    876
+   ],
+   "suspended_support_02": [
+    0.19,
+    0.23,
+    0.6,
+    952
+   ],
+   "back_support_r": [
+    0.13,
+    0.44,
+    0.17,
+    357
+   ],
+   "back_support_l": [
+    0.13,
+    0.44,
+    0.17,
+    357
+   ],
+   "arm_rest_01": [
+    0.08,
+    0.23,
+    0.6,
+    118
+   ],
+   "arm_rest_02": [
+    0.08,
+    0.17,
+    0.45,
+    113
+   ],
+   "seat": [
+    1.84,
+    0.03,
+    0.6,
+    129
+   ],
+   "seat_back": [
+    1.68,
+    0.36,
+    0.09,
+    60
+   ],
+   "connector_60": [
+    0.61,
+    0.03,
+    0.65,
+    774
+   ],
+   "connector_45": [
+    0.5,
+    0.03,
+    0.63,
+    633
+   ],
+   "connector_90": [
+    0.7,
+    0.03,
+    0.7,
+    1057
+   ],
+   "connector_30": [
+    0.35,
+    0.03,
+    0.61,
+    477
+   ],
+   "seat_bench": [
+    1.84,
+    0.03,
+    0.6,
+    129
+   ]
+  },
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/modular_urban_apartments_facade.gltf": {
+  "triangles": 61400,
+  "was": 270045,
+  "pieces": {
+   "door_angled_small_01": [
+    1.36,
+    2.81,
+    1.36,
+    302
+   ],
+   "door_centered_small_01": [
+    1.48,
+    2.81,
+    0.44,
+    302
+   ],
+   "door_centered_large_01": [
+    2.08,
+    2.81,
+    0.44,
+    380
+   ],
+   "door_angled_large_01": [
+    1.78,
+    2.81,
+    1.78,
+    380
+   ],
+   "door_offset_small_01": [
+    1.13,
+    2.26,
+    0.24,
+    175
+   ],
+   "door_offset_small_02": [
+    1.13,
+    2.26,
+    0.24,
+    175
+   ],
+   "door_centered_small_02": [
+    1.13,
+    2.26,
+    0.24,
+    175
+   ],
+   "door_window_small_01": [
+    2.62,
+    2.3,
+    0.39,
+    363
+   ],
+   "door_window_small_05": [
+    2.62,
+    2.3,
+    0.39,
+    354
+   ],
+   "door_window_small_09": [
+    2.48,
+    2.26,
+    0.25,
+    265
+   ],
+   "door_window_small_03": [
+    2.8,
+    2.81,
+    0.44,
+    490
+   ],
+   "door_window_small_07": [
+    2.8,
+    2.81,
+    0.44,
+    481
+   ],
+   "door_window_small_011": [
+    2.66,
+    2.81,
+    0.44,
+    392
+   ],
+   "door_offset_small_04": [
+    1.48,
+    2.81,
+    0.44,
+    302
+   ],
+   "door_offset_small_03": [
+    1.48,
+    2.81,
+    0.44,
+    302
+   ],
+   "door_window_small_02": [
+    2.62,
+    2.3,
+    0.39,
+    363
+   ],
+   "door_window_small_04": [
+    2.8,
+    2.81,
+    0.44,
+    490
+   ],
+   "door_window_small_06": [
+    2.62,
+    2.3,
+    0.39,
+    354
+   ],
+   "door_window_small_08": [
+    2.8,
+    2.81,
+    0.44,
+    481
+   ],
+   "door_window_small_010": [
+    2.48,
+    2.26,
+    0.25,
+    265
+   ],
+   "door_window_small_012": [
+    2.66,
+    2.81,
+    0.44,
+    392
+   ],
+   "cornice_end_02": [
+    0.14,
+    0.2,
+    0.14,
+    60
+   ],
+   "cornice_end_01": [
+    0.14,
+    0.2,
+    0.14,
+    60
+   ],
+   "cornice_standard_standard_01": [
+    3.0,
+    0.2,
+    0.04,
+    18
+   ],
+   "cornice_standard_angled_large_01": [
+    3.04,
+    0.2,
+    3.04,
+    60
+   ],
+   "cornice_standard_angled_small_01": [
+    2.04,
+    0.2,
+    2.04,
+    60
+   ],
+   "cornice_standard_corner_large_01": [
+    3.04,
+    0.2,
+    3.04,
+    60
+   ],
+   "cornice_standard_corner_large_02": [
+    3.0,
+    0.2,
+    3.0,
+    60
+   ],
+   "cornice_standard_corner_small_01": [
+    2.04,
+    0.2,
+    2.04,
+    60
+   ],
+   "cornice_standard_corner_small_02": [
+    2.0,
+    0.2,
+    2.0,
+    60
+   ],
+   "cornice_pier_angled_01": [
+    0.5,
+    0.2,
+    0.28,
+    56
+   ],
+   "cornice_pier_corner_01": [
+    0.35,
+    0.2,
+    0.35,
+    56
+   ],
+   "cornice_pier_standard_01": [
+    0.35,
+    0.2,
+    0.1,
+    42
+   ],
+   "cornice_pier_corner_02": [
+    0.35,
+    0.2,
+    0.35,
+    60
+   ],
+   "crown_standard_angled_large_01": [
+    3.33,
+    0.75,
+    3.33,
+    333
+   ],
+   "crown_standard_standard_01": [
+    3.0,
+    0.75,
+    0.43,
+    151
+   ],
+   "crown_standard_angled_small_01": [
+    2.33,
+    0.75,
+    2.33,
+    265
+   ],
+   "crown_end_02": [
+    0.43,
+    0.75,
+    0.43,
+    98
+   ],
+   "crown_end_01": [
+    0.43,
+    0.75,
+    0.43,
+    98
+   ],
+   "crown_standard_corner_large_01": [
+    3.33,
+    0.75,
+    3.33,
+    377
+   ],
+   "crown_standard_corner_large_02": [
+    3.1,
+    0.75,
+    3.1,
+    345
+   ],
+   "crown_standard_corner_small_01": [
+    2.33,
+    0.75,
+    2.33,
+    287
+   ],
+   "crown_standard_corner_small_02": [
+    2.1,
+    0.75,
+    2.1,
+    254
+   ],
+   "crown_pier_pedestal_01": [
+    0.71,
+    0.83,
+    0.53,
+    107
+   ],
+   "crown_pier_corner_01": [
+    0.85,
+    0.84,
+    0.86,
+    140
+   ],
+   "crown_pier_angled_01": [
+    1.07,
+    0.84,
+    0.83,
+    140
+   ],
+   "crown_pier_corner_02": [
+    0.63,
+    0.85,
+    0.63,
+    151
+   ],
+   "dado_end_02": [
+    0.14,
+    0.5,
+    0.08,
+    40
+   ],
+   "dado_end_01": [
+    0.14,
+    0.5,
+    0.08,
+    40
+   ],
+   "dado_door_centered_large_01": [
+    3.0,
+    0.5,
+    0.08,
+    48
+   ],
+   "dado_door_centered_small_01": [
+    3.0,
+    0.5,
+    0.08,
+    48
+   ],
+   "dado_door_angled_large_01": [
+    3.04,
+    0.5,
+    3.04,
+    60
+   ],
+   "dado_door_angled_small_01": [
+    2.04,
+    0.5,
+    2.04,
+    60
+   ],
+   "dado_door_centered_small_02": [
+    3.0,
+    0.5,
+    0.08,
+    48
+   ],
+   "dado_door_offset_small_01": [
+    3.0,
+    0.5,
+    0.08,
+    40
+   ],
+   "dado_door_offset_small_02": [
+    3.0,
+    0.5,
+    0.08,
+    40
+   ],
+   "dado_door_window_small_01": [
+    3.0,
+    0.5,
+    0.08,
+    60
+   ],
+   "dado_standard_standard_01": [
+    3.0,
+    0.5,
+    0.04,
+    8
+   ],
+   "dado_standard_angled_large_01": [
+    3.04,
+    0.5,
+    3.04,
+    60
+   ],
+   "dado_standard_angled_small_01": [
+    2.04,
+    0.5,
+    2.04,
+    60
+   ],
+   "dado_standard_corner_large_01": [
+    3.04,
+    0.5,
+    3.04,
+    40
+   ],
+   "dado_standard_corner_large_02": [
+    3.0,
+    0.5,
+    3.0,
+    40
+   ],
+   "dado_standard_corner_small_01": [
+    2.04,
+    0.5,
+    2.04,
+    40
+   ],
+   "dado_standard_corner_small_02": [
+    2.0,
+    0.5,
+    2.0,
+    40
+   ],
+   "dado_pier_pedestal_01": [
+    0.4,
+    0.54,
+    0.13,
+    50
+   ],
+   "dado_pier_angled_01": [
+    0.57,
+    0.54,
+    0.35,
+    60
+   ],
+   "dado_pier_corner_01": [
+    0.41,
+    0.54,
+    0.41,
+    60
+   ],
+   "dado_pier_corner_02": [
+    0.38,
+    0.55,
+    0.38,
+    60
+   ],
+   "wall_door_centered_large_01": [
+    3.0,
+    3.0,
+    0.0,
+    500
+   ],
+   "wall_door_angled_large_01": [
+    3.0,
+    3.0,
+    3.0,
+    1273
+   ],
+   "wall_door_angled_small_01": [
+    2.0,
+    3.0,
+    2.0,
+    1066
+   ],
+   "wall_window_angled_large_01": [
+    3.0,
+    3.0,
+    3.0,
+    1487
+   ],
+   "wall_window_angled_small_01": [
+    2.0,
+    3.0,
+    2.0,
+    1179
+   ],
+   "wall_window_centered_large_01": [
+    3.0,
+    3.0,
+    0.0,
+    654
+   ],
+   "wall_window_centered_large_02": [
+    3.0,
+    3.0,
+    0.0,
+    653
+   ],
+   "wall_window_angled_small_02": [
+    2.0,
+    3.0,
+    2.0,
+    1180
+   ],
+   "wall_window_angled_large_02": [
+    3.0,
+    3.0,
+    3.0,
+    1487
+   ],
+   "wall_window_centered_large_03": [
+    3.0,
+    3.0,
+    0.18,
+    1023
+   ],
+   "wall_window_centered_double_03": [
+    3.0,
+    3.0,
+    0.18,
+    1222
+   ],
+   "wall_window_centered_double_02": [
+    3.0,
+    3.0,
+    0.0,
+    653
+   ],
+   "wall_window_centered_double_01": [
+    3.0,
+    3.0,
+    0.0,
+    653
+   ],
+   "wall_door_centered_small_01": [
+    3.0,
+    3.0,
+    0.0,
+    724
+   ],
+   "wall_door_centered_small_02": [
+    3.0,
+    3.0,
+    0.0,
+    781
+   ],
+   "wall_window_centered_small_02": [
+    3.0,
+    3.0,
+    0.0,
+    837
+   ],
+   "wall_window_centered_small_03": [
+    3.0,
+    3.0,
+    0.18,
+    1123
+   ],
+   "wall_window_centered_small_01": [
+    3.0,
+    3.0,
+    0.0,
+    837
+   ],
+   "wall_window_offset_small_05": [
+    3.0,
+    3.0,
+    0.18,
+    1123
+   ],
+   "wall_window_offset_small_03": [
+    3.0,
+    3.0,
+    0.0,
+    837
+   ],
+   "wall_window_offset_small_01": [
+    3.0,
+    3.0,
+    0.0,
+    838
+   ],
+   "wall_window_offset_small_06": [
+    3.0,
+    3.0,
+    0.18,
+    1122
+   ],
+   "wall_window_offset_small_04": [
+    3.0,
+    3.0,
+    0.0,
+    838
+   ],
+   "wall_window_offset_small_02": [
+    3.0,
+    3.0,
+    0.0,
+    837
+   ],
+   "wall_door_offset_small_01": [
+    3.0,
+    3.0,
+    0.0,
+    782
+   ],
+   "wall_door_offset_small_02": [
+    3.0,
+    3.0,
+    0.0,
+    782
+   ],
+   "wall_door_window_small_010": [
+    3.0,
+    3.0,
+    0.18,
+    880
+   ],
+   "wall_door_window_small_06": [
+    3.0,
+    3.0,
+    0.0,
+    596
+   ],
+   "wall_door_window_small_02": [
+    3.0,
+    3.0,
+    0.0,
+    596
+   ],
+   "wall_door_window_small_01": [
+    3.0,
+    3.0,
+    0.0,
+    597
+   ],
+   "wall_door_window_small_05": [
+    3.0,
+    3.0,
+    0.0,
+    596
+   ],
+   "wall_door_window_small_09": [
+    3.0,
+    3.0,
+    0.18,
+    880
+   ],
+   "wall_door_window_small_013": [
+    3.0,
+    3.0,
+    0.18,
+    824
+   ],
+   "wall_door_window_small_08": [
+    3.0,
+    3.0,
+    0.0,
+    539
+   ],
+   "wall_door_window_small_04": [
+    3.0,
+    3.0,
+    0.0,
+    540
+   ],
+   "wall_door_window_small_012": [
+    3.0,
+    3.0,
+    0.18,
+    823
+   ],
+   "wall_door_window_small_07": [
+    3.0,
+    3.0,
+    0.0,
+    539
+   ],
+   "wall_door_window_small_03": [
+    3.0,
+    3.0,
+    0.0,
+    539
+   ],
+   "wall_standard_standard_01": [
+    3.0,
+    3.0,
+    0.0,
+    1023
+   ],
+   "wall_standard_angled_large_01": [
+    3.0,
+    3.0,
+    3.0,
+    1833
+   ],
+   "wall_standard_angled_small_01": [
+    2.0,
+    3.0,
+    2.0,
+    1364
+   ],
+   "wall_standard_corner_large_01": [
+    3.0,
+    3.0,
+    3.0,
+    2047
+   ],
+   "wall_standard_corner_large_02": [
+    3.0,
+    3.0,
+    3.0,
+    2047
+   ],
+   "wall_standard_corner_small_01": [
+    2.0,
+    3.0,
+    2.0,
+    1365
+   ],
+   "wall_standard_corner_small_02": [
+    2.0,
+    3.0,
+    2.0,
+    1364
+   ],
+   "wall_door_offset_small_04": [
+    3.0,
+    3.0,
+    0.0,
+    725
+   ],
+   "wall_door_offset_small_03": [
+    3.0,
+    3.0,
+    0.0,
+    725
+   ],
+   "wall_pier_angled_01": [
+    0.37,
+    3.0,
+    0.19,
+    127
+   ],
+   "wall_pier_corner_01": [
+    0.25,
+    3.0,
+    0.25,
+    127
+   ],
+   "wall_pier_corner_02": [
+    0.3,
+    3.0,
+    0.29,
+    127
+   ],
+   "wall_pier_standard_01": [
+    0.25,
+    3.0,
+    0.04,
+    85
+   ],
+   "base_end_02": [
+    0.2,
+    0.75,
+    0.2,
+    38
+   ],
+   "base_end_01": [
+    0.2,
+    0.75,
+    0.2,
+    38
+   ],
+   "base_standard_01": [
+    3.0,
+    0.75,
+    0.2,
+    8
+   ],
+   "base_angled_large_01": [
+    3.2,
+    0.75,
+    3.2,
+    60
+   ],
+   "base_angled_small_01": [
+    2.2,
+    0.75,
+    2.2,
+    60
+   ],
+   "base_corner_large_02": [
+    3.0,
+    0.75,
+    3.0,
+    40
+   ],
+   "base_corner_large_01": [
+    3.2,
+    0.75,
+    3.2,
+    40
+   ],
+   "base_corner_small_02": [
+    2.0,
+    0.75,
+    2.0,
+    40
+   ],
+   "base_corner_small_01": [
+    2.2,
+    0.75,
+    2.2,
+    40
+   ],
+   "window_centered_large_02": [
+    2.12,
+    2.0,
+    0.39,
+    280
+   ],
+   "window_angled_small_02": [
+    1.07,
+    2.0,
+    1.07,
+    179
+   ],
+   "window_angled_large_02": [
+    1.77,
+    2.0,
+    1.77,
+    280
+   ],
+   "window_centered_large_01": [
+    2.12,
+    2.3,
+    0.39,
+    312
+   ],
+   "window_angled_small_01": [
+    1.07,
+    2.3,
+    1.07,
+    188
+   ],
+   "window_angled_large_01": [
+    1.77,
+    2.3,
+    1.77,
+    312
+   ],
+   "window_centered_large_03": [
+    1.74,
+    1.68,
+    0.2,
+    162
+   ],
+   "window_centered_double_02": [
+    2.62,
+    2.0,
+    0.39,
+    358
+   ],
+   "window_centered_double_01": [
+    2.62,
+    2.3,
+    0.39,
+    376
+   ],
+   "window_centered_double_03": [
+    2.34,
+    1.68,
+    0.25,
+    179
+   ],
+   "window_offset_small_03": [
+    1.12,
+    2.0,
+    0.39,
+    179
+   ],
+   "window_offset_small_01": [
+    1.12,
+    2.3,
+    0.39,
+    188
+   ],
+   "window_offset_small_05": [
+    0.84,
+    1.68,
+    0.25,
+    89
+   ],
+   "window_offset_small_04": [
+    1.12,
+    2.0,
+    0.39,
+    179
+   ],
+   "window_offset_small_02": [
+    1.12,
+    2.3,
+    0.39,
+    188
+   ],
+   "window_offset_small_06": [
+    0.84,
+    1.68,
+    0.25,
+    89
+   ],
+   "window_centered_small_02": [
+    1.12,
+    2.0,
+    0.39,
+    179
+   ],
+   "window_centered_small_01": [
+    1.12,
+    2.3,
+    0.39,
+    188
+   ],
+   "window_centered_small_03": [
+    0.84,
+    1.68,
+    0.25,
+    89
+   ]
+  },
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/multi_cleaner_5_litre.gltf": {
+  "triangles": 1799,
+  "was": 4332,
+  "size": [
+   0.219,
+   0.301,
+   0.106
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/old_tyre.gltf": {
+  "triangles": 2500,
+  "was": 2880,
+  "size": [
+   0.6,
+   0.6,
+   0.165
+  ],
+  "source": "polyhaven",
+  "package": "WP-169"
+ },
+ "props/outdoor_table_chair_set_01.gltf": {
+  "triangles": 2499,
+  "was": 9828,
+  "pieces": {
+   "outdoor_table_chair_set_01_chair_01": [
+    0.57,
+    0.86,
+    0.66,
+    954
+   ],
+   "outdoor_table_chair_set_01_table": [
+    0.69,
+    0.73,
+    0.69,
+    591
+   ],
+   "outdoor_table_chair_set_01_chair_02": [
+    0.49,
+    0.86,
+    0.61,
+    954
+   ]
+  },
+  "source": "polyhaven",
+  "package": "WP-169"
+ },
+ "props/pipe_wrench.gltf": {
+  "triangles": 1800,
+  "was": 10746,
+  "size": [
+   0.084,
+   0.405,
+   0.035
+  ],
+  "source": "polyhaven",
+  "package": "WP-200"
+ },
+ "props/plastic_bottle_gallon.gltf": {
+  "triangles": 1799,
+  "was": 13728,
+  "size": [
+   0.167,
+   0.274,
+   0.127
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/plastic_monobloc_chair_01.gltf": {
+  "triangles": 2500,
+  "was": 3356,
+  "size": [
+   0.642,
+   0.88,
+   0.628
+  ],
+  "source": "polyhaven",
+  "package": "WP-169"
+ },
+ "props/potted_plant_02.gltf": {
+  "triangles": 3000,
+  "was": 69806,
+  "size": [
+   0.698,
+   0.848,
+   0.658
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/potted_plant_04.gltf": {
+  "triangles": 2997,
+  "was": 8929,
+  "pieces": {
+   "potted_plant_04_ground": [
+    0.15,
+    0.02,
+    0.15,
+    462
+   ],
+   "potted_plant_04_dirt": [
+    0.16,
+    0.02,
+    0.16,
+    138
+   ],
+   "potted_plant_04_plant": [
+    0.15,
+    0.13,
+    0.17,
+    1140
+   ],
+   "potted_plant_04_pot": [
+    0.17,
+    0.16,
+    0.17,
+    1257
+   ]
+  },
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/power_box_01.gltf": {
+  "triangles": 2500,
+  "was": 21272,
+  "size": [
+   0.461,
+   0.504,
+   0.399
+  ],
+  "source": "polyhaven",
+  "package": "WP-169"
+ },
+ "props/propane_tank.gltf": {
+  "triangles": 3000,
+  "was": 5238,
+  "size": [
+   0.337,
+   0.554,
+   0.338
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/rollershutter_window_01.gltf": {
+  "triangles": 1104,
+  "was": 1104,
+  "size": [
+   5.1,
+   1.851,
+   0.3
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/rollershutter_window_02.gltf": {
+  "triangles": 1120,
+  "was": 1120,
+  "size": [
+   3.6,
+   1.561,
+   0.168
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/rollershutter_window_03.gltf": {
+  "triangles": 1120,
+  "was": 1120,
+  "size": [
+   2.976,
+   1.546,
+   0.153
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/rusted_spade_01.gltf": {
+  "triangles": 1800,
+  "was": 11436,
+  "size": [
+   0.169,
+   1.101,
+   0.046
+  ],
+  "source": "polyhaven",
+  "package": "WP-200"
+ },
+ "props/rusted_wheel_rim_01.gltf": {
+  "triangles": 2999,
+  "was": 16440,
+  "size": [
+   0.404,
+   0.404,
+   0.154
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/schoolchair_01.gltf": {
+  "triangles": 2499,
+  "was": 5072,
+  "size": [
+   0.566,
+   1.007,
+   0.676
+  ],
+  "source": "polyhaven",
+  "package": "WP-169"
+ },
+ "props/schooldesk_01.gltf": {
+  "triangles": 2999,
+  "was": 4162,
+  "size": [
+   0.712,
+   0.883,
+   0.546
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/security_camera_01.gltf": {
+  "triangles": 1799,
+  "was": 13571,
+  "size": [
+   0.17,
+   0.286,
+   0.554
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/security_camera_02.gltf": {
+  "triangles": 1799,
+  "was": 12477,
+  "size": [
+   0.141,
+   0.21,
+   0.394
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/security_light.gltf": {
+  "triangles": 1799,
+  "was": 4668,
+  "size": [
+   0.321,
+   0.531,
+   0.416
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/sledgehammer_01.gltf": {
+  "triangles": 1798,
+  "was": 2596,
+  "size": [
+   0.208,
+   1.006,
+   0.09
+  ],
+  "source": "polyhaven",
+  "package": "WP-200"
+ },
+ "props/steel_frame_shelves_01.gltf": {
+  "triangles": 3000,
+  "was": 4348,
+  "pieces": {
+   "steel_frame_shelves_01": [
+    1.1,
+    2.14,
+    0.5,
+    3000
+   ]
+  },
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/street_rat.gltf": {
+  "triangles": 2999,
+  "was": 57216,
+  "size": [
+   0.032,
+   0.034,
+   0.148
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/television_01.gltf": {
+  "triangles": 1918,
+  "was": 1918,
+  "size": [
+   0.6,
+   0.457,
+   0.471
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/tool_cart.gltf": {
+  "triangles": 3000,
+  "was": 29394,
+  "size": [
+   1.278,
+   0.969,
+   0.755
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/trashbag.gltf": {
+  "triangles": 3000,
+  "was": 4482,
+  "size": [
+   0.528,
+   0.575,
+   0.463
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/utility_box_01.gltf": {
+  "triangles": 1800,
+  "was": 4404,
+  "size": [
+   0.518,
+   1.119,
+   0.432
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/utility_box_02.gltf": {
+  "triangles": 2499,
+  "was": 6268,
+  "size": [
+   0.918,
+   1.119,
+   0.432
+  ],
+  "source": "polyhaven",
+  "package": "WP-169"
+ },
+ "props/vintage_crutches_01.gltf": {
+  "triangles": 3000,
+  "was": 10628,
+  "size": [
+   0.384,
+   1.605,
+   0.204
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/vintage_suitcase.gltf": {
+  "triangles": 1800,
+  "was": 16474,
+  "size": [
+   1.618,
+   0.573,
+   0.238
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/wetfloorsign_01.gltf": {
+  "triangles": 228,
+  "was": 228,
+  "size": [
+   0.3,
+   0.63,
+   0.359
+  ],
+  "source": "polyhaven",
+  "package": "WP-169"
+ },
+ "props/wheelchair_01.gltf": {
+  "triangles": 2999,
+  "was": 40252,
+  "size": [
+   0.824,
+   1.11,
+   1.089
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/wooden_axe_02.gltf": {
+  "triangles": 1799,
+  "was": 2218,
+  "size": [
+   0.051,
+   0.704,
+   0.226
+  ],
+  "source": "polyhaven",
+  "package": "WP-200"
+ },
+ "props/wooden_broom.gltf": {
+  "triangles": 1800,
+  "was": 14258,
+  "size": [
+   0.488,
+   1.455,
+   0.113
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/wooden_crate_01.gltf": {
+  "triangles": 2500,
+  "was": 6576,
+  "size": [
+   0.825,
+   0.349,
+   0.409
+  ],
+  "source": "polyhaven",
+  "package": "WP-169"
+ },
+ "props/wooden_display_shelves_01.gltf": {
+  "triangles": 3000,
+  "was": 3174,
+  "size": [
+   0.372,
+   1.556,
+   1.078
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/wooden_hammer_01.gltf": {
+  "triangles": 1799,
+  "was": 3617,
+  "size": [
+   0.112,
+   0.279,
+   0.023
+  ],
+  "source": "polyhaven",
+  "package": "WP-200"
+ },
+ "props/wooden_ladder.gltf": {
+  "triangles": 1800,
+  "was": 8492,
+  "size": [
+   0.959,
+   1.335,
+   0.5
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/wooden_stool_01.gltf": {
+  "triangles": 1800,
+  "was": 10946,
+  "size": [
+   0.425,
+   0.437,
+   0.442
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "props/worn_metal_rack.gltf": {
+  "triangles": 3000,
+  "was": 6372,
+  "size": [
+   0.915,
+   1.9,
+   0.6
+  ],
+  "source": "polyhaven",
+  "package": "WP-204"
+ },
+ "skies/dusk.hdr": {
+  "source": "polyhaven",
+  "package": "WP-167"
+ },
+ "skies/moonless.hdr": {
+  "source": "polyhaven",
+  "package": "WP-167"
+ },
+ "skies/overcast.hdr": {
+  "source": "polyhaven",
+  "package": "WP-167"
+ },
+ "skies/urban_night.hdr": {
+  "source": "polyhaven",
+  "package": "WP-167"
+ },
+ "sounds/guns/pistol_22.ogg": {
+  "source": "gunshot_22",
+  "package": "WP-172"
+ },
+ "sounds/guns/sevedge_cz.ogg": {
+  "source": "sevedge",
+  "package": "WP-172"
+ },
+ "sounds/guns/sevedge_mosin.ogg": {
+  "source": "sevedge",
+  "package": "WP-172"
+ },
+ "sounds/guns/sevedge_shotty.ogg": {
+  "source": "sevedge",
+  "package": "WP-172"
+ },
+ "sounds/guns/sevedge_sks.ogg": {
+  "source": "sevedge",
+  "package": "WP-172"
+ },
+ "sounds/handling/belthandle1.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/belthandle2.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/bookclose.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/bookflip1.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/bookflip2.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/bookflip3.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/bookopen.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/bookplace1.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/bookplace2.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/bookplace3.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/chop.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/cloth1.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/cloth2.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/cloth3.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/cloth4.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/clothbelt.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/clothbelt2.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/creak1.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/creak2.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/creak3.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/doorclose_1.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/doorclose_2.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/doorclose_3.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/doorclose_4.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/dooropen_1.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/dooropen_2.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/drawknife1.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/drawknife2.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/drawknife3.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/dropleather.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/footstep00.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/footstep01.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/footstep02.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/footstep03.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/footstep04.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/footstep05.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/footstep06.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/footstep07.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/footstep08.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/footstep09.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/handlecoins.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/handlecoins2.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/handlesmallleather.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/handlesmallleather2.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/knifeslice.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/knifeslice2.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/metalclick.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/metallatch.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/metalpot1.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/metalpot2.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/handling/metalpot3.ogg": {
+  "source": "kenney_rpg",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_breaking_01.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_breaking_02.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_breaking_03.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_falling_01.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_falling_02.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_falling_03.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_falling_04.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_falling_05.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_falling_06.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_falling_07.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_glass_breaking_01.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_glass_breaking_02.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_glass_breaking_03.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_glass_breaking_04.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_glass_breaking_05.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_glass_breaking_06.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_glass_falling_01.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_glass_falling_02.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_glass_falling_03.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_glass_falling_04.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_glass_hit_01.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_glass_hit_02.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_hit_01.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_hit_02.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_hit_03.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_hit_04.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_hit_05.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_hit_06.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_hit_07.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_hit_08.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_hit_09.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_hit_10.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_hit_11.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_hit_12.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_hit_13.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_metal_falling_01.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_metal_falling_02.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_metal_falling_03.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_metal_falling_04.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_metal_falling_05.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_metal_hit_01.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_metal_hit_02.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_metal_hit_03.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_metal_hit_04.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_metal_hit_05.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_metal_hit_06.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_rock_breaking_01.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_rock_breaking_02.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_rock_breaking_03.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_rock_falling_01.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_rock_falling_02.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_rock_falling_03.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_rock_falling_04.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_rock_falling_05.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_rock_falling_06.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_rock_falling_07.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_rock_falling_08.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_rock_falling_09.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_rock_hit_01.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_wood_breaking_01.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_wood_breaking_02.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_wood_breaking_03.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_wood_breaking_04.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_wood_falling_01.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_wood_falling_02.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_wood_hit_01.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_wood_hit_02.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/bfh1_wood_hit_03.ogg": {
+  "source": "rubberduck_3",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_door_open_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_hammer_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_hammer_02.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_hammer_03.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_hammer_04.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_keys_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_keys_02.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_keys_03.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_keys_04.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_keys_05.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_keys_06.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_keys_07.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_lock_open_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_close_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_falling_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_falling_02.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_hit_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_hit_02.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_hit_03.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_hit_04.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_hit_05.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_open_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_sheet_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_sheet_02.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_sheet_03.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_sheet_04.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_sheet_05.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_sheet_06.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_slam_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_spring_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_metal_spring_02.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_tools_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_tools_02.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_tools_03.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_tools_04.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_tools_05.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_tools_06.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_tools_07.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_tools_08.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_tools_09.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_tools_10.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_tools_11.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_tools_12.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_breaking_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_breaking_02.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_close_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_close_02.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_cracking_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_cracking_02.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_cracking_03.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_cracking_04.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_falling_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_falling_02.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_falling_03.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_falling_04.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_falling_05.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_falling_06.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_hammer_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_hammer_02.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_hit_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_hit_02.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_hit_03.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_hit_04.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_hit_05.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_hit_06.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_hit_07.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_hit_08.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_hit_09.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_slam_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_slam_02.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_slam_03.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_slam_04.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_squeak_01.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/mw_wood_squeak_02.ogg": {
+  "source": "rubberduck_2",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_door_01.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_door_02.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_door_03.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_door_04.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_door_05.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_footstep_01.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_footstep_02.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_footstep_wet_01.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_footstep_wet_02.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_footstep_wet_03.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_footstep_wood_01.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_footstep_wood_02.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_footstep_wood_03.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_footstep_wood_04.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_glass_01.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_glass_02.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_glass_03.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_glass_04.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_glass_05.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_glass_06.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_lock_open_01.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_loop_highway.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_loop_machine_01.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_loop_machine_02.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_loop_machine_03.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_loop_machine_04.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_loop_water_01.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_loop_water_02.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_loop_water_03.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_metal_01.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_metal_02.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_metal_03.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_metal_04.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_metal_05.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_metal_06.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_metal_hit_01.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_metal_hit_02.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_stones_01.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_stones_02.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_stones_03.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_switch_01.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_switch_02.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_thunder_01.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_wood_01.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_wood_02.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_wood_03.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_wood_04.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_wood_hit_01.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_wood_hit_02.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/hits/sfx100v2_wood_hit_03.ogg": {
+  "source": "rubberduck_1",
+  "package": "WP-172"
+ },
+ "sounds/impacts/flash_gun_1.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/flash_recive.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_1.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_10.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_11.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_12.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_13.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_14.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_15.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_16.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_18.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_19.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_2.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_20.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_21.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_3.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_4.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_5.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_6.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_7.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_8.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/gunshot_9.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_1.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_10.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_11.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_12.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_13.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_14.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_15.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_2.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_3.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_4.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_5.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_6.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_7.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_8.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_9.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_gun_1.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_gun_2.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_gun_3.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_gun_4.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_gun_5.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_rash_1.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/impact_rash_2.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/pistol_1.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/pistol_2.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/pistol_3.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/pistol_4.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/shotgun_1.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/shotgun_2.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/shotgun_3.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/impacts/shotgun_4.ogg": {
+  "source": "heavy_impacts",
+  "package": "WP-172"
+ },
+ "sounds/infected/fastzombie1.ogg": {
+  "source": "zombie_noises",
+  "package": "WP-172"
+ },
+ "sounds/infected/moans.ogg": {
+  "source": "zombie_moans",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_1.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_10.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_11.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_12.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_13.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_14.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_15.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_16.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_17.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_18.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_19.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_2.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_20.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_21.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_22.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_23.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_24.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_3.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_4.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_5.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_6.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_7.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_8.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombie_9.ogg": {
+  "source": "zombies_pack",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombienoise1.ogg": {
+  "source": "zombie_noises",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombienoise2.ogg": {
+  "source": "zombie_noises",
+  "package": "WP-172"
+ },
+ "sounds/infected/zombienoise3.ogg": {
+  "source": "zombie_noises",
+  "package": "WP-172"
+ },
+ "sounds/music/ambient_horror.ogg": {
+  "source": "ambient_horror",
+  "package": "WP-206"
+ },
+ "sounds/music/horror_loop.ogg": {
+  "source": "horror_loop",
+  "package": "WP-206"
+ },
+ "sounds/outbreak/helicopter.ogg": {
+  "source": "helicopter",
+  "package": "WP-206"
+ },
+ "sounds/outbreak/sirens.ogg": {
+  "source": "sirens",
+  "package": "WP-206"
+ },
+ "sounds/weather/rain_1.ogg": {
+  "source": "rain_loops",
+  "package": "WP-172"
+ },
+ "sounds/weather/rain_2.ogg": {
+  "source": "rain_loops",
+  "package": "WP-172"
+ },
+ "sounds/weather/rain_3.ogg": {
+  "source": "rain_loops",
+  "package": "WP-172"
+ },
+ "sounds/weather/rain_4.ogg": {
+  "source": "rain_loops",
+  "package": "WP-172"
+ },
+ "sounds/weather/storm_and_siren.ogg": {
+  "source": "storm_siren",
+  "package": "WP-206"
+ },
+ "vehicles/ambulance.glb": {
+  "triangles": 1580,
+  "was": 1580,
+  "size": [
+   2.814,
+   2.849,
+   5.906
+  ],
+  "source": "rgsdev",
+  "package": "WP-202"
+ },
+ "vehicles/bus.glb": {
+  "triangles": 1706,
+  "was": 1706,
+  "size": [
+   3.814,
+   4.274,
+   13.699
+  ],
+  "source": "rgsdev",
+  "package": "WP-205"
+ },
+ "vehicles/firetruck.glb": {
+  "triangles": 3552,
+  "was": 3552,
+  "size": [
+   3.414,
+   3.934,
+   9.599
+  ],
+  "source": "rgsdev",
+  "package": "WP-202"
+ },
+ "vehicles/hatchback.glb": {
+  "triangles": 1382,
+  "was": 1382,
+  "size": [
+   2.814,
+   2.011,
+   5.106
+  ],
+  "source": "rgsdev",
+  "package": "WP-202"
+ },
+ "vehicles/pickup.glb": {
+  "triangles": 1662,
+  "was": 1662,
+  "size": [
+   2.814,
+   2.211,
+   5.039
+  ],
+  "source": "rgsdev",
+  "package": "WP-202"
+ },
+ "vehicles/police_sedan.glb": {
+  "triangles": 1512,
+  "was": 1512,
+  "size": [
+   2.814,
+   2.19,
+   5.233
+  ],
+  "source": "rgsdev",
+  "package": "WP-202"
+ },
+ "vehicles/sedan.glb": {
+  "triangles": 1472,
+  "was": 1472,
+  "size": [
+   2.814,
+   2.011,
+   5.233
+  ],
+  "source": "rgsdev",
+  "package": "WP-202"
+ },
+ "vehicles/suv.glb": {
+  "triangles": 1752,
+  "was": 1752,
+  "size": [
+   2.814,
+   2.298,
+   5.039
+  ],
+  "source": "rgsdev",
+  "package": "WP-202"
+ },
+ "vehicles/taxi.glb": {
+  "triangles": 1520,
+  "was": 1520,
+  "size": [
+   2.814,
+   2.319,
+   5.233
+  ],
+  "source": "rgsdev",
+  "package": "WP-202"
+ },
+ "vehicles/truck.glb": {
+  "triangles": 1812,
+  "was": 1812,
+  "size": [
+   3.414,
+   3.211,
+   5.383
+  ],
+  "source": "rgsdev",
+  "package": "WP-205"
+ },
+ "vehicles/van.glb": {
+  "triangles": 1396,
+  "was": 1396,
+  "size": [
+   2.814,
+   2.711,
+   5.906
+  ],
+  "source": "rgsdev",
+  "package": "WP-205"
+ }
+}

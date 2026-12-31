@@ -1,0 +1,3 @@
+test_eft_endings: 18/18 passed under 3-way load
+test_eft_story_graph: 18/18 passed under 3-way load
+test_eft_test_plan: 18/18 passed under 3-way load

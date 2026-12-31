@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="ko"]
+script = ExtResource("2_obj")
+id = &"ko"
+text = "Survive Penglai's strike: Commander Ko"
+kind = 0
+flag = "a4_ko_down"
+marker_id = &""
+
+[sub_resource type="Resource" id="victor"]
+script = ExtResource("2_obj")
+id = &"victor"
+text = "Victor Tsai: his offer, and his fate"
+kind = 0
+flag = "a4_victor_done"
+marker_id = &"a4_victor"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a4_last_night"
+title = "The Last Night"
+description = "Victor Tsai wants Zhen's blood before he leaves the island. Commander Ko's teams have come to take it."
+giver = "Act 4"
+start_message = "Penglai Security has found Zhen. Commander Ko leads them."
+completion_message = "Commander Ko is dead, and Victor Tsai's fate is settled. The way out is open."
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("ko"), SubResource("victor")])
+reward_flags = Array[String](["a4_last_night_over"])

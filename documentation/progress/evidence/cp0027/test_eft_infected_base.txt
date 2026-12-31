@@ -1,0 +1,12 @@
+TEST START res://tools/qa/tests/test_eft_infected_base.gd
+  ok   pooled infected spawns on the navmesh, registered as infected (parked ones are not), 100 health
+  ok   hit zones on the AI layer follow the bones: { "head": 1, "torso": 2, "limb": 8 }
+  ok   a ray at the head hits the head zone; headshot bullet x2.5 = 25, head blunt 15, torso 10, limb 6; health 44
+  ok   hits play a reaction (hit)
+  ok   dies once: AI stopped, death pose, unregistered, later damage ignored, still solid at first
+  ok   after 1.0 s the corpse no longer blocks or takes hits (head at 0.43 m)
+  ok   after 3 s the corpse returns to the pool (active 0, free 2)
+  ok   a re-acquired infected is reset: full health, alive, solid, hittable, registered, walks (2.2 m)
+  ok   it dies again normally after reuse
+  ok   an infected that is not pooled frees itself after the corpse time
+TEST PASS res://tools/qa/tests/test_eft_infected_base.gd

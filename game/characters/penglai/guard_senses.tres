@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="InfectedSettings" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/characters/infected/infected_settings.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+variant_id = &"penglai_guard"
+catalog_id = &"character.penglai_guard"
+tint = Color(0.62, 0.68, 0.82, 1)
+max_health = 120.0
+head_multiplier = 2.0
+head_bullet_multiplier = 3.0
+limb_multiplier = 0.6
+stagger_damage = 40.0
+walk_speed = 1.4
+run_speed = 3.6
+acceleration = 8.0
+turn_speed_deg = 360.0
+sight_range = 34.0
+sight_fov_deg = 120.0
+sight_proximity = 2.0
+eye_height = 1.6
+perception_interval = 0.15
+awareness_gain = 2.2
+awareness_decay = 0.08
+dark_visibility = 0.45
+hearing = 1.2
+hearing_awareness = 0.6
+investigate_linger = 4.0
+search_time = 12.0
+search_radius = 7.0

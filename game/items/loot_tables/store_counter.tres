@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://game/systems/loot/loot_table.gd" id="1_lt"]
+[ext_resource type="Script" path="res://game/systems/loot/loot_entry.gd" id="2_le"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/collectibles.tres" id="9_col"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("2_le")
+item_id = &"painkillers"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("2_le")
+item_id = &"plasters"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("2_le")
+item_id = &"batteries"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("2_le")
+item_id = &"tea_egg"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 4
+
+[sub_resource type="Resource" id="e_wp119_receipt"]
+script = ExtResource("2_le")
+item_id = &"receipt"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 4
+
+[sub_resource type="Resource" id="e_wp119_col"]
+script = ExtResource("2_le")
+table = ExtResource("9_col")
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_wp119_cash"]
+script = ExtResource("2_le")
+item_id = &"cash"
+weight = 0.6
+chance = 1.0
+min_count = 1
+max_count = 3
+
+[resource]
+script = ExtResource("1_lt")
+guaranteed = Array[ExtResource("2_le")]([])
+entries = Array[ExtResource("2_le")]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e_wp119_receipt"), SubResource("e_wp119_col"), SubResource("e_wp119_cash")])
+rolls_min = 1
+rolls_max = 2
+empty_chance = 0.2

@@ -1,0 +1,45 @@
+{
+  "platform": "linux",
+  "preset": "Linux",
+  "export_seconds": 9.3,
+  "export_ok": true,
+  "pack_files": 4137,
+  "left_out_found": [],
+  "data_missing": [],
+  "files": {
+    "CREDITS.md": {
+      "bytes": 88227,
+      "sha256": "592498d084fe5480e31fe1e8c4a7d6f26ad02b5249a24c562829d311de41f8f6"
+    },
+    "EscapeFromTaiwan.pck": {
+      "bytes": 105387456,
+      "sha256": "b83ea43fa77e35195a97496e87d509955c83e37016ff39a5b0aeea02539ee42b"
+    },
+    "EscapeFromTaiwan.x86_64": {
+      "bytes": 62204152,
+      "sha256": "49db0d5082faa83283d140c90da109b3407a5d72c17ab97742b132ba7e615316"
+    },
+    "LICENSE": {
+      "bytes": 1069,
+      "sha256": "1698960de93370dc868092b9c558474e424cfe621f67980326027c89bd68d2a6"
+    }
+  },
+  "smoke": [
+    "SMOKE start: Escape from Taiwan v0.1.0, export true, Linux",
+    "SMOKE ok   the asset register and the licence texts (credits 14460 characters)",
+    "SMOKE ok   data files read at runtime (6 checked; missing [])",
+    "SMOKE ok   the voice manifest (339 lines)",
+    "SMOKE ok   missions (36) and routes from their folders",
+    "SMOKE ok   items (124)",
+    "SMOKE ok   a new game in Taipei: the player in Xinyi South, 52 signs from its signage (2 s)",
+    "SMOKE OK: 0 failed, 6.4 s"
+  ],
+  "smoke_script_errors": 0,
+  "smoke_ok": true,
+  "ok": true,
+  "version": "0.1.0",
+  "checkpoint": "0195",
+  "commit": "2738d11",
+  "debug": false,
+  "built": "2026-12-20 16:41:02"
+}

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="StoreLayout" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://game/world/stores/store_layout.gd" id="1_lay"]
+[ext_resource type="Resource" path="res://game/world/stores/brands/7go.tres" id="2_brand"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/store_drinks.tres" id="3_drinks"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/store_fresh.tres" id="4_fresh"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/store_snacks_household.tres" id="5_snacks"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/store_counter.tres" id="6_counter"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/store_back_room.tres" id="7_back"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/store_parcel_shelf.tres" id="8_parcel"]
+
+[resource]
+script = ExtResource("1_lay")
+store_id = "7go_keelung_harbour"
+brand = ExtResource("2_brand")
+variant = &"harbour"
+width = 10.0
+depth = 12.0
+ceiling_height = 3.3
+back_room_depth = 3.5
+door_x = 2.0
+door_width = 2.4
+front_depth = 1.6
+with_apron = false
+stock = 1.0
+loot_tables = {
+&"back_room": ExtResource("7_back"),
+&"counter": ExtResource("6_counter"),
+&"drinks": ExtResource("3_drinks"),
+&"fresh": ExtResource("4_fresh"),
+&"parcel_shelf": ExtResource("8_parcel"),
+&"snacks_household": ExtResource("5_snacks")
+}
+seed = 37
+in_building = true
+seating_corner = false
+outbreak_stock = 0.3
+looted_share = 0.45
+fallen_shelves = 3
+stuck_door_open = 0.7
+litter = 55

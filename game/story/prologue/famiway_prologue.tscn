@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/story/prologue/famiway_prologue.gd" id="1_root"]
+[ext_resource type="PackedScene" path="res://game/player/eft_player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://game/ui/eft_player_hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://framework/ui/menus/Scenes/PauseMenu.tscn" id="4_pause"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.02, 0.025, 0.04, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.16, 0.17, 0.22, 1)
+ambient_light_energy = 0.6
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.12, 0.13, 0.17, 1)
+fog_density = 0.02
+
+[node name="FamiWayPrologue" type="Node3D" node_paths=PackedStringArray("connectors")]
+script = ExtResource("1_root")
+connectors = [NodePath("Connectors/Counter")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 10, 0)
+light_color = Color(0.55, 0.62, 0.8, 1)
+light_energy = 0.08
+
+[node name="Connectors" type="Node3D" parent="."]
+
+[node name="Counter" type="Marker3D" parent="Connectors"]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+pause_menu = NodePath("../PauseMenu")
+player_hud = NodePath("../Player_HUD")
+
+[node name="Player_HUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_hud")]
+player = NodePath("../Player")
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_pause")]
+main_menu_scene = "res://game/menus/eft_main_menu.tscn"

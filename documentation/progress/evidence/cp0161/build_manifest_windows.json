@@ -1,0 +1,33 @@
+{
+  "platform": "windows",
+  "preset": "Windows",
+  "export_seconds": 7.3,
+  "export_ok": true,
+  "pack_files": 3690,
+  "left_out_found": [],
+  "data_missing": [],
+  "files": {
+    "CREDITS.md": {
+      "bytes": 88227,
+      "sha256": "592498d084fe5480e31fe1e8c4a7d6f26ad02b5249a24c562829d311de41f8f6"
+    },
+    "EscapeFromTaiwan.exe": {
+      "bytes": 69707264,
+      "sha256": "0abfdc1fcae18e128a2dc6a1f5f8f5b717060929e62548e3d5efcd4124311388"
+    },
+    "EscapeFromTaiwan.pck": {
+      "bytes": 102001840,
+      "sha256": "340ca52e496d53414d3e314e0075d585dbe027a6c872410a60009a8ba313e1b9"
+    },
+    "LICENSE": {
+      "bytes": 1069,
+      "sha256": "1698960de93370dc868092b9c558474e424cfe621f67980326027c89bd68d2a6"
+    }
+  },
+  "ok": true,
+  "version": "0.1.0-prealpha",
+  "checkpoint": "0160",
+  "commit": "780801c",
+  "debug": false,
+  "built": "2026-12-18 04:51:37"
+}

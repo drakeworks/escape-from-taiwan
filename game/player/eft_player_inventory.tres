@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EFTInventoryPD" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/systems/inventory/eft_inventory.gd" id="1_inv"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_inv")
+inventory_slots = Array[Resource("res://modules/inventory/CustomResources/InventorySlotPD.gd")]([null, null, null, null, null, null, null, null, null, null, null, null])

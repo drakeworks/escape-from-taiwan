@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="WeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/systems/combat/weapon_definition.gd" id="1_w"]
+
+[resource]
+script = ExtResource("1_w")
+kind = 1
+catalog_model_id = &"weapon.speargun"
+two_handed = true
+damage_type = 1
+fire_mode = 1
+ranged_damage = 60.0
+fire_interval = 0.5
+magazine = 1
+ammo_item_id = &"speargun_spear"
+reload_time = 2.5
+spread_hip_deg = 1.5
+spread_ads_deg = 0.3
+recoil_deg = 2.0
+ads_fov = 60.0
+max_range = 40.0
+falloff_start = 25.0
+falloff_min = 0.7
+shot_noise_radius = 6.0
+impact_noise_radius = 6.0
+projectile_speed = 40.0
+projectile_gravity = 3.0
+pin_time = 2.0
+pin_max_health = 150.0
+recover_item_id = &"speargun_spear"

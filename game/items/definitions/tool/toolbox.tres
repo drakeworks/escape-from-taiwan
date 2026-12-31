@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="InventoryItemPD" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://modules/inventory/CustomResources/InventoryItemPD.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/toolbox.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"toolbox"
+category = &"tool"
+weight_kg = 4.0
+value = 90
+rarity = 2
+tags = Array[StringName]([&"vehicle", &"repair"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+name = "Toolbox"
+descpription = "Spanners, sockets, pliers. Kept, not used up: an engine repair needs one."
+icon = ExtResource("2_icon")
+is_stackable = false
+stack_size = 1
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")

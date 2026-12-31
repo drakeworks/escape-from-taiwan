@@ -1,0 +1,239 @@
+{
+ "_comment": "Xinyi General Hospital signs (WP-074): Traditional Chinese + English. faces = the direction the text faces (n = -z, s = +z, e = +x, w = -x). Floor numbers on the stair landings are made in code. tools/fonts/make_signage_font.py subsets the CJK font to every *signage.json: rerun it after editing.",
+ "signs": [
+  {
+   "id": "roof",
+   "kind": "roof",
+   "zh": "信義綜合醫院",
+   "en": "XINYI GENERAL HOSPITAL",
+   "pos": [
+    -143.0,
+    35.35,
+    213.95
+   ],
+   "faces": "n",
+   "width": 26.0,
+   "color": [
+    0.92,
+    0.93,
+    0.95
+   ]
+  },
+  {
+   "id": "main",
+   "kind": "shop",
+   "zh": "門診大樓",
+   "en": "MAIN ENTRANCE",
+   "pos": [
+    -157.0,
+    4.75,
+    206.9
+   ],
+   "faces": "n",
+   "width": 7.0,
+   "color": [
+    0.1,
+    0.35,
+    0.6
+   ]
+  },
+  {
+   "id": "er",
+   "kind": "shop",
+   "zh": "急診",
+   "en": "EMERGENCY",
+   "pos": [
+    -139.5,
+    4.75,
+    205.4
+   ],
+   "faces": "n",
+   "width": 6.0,
+   "color": [
+    0.78,
+    0.08,
+    0.06
+   ]
+  },
+  {
+   "id": "police",
+   "kind": "notice",
+   "zh": "封鎖 禁止進入",
+   "en": "CLOSED BY ORDER - NO ENTRY",
+   "pos": [
+    -153.5,
+    1.6,
+    213.95
+   ],
+   "faces": "n",
+   "width": 1.0,
+   "color": [
+    0.95,
+    0.85,
+    0.1
+   ]
+  },
+  {
+   "id": "graffiti",
+   "kind": "graffiti",
+   "zh": "不要進去 他們還在裡面",
+   "en": "DON'T GO IN. THEY'RE STILL INSIDE",
+   "pos": [
+    -131.5,
+    1.9,
+    213.95
+   ],
+   "faces": "n",
+   "width": 5.0,
+   "color": [
+    0.75,
+    0.05,
+    0.04
+   ]
+  },
+  {
+   "id": "radiology",
+   "kind": "plate",
+   "zh": "放射科",
+   "en": "RADIOLOGY",
+   "pos": [
+    -162.0,
+    2.65,
+    230.48
+   ],
+   "faces": "n",
+   "width": 1.6,
+   "color": [
+    0.12,
+    0.3,
+    0.55
+   ]
+  },
+  {
+   "id": "pharmacy",
+   "kind": "plate",
+   "zh": "藥局",
+   "en": "PHARMACY",
+   "pos": [
+    -146.5,
+    2.65,
+    230.48
+   ],
+   "faces": "n",
+   "width": 1.6,
+   "color": [
+    0.1,
+    0.45,
+    0.25
+   ]
+  },
+  {
+   "id": "registration",
+   "kind": "plate",
+   "zh": "掛號 批價",
+   "en": "REGISTRATION",
+   "pos": [
+    -155.5,
+    2.65,
+    224.98
+   ],
+   "faces": "n",
+   "width": 2.4,
+   "color": [
+    0.12,
+    0.3,
+    0.55
+   ]
+  },
+  {
+   "id": "trial",
+   "kind": "plate",
+   "zh": "臨床試驗病房",
+   "en": "CLINICAL TRIAL WARD",
+   "pos": [
+    -160.0,
+    28.099999999999998,
+    227.52
+   ],
+   "faces": "s",
+   "width": 3.2,
+   "color": [
+    0.55,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "id": "nurses",
+   "kind": "plate",
+   "zh": "護理站",
+   "en": "NURSES' STATION",
+   "pos": [
+    -129.0,
+    28.099999999999998,
+    227.52
+   ],
+   "faces": "s",
+   "width": 2.0,
+   "color": [
+    0.12,
+    0.3,
+    0.55
+   ]
+  },
+  {
+   "id": "records",
+   "kind": "plate",
+   "zh": "病歷室",
+   "en": "MEDICAL RECORDS",
+   "pos": [
+    -129.0,
+    28.099999999999998,
+    230.48
+   ],
+   "faces": "n",
+   "width": 2.0,
+   "color": [
+    0.12,
+    0.3,
+    0.55
+   ]
+  },
+  {
+   "id": "lab",
+   "kind": "plate",
+   "zh": "研究室 PB-7",
+   "en": "TRIAL LAB - STAFF ONLY",
+   "pos": [
+    -161.0,
+    28.099999999999998,
+    230.48
+   ],
+   "faces": "n",
+   "width": 2.4,
+   "color": [
+    0.55,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "id": "whiteboard",
+   "kind": "notice",
+   "zh": "第三組 劑量加倍 院方核准",
+   "en": "GROUP 3: DOUBLE DOSE. APPROVED BY THE BOARD.",
+   "pos": [
+    -169.6,
+    27.05,
+    238.5
+   ],
+   "faces": "e",
+   "width": 1.6,
+   "color": [
+    0.96,
+    0.96,
+    0.94
+   ]
+  }
+ ]
+}

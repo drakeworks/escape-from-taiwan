@@ -1,0 +1,15 @@
+TEST START res://tools/qa/tests/test_eft_debug.gd
+  ok   DevTools is enabled with the built-in commands and does nothing per frame by default
+  ok   F3 shows the overlay: FPS, frame time, draw calls, objects, primitives, position, movement, scene, floor, mode
+  ok   F3 hides it again and processing stops
+  ok   F1 opens the console and pauses movement; Esc closes it without opening the pause menu
+  ok   tp <x y z> and tp <poi> (safehouse) move the player
+  ok   an unknown command or point reports an error (error: unknown command 'fly_to_the_moon' (type help))
+  ok   give puts items in the inventory and rejects unknown ids
+  ok   spawn infected 2 and kill_all use the population manager (WP-025 hooks)
+  ok   god toggles invulnerability; time sets the time of day
+  ok   noclip turns the player's physics off for flying and back on
+  ok   mode switches between story and free roam
+  ok   a command registered by another script runs from the console and appears in help
+  ok   with the tools disabled, commands are refused and F1 / F3 do nothing
+TEST PASS res://tools/qa/tests/test_eft_debug.gd

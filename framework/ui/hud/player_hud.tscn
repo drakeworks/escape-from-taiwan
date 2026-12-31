@@ -1,0 +1,181 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://framework/ui/hud/player_hud_manager.gd" id="1_0wdkf"]
+[ext_resource type="PackedScene" uid="uid://dhlrhobg5d4dj" path="res://framework/ui/hud/components/UI_PromptComponent.tscn" id="3_06ipe"]
+[ext_resource type="Texture2D" uid="uid://cqlqo6ga2f71s" path="res://assets/Graphics/Crosshair.png" id="3_ahile"]
+[ext_resource type="Texture2D" uid="uid://b45endup5sujv" path="res://assets/Textures/CameraDamageVignette.png" id="3_lb6l4"]
+[ext_resource type="Texture2D" uid="uid://dgvti6embqgw3" path="res://assets/Graphics/HintIcons/Hint_Exclamation.png" id="3_o56n0"]
+[ext_resource type="Theme" uid="uid://leudtt5jh16a" path="res://framework/ui/theme/Cogito_Theme_A.tres" id="5_j6s1a"]
+[ext_resource type="PackedScene" uid="uid://0j3gwj62g2eb" path="res://framework/ui/hud/components/UI_HintComponent.tscn" id="17_bidre"]
+[ext_resource type="PackedScene" uid="uid://d2dt6mcv83j64" path="res://framework/ui/hud/components/UI_AttributeComponent.tscn" id="20_lscav"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1f12m"]
+blend_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rbke8"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="Player_HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0wdkf")
+default_hint_icon = ExtResource("3_o56n0")
+prompt_component = ExtResource("3_06ipe")
+hint_component = ExtResource("17_bidre")
+ui_attribute_prefab = ExtResource("20_lscav")
+
+[node name="DamageOverlay" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="DamageOverlay"]
+material = SubResource("CanvasItemMaterial_1f12m")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_lb6l4")
+expand_mode = 5
+
+[node name="Crosshair" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Crosshair"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ahile")
+expand_mode = 1
+
+[node name="HintTimer" type="Timer" parent="."]
+wait_time = 3.5
+
+[node name="PromptArea" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.578125
+anchor_top = 0.5
+anchor_right = 0.578125
+anchor_bottom = 0.5
+theme_override_constants/separation = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer_BottomUI" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="PlayerAttributes" type="PanelContainer" parent="MarginContainer_BottomUI"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 2
+theme = ExtResource("5_j6s1a")
+theme_type_variation = &"HUDPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer_BottomUI/PlayerAttributes"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer_BottomUI/PlayerAttributes/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="DeathScreen" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="DeathScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rbke8")
+
+[node name="BoxContainer" type="BoxContainer" parent="DeathScreen/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -49.5
+offset_right = 175.0
+offset_bottom = 49.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DeathScreen/Panel/BoxContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="DeathScreen/Panel/BoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="DeathScreen/Panel/BoxContainer/VBoxContainer/MarginContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "You died."
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="DeathScreen/Panel/BoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 30
+text = "Restart"
+
+[node name="HintArea" type="VBoxContainer" parent="."]
+layout_mode = 1
+offset_bottom = 5.0
+theme = ExtResource("5_j6s1a")
+
+[connection signal="pressed" from="DeathScreen/Panel/BoxContainer/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]

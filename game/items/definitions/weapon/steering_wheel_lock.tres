@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MeleeWeaponItemPD" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/items/types/melee_weapon_item_pd.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/steering_wheel_lock.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+[ext_resource type="Resource" path="res://game/items/weapons/definitions/steering_wheel_lock.tres" id="4_def"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"steering_wheel_lock"
+category = &"weapon"
+weight_kg = 1.6
+value = 35
+rarity = 0
+tags = Array[StringName]([&"melee", &"blunt"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+weapon = ExtResource("4_def")
+charge_max = 120.0
+charge_current = 120.0
+wieldable_damage = 17.0
+name = "Steering-Wheel Lock"
+descpription = "A steel car steering-wheel lock. Clumsy but almost indestructible."
+icon = ExtResource("2_icon")
+is_stackable = false
+stack_size = 1
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")

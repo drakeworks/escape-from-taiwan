@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="MeleeWeaponItemPD" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/items/types/melee_weapon_item_pd.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/chef_cleaver.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+[ext_resource type="Resource" path="res://game/items/weapons/definitions/chef_cleaver.tres" id="4_def"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"chef_cleaver"
+category = &"weapon"
+weight_kg = 0.7
+value = 45
+rarity = 1
+tags = Array[StringName]([&"melee", &"sharp", &"blade"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+weapon = ExtResource("4_def")
+charge_max = 40.0
+charge_current = 40.0
+wieldable_damage = 22.0
+name = "Chef's Cleaver"
+descpription = "A heavy Chinese cleaver (菜刀). Fast and sharp, but it cannot block and wears quickly."
+icon = ExtResource("2_icon")
+is_stackable = false
+stack_size = 1
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")

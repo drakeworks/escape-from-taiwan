@@ -1,0 +1,45 @@
+{
+  "attributes": {
+    "fatigue": 99.8629930500001,
+    "health": 70,
+    "hunger": 40.9162412499995,
+    "serum": 50,
+    "stamina": 30,
+    "thirst": 99.8173240666679
+  },
+  "committed": "",
+  "engine": "4.2.2-stable (official)",
+  "equipment": {
+    "body_armour": "stab_vest",
+    "melee": "baseball_bat"
+  },
+  "factions": {
+    "harbour_crew": 0,
+    "penglai": -80,
+    "port_authority": 0,
+    "temple_watch": -15
+  },
+  "flags": {
+
+  },
+  "inventory": {
+    "bandage": 3,
+    "bottled_water": 2,
+    "onigiri": 1
+  },
+  "missions": {
+    "supply_run": 2
+  },
+  "position": [
+    -40,
+    0.950781226158142,
+    150
+  ],
+  "routes_known": [],
+  "scene": "res://game/world/regions/taipei/taipei_region.tscn",
+  "scene_states": [
+    "TaipeiRegion"
+  ],
+  "slot": "fx0159_act1",
+  "version": 2
+}

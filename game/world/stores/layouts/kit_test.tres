@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="StoreLayout" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://game/world/stores/store_layout.gd" id="1_lay"]
+[ext_resource type="Resource" path="res://game/world/stores/brands/famiway.tres" id="2_brand"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/kitchen.tres" id="3_kitchen"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/convenience_shelf.tres" id="4_shelf"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/snacks.tres" id="5_snacks"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/office_desk.tres" id="6_office"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/car_boot.tres" id="7_boot"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/medicine_cabinet.tres" id="8_med"]
+
+[resource]
+script = ExtResource("1_lay")
+store_id = "kit_test"
+brand = ExtResource("2_brand")
+variant = &"residential"
+width = 9.0
+depth = 12.0
+ceiling_height = 3.3
+back_room_depth = 3.0
+door_x = 2.9
+door_width = 2.0
+front_depth = 1.6
+with_apron = true
+stock = 1.0
+loot_tables = {
+&"back_room": ExtResource("7_boot"),
+&"counter": ExtResource("8_med"),
+&"drinks": ExtResource("5_snacks"),
+&"fresh": ExtResource("3_kitchen"),
+&"parcel_shelf": ExtResource("6_office"),
+&"snacks_household": ExtResource("4_shelf")
+}
+seed = 1

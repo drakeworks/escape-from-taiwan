@@ -1,0 +1,347 @@
+{
+ "_comment": "Tamsui's signs (WP-079 stage 2, D-136), Traditional Chinese + English. faces = the direction the text faces (n = -z, s = +z, e = +x, w = -x). tools/fonts/make_signage_font.py subsets the CJK font to every *signage.json: rerun it after editing.",
+ "signs": [
+  {
+   "id": "ts_pharmacy",
+   "kind": "shop",
+   "zh": "淡水藥局",
+   "en": "TAMSUI PHARMACY",
+   "pos": [
+    -102.64,
+    4.15,
+    -6.0
+   ],
+   "faces": "s",
+   "width": 6.0,
+   "color": [
+    0.1,
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "id": "ts_temple",
+   "kind": "shop",
+   "zh": "福佑宮",
+   "en": "FUYOU TEMPLE · MAZU",
+   "pos": [
+    12.0,
+    3.85,
+    -10.85
+   ],
+   "faces": "s",
+   "width": 3.4,
+   "color": [
+    0.24,
+    0.05,
+    0.04
+   ]
+  },
+  {
+   "id": "ts_agei",
+   "kind": "shop",
+   "zh": "老牌阿給",
+   "en": "A-GEI · STUFFED TOFU",
+   "pos": [
+    -16.0,
+    4.15,
+    -6.0
+   ],
+   "faces": "s",
+   "width": 6.4,
+   "color": [
+    0.75,
+    0.2,
+    0.12
+   ]
+  },
+  {
+   "id": "ts_iron_eggs",
+   "kind": "shop",
+   "zh": "阿婆鐵蛋",
+   "en": "GRANNY'S IRON EGGS",
+   "pos": [
+    89.67,
+    4.15,
+    -6.0
+   ],
+   "faces": "s",
+   "width": 6.6,
+   "color": [
+    0.4,
+    0.25,
+    0.15
+   ]
+  },
+  {
+   "id": "ts_books",
+   "kind": "shop",
+   "zh": "文化書局",
+   "en": "BOOKS",
+   "pos": [
+    32.0,
+    4.15,
+    -6.0
+   ],
+   "faces": "s",
+   "width": 6.0,
+   "color": [
+    0.2,
+    0.3,
+    0.55
+   ]
+  },
+  {
+   "id": "ts_optician",
+   "kind": "shop",
+   "zh": "明視眼鏡",
+   "en": "OPTICIAN",
+   "pos": [
+    107.0,
+    4.15,
+    -6.0
+   ],
+   "faces": "s",
+   "width": 6.4,
+   "color": [
+    0.85,
+    0.85,
+    0.82
+   ]
+  },
+  {
+   "id": "ts_fishballs",
+   "kind": "shop",
+   "zh": "可口魚丸",
+   "en": "FISH BALL SOUP",
+   "pos": [
+    -111.67,
+    4.15,
+    6.0
+   ],
+   "faces": "n",
+   "width": 5.8,
+   "color": [
+    0.15,
+    0.35,
+    0.65
+   ]
+  },
+  {
+   "id": "ts_convenience",
+   "kind": "shop",
+   "zh": "便利商店",
+   "en": "24H CONVENIENCE STORE",
+   "pos": [
+    -1.29,
+    4.15,
+    6.0
+   ],
+   "faces": "n",
+   "width": 6.6,
+   "color": [
+    0.1,
+    0.45,
+    0.55
+   ]
+  },
+  {
+   "id": "ts_cake",
+   "kind": "shop",
+   "zh": "古早味蛋糕",
+   "en": "OLD-STYLE SPONGE CAKE",
+   "pos": [
+    78.2,
+    4.15,
+    6.0
+   ],
+   "faces": "n",
+   "width": 6.0,
+   "color": [
+    0.9,
+    0.75,
+    0.2
+   ]
+  },
+  {
+   "id": "ts_tea",
+   "kind": "shop",
+   "zh": "老茶行",
+   "en": "TEA MERCHANT",
+   "pos": [
+    -59.3,
+    4.15,
+    6.0
+   ],
+   "faces": "n",
+   "width": 6.4,
+   "color": [
+    0.3,
+    0.4,
+    0.2
+   ]
+  },
+  {
+   "id": "ts_gold",
+   "kind": "shop",
+   "zh": "金福銀樓",
+   "en": "GOLDSMITH",
+   "pos": [
+    101.0,
+    4.15,
+    6.0
+   ],
+   "faces": "n",
+   "width": 6.0,
+   "color": [
+    0.75,
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "id": "ts_station",
+   "kind": "shop",
+   "zh": "捷運淡水站",
+   "en": "MRT TAMSUI STATION",
+   "pos": [
+    155.0,
+    6.6,
+    -26.0
+   ],
+   "faces": "s",
+   "width": 13.0,
+   "color": [
+    0.15,
+    0.2,
+    0.45
+   ]
+  },
+  {
+   "id": "ts_fort",
+   "kind": "shop",
+   "zh": "紅毛城",
+   "en": "FORT SAN DOMINGO",
+   "pos": [
+    -40.0,
+    10.15,
+    -75.36
+   ],
+   "faces": "s",
+   "width": 3.4,
+   "color": [
+    0.92,
+    0.88,
+    0.78
+   ]
+  },
+  {
+   "id": "ts_wharf",
+   "kind": "shop",
+   "zh": "漁人碼頭",
+   "en": "FISHERMAN'S WHARF",
+   "pos": [
+    -165.0,
+    6.0,
+    12.0
+   ],
+   "faces": "n",
+   "width": 12.0,
+   "color": [
+    0.1,
+    0.3,
+    0.6
+   ]
+  },
+  {
+   "id": "ts_chandler",
+   "kind": "shop",
+   "zh": "船具行",
+   "en": "SHIP CHANDLER",
+   "pos": [
+    -178.0,
+    4.4,
+    16.5
+   ],
+   "faces": "w",
+   "width": 6.0,
+   "color": [
+    0.2,
+    0.25,
+    0.3
+   ]
+  },
+  {
+   "id": "ts_tackle",
+   "kind": "shop",
+   "zh": "釣具店",
+   "en": "TACKLE SHOP",
+   "pos": [
+    -178.0,
+    4.4,
+    25.5
+   ],
+   "faces": "w",
+   "width": 6.0,
+   "color": [
+    0.8,
+    0.45,
+    0.1
+   ]
+  },
+  {
+   "id": "ts_bridge",
+   "kind": "plate",
+   "zh": "情人橋",
+   "en": "LOVER'S BRIDGE",
+   "pos": [
+    -186.0,
+    0.9,
+    35.98
+   ],
+   "faces": "s",
+   "width": 2.6,
+   "color": [
+    0.92,
+    0.92,
+    0.9
+   ]
+  },
+  {
+   "id": "ts_ferry",
+   "kind": "plate",
+   "zh": "淡水渡船頭",
+   "en": "TAMSUI FERRY PIER",
+   "pos": [
+    40.0,
+    1.8,
+    48.9
+   ],
+   "faces": "n",
+   "width": 2.8,
+   "color": [
+    0.15,
+    0.3,
+    0.55
+   ]
+  },
+  {
+   "id": "ts_road",
+   "kind": "plate",
+   "zh": "中正路",
+   "en": "ZHONGZHENG RD",
+   "pos": [
+    120.12,
+    2.6,
+    -14.0
+   ],
+   "faces": "e",
+   "width": 2.4,
+   "color": [
+    0.1,
+    0.35,
+    0.6
+   ]
+  }
+ ]
+}

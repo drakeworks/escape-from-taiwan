@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://framework/ui/menus/Scenes/main_menu.tscn" id="1_wxgvp"]
+
+[node name="DemoMainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="MainMenu" parent="." instance=ExtResource("1_wxgvp")]
+layout_mode = 1
+start_game_scene = "res://demo/demo_world.tscn"
+extra_entries = {
+"Taipei 101": "res://taipei101/scenes/taipei101.tscn"
+}

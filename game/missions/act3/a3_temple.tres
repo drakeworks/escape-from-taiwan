@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/reach_area_objective.gd" id="3_reach"]
+
+[sub_resource type="Resource" id="gate"]
+script = ExtResource("3_reach")
+area_id = &"a3_gate"
+id = &"gate"
+text = "Find whoever keeps the Fu'an Temple (off Zhulin Road)"
+
+[sub_resource type="Resource" id="wang"]
+script = ExtResource("2_obj")
+id = &"wang"
+text = "Hear out the man at the gate"
+kind = 0
+flag = "a3_wang_met"
+marker_id = &"a3_gate"
+
+[sub_resource type="Resource" id="incense"]
+script = ExtResource("2_obj")
+id = &"incense"
+text = "Find incense (Fu-long Incense, by the temple lane)"
+kind = 0
+flag = "a3_has_incense"
+marker_id = &"a3_incense_shop"
+
+[sub_resource type="Resource" id="light"]
+script = ExtResource("2_obj")
+id = &"light"
+text = "Light the incense at the Watch's altar by the gate"
+kind = 0
+flag = "a3_incense"
+marker_id = &"a3_altar"
+
+[sub_resource type="Resource" id="enter"]
+script = ExtResource("3_reach")
+area_id = &"a3_plaza"
+id = &"enter"
+text = "Go in: the Watch has opened the gate"
+
+[sub_resource type="Resource" id="rest"]
+script = ExtResource("2_obj")
+id = &"rest"
+text = "Rest on the cot the Watch keeps for you"
+kind = 0
+flag = "a3_rested"
+marker_id = &"a3_cot"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a3_temple"
+reward_standing = {
+"temple_watch": 20
+}
+title = "Incense at the Gate"
+description = "Someone is keeping the Fu'an Temple in Yonghe. They might take in a stranger."
+giver = "Act 3"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("gate"), SubResource("wang"), SubResource("incense"), SubResource("light"), SubResource("enter"), SubResource("rest")])
+reward_flags = Array[String](["a3_temple_in"])

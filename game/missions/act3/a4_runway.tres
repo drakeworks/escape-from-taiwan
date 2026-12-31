@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="wreckage"]
+script = ExtResource("2_obj")
+id = &"wreckage"
+text = "Push the wreckage off runway 10/28: two cars, a baggage train, a catering truck"
+kind = 0
+flag = "a4_runway_wreckage"
+marker_id = &"a4_wreck_0"
+
+[sub_resource type="Resource" id="hold"]
+script = ExtResource("2_obj")
+id = &"hold"
+text = "Tell Amy, and keep the dead off the plane while she taxis to the threshold"
+kind = 0
+flag = "a4_runway_cleared"
+marker_id = &"a4_engine"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a4_runway"
+title = "Clear the Runway"
+description = "Runway 10/28 is littered with what people left when the flights stopped. Clear it, then hold it while Amy taxis B-07216 to the threshold: the engine will call every dead thing on the field."
+giver = "Act 4"
+start_message = "Amy Lo: the runway is littered. Push the wrecks onto the grass, then she taxis to the threshold."
+completion_message = "B-07216 waits at runway 10's threshold. The plane is ready when you are."
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("wreckage"), SubResource("hold")])
+reward_flags = Array[String](["a4_runway_done"])

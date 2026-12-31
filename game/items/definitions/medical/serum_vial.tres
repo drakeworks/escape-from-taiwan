@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MedicalItemPD" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/items/types/medical_item_pd.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/serum_vial.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"serum_vial"
+category = &"medical"
+weight_kg = 0.05
+value = 200
+rarity = 3
+tags = Array[StringName]([&"serum", &"power"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+attribute_name = "serum"
+attribute_change_amount = 40.0
+value_to_change = 0
+name = "Serum Vial"
+descpription = "A glowing vial from the outbreak lab. Refills the serum your powers burn."
+icon = ExtResource("2_icon")
+is_stackable = true
+stack_size = 5
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+hint_text_on_use = "The serum burns cold through your veins."
+metadata/eft = SubResource("EFTItemData_1")

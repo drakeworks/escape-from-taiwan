@@ -1,0 +1,275 @@
+{
+ "_comment": "Songshan Airport's signs (WP-082 stage 4a, D-149), Traditional Chinese + English. faces = the direction the text faces (n = -z, s = +z, e = +x, w = -x). kind 'shop' is a big sign. tools/fonts/make_signage_font.py subsets the CJK font to every *signage.json: rerun it after editing. The airline is invented.",
+ "signs": [
+  {
+   "id": "ss_name",
+   "kind": "shop",
+   "zh": "臺北松山機場",
+   "en": "TAIPEI SONGSHAN AIRPORT",
+   "pos": [
+    -65.0,
+    7.4,
+    28.25
+   ],
+   "faces": "s",
+   "width": 22.0,
+   "color": [
+    0.1,
+    0.22,
+    0.45
+   ]
+  },
+  {
+   "id": "ss_domestic",
+   "kind": "small",
+   "zh": "國內線 出發",
+   "en": "DOMESTIC DEPARTURES",
+   "pos": [
+    -110.0,
+    3.9,
+    28.25
+   ],
+   "faces": "s",
+   "width": 5.0,
+   "color": [
+    0.92,
+    0.92,
+    0.9
+   ]
+  },
+  {
+   "id": "ss_international",
+   "kind": "small",
+   "zh": "國際線 出發",
+   "en": "INTERNATIONAL DEPARTURES",
+   "pos": [
+    -20.0,
+    3.9,
+    28.25
+   ],
+   "faces": "s",
+   "width": 5.0,
+   "color": [
+    0.92,
+    0.92,
+    0.9
+   ]
+  },
+  {
+   "id": "ss_checkin",
+   "kind": "small",
+   "zh": "報到櫃檯",
+   "en": "CHECK-IN",
+   "pos": [
+    -65.0,
+    3.9,
+    28.25
+   ],
+   "faces": "s",
+   "width": 4.0,
+   "color": [
+    0.92,
+    0.92,
+    0.9
+   ]
+  },
+  {
+   "id": "ss_airline_1",
+   "kind": "small",
+   "zh": "福爾摩沙航空",
+   "en": "FORMOSA SKY",
+   "pos": [
+    -88.0,
+    3.2,
+    10.16
+   ],
+   "faces": "s",
+   "width": 6.0,
+   "color": [
+    0.1,
+    0.26,
+    0.55
+   ]
+  },
+  {
+   "id": "ss_airline_2",
+   "kind": "small",
+   "zh": "福爾摩沙航空",
+   "en": "FORMOSA SKY",
+   "pos": [
+    -44.0,
+    3.2,
+    10.16
+   ],
+   "faces": "s",
+   "width": 6.0,
+   "color": [
+    0.1,
+    0.26,
+    0.55
+   ]
+  },
+  {
+   "id": "ss_gate_1",
+   "kind": "small",
+   "zh": "登機門 1",
+   "en": "GATE 1",
+   "pos": [
+    -100.0,
+    3.9,
+    -0.25
+   ],
+   "faces": "n",
+   "width": 3.0,
+   "color": [
+    0.95,
+    0.75,
+    0.1
+   ]
+  },
+  {
+   "id": "ss_gate_2",
+   "kind": "small",
+   "zh": "登機門 2",
+   "en": "GATE 2",
+   "pos": [
+    -40.0,
+    3.9,
+    -0.25
+   ],
+   "faces": "n",
+   "width": 3.0,
+   "color": [
+    0.95,
+    0.75,
+    0.1
+   ]
+  },
+  {
+   "id": "ss_store",
+   "kind": "small",
+   "zh": "便利商店",
+   "en": "CONVENIENCE STORE",
+   "pos": [
+    -4.5,
+    3.6,
+    19.9
+   ],
+   "faces": "n",
+   "width": 5.0,
+   "color": [
+    0.1,
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "id": "ss_pharmacy",
+   "kind": "small",
+   "zh": "藥局",
+   "en": "PHARMACY",
+   "pos": [
+    -139.75,
+    3.0,
+    20.0
+   ],
+   "faces": "e",
+   "width": 3.0,
+   "color": [
+    0.1,
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "id": "ss_hangar",
+   "kind": "shop",
+   "zh": "飛行訓練中心",
+   "en": "FLIGHT TRAINING CENTRE",
+   "pos": [
+    132.0,
+    9.4,
+    -40.25
+   ],
+   "faces": "n",
+   "width": 18.0,
+   "color": [
+    0.1,
+    0.26,
+    0.55
+   ]
+  },
+  {
+   "id": "ss_avgas",
+   "kind": "shop",
+   "zh": "航空汽油",
+   "en": "AVGAS 100LL",
+   "pos": [
+    180.6,
+    3.0,
+    -33.05
+   ],
+   "faces": "n",
+   "width": 8.0,
+   "color": [
+    0.15,
+    0.35,
+    0.7
+   ]
+  },
+  {
+   "id": "ss_nosmoking",
+   "kind": "small",
+   "zh": "嚴禁煙火",
+   "en": "NO SMOKING · NO NAKED FLAMES",
+   "pos": [
+    205.25,
+    1.8,
+    -24.0
+   ],
+   "faces": "w",
+   "width": 4.0,
+   "color": [
+    0.75,
+    0.12,
+    0.1
+   ]
+  },
+  {
+   "id": "ss_tower",
+   "kind": "small",
+   "zh": "塔台",
+   "en": "CONTROL TOWER",
+   "pos": [
+    40.0,
+    4.5,
+    20.25
+   ],
+   "faces": "s",
+   "width": 4.0,
+   "color": [
+    0.92,
+    0.92,
+    0.9
+   ]
+  },
+  {
+   "id": "ss_apron",
+   "kind": "small",
+   "zh": "管制區 閒人勿進",
+   "en": "AIRSIDE · AUTHORISED PERSONS ONLY",
+   "pos": [
+    63.0,
+    3.4,
+    28.2
+   ],
+   "faces": "s",
+   "width": 6.0,
+   "color": [
+    0.75,
+    0.12,
+    0.1
+   ]
+  }
+ ]
+}

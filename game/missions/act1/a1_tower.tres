@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="note"]
+script = ExtResource("2_obj")
+id = &"note"
+text = "Check the security desk in the Taipei 101 lobby"
+kind = 0
+flag = "t101_note_read"
+marker_id = &"t101_note"
+
+[sub_resource type="Resource" id="power"]
+script = ExtResource("2_obj")
+id = &"power"
+text = "Get the building's power on (generator, B2)"
+kind = 0
+flag = "a1_power"
+marker_id = &"t101_generator"
+
+[sub_resource type="Resource" id="offices"]
+script = ExtResource("2_obj")
+id = &"offices"
+text = "Go up to Penglai's offices on 33F"
+kind = 0
+flag = "a1_33f"
+marker_id = &"a1_offices"
+
+[sub_resource type="Resource" id="doses"]
+script = ExtResource("2_obj")
+id = &"doses"
+text = "Take the doses from the cold room"
+kind = 0
+flag = "a1_doses"
+marker_id = &"a1_offices"
+
+[sub_resource type="Resource" id="files"]
+script = ExtResource("2_obj")
+id = &"files"
+text = "Search Penglai's offices"
+kind = 0
+flag = "a1_evidence_1"
+marker_id = &"a1_evidence_1"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a1_tower"
+title = "Dr. Lin's Doses"
+description = "Dr. Lin's remaining doses are in Penglai Biomedical's offices on the 33rd floor of Taipei 101, and so is whatever she isn't telling you. The lifts need power."
+giver = "Act 1"
+sequential = false
+objectives = Array[ExtResource("2_obj")]([SubResource("note"), SubResource("power"), SubResource("offices"), SubResource("doses"), SubResource("files")])

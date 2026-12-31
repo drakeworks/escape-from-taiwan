@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/systems/combat/weapon_definition.gd" id="1_w"]
+
+[resource]
+script = ExtResource("1_w")
+kind = 1
+catalog_model_id = &"weapon.police_shotgun"
+two_handed = true
+damage_type = 2
+fire_mode = 0
+ranged_damage = 14.0
+fire_interval = 0.9
+magazine = 5
+ammo_item_id = &"ammo_12gauge"
+reload_time = 3.0
+spread_hip_deg = 6.0
+spread_ads_deg = 4.0
+recoil_deg = 7.0
+ads_fov = 60.0
+max_range = 35.0
+falloff_start = 8.0
+falloff_min = 0.3
+shot_noise_radius = 55.0
+impact_noise_radius = 3.0
+projectile_speed = 30.0
+projectile_gravity = 9.8
+pellets = 8

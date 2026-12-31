@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FactionDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/systems/factions/faction_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"penglai"
+display_name = "Penglai Security"
+name_zh = "蓬萊保全"
+leader = "Commander Ko (柯隊長)"
+note = "Taipei 101, the Nangang lab, later Keelung. Wants Dr. Lin, every sample and witness, and Zhen. Offers nothing."
+start_standing = -80
+min_standing = -100
+max_standing = -50
+known_missions = Array[StringName]([&"t101_power"])
+flag_changes = {
+"a2_lin_given": 30,
+"a2_lin_protect": -10
+}
+attack_penalty = 0
+kill_penalty = 0
+trade_gain = 1
+trade_cap = 24

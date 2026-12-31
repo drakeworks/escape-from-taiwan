@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://game/systems/loot/loot_table.gd" id="1_lt"]
+[ext_resource type="Script" path="res://game/systems/loot/loot_entry.gd" id="2_le"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("2_le")
+item_id = &"painkillers"
+weight = 3.0
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("2_le")
+item_id = &"bandage"
+weight = 3.0
+chance = 1.0
+min_count = 1
+max_count = 3
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("2_le")
+item_id = &"plasters"
+weight = 3.0
+chance = 1.0
+min_count = 1
+max_count = 4
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("2_le")
+item_id = &"bottled_water"
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_fak"]
+script = ExtResource("2_le")
+item_id = &"first_aid_kit"
+weight = 0.8
+chance = 0.4
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_sup"]
+script = ExtResource("2_le")
+item_id = &"suppressant"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e_serum_vial"]
+script = ExtResource("2_le")
+item_id = &"serum_vial"
+weight = 0.3
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[resource]
+script = ExtResource("1_lt")
+guaranteed = Array[ExtResource("2_le")]([])
+entries = Array[ExtResource("2_le")]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e_fak"), SubResource("e_sup"), SubResource("e_serum_vial")])
+rolls_min = 1
+rolls_max = 3
+empty_chance = 0.3

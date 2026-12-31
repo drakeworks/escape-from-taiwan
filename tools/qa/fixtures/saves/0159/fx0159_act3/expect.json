@@ -1,0 +1,67 @@
+{
+  "attributes": {
+    "fatigue": 99.8442081207032,
+    "health": 80,
+    "hunger": 99.870170890789,
+    "serum": 50,
+    "stamina": 30,
+    "thirst": 99.7922749511406
+  },
+  "committed": "",
+  "engine": "4.2.2-stable (official)",
+  "equipment": {
+
+  },
+  "factions": {
+    "harbour_crew": 0,
+    "penglai": -90,
+    "port_authority": 0,
+    "temple_watch": 20
+  },
+  "flags": {
+    "a1_done": true,
+    "a1_prologue_done": true,
+    "a2_daan_done": true,
+    "a2_done": true,
+    "a2_hospital_done": true,
+    "a2_lab_done": true,
+    "a2_lin_protect": true,
+    "a2_market_done": true,
+    "a2_maya_joined": true,
+    "a2_studio_done": true,
+    "chapter_1_unlocked": true,
+    "supply_run_done": true
+  },
+  "inventory": {
+    "baseball_bat": 1,
+    "canned_food": 2,
+    "fuel_can": 1
+  },
+  "missions": {
+    "a1_prologue": 3,
+    "a1_raid": 3,
+    "a2_daan": 3,
+    "a2_hospital": 3,
+    "a2_lab": 3,
+    "a2_lin": 3,
+    "a2_market": 3,
+    "a2_studio": 3,
+    "a3_temple": 2,
+    "supply_run": 3
+  },
+  "position": [
+    30,
+    0.800171852111816,
+    0
+  ],
+  "routes_known": [
+    "stay"
+  ],
+  "scene": "res://game/world/regions/new_taipei/new_taipei_landing.tscn",
+  "scene_states": [
+    "NewTaipeiLanding",
+    "TaipeiRegion"
+  ],
+  "slot": "fx0159_act3",
+  "version": 2
+}

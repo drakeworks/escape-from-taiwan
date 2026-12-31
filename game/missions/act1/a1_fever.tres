@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="door"]
+script = ExtResource("2_obj")
+id = &"door"
+text = "Someone is at the door"
+kind = 0
+flag = "a1_f_door"
+marker_id = &"a1_door"
+
+[sub_resource type="Resource" id="rest"]
+script = ExtResource("2_obj")
+id = &"rest"
+text = "Let Dr. Lin help you"
+kind = 0
+flag = "a1_fever_done"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a1_fever"
+title = "The Fever"
+description = "You made it home, bitten. A stranger at the door says she can stop what's happening to you."
+giver = "Act 1"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("door"), SubResource("rest")])

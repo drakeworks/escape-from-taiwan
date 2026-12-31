@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://game/systems/loot/loot_table.gd" id="1_lt"]
+[ext_resource type="Script" path="res://game/systems/loot/loot_entry.gd" id="2_le"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/snacks.tres" id="3_n"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("2_le")
+table = ExtResource("3_n")
+weight = 5.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("2_le")
+item_id = &"kitchen_knife"
+weight = 1.0
+chance = 0.6
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("2_le")
+item_id = &"duct_tape"
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("2_le")
+item_id = &"bottled_water"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="wp018"]
+script = ExtResource("2_le")
+item_id = &"chef_cleaver"
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_kao"]
+script = ExtResource("2_le")
+item_id = &"kaoliang"
+weight = 1.0
+chance = 0.5
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_bottle"]
+script = ExtResource("2_le")
+item_id = &"glass_bottle"
+weight = 1.5
+chance = 0.7
+min_count = 1
+max_count = 3
+
+[sub_resource type="Resource" id="e_wok"]
+script = ExtResource("2_le")
+item_id = &"wok"
+weight = 1.5
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[resource]
+script = ExtResource("1_lt")
+guaranteed = Array[ExtResource("2_le")]([])
+entries = Array[ExtResource("2_le")]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("wp018"), SubResource("e_kao"), SubResource("e_bottle"), SubResource("e_wok")])
+rolls_min = 1
+rolls_max = 3
+empty_chance = 0.15

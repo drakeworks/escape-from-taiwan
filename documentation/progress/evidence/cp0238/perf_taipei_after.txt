@@ -1,0 +1,3 @@
+PERF taipei / XinyiSouthSafehouse: 1693 draw calls, 1684855 primitives, 1878.7 ms
+PERF taipei / EastPlaza: 1436 draw calls, 1436326 primitives, 2376.6 ms
+PERF taipei / WestXinyiRd: 1839 draw calls, 1712671 primitives, 2108.2 ms

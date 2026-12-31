@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="TraderDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/systems/trade/trader_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"temple_watch"
+faction = &"temple_watch"
+display_name = "Sister Hsu, the Temple Watch's quartermaster"
+note = "\"We have rice, water, incense and the festival's firecrackers. We need medicine, fuel, batteries and tape: for those I pay what they are worth.\""
+stock = {
+&"bandage": 4,
+&"bottled_water": 10,
+&"butane_canister": 3,
+&"canned_food": 6,
+&"cloth_rags": 10,
+&"firecracker_string": 6,
+&"green_tea": 4,
+&"incense_sticks": 10,
+&"instant_noodles": 8,
+&"kaoliang": 2,
+&"painkillers": 2,
+&"plasters": 6,
+&"tea_egg": 6
+}
+sell_markup = 1.25
+buy_rate = 0.6
+wanted_rate = 1.0
+wanted_ids = Array[StringName]([&"fuel_can", &"batteries", &"duct_tape"])
+wanted_categories = Array[StringName]([&"medical"])

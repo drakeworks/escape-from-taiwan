@@ -1,0 +1,30 @@
+TEST START res://tools/qa/tests/test_eft_save_full_1_write.gd
+  ok   rich state saved to qa_save_full (5 inventory kinds, mission active true, drinks done true)
+  ok   the state includes an active mission step and a partly looted fridge
+TEST PASS res://tools/qa/tests/test_eft_save_full_1_write.gd
+TEST START res://tools/qa/tests/test_eft_save_full_2_read.gd
+  ok   slot and expectations from part 1 exist
+  ok   fresh session: no mission or scene state in memory
+  ok   inventory restored { "bandage": 3, "bottled_water": 2, "onigiri": 1, "metal_pipe": 1, "ammo_9mm": 17 }
+  ok   equipment (vest, bat) and quick slot restored
+  ok   durability of a weapon in the inventory restored (87.0)
+  ok   durability of the equipped weapon restored (73.0, expected 73.0)
+  ok   health, hunger and thirst restored
+  ok   status effects and their time left restored
+  ok   mission progress, flags and objective listeners restored
+  ok   a looted container stays searched with what was left in it { "bottled_water": 5, "green_tea": 1 }
+  ok   safehouse storage restored { "canned_food": 3, "painkillers": 1 }
+  ok   doors restored (safehouse bolted, apartment gate open)
+  ok   cleared spawn zone restored
+  ok   time of day restored (18.50)
+  ok   player position and the loot salt restored
+  ok   the save carries the game save version ({ "version": 1, "saved_unix": 1796635307 })
+TEST PASS res://tools/qa/tests/test_eft_save_full_2_read.gd
+TEST START res://tools/qa/tests/test_eft_save_version.gd
+  ok   a save carries the game save version 1
+  ok   loading a current save needs no migration
+  ok   a save without the version (pre-WP-041) is migrated 0 -> 1 on load [[0, 1]]
+  ok   a save from a newer build loads as is (with a warning)
+  ok   moving to a region autosaves to slot 'autosave' ["region change"]
+  ok   free roam never autosaves
+TEST PASS res://tools/qa/tests/test_eft_save_version.gd

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/systems/crafting/recipe_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"taped_cleaver"
+title = "Taped Cleaver"
+inputs = {&"chef_cleaver": 1, &"duct_tape": 1}
+tools = Array[StringName]([])
+output = &"taped_cleaver"
+output_count = 1
+seconds = 3.0
+noise_radius = 0.0

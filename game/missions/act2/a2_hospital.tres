@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/reach_area_objective.gd" id="3_reach"]
+
+[sub_resource type="Resource" id="front"]
+script = ExtResource("3_reach")
+area_id = &"a2_hospital_front"
+id = &"front"
+text = "Meet Ah-Hui at Xinyi General Hospital"
+
+[sub_resource type="Resource" id="jun"]
+script = ExtResource("2_obj")
+id = &"jun"
+text = "Find Jun in radiology (1F)"
+kind = 0
+flag = "a2_jun_found"
+marker_id = &"a2_jun"
+
+[sub_resource type="Resource" id="records"]
+script = ExtResource("2_obj")
+id = &"records"
+text = "Find the trial's records (8F)"
+kind = 0
+flag = "a2_evidence_2"
+marker_id = &"a2_evidence_2"
+
+[sub_resource type="Resource" id="out"]
+script = ExtResource("2_obj")
+id = &"out"
+text = "Get out: Penglai Security is in the building"
+kind = 0
+flag = "a2_hospital_out"
+marker_id = &"a2_hospital_front"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a2_hospital"
+title = "Where It Began"
+description = "Ah-Hui's son Jun works in radiology at Xinyi General, where PB-7's trial ran. She has not heard from him. The hospital's generator runs dry tonight: when the power fails, the locks open. Sleeping costs the hours you sleep."
+giver = "Act 2"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("front"), SubResource("jun"), SubResource("records"), SubResource("out")])
+reward_flags = Array[String](["a2_hospital_done"])

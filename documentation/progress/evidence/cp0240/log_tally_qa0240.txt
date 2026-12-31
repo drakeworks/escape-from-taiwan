@@ -1,0 +1,19 @@
+ 14  ERROR: Lambda capture at index 0 was freed. Passed "null" instead.  || at: call (modules/gdscript/gdscript_lambda_callable.cpp:N)   e.g. test_eft_act3_lastship, test_eft_act3_road, test_eft_act3_tamsui
+ 14  WARNING: Property agent_radius is ceiled to cell_size voxel units and loses precision.  || at: generator_bake_from_source_geometry_data (modules/navigation/nav_mesh_generator_3d.cpp   e.g. test_ai, test_camera, test_camera_orbit
+ 13  WARNING: Property agent_height is ceiled to cell_height voxel units and loses precision.  || at: generator_bake_from_source_geometry_data (modules/navigation/nav_mesh_generator_3d.cpp   e.g. test_ai, test_camera, test_camera_orbit
+ 13  WARNING: Property agent_max_climb is floored to cell_height voxel units and loses precision.  || at: generator_bake_from_source_geometry_data (modules/navigation/nav_mesh_generator_3d.cpp   e.g. test_ai, test_camera, test_camera_orbit
+  6  WARNING: TNMaterials: unknown material 'pot', using grey.  || at: push_warning (core/variant/variant_utility.cpp:N)   e.g. test_eft_accessibility, test_eft_act1_day1, test_eft_act1_end
+  3  WARNING: CogitoSceneState: node /root/TaipeiRegion/NightMarket/Navigation/Geometry/market_mart_shelf not found, skipped.  || at: push_warning (core/variant/variant_utility.cpp:N)   e.g. test_eft_keelung, test_eft_route_chains, test_eft_save_fixtures
+  3  WARNING: CogitoSceneState: node /root/TaipeiRegion/NightMarket/Navigation/Geometry/market_mart_fridge not found, skipped.  || at: push_warning (core/variant/variant_utility.cpp:N)   e.g. test_eft_keelung, test_eft_route_chains, test_eft_save_fixtures
+  3  WARNING: CogitoSceneState: node /root/TaipeiRegion/NightMarket/Navigation/Geometry/market_mart_counter not found, skipped.  || at: push_warning (core/variant/variant_utility.cpp:N)   e.g. test_eft_keelung, test_eft_route_chains, test_eft_save_fixtures
+  2  ERROR: Navigation map synchronization error. Attempted to merge a navigation mesh polygon edge with another already-merged edge. This is usually caused by cross  || at: sync (modules/navigation/nav_map.cpp:N)   e.g. test_eft_city_routes, test_eft_district_encounters
+  2  ERROR: Parameter "t" is null.  || at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:N)   e.g. test_eft_small_fixes, test_menus_settings
+  2  WARNING: CogitoSceneState: node /root/NewTaipeiLanding/Vehicle_taipei_Car/Boot not found, skipped.  || at: push_warning (core/variant/variant_utility.cpp:N)   e.g. test_eft_vehicle_boot, test_eft_vehicle_travel
+  1  ERROR: Condition "p_elem->_root" is true.  || at: add (./core/templates/self_list.h:46)   e.g. test_eft_endings
+  1  WARNING: RegionManager: no region 'nowhere'  || at: push_warning (core/variant/variant_utility.cpp:N)   e.g. test_eft_regions
+  1  WARNING: CogitoSceneManager: saving is disabled in this mode; slot 'eft_free_roam_test' not written.  || at: push_warning (core/variant/variant_utility.cpp:N)   e.g. test_eft_free_roam
+  1  WARNING: AssetCatalog: 'weapon.qa_broken' (res://nope/missing.glb) not loadable, using a placeholder  || at: push_warning (core/variant/variant_utility.cpp:N)   e.g. test_eft_assets
+  1  WARNING: Property agent_height is ceiled to cell_height voxel units and loses precision.  || WARNING: Property agent_height is ceiled to cell_height voxel units and loses precision.   e.g. test_eft_act2_daan
+  1  WARNING: This control can't grab focus. Use set_focus_mode() to allow a control to get focus.  || at: grab_focus (scene/gui/control.cpp:N)   e.g. test_eft_gamepad_ui
+  1  WARNING: EFTSave: save version 99 is newer than this build (2); loading it as is  || at: push_warning (core/variant/variant_utility.cpp:N)   e.g. test_eft_save_version
+LOG TALLY: 18 distinct lines

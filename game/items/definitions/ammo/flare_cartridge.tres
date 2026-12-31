@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AmmoItemPD" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://modules/wieldables/item_types/AmmoItemPD.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/flare_cartridge.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"flare_cartridge"
+category = &"ammo"
+weight_kg = 0.1
+value = 50
+rarity = 2
+tags = Array[StringName]([&"ammo", &"flare"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+name = "Flare"
+descpription = "A 26 mm signal flare cartridge."
+icon = ExtResource("2_icon")
+is_stackable = true
+stack_size = 6
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")

@@ -1,0 +1,711 @@
+[gd_scene load_steps=85 format=3]
+
+[ext_resource type="Script" path="res://framework/world/world_root.gd" id="1_ber1e"]
+[ext_resource type="Script" path="res://framework/world/environment/environment_controller.gd" id="2_xfhbs"]
+[ext_resource type="Resource" path="res://demo/presets/outdoor_day.tres" id="3_0vvob"]
+[ext_resource type="Script" path="res://framework/world/navigation/navigation_auto_baker.gd" id="4_8r6yc"]
+[ext_resource type="Script" path="res://framework/world/terrain/heightmap_terrain.gd" id="5_hdfwn"]
+[ext_resource type="Material" path="res://assets/Materials/Prototype_Green.tres" id="6_4qaet"]
+[ext_resource type="Material" path="res://assets/Materials/Prototype_DarkGrey.tres" id="7_5cu8r"]
+[ext_resource type="Material" path="res://assets/Materials/Prototype_Orange.tres" id="8_0sgsu"]
+[ext_resource type="PackedScene" path="res://framework/objects/prefabs/carriable_box.tscn" id="9_bb2a1"]
+[ext_resource type="PackedScene" path="res://framework/objects/prefabs/lamp_standing.tscn" id="10_6acp5"]
+[ext_resource type="Script" path="res://framework/objects/Cogito_Object.gd" id="11_k1sav"]
+[ext_resource type="PackedScene" path="res://framework/interaction/components/ReadableComponent.tscn" id="12_uh0nw"]
+[ext_resource type="Script" path="res://demo/scripts/pool_spawner.gd" id="13_h3u6o"]
+[ext_resource type="Script" path="res://framework/world/object_pool.gd" id="14_4rqvt"]
+[ext_resource type="PackedScene" path="res://demo/props/pooled_ball.tscn" id="15_jdpuw"]
+[ext_resource type="PackedScene" path="res://framework/objects/prefabs/generic_button.tscn" id="16_sguv4"]
+[ext_resource type="Script" path="res://framework/world/lod_group.gd" id="17_t6dqp"]
+[ext_resource type="Script" path="res://framework/world/world_streamer.gd" id="18_sopqr"]
+[ext_resource type="Script" path="res://framework/world/world_section.gd" id="19_7yrv7"]
+[ext_resource type="PackedScene" path="res://framework/ai/ai_agent.tscn" id="20_5d4fg"]
+[ext_resource type="Script" path="res://framework/ai/ai_behaviour_settings.gd" id="21_rxm5f"]
+[ext_resource type="Script" path="res://framework/world/distance_activator.gd" id="22_qs5sl"]
+[ext_resource type="Script" path="res://framework/world/environment/environment_zone.gd" id="23_ubnws"]
+[ext_resource type="Resource" path="res://demo/presets/covered_area.tres" id="24_74pvv"]
+[ext_resource type="Script" path="res://framework/scene_management/scene_transition_zone.gd" id="25_l41iy"]
+[ext_resource type="PackedScene" path="res://framework/player/player.tscn" id="26_rhjri"]
+[ext_resource type="Resource" path="res://demo/presets/demo_movement_settings.tres" id="27_aslba"]
+[ext_resource type="PackedScene" path="res://framework/attributes/HealthAttribute.tscn" id="28_x2ry4"]
+[ext_resource type="PackedScene" path="res://framework/attributes/StaminaAttribute.tscn" id="29_ilgop"]
+[ext_resource type="PackedScene" path="res://framework/ui/hud/player_hud.tscn" id="30_csai5"]
+[ext_resource type="PackedScene" path="res://framework/ui/menus/Scenes/PauseMenu.tscn" id="31_qfuuv"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_q1gvu"]
+
+[sub_resource type="Sky" id="Sky_bewjv"]
+sky_material = SubResource("ProceduralSkyMaterial_q1gvu")
+
+[sub_resource type="Environment" id="Environment_yt3tb"]
+background_mode = 2
+sky = SubResource("Sky_bewjv")
+ambient_light_source = 2
+tonemap_mode = 2
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pm6yn"]
+seed = 3
+frequency = 0.012
+
+[sub_resource type="BoxMesh" id="BoxMesh_6i4ge"]
+size = Vector3(3, 0.25, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uk0tn"]
+size = Vector3(3, 0.25, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oqwrg"]
+size = Vector3(3, 0.5, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gseoo"]
+size = Vector3(3, 0.5, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5r6qi"]
+size = Vector3(3, 0.75, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ep0iw"]
+size = Vector3(3, 0.75, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f4625"]
+size = Vector3(3, 1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_phh4i"]
+size = Vector3(3, 1, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bddww"]
+size = Vector3(3, 1.25, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ebe1f"]
+size = Vector3(3, 1.25, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eoa2y"]
+size = Vector3(3, 1.5, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dveky"]
+size = Vector3(3, 1.5, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8ytrd"]
+size = Vector3(3, 1.5, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qqr61"]
+size = Vector3(3, 1.5, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0h2lr"]
+size = Vector3(3, 0.3, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lh6xs"]
+size = Vector3(3, 0.3, 8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a21hd"]
+albedo_color = Color(0.72, 0.72, 0.7, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p2ls8"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 3.2
+radial_segments = 24
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_e4j5s"]
+height = 3.2
+radius = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_aejf3"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 3.2
+radial_segments = 24
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_8bxey"]
+height = 3.2
+radius = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ps7hx"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 3.2
+radial_segments = 24
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_wr4jx"]
+height = 3.2
+radius = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jhqbs"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 3.2
+radial_segments = 24
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_v6e8n"]
+height = 3.2
+radius = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_31wwv"]
+size = Vector3(7.5, 0.3, 7.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ynfd2"]
+size = Vector3(7.5, 0.3, 7.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_75p11"]
+size = Vector3(0.5, 3, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wmohc"]
+size = Vector3(0.5, 3, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8leni"]
+size = Vector3(0.5, 3, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hp0bv"]
+size = Vector3(0.5, 3, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w4qod"]
+size = Vector3(3.5, 0.4, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dia6l"]
+size = Vector3(3.5, 0.4, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ywdnm"]
+size = Vector3(8, 1, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nhlwt"]
+size = Vector3(8, 1, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8ddyt"]
+size = Vector3(1, 0.7, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_41f2s"]
+size = Vector3(0.08, 1.2, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xnmqp"]
+size = Vector3(1, 0.7, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ywgeo"]
+size = Vector3(0.6, 1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2ubqj"]
+size = Vector3(0.6, 1, 0.6)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6kuxm"]
+top_radius = 0.6
+bottom_radius = 0.6
+height = 6.0
+radial_segments = 48
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_jmshn"]
+height = 6.0
+radius = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_e5g54"]
+size = Vector3(1.2, 6, 1.2)
+
+[sub_resource type="Resource" id="Resource_efwk4"]
+script = ExtResource("21_rxm5f")
+walk_speed = 2.0
+run_speed = 4.5
+acceleration = 8.0
+turn_speed_deg = 360.0
+arrive_distance = 0.6
+idle_time_min = 1.0
+idle_time_max = 3.0
+wander_radius = 9.0
+follow_category = &"player"
+follow_start_distance = 4.0
+follow_stop_distance = 12.0
+follow_keep_distance = 2.0
+repath_interval = 0.5
+
+[sub_resource type="Resource" id="Resource_0nwue"]
+script = ExtResource("21_rxm5f")
+walk_speed = 2.0
+run_speed = 4.5
+acceleration = 8.0
+turn_speed_deg = 360.0
+arrive_distance = 0.6
+idle_time_min = 1.0
+idle_time_max = 3.0
+wander_radius = 9.0
+follow_category = &"player"
+follow_start_distance = 0.0
+follow_stop_distance = 12.0
+follow_keep_distance = 2.0
+repath_interval = 0.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dp7ce"]
+size = Vector3(6, 3, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hitqp"]
+size = Vector3(2.4, 3, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0djpu"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.3, 0.8, 1, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p0o4d"]
+size = Vector3(2.4, 3, 0.6)
+
+[node name="DemoWorld" type="Node3D" node_paths=PackedStringArray("connectors")]
+script = ExtResource("1_ber1e")
+connectors = [NodePath("FromInterior")]
+
+[node name="Environment" type="Node" parent="." node_paths=PackedStringArray("world_environment", "sun")]
+script = ExtResource("2_xfhbs")
+world_environment = NodePath("WorldEnvironment")
+sun = NodePath("Sun")
+default_preset = ExtResource("3_0vvob")
+day_night_cycle = false
+time_of_day = 10.0
+day_length_minutes = 20.0
+sun_energy_curve = null
+sun_yaw_deg = -30.0
+blend_time = 1.5
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+environment = SubResource("Environment_yt3tb")
+
+[node name="Sun" type="DirectionalLight3D" parent="Environment"]
+shadow_enabled = true
+directional_shadow_max_distance = 120.0
+
+[node name="Navigation" type="NavigationRegion3D" parent="."]
+script = ExtResource("4_8r6yc")
+bake_on_ready = true
+bake_on_thread = true
+agent_radius = 0.4
+agent_height = 1.8
+agent_max_climb = 0.4
+agent_max_slope = 40.0
+cell_size = 0.25
+bake_bounds = AABB(-30, -2, -34, 60, 12, 64)
+
+[node name="Terrain" type="StaticBody3D" parent="Navigation"]
+script = ExtResource("5_hdfwn")
+size = Vector2(300, 300)
+resolution = 100
+height_scale = 14.0
+heightmap = null
+noise = SubResource("FastNoiseLite_pm6yn")
+flatten_center_radius = 115.0
+material = ExtResource("6_4qaet")
+
+[node name="Hub" type="Node3D" parent="Navigation"]
+
+[node name="Stair0" type="StaticBody3D" parent="Navigation/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.125, -6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Hub/Stair0"]
+material_override = ExtResource("7_5cu8r")
+mesh = SubResource("BoxMesh_6i4ge")
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Hub/Stair0"]
+shape = SubResource("BoxShape3D_uk0tn")
+
+[node name="Stair1" type="StaticBody3D" parent="Navigation/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.25, -6.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Hub/Stair1"]
+material_override = ExtResource("7_5cu8r")
+mesh = SubResource("BoxMesh_oqwrg")
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Hub/Stair1"]
+shape = SubResource("BoxShape3D_gseoo")
+
+[node name="Stair2" type="StaticBody3D" parent="Navigation/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.375, -7.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Hub/Stair2"]
+material_override = ExtResource("7_5cu8r")
+mesh = SubResource("BoxMesh_5r6qi")
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Hub/Stair2"]
+shape = SubResource("BoxShape3D_ep0iw")
+
+[node name="Stair3" type="StaticBody3D" parent="Navigation/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5, -7.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Hub/Stair3"]
+material_override = ExtResource("7_5cu8r")
+mesh = SubResource("BoxMesh_f4625")
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Hub/Stair3"]
+shape = SubResource("BoxShape3D_phh4i")
+
+[node name="Stair4" type="StaticBody3D" parent="Navigation/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.625, -8.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Hub/Stair4"]
+material_override = ExtResource("7_5cu8r")
+mesh = SubResource("BoxMesh_bddww")
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Hub/Stair4"]
+shape = SubResource("BoxShape3D_ebe1f")
+
+[node name="Stair5" type="StaticBody3D" parent="Navigation/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.75, -9)
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Hub/Stair5"]
+material_override = ExtResource("7_5cu8r")
+mesh = SubResource("BoxMesh_eoa2y")
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Hub/Stair5"]
+shape = SubResource("BoxShape3D_dveky")
+
+[node name="StairTop" type="StaticBody3D" parent="Navigation/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.75, -11.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Hub/StairTop"]
+material_override = ExtResource("7_5cu8r")
+mesh = SubResource("BoxMesh_8ytrd")
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Hub/StairTop"]
+shape = SubResource("BoxShape3D_qqr61")
+
+[node name="Ramp" type="StaticBody3D" parent="Navigation/Hub"]
+transform = Transform3D(1, 0, 0, 0, 0.978148, 0.207912, 0, -0.207912, 0.978148, -5, 0.9, -9)
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Hub/Ramp"]
+material_override = ExtResource("8_0sgsu")
+mesh = SubResource("BoxMesh_0h2lr")
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Hub/Ramp"]
+shape = SubResource("BoxShape3D_lh6xs")
+
+[node name="PavilionPost_-3_-3" type="StaticBody3D" parent="Navigation/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.6, -11)
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Hub/PavilionPost_-3_-3"]
+material_override = SubResource("StandardMaterial3D_a21hd")
+mesh = SubResource("CylinderMesh_p2ls8")
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Hub/PavilionPost_-3_-3"]
+shape = SubResource("CylinderShape3D_e4j5s")
+
+[node name="PavilionPost_-3_3" type="StaticBody3D" parent="Navigation/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.6, -5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Hub/PavilionPost_-3_3"]
+material_override = SubResource("StandardMaterial3D_a21hd")
+mesh = SubResource("CylinderMesh_aejf3")
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Hub/PavilionPost_-3_3"]
+shape = SubResource("CylinderShape3D_8bxey")
+
+[node name="PavilionPost_3_-3" type="StaticBody3D" parent="Navigation/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1.6, -11)
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Hub/PavilionPost_3_-3"]
+material_override = SubResource("StandardMaterial3D_a21hd")
+mesh = SubResource("CylinderMesh_ps7hx")
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Hub/PavilionPost_3_-3"]
+shape = SubResource("CylinderShape3D_wr4jx")
+
+[node name="PavilionPost_3_3" type="StaticBody3D" parent="Navigation/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1.6, -5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Hub/PavilionPost_3_3"]
+material_override = SubResource("StandardMaterial3D_a21hd")
+mesh = SubResource("CylinderMesh_jhqbs")
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Hub/PavilionPost_3_3"]
+shape = SubResource("CylinderShape3D_v6e8n")
+
+[node name="PavilionRoof" type="StaticBody3D" parent="Navigation/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3.35, -8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Hub/PavilionRoof"]
+material_override = ExtResource("7_5cu8r")
+mesh = SubResource("BoxMesh_31wwv")
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Hub/PavilionRoof"]
+shape = SubResource("BoxShape3D_ynfd2")
+
+[node name="GateLeft" type="StaticBody3D" parent="Navigation/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.5, -22)
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Hub/GateLeft"]
+material_override = ExtResource("7_5cu8r")
+mesh = SubResource("BoxMesh_75p11")
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Hub/GateLeft"]
+shape = SubResource("BoxShape3D_wmohc")
+
+[node name="GateRight" type="StaticBody3D" parent="Navigation/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.5, -22)
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Hub/GateRight"]
+material_override = ExtResource("7_5cu8r")
+mesh = SubResource("BoxMesh_8leni")
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Hub/GateRight"]
+shape = SubResource("BoxShape3D_hp0bv")
+
+[node name="GateTop" type="StaticBody3D" parent="Navigation/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -22)
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Hub/GateTop"]
+material_override = ExtResource("7_5cu8r")
+mesh = SubResource("BoxMesh_w4qod")
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Hub/GateTop"]
+shape = SubResource("BoxShape3D_dia6l")
+
+[node name="LowWall" type="StaticBody3D" parent="Navigation/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Navigation/Hub/LowWall"]
+material_override = SubResource("StandardMaterial3D_a21hd")
+mesh = SubResource("BoxMesh_ywdnm")
+
+[node name="Shape" type="CollisionShape3D" parent="Navigation/Hub/LowWall"]
+shape = SubResource("BoxShape3D_nhlwt")
+
+[node name="Objects" type="Node3D" parent="."]
+
+[node name="Box1" parent="Objects" instance=ExtResource("9_bb2a1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, -4)
+
+[node name="Box2" parent="Objects" instance=ExtResource("9_bb2a1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, -5)
+
+[node name="Box3" parent="Objects" instance=ExtResource("9_bb2a1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2, -4.5)
+
+[node name="Lamp" parent="Objects" instance=ExtResource("10_6acp5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -8)
+objects_call_interact = Array[NodePath]([])
+
+[node name="Notice" type="StaticBody3D" parent="Objects"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.4, 4)
+collision_layer = 3
+script = ExtResource("11_k1sav")
+
+[node name="Board" type="MeshInstance3D" parent="Objects/Notice"]
+material_override = ExtResource("8_0sgsu")
+mesh = SubResource("BoxMesh_8ddyt")
+
+[node name="Post" type="MeshInstance3D" parent="Objects/Notice"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
+material_override = ExtResource("7_5cu8r")
+mesh = SubResource("BoxMesh_41f2s")
+
+[node name="Shape" type="CollisionShape3D" parent="Objects/Notice"]
+shape = SubResource("BoxShape3D_xnmqp")
+
+[node name="ReadableComponent" parent="Objects/Notice" instance=ExtResource("12_uh0nw")]
+readable_title = "Framework demo"
+readable_content = "[b]Controls[/b]
+WASD move, Shift sprint, Ctrl crouch (sprint+crouch slides), Space jump
+F interact, E carry objects
+V first/third person, mouse wheel zoom
+Esc pause menu (save, load, options)
+
+[b]Try[/b]
+Walk north, east or west to stream world sections in and out.
+Press the button for pooled physics objects.
+Walk through the gate to change scene."
+is_disabled = false
+
+[node name="PoolSpawner" type="Node3D" parent="Objects" node_paths=PackedStringArray("pool")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.5, 3)
+script = ExtResource("13_h3u6o")
+pool = NodePath("BallPool")
+launch_impulse = 3.0
+balls_per_press = 5
+
+[node name="BallPool" type="Node" parent="Objects/PoolSpawner"]
+script = ExtResource("14_4rqvt")
+scene = ExtResource("15_jdpuw")
+prewarm = 10
+max_size = 30
+recycle_oldest = true
+
+[node name="ButtonStand" type="StaticBody3D" parent="Objects"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5, 4.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Objects/ButtonStand"]
+material_override = ExtResource("7_5cu8r")
+mesh = SubResource("BoxMesh_ywgeo")
+
+[node name="Shape" type="CollisionShape3D" parent="Objects/ButtonStand"]
+shape = SubResource("BoxShape3D_2ubqj")
+
+[node name="PoolButton" parent="Objects" instance=ExtResource("16_sguv4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.05, 4.5)
+usable_interaction_text = "Spawn pooled objects"
+objects_call_interact = Array[NodePath]([NodePath("../PoolSpawner")])
+
+[node name="LodPillar" type="Node3D" parent="Objects"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 4)
+script = ExtResource("17_t6dqp")
+distances = PackedFloat32Array(25)
+cull_distance = 150.0
+fade_margin = 2.0
+fade_mode = 1
+
+[node name="LOD0" type="StaticBody3D" parent="Objects/LodPillar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Objects/LodPillar/LOD0"]
+material_override = ExtResource("8_0sgsu")
+mesh = SubResource("CylinderMesh_6kuxm")
+
+[node name="Shape" type="CollisionShape3D" parent="Objects/LodPillar/LOD0"]
+shape = SubResource("CylinderShape3D_jmshn")
+
+[node name="LOD1" type="Node3D" parent="Objects/LodPillar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Objects/LodPillar/LOD1"]
+material_override = ExtResource("8_0sgsu")
+mesh = SubResource("BoxMesh_e5g54")
+
+[node name="Sections" type="Node3D" parent="."]
+
+[node name="WorldStreamer" type="Node" parent="Sections"]
+script = ExtResource("18_sopqr")
+default_load_distance = 35.0
+default_unload_distance = 50.0
+update_interval = 0.25
+max_concurrent_loads = 2
+load_nearby_on_ready = true
+enabled = true
+
+[node name="North" type="Node3D" parent="Sections"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -85)
+script = ExtResource("19_7yrv7")
+section_scene = "res://demo/sections/section_north.tscn"
+bounds_size = Vector3(40, 30, 40)
+load_distance = -1.0
+unload_distance = -1.0
+always_loaded = false
+section_id = &""
+
+[node name="East" type="Node3D" parent="Sections"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 0, 0)
+script = ExtResource("19_7yrv7")
+section_scene = "res://demo/sections/section_east.tscn"
+bounds_size = Vector3(40, 30, 40)
+load_distance = -1.0
+unload_distance = -1.0
+always_loaded = false
+section_id = &""
+
+[node name="West" type="Node3D" parent="Sections"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -85, 0, 0)
+script = ExtResource("19_7yrv7")
+section_scene = "res://demo/sections/section_west.tscn"
+bounds_size = Vector3(40, 30, 40)
+load_distance = -1.0
+unload_distance = -1.0
+always_loaded = false
+section_id = &""
+
+[node name="AI" type="Node3D" parent="."]
+
+[node name="Agent1" parent="AI" instance=ExtResource("20_5d4fg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.2, -14)
+settings = SubResource("Resource_efwk4")
+
+[node name="DistanceActivator" type="Node" parent="AI/Agent1"]
+script = ExtResource("22_qs5sl")
+active_distance = 70.0
+hysteresis = 5.0
+hide_when_inactive = false
+check_interval = 0.5
+
+[node name="Agent2" parent="AI" instance=ExtResource("20_5d4fg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.2, -14)
+settings = SubResource("Resource_0nwue")
+
+[node name="DistanceActivator" type="Node" parent="AI/Agent2"]
+script = ExtResource("22_qs5sl")
+active_distance = 70.0
+hysteresis = 5.0
+hide_when_inactive = false
+check_interval = 0.5
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="PavilionZone" type="Area3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.5, -8)
+script = ExtResource("23_ubnws")
+preset = ExtResource("24_74pvv")
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/PavilionZone"]
+shape = SubResource("BoxShape3D_dp7ce")
+
+[node name="ToInterior" type="Area3D" parent="Zones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -22.8)
+script = ExtResource("25_l41iy")
+path_to_new_scene = "res://demo/demo_interior.tscn"
+target_connector = "FromWorld"
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/ToInterior"]
+shape = SubResource("BoxShape3D_hitqp")
+
+[node name="Marker" type="MeshInstance3D" parent="Zones/ToInterior"]
+material_override = SubResource("StandardMaterial3D_0djpu")
+mesh = SubResource("BoxMesh_p0o4d")
+
+[node name="FromInterior" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -19.5)
+
+[node name="Signs" type="Node3D" parent="."]
+
+[node name="Sign_Stairs" type="Label3D" parent="Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.2, -8)
+billboard = 2
+text = "Stairs"
+font_size = 48
+outline_size = 8
+
+[node name="Sign_Ramp" type="Label3D" parent="Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3.2, -9)
+billboard = 2
+text = "Ramp"
+font_size = 48
+outline_size = 8
+
+[node name="Sign_Covered_area" type="Label3D" parent="Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4.4, -8)
+billboard = 2
+text = "Covered area
+(environment zone)"
+font_size = 48
+outline_size = 8
+
+[node name="Sign_Interior_scene" type="Label3D" parent="Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -22)
+billboard = 2
+text = "Interior scene"
+font_size = 48
+outline_size = 8
+
+[node name="Sign_LOD_pillar" type="Label3D" parent="Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 6.8, 4)
+billboard = 2
+text = "LOD pillar"
+font_size = 48
+outline_size = 8
+
+[node name="Sign_North_↑___East_→___West_" type="Label3D" parent="Signs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 2)
+billboard = 2
+text = "North ↑ / East → / West ←"
+font_size = 40
+outline_size = 8
+
+[node name="Player" parent="." instance=ExtResource("26_rhjri")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 8)
+pause_menu = NodePath("../PauseMenu")
+player_hud = NodePath("../Player_HUD")
+movement_settings = ExtResource("27_aslba")
+
+[node name="HealthAttribute" parent="Player" instance=ExtResource("28_x2ry4")]
+
+[node name="StaminaAttribute" parent="Player" instance=ExtResource("29_ilgop")]
+
+[node name="Player_HUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("30_csai5")]
+player = NodePath("../Player")
+
+[node name="PauseMenu" parent="." instance=ExtResource("31_qfuuv")]
+main_menu_scene = "res://demo/demo_main_menu.tscn"

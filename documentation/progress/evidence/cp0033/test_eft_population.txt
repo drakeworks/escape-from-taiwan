@@ -1,0 +1,14 @@
+TEST START res://tools/qa/tests/test_eft_population.gd
+  ok   Xinyi South has a population manager with 4 zones; tests start with automatic spawning off (nothing spawned)
+  ok   with a budget of 8 the zones fill to exactly 8 alive (never more, no zone over its max) in 10 s
+  ok   every spawn is on the navmesh, inside its zone, out of view and at least 14 m away []
+  ok   raising the budget to 12 fills every zone to its max (12)
+  ok   walking away: 12 infected beyond 50 m despawn back to the pool, not counted as kills
+  ok   LOD: full at 20 m, reduced at 80 m (perception x4 slower), frozen at 135 m (processing off)
+  ok   killing the alley's 2 infected clears it; it does not respawn (NEVER)
+  ok   after loading, the alley is still cleared
+  ok   in free roam the population applies no pressure (nothing spawns)
+PERF population: 40 infected (40 full LOD): physics 3.91 ms -> 9.82 ms per frame (AI +5.90 ms); manager tick mean 0.084 ms, max 0.115 ms over 10 ticks
+  ok   40 infected spawned in full LOD; the manager tick averages 0.084 ms, under 2 ms (AI physics +5.90 ms per frame, recorded)
+  ok   kill_all kills every managed infected (40)
+TEST PASS res://tools/qa/tests/test_eft_population.gd

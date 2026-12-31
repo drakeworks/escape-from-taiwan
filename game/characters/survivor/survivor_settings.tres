@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AIBehaviourSettings" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://framework/ai/ai_behaviour_settings.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+walk_speed = 1.6
+run_speed = 4.6
+follow_category = &"player"
+follow_start_distance = 0.0
+follow_stop_distance = 1000.0
+follow_keep_distance = 2.2
+repath_interval = 0.4

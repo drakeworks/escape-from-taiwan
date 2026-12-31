@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="InfectedSettings" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/characters/infected/infected_settings.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+variant_id = &"walker"
+catalog_id = &"character.infected_base"
+max_health = 100.0
+walk_speed = 0.9
+run_speed = 3.2
+acceleration = 6.0
+turn_speed_deg = 240.0
+wander_radius = 6.0
+idle_time_min = 2.0
+idle_time_max = 6.0
+other_looks = Array[StringName]([&"character.infected_dress", &"character.infected_student", &"character.infected_vendor"])

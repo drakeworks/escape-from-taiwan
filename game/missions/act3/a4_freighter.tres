@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="price"]
+script = ExtResource("2_obj")
+id = &"price"
+text = "Boss Fei's price: two fuel cans, two first-aid kits or two suppressant doses (his office)"
+kind = 0
+flag = "a4_fei_paid"
+marker_id = &"a4_fei_pay"
+
+[sub_resource type="Resource" id="night"]
+script = ExtResource("2_obj")
+id = &"night"
+text = "At night, put out the old fort's searchlight (the Authority's side; unseen)"
+kind = 0
+flag = "a4_port_night_way"
+marker_id = &"a4_searchlight"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a4_freighter"
+title = "Passage on the Orient Star"
+description = "Boss Fei sells passage to whoever pays most. The Orient Star sails at night, and the Authority's searchlight sweeps the harbour."
+giver = "Act 4"
+completion_message = "Passage paid and the searchlight out: the Orient Star sails at night (22:00 to 04:00)."
+sequential = false
+objectives = Array[ExtResource("2_obj")]([SubResource("price"), SubResource("night")])
+reward_flags = Array[String](["a4_freighter_done"])
+reward_standing = {
+"harbour_crew": 10
+}

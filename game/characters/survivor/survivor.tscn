@@ -1,0 +1,54 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://game/characters/humanoid/humanoid_npc.tscn" id="1_npc"]
+[ext_resource type="Script" path="res://game/characters/survivor/survivor.gd" id="2_sv"]
+[ext_resource type="Resource" path="res://game/characters/survivor/survivor_settings.tres" id="3_set"]
+[ext_resource type="Script" path="res://framework/attributes/CogitoHealthAttribute.gd" id="4_hp"]
+[ext_resource type="Script" path="res://game/systems/combat/damageable.gd" id="5_dmg"]
+[ext_resource type="Script" path="res://game/characters/survivor/states/survivor_follow_state.gd" id="s_follow"]
+[ext_resource type="Script" path="res://game/characters/survivor/states/survivor_wait_state.gd" id="s_wait"]
+[ext_resource type="Script" path="res://game/characters/survivor/states/survivor_fight_state.gd" id="s_fight"]
+[ext_resource type="Script" path="res://game/characters/survivor/states/survivor_flee_state.gd" id="s_flee"]
+[ext_resource type="PackedScene" path="res://framework/interaction/components/BasicInteraction.tscn" id="6_int"]
+
+[node name="Survivor" instance=ExtResource("1_npc")]
+collision_layer = 4
+script = ExtResource("2_sv")
+settings = ExtResource("3_set")
+registry_categories = Array[StringName]([&"ai", &"survivor"])
+
+[node name="Humanoid" parent="Model" index="2"]
+catalog_id = &"character.neighbour"
+
+[node name="NavigationAgent3D" parent="."]
+avoidance_enabled = true
+
+[node name="StateMachine" parent="." node_paths=PackedStringArray("initial_state")]
+initial_state = NodePath("Wait")
+
+[node name="Idle" parent="StateMachine" index="0"]
+next_state = &"Wait"
+
+[node name="Follow" parent="StateMachine" index="2"]
+script = ExtResource("s_follow")
+
+[node name="Wait" type="Node" parent="StateMachine"]
+script = ExtResource("s_wait")
+
+[node name="Fight" type="Node" parent="StateMachine"]
+script = ExtResource("s_fight")
+
+[node name="Flee" type="Node" parent="StateMachine"]
+script = ExtResource("s_flee")
+
+[node name="Health" type="Node" parent="." index="5"]
+script = ExtResource("4_hp")
+attribute_name = "health"
+attribute_display_name = "Health"
+value_max = 100.0
+value_start = 100.0
+
+[node name="Damageable" type="Node" parent="." index="6"]
+script = ExtResource("5_dmg")
+
+[node name="BasicInteraction" parent="." instance=ExtResource("6_int")]

@@ -1,0 +1,38 @@
+{
+ "source": "ui_sizes at checkpoint 0241 (WP-193)",
+ "screens": [
+  "main_menu",
+  "credits",
+  "options_gameplay",
+  "options_graphics",
+  "options_audio",
+  "options_bindings",
+  "options_accessibility",
+  "selftest_plants",
+  "hud",
+  "inventory",
+  "map",
+  "journal_standing",
+  "journal_routes",
+  "journal_notes",
+  "pause",
+  "crafting",
+  "sleep",
+  "household",
+  "dialogue",
+  "trade",
+  "serum_bench",
+  "death_screen",
+  "end_card",
+  "end_card_last_page"
+ ],
+ "configs": [
+  "1280x720",
+  "1920x1080",
+  "1680x1050",
+  "2560x1080",
+  "1280x800",
+  "1280x720_gui1.5",
+  "1280x800_gui1.5"
+ ]
+}

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="fei"]
+script = ExtResource("2_obj")
+id = &"fei"
+text = "The Harbour Crew's office (through the broken fence east of the plaza): find Boss Fei"
+kind = 0
+flag = "a3_fei_met"
+marker_id = &"a3_fei"
+
+[sub_resource type="Resource" id="orient"]
+script = ExtResource("2_obj")
+id = &"orient"
+text = "Look over the Orient Star at her quay"
+kind = 0
+flag = "a3_victor_met"
+marker_id = &"a3_orient"
+
+[sub_resource type="Resource" id="escape"]
+script = ExtResource("2_obj")
+id = &"escape"
+text = "Victor's men: put them down or get clear of them"
+kind = 0
+flag = "a3_victor_escaped"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a3_crew"
+title = "The Orient Star"
+description = "The Harbour Crew holds the container terminal and sells passage on the Orient Star. Boss Fei cares what you pay. Someone else is buying a cabin."
+giver = "Act 3"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("fei"), SubResource("orient"), SubResource("escape")])
+reward_flags = Array[String](["a3_crew_done"])
+reward_standing = {
+"harbour_crew": 5
+}

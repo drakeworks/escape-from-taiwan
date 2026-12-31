@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://game/characters/humanoid/humanoid_npc.tscn" id="1_npc"]
+[ext_resource type="Script" path="res://game/characters/penglai/penglai_guard.gd" id="2_g"]
+[ext_resource type="Script" path="res://framework/attributes/CogitoHealthAttribute.gd" id="3_hp"]
+[ext_resource type="Script" path="res://game/systems/combat/damageable.gd" id="4_dmg"]
+
+[node name="PenglaiGuard" instance=ExtResource("1_npc")]
+script = ExtResource("2_g")
+registry_categories = Array[StringName]([])
+collision_layer = 8
+
+[node name="Humanoid" parent="Model" index="2"]
+catalog_id = &"character.penglai_guard"
+
+[node name="NavigationAgent3D" parent="."]
+avoidance_enabled = true
+
+[node name="Health" type="Node" parent="." index="5"]
+script = ExtResource("3_hp")
+attribute_name = "health"
+attribute_display_name = "Health"
+value_max = 120.0
+value_start = 120.0
+
+[node name="Damageable" type="Node" parent="." index="6"]
+script = ExtResource("4_dmg")

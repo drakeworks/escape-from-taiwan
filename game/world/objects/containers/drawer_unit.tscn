@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/systems/loot/loot_container.gd" id="1_loot"]
+[ext_resource type="PackedScene" path="res://framework/interaction/components/BasicInteraction.tscn" id="2_inter"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/office_desk.tres" id="3_table"]
+
+[sub_resource type="BoxShape3D" id="shape_body"]
+size = Vector3(0.5, 0.72, 0.55)
+
+[node name="DrawerUnit" type="StaticBody3D"]
+collision_layer = 3
+script = ExtResource("1_loot")
+look = &"s_drawer_unit"
+inventory_name = "Drawers"
+loot_table = ExtResource("3_table")
+slots = 8
+search_time = 2.5
+noise_radius = 0.0
+
+[node name="BasicInteraction" parent="." instance=ExtResource("2_inter")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+shape = SubResource("shape_body")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

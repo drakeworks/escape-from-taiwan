@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/collect_items_objective.gd" id="3_col"]
+
+[sub_resource type="Resource" id="pills"]
+script = ExtResource("3_col")
+item_id = &"painkillers"
+id = &"pills"
+text = "Find 2 packs of painkillers"
+kind = 1
+goal = 2
+
+[resource]
+script = ExtResource("1_def")
+id = &"board_medicine"
+title = "Request: Painkillers"
+description = "A note on the kiosk's survivor board, in shaky handwriting: an old man in the walk-up on Lane B has run out of painkillers, and his neighbour cannot leave him to look."
+giver = "Survivor request board"
+start_message = "Request accepted: find 2 packs of painkillers."
+completion_message = "You have the painkillers. The old man on Lane B will sleep tonight."
+objectives = Array[ExtResource("2_obj")]([SubResource("pills")])
+reward_flags = Array[String](["board_medicine_done"])

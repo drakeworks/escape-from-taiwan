@@ -1,0 +1,174 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://game/systems/dialogue/dialogue_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/dialogue/dialogue_condition.gd" id="2_cond"]
+[ext_resource type="Script" path="res://game/systems/dialogue/dialogue_action.gd" id="3_act"]
+[ext_resource type="Script" path="res://game/systems/dialogue/dialogue_choice.gd" id="4_ch"]
+[ext_resource type="Script" path="res://game/systems/dialogue/dialogue_node.gd" id="5_node"]
+
+[sub_resource type="Resource" id="a_slipper"]
+script = ExtResource("3_act")
+kind = 2
+key = "syringe_slipper"
+value = "1"
+only_in = 2
+
+[sub_resource type="Resource" id="a_cleaver"]
+script = ExtResource("3_act")
+kind = 2
+key = "chef_cleaver"
+value = "1"
+only_in = 1
+
+[sub_resource type="Resource" id="a1"]
+script = ExtResource("3_act")
+kind = 0
+key = "met_survivor"
+value = "true"
+
+[sub_resource type="Resource" id="ch2"]
+script = ExtResource("4_ch")
+text = "Follow me."
+next = &"follow"
+conditions = Array[ExtResource("2_cond")]([])
+
+[sub_resource type="Resource" id="ch3"]
+script = ExtResource("4_ch")
+text = "Wait here."
+next = &"wait"
+conditions = Array[ExtResource("2_cond")]([])
+
+[sub_resource type="Resource" id="ch4"]
+script = ExtResource("4_ch")
+text = "Do you need anything?"
+next = &"need"
+conditions = Array[ExtResource("2_cond")]([])
+
+[sub_resource type="Resource" id="c5"]
+script = ExtResource("2_cond")
+kind = 2
+key = "painkillers"
+value = "2"
+negate = false
+
+[sub_resource type="Resource" id="ch6"]
+script = ExtResource("4_ch")
+text = "Here are the painkillers."
+next = &"give"
+conditions = Array[ExtResource("2_cond")]([SubResource("c5")])
+
+[sub_resource type="Resource" id="ch7"]
+script = ExtResource("4_ch")
+text = "Goodbye."
+next = &""
+conditions = Array[ExtResource("2_cond")]([])
+
+[sub_resource type="Resource" id="n8"]
+script = ExtResource("5_node")
+id = &"start"
+text = "You came back. It is quiet up here, for now."
+actions = Array[ExtResource("3_act")]([SubResource("a1")])
+choices = Array[ExtResource("4_ch")]([SubResource("ch2"), SubResource("ch3"), SubResource("ch4"), SubResource("ch6"), SubResource("ch7")])
+next = &""
+
+[sub_resource type="Resource" id="a9"]
+script = ExtResource("3_act")
+kind = 4
+key = "set_mode"
+value = "Follow"
+
+[sub_resource type="Resource" id="n10"]
+script = ExtResource("5_node")
+id = &"follow"
+text = "Right behind you."
+actions = Array[ExtResource("3_act")]([SubResource("a9")])
+choices = Array[ExtResource("4_ch")]([])
+next = &""
+
+[sub_resource type="Resource" id="a11"]
+script = ExtResource("3_act")
+kind = 4
+key = "set_mode"
+value = "Wait"
+
+[sub_resource type="Resource" id="n12"]
+script = ExtResource("5_node")
+id = &"wait"
+text = "I will hold here. Do not be long."
+actions = Array[ExtResource("3_act")]([SubResource("a11")])
+choices = Array[ExtResource("4_ch")]([])
+next = &""
+
+[sub_resource type="Resource" id="a13"]
+script = ExtResource("3_act")
+kind = 1
+key = "board_medicine"
+value = ""
+
+[sub_resource type="Resource" id="ch14"]
+script = ExtResource("4_ch")
+text = "I will look."
+next = &""
+conditions = Array[ExtResource("2_cond")]([])
+
+[sub_resource type="Resource" id="c15"]
+script = ExtResource("2_cond")
+kind = 2
+key = "painkillers"
+value = "2"
+negate = false
+
+[sub_resource type="Resource" id="ch16"]
+script = ExtResource("4_ch")
+text = "I have them here."
+next = &"give"
+conditions = Array[ExtResource("2_cond")]([SubResource("c15")])
+
+[sub_resource type="Resource" id="n17"]
+script = ExtResource("5_node")
+id = &"need"
+text = "My neighbour is in pain. Two packs of painkillers would get her through the week."
+actions = Array[ExtResource("3_act")]([SubResource("a13")])
+choices = Array[ExtResource("4_ch")]([SubResource("ch14"), SubResource("ch16")])
+next = &""
+
+[sub_resource type="Resource" id="a18"]
+script = ExtResource("3_act")
+kind = 3
+key = "painkillers"
+value = "2"
+
+[sub_resource type="Resource" id="a19"]
+script = ExtResource("3_act")
+kind = 0
+key = "survivor_got_painkillers"
+value = "true"
+
+[sub_resource type="Resource" id="n20"]
+script = ExtResource("5_node")
+id = &"give"
+text = "Thank you. I will not forget this."
+actions = Array[ExtResource("3_act")]([SubResource("a18"), SubResource("a19")])
+choices = Array[ExtResource("4_ch")]([])
+next = &"after"
+
+[sub_resource type="Resource" id="a21"]
+script = ExtResource("3_act")
+kind = 2
+key = "bottled_water"
+value = "1"
+
+[sub_resource type="Resource" id="n22"]
+script = ExtResource("5_node")
+id = &"after"
+text = "Here, take this. It was my mother's. She would want it to fight back."
+actions = Array[ExtResource("3_act")]([SubResource("a21"), SubResource("a_slipper"), SubResource("a_cleaver")])
+choices = Array[ExtResource("4_ch")]([])
+next = &""
+
+[resource]
+script = ExtResource("1_def")
+id = &"survivor_intro"
+speaker = "Survivor"
+start = &"start"
+nodes = Array[ExtResource("5_node")]([SubResource("n8"), SubResource("n10"), SubResource("n12"), SubResource("n17"), SubResource("n20"), SubResource("n22")])

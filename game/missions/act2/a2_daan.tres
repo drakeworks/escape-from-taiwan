@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/reach_area_objective.gd" id="3_reach"]
+
+[sub_resource type="Resource" id="handle"]
+script = ExtResource("2_obj")
+id = &"handle"
+text = "Find the flood gates' crank handle (the maintenance room)"
+kind = 0
+flag = "a2_handle"
+marker_id = &"a2_handle"
+
+[sub_resource type="Resource" id="gate"]
+script = ExtResource("2_obj")
+id = &"gate"
+text = "Wind the flood gates up"
+kind = 0
+flag = "mrt_gate_open"
+marker_id = &"mrt_winch"
+
+[sub_resource type="Resource" id="exit"]
+script = ExtResource("2_obj")
+id = &"exit"
+text = "Find a way up into Daan"
+kind = 0
+flag = "anhe_exit_open"
+marker_id = &"anhe_exit"
+
+[sub_resource type="Resource" id="no9"]
+script = ExtResource("3_reach")
+area_id = &"a2_no9"
+id = &"no9"
+text = "Find DJ Lulu: Lane 78, No. 9"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a2_daan"
+title = "Through the Tunnels"
+description = "DJ Lulu is broadcasting from Daan. The MRT runs there under Xinyi Road, past the flood gates."
+giver = "Act 2"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("handle"), SubResource("gate"), SubResource("exit"), SubResource("no9")])
+reward_flags = Array[String](["a2_daan_done"])

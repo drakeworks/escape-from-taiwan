@@ -1,0 +1,15 @@
+TEST START res://tools/qa/tests/test_eft_damage.gd
+  ok   EFT player has a Damageable on its health (window 0.25 s, armour from equipment)
+  ok   head x2 = 20.0, limb x0.5 = 5.0, torso bullet x1.5 = 15.0, body hit = 4.0; health 56 (56.0)
+  ok   lethal hit removes what is left (56.0) and reports death once with its DamageInfo; later damage is ignored (deaths 1)
+  ok   restored health revives the Damageable (it takes damage again)
+  ok   COGITO damage_received goes through the Damageable once (30 -> 23.0)
+  ok   player window: a second bite within 0.25 s is ignored, drains still count, the next bite after it lands (health 77.0)
+  ok   stab vest (35%): torso bullet 20 -> 13.0, head 20 -> 20.0, fall 20 -> 20.0
+  ok   without the vest the torso takes full damage
+  ok   decrease_attribute('health') is environmental damage through the Damageable; stamina is unchanged by it
+  ok   a 9 m fall still hurts: 1 fall hit(s) of 10.0 (health 85.0)
+  ok   god mode protects only the player; locked health (free roam) takes nothing
+  ok   god mode has a dev key (dev_god_mode, F10)
+  ok   player death: Damageable.died and the player's died fire once; damage while dead is ignored
+TEST PASS res://tools/qa/tests/test_eft_damage.gd

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PowerDefinition" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/systems/powers/power_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/powers/effects/puppet.gd" id="2_fx"]
+[ext_resource type="Texture2D" path="res://game/items/icons/syringe_puppet.png" id="3_icon"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"puppet"
+display_name = "Puppet"
+icon = ExtResource("3_icon")
+description = "傀儡. Take the nearest infected you look at by the strings: for ten seconds it hunts its own kind, and they turn on it."
+serum_cost = 30.0
+cooldown = 35.0
+windup = 0.4
+effect = ExtResource("2_fx")
+unlock_item = &"syringe_puppet"

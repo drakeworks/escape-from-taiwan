@@ -1,0 +1,13 @@
+1,1 taipei_lane_a
+1,2 taipei_famiway
+1,3 taipei_xinyi_rd_101
+2,1 taipei_east_plaza
+2,2 taipei_keelung_rd
+2,3 songshan_arrival
+3,1 songshan_road
+3,2 keelung_arrival
+3,3 keelung_road
+4,1 tamsui_arrival
+4,2 tamsui_road
+4,3 new_taipei_arrival
+5,1 new_taipei_road

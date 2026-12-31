@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/systems/crafting/recipe_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wood_planks"
+title = "Barricade Planks"
+inputs = {&"scrap_wood": 2, &"nails": 6}
+tools = Array[StringName]([])
+output = &"wood_planks"
+output_count = 1
+seconds = 4.0
+noise_radius = 10.0

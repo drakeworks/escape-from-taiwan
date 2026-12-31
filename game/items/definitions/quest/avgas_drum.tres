@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="InventoryItemPD" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://modules/inventory/CustomResources/InventoryItemPD.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/avgas_drum.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"avgas_drum"
+category = &"quest"
+weight_kg = 9.0
+value = 0
+rarity = 0
+tags = Array[StringName]([&"plane", &"fuel"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+name = "Aviation Fuel Drum"
+descpription = "A small drum of 100LL aviation gasoline, blue-dyed and sealed. A light aircraft needs two to get off the island."
+icon = ExtResource("2_icon")
+is_stackable = true
+stack_size = 2
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")

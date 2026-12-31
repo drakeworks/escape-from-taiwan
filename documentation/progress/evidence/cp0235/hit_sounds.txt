@@ -1,0 +1,4 @@
+hit_body.ogg peak -1.0 dB, 0.220000 s
+hit_head.ogg peak -0.6 dB, 0.220000 s
+hit_kill.ogg peak -0.8 dB, 0.600000 s
+hurt.ogg peak -0.8 dB, 0.699955 s

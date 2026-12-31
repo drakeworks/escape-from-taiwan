@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="InventoryItemPD" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://modules/inventory/CustomResources/InventoryItemPD.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/backpack.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"backpack"
+category = &"clothing"
+weight_kg = 0.8
+value = 300
+rarity = 1
+tags = Array[StringName]([&"equipment", &"back"])
+model_id = &""
+carry_bonus_kg = 10.0
+extra_slots = 6
+
+[resource]
+script = ExtResource("1_cls")
+name = "Day Backpack"
+descpription = "A school backpack. Equip it for 6 more slots and 10 kg more carrying capacity."
+icon = ExtResource("2_icon")
+is_stackable = false
+stack_size = 1
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")

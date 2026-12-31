@@ -1,0 +1,18 @@
+TEST START res://tools/qa/tests/test_eft_m2_playthrough.gd
+  ok   1. new story game with survival on: the player wakes in the safehouse, the Supply Run starts, no powers yet
+  ok   2. the workbench turns 2 rags into a bandage
+  ok   3. the clinic's cabinet, shelves and bag give the Beehive syringe, 4 painkillers and a fuel can; injecting the syringe unlocks Beehive Blast
+  ok   4. Beehive Blast hits 4 of the 4 infected ahead, costs serum and starts its cooldown
+  ok   5. the survivor asks for painkillers; given them she hands over the Divine Slipper syringe, which unlocks the power
+  ok   6. a fuel can runs FamiWay's generator; the powered kiosk board gives the Taipei 101 pharmacy request
+  ok   6b. at home the haul (9 items) goes into the chest, leaving room in the bag
+  ok   7. the player drives the car 13.8 m and gets out
+  ok   8. Taipei 101's lobby streams in with infected on it; the guard's note starts "Radio on 89F"; the security desk gives the Sky Lobby keycard
+  ok   9. a car boot on B2 holds a fuel can; it starts the building generator and the lifts take calls
+  ok   10. the 2F mall pharmacy cabinet completes the board's request
+  ok   11. the 89F emergency radio completes "Radio on 89F"
+  ok   12. back home with the flat door bolted, sleeping until morning skips to 06:00 and saves the game
+  ok   13. after loading: both powers, both Taipei 101 missions, the building's power and the car where it was left; the player is home
+TEST PASS res://tools/qa/tests/test_eft_m2_playthrough.gd
+test_eft_m2_playthrough: 18/18 passed under 3-way load
+FINISHED

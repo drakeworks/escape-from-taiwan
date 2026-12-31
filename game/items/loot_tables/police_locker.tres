@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://game/systems/loot/loot_table.gd" id="1_lt"]
+[ext_resource type="Script" path="res://game/systems/loot/loot_entry.gd" id="2_le"]
+
+
+[sub_resource type="Resource" id="p1"]
+script = ExtResource("2_le")
+item_id = &"police_pistol"
+weight = 1.0
+chance = 0.4
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="p2"]
+script = ExtResource("2_le")
+item_id = &"ammo_9mm"
+weight = 2.0
+chance = 0.8
+min_count = 6
+max_count = 15
+
+[sub_resource type="Resource" id="p3"]
+script = ExtResource("2_le")
+item_id = &"bandage"
+weight = 1.0
+chance = 0.5
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e_police_shotgun"]
+script = ExtResource("2_le")
+item_id = &"police_shotgun"
+weight = 0.35
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_ammo_12gauge"]
+script = ExtResource("2_le")
+item_id = &"ammo_12gauge"
+weight = 0.6
+chance = 1.0
+min_count = 1
+max_count = 4
+
+[sub_resource type="Resource" id="e_wp119_cash"]
+script = ExtResource("2_le")
+item_id = &"cash"
+weight = 0.8
+chance = 1.0
+min_count = 2
+max_count = 6
+
+[resource]
+script = ExtResource("1_lt")
+guaranteed = Array[ExtResource("2_le")]([])
+entries = Array[ExtResource("2_le")]([SubResource("p1"), SubResource("p2"), SubResource("p3"), SubResource("e_police_shotgun"), SubResource("e_ammo_12gauge"), SubResource("e_wp119_cash")])
+rolls_min = 2
+rolls_max = 3
+empty_chance = 0.15

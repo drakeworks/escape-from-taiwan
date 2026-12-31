@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="PlayerMovementSettings" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://framework/player/player_movement_settings.gd" id="1_pms"]
+
+[resource]
+script = ExtResource("1_pms")
+walking_speed = 3.8
+sprinting_speed = 6.2
+crouching_speed = 1.9
+sliding_speed = 5.0
+speed_clamp_min = 1.5
+speed_clamp_max = 8.0
+ground_acceleration = 9.0
+air_acceleration = 3.0
+jump_velocity = 3.6
+crouch_jump_velocity = 3.0
+slide_jump_multiplier = 1.0
+can_crouch_jump = false
+can_bunnyhop = false
+bunnyhop_acceleration = 0.0
+crouching_depth = -0.9
+mouse_sensitivity = 0.25
+invert_y_axis = false
+pitch_limit_deg = 89.0
+free_look_tilt = 5.0
+can_jump = true
+can_sprint = true
+can_crouch = true
+can_slide = false
+can_free_look = true
+can_use_ladders = true
+step_height = 0.5
+step_camera_smoothing = 2.5
+ladder_speed = 1.8
+ladder_sprint_speed = 2.6
+can_sprint_on_ladder = false
+headbob = 3
+headbob_walk_intensity = 0.08
+headbob_sprint_intensity = 0.16
+headbob_crouch_intensity = 0.04
+fall_damage = 10
+fall_damage_threshold = -7.5

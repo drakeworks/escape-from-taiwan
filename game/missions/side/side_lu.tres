@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="asked"]
+script = ExtResource("2_obj")
+id = &"asked"
+text = "Uncle Kao has a question"
+kind = 0
+flag = "side_lu_asked"
+marker_id = &"a1_kao"
+
+[sub_resource type="Resource" id="lobby"]
+script = ExtResource("2_obj")
+id = &"lobby"
+text = "Follow Old Lu's rounds: the patrol box in the lobby"
+kind = 0
+flag = "side_lu_box_1"
+marker_id = &"side_lu_box_1"
+
+[sub_resource type="Resource" id="f89"]
+script = ExtResource("2_obj")
+id = &"f89"
+text = "The patrol box on 89F"
+kind = 0
+flag = "side_lu_box_2"
+marker_id = &"side_lu_box_2"
+
+[sub_resource type="Resource" id="b2"]
+script = ExtResource("2_obj")
+id = &"b2"
+text = "The patrol box in B2"
+kind = 0
+flag = "side_lu_box_3"
+marker_id = &"side_lu_box_3"
+
+[sub_resource type="Resource" id="room"]
+script = ExtResource("2_obj")
+id = &"room"
+text = "The guards' room in B2"
+kind = 0
+flag = "side_lu_found"
+marker_id = &"side_lu_hatch"
+
+[sub_resource type="Resource" id="back"]
+script = ExtResource("2_obj")
+id = &"back"
+text = "Go back to Uncle Kao"
+kind = 0
+flag = "side_lu_done"
+marker_id = &"a1_kao"
+
+[resource]
+script = ExtResource("1_def")
+id = &"side_lu"
+title = "Old Lu's Post"
+description = "Uncle Kao's friend Lu is on duty somewhere in Taipei 101. Kao wants his two hundred dollars back. Before we cross the river."
+giver = "Side story"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("asked"), SubResource("lobby"), SubResource("f89"), SubResource("b2"), SubResource("room"), SubResource("back")])

@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dqa4q6k20f6wn"
+path="res://.godot/imported/CommonTree_3.obj-76eab007544e30d99c68932da43ec17e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/CommonTree_3.obj-76eab007544e30d99c68932da43ec17e.mesh"]
+
+source_file="res://assets/Models/Quaternius/UltimateNature/CommonTree_3.obj"
+dest_files=["res://.godot/imported/CommonTree_3.obj-76eab007544e30d99c68932da43ec17e.mesh", "res://.godot/imported/CommonTree_3.obj-76eab007544e30d99c68932da43ec17e.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

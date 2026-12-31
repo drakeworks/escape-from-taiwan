@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/collect_items_objective.gd" id="3_col"]
+
+[sub_resource type="Resource" id="word"]
+script = ExtResource("2_obj")
+id = &"word"
+text = "Uncle Kao wants a word: he is in the lobby"
+kind = 0
+flag = "a1_kao_asked"
+marker_id = &"a1_kao"
+
+[sub_resource type="Resource" id="pills"]
+script = ExtResource("3_col")
+item_id = &"painkillers"
+id = &"pills"
+text = "Find 2 packs of painkillers"
+kind = 1
+goal = 2
+marker_id = &"a1_clinic"
+
+[sub_resource type="Resource" id="bring"]
+script = ExtResource("2_obj")
+id = &"bring"
+text = "Bring them to Uncle Kao"
+kind = 0
+flag = "a1_kao_pills_done"
+marker_id = &"a1_kao"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a1_kao_pills"
+title = "Ah-Hui's Back"
+description = "Uncle Kao says Ah-Hui's back is bad again, and she is too proud to say so. The clinic pharmacy on Xinyi Road may still have painkillers."
+giver = "Act 1"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("word"), SubResource("pills"), SubResource("bring")])

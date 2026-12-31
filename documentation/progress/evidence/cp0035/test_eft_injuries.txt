@@ -1,0 +1,13 @@
+TEST START res://tools/qa/tests/test_eft_injuries.gd
+  ok   the EFT player has a StatusEffects component with no effects and an empty HUD list
+  ok   a 6-point bite starts bleeding (chance 1 here); a 2-point bite or a blunt hit does not; the HUD shows it
+  ok   bleeding chance per bite is ~60 % (118 of 200)
+  ok   bleeding costs 3 health per minute (3.00) and stops after 5 minutes
+  ok   a bandage stops the bleeding (and heals a little)
+  ok   a 10-point fall makes the player limp (walk 3.80 -> 2.28, no sprint); a 4-point fall does not
+  ok   painkillers suppress the limp (full speed) for 3 minutes, then it is back
+  ok   the first aid kit heals 40 (80) and ends bleeding and the limp
+  ok   a bandage is not used up when there is nothing to treat
+  ok   free roam: a bite starts no bleeding and active effects pause
+  ok   effects and their time left are restored on load (limp 100 s, speed applied)
+TEST PASS res://tools/qa/tests/test_eft_injuries.gd

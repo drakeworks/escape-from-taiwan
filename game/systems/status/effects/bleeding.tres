@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StatusEffect" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/systems/status/status_effect.gd" id="1"]
+[ext_resource type="Texture2D" path="res://game/systems/status/icons/bleeding.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"bleeding"
+display_name = "Bleeding"
+icon = ExtResource("2")
+duration = 300.0
+health_per_minute = 3.0
+hint_on_start = "You are bleeding. Use a bandage."
+hint_on_end = "The bleeding has stopped."

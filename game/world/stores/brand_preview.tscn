@@ -1,0 +1,9 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/world/stores/brand_preview.gd" id="1_prev"]
+[ext_resource type="Resource" path="res://game/world/stores/brands/7go.tres" id="2_7go"]
+[ext_resource type="Resource" path="res://game/world/stores/brands/famiway.tres" id="3_fami"]
+
+[node name="BrandPreview" type="Node3D"]
+script = ExtResource("1_prev")
+brands = Array[Resource]([ExtResource("2_7go"), ExtResource("3_fami")])

@@ -1,0 +1,16 @@
+{
+  "_comment": "Office floor configuration for Taipei 101 (floors 6-84). 'weights' pick a layout per floor (seeded by the floor number, so the tower is the same every run); 'floors' overrides individual floors. Variants: open_plan, cellular, trading, vacant. 'detail': true adds the full prop set (monitors, phones, plants, printers, artwork). Tenant names are invented.",
+  "weights": {"open_plan": 45, "cellular": 30, "trading": 10, "vacant": 15},
+  "trading_min_floor": 59,
+  "tenants": ["Lumen Systems", "Harbor Lane Consulting", "Jade Peak Securities", "Northwind Analytics", "Meridian Capital",
+    "Cedar & Stone Legal", "Orchid Biotech", "Atlas Logistics", "Saffron Media", "Tidal Energy", "Kite Software",
+    "Monsoon Insurance", "Quartz Semiconductor Design", "Willow Architects", "Summit Trust", "Coral Shipping",
+    "Indigo Data", "Pebble Games", "Granite Ventures", "Nimbus Cloud Services"],
+  "floors": {
+    "20": {"variant": "open_plan", "tenant": "Kite Software", "detail": true},
+    "45": {"variant": "cellular", "tenant": "Cedar & Stone Legal", "detail": true},
+    "70": {"variant": "trading", "tenant": "Jade Peak Securities", "detail": true},
+    "12": {"variant": "vacant"},
+    "52": {"variant": "vacant"}
+  }
+}

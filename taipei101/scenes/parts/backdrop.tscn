@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://taipei101/site/backdrop_builder.gd" id="1_7rq3t"]
+
+[node name="Backdrop" type="Node3D"]
+script = ExtResource("1_7rq3t")
+build_on_ready = true
+city_inner = 720.0
+city_outer = 2600.0
+city_count = 1400
+seed_ = 7

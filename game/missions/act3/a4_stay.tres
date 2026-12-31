@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="research"]
+script = ExtResource("2_obj")
+id = &"research"
+text = "Dr. Lin's missing research: copy it from the Nangang lab's servers (upper floor)"
+kind = 0
+flag = "a4_research_copied"
+marker_id = &"a4_lab_server"
+
+[sub_resource type="Resource" id="fuel"]
+script = ExtResource("2_obj")
+id = &"fuel"
+text = "Fuel the bioreactor's generator in the lab's yard: a fuel can"
+kind = 0
+flag = "a4_generator_fuelled"
+marker_id = &"a4_lab_generator"
+
+[sub_resource type="Resource" id="power"]
+script = ExtResource("2_obj")
+id = &"power"
+text = "Restart the bioreactor at its panel"
+kind = 0
+flag = "a4_bioreactor_power"
+marker_id = &"a2_pb7c"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a4_stay"
+title = "Staying for the Cure"
+description = "Dr. Lin can make PB-7C from Zhen's blood, if she has all of her research and the bioreactor runs again. Penglai shipped batch 14 to Keelung and let the bioreactor's generator run dry; its guards still hold the lab."
+giver = "Act 4"
+start_message = "Dr. Lin: the rest of her research is on the Nangang lab's servers, and the bioreactor's generator has run dry."
+completion_message = "The bioreactor hums again, and Dr. Lin's research is in your pack. Staying for the cure is possible."
+sequential = false
+objectives = Array[ExtResource("2_obj")]([SubResource("research"), SubResource("fuel"), SubResource("power")])
+reward_flags = Array[String](["a4_stay_done"])

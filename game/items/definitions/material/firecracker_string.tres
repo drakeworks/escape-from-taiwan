@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ThrowableItemPD" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/items/types/throwable_item_pd.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/firecracker_string.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"firecracker_string"
+category = &"material"
+weight_kg = 0.2
+value = 40
+rarity = 1
+tags = Array[StringName]([&"throwable", &"lure"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+kind = 1
+throw_speed = 13.0
+noise_radius = 22.0
+duration = 5.0
+effect_radius = 0.0
+effect_damage = 0.0
+name = "Firecracker String"
+descpription = "A string of red firecrackers left over from New Year. Throw it: it pops for seconds and draws the infected to it."
+icon = ExtResource("2_icon")
+is_stackable = true
+stack_size = 3
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")

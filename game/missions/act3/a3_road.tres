@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/reach_area_objective.gd" id="2_reach"]
+
+[sub_resource type="Resource" id="tunnel"]
+script = ExtResource("2_reach")
+area_id = &"a3_tunnel_east"
+id = &"tunnel"
+text = "Through the jam and the tunnel"
+
+[sub_resource type="Resource" id="harbour"]
+script = ExtResource("2_reach")
+area_id = &"a3_harbour"
+id = &"harbour"
+text = "Reach Keelung's harbour (the Ocean Plaza)"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a3_road"
+title = "The Road to Keelung"
+description = "The expressway, every car in Taipei on it, and the tunnel. The harbour is on the other side."
+giver = "Act 3"
+sequential = true
+objectives = Array[ExtResource("2_reach")]([SubResource("tunnel"), SubResource("harbour")])
+reward_flags = Array[String](["a3_road_done", "a3_keelung_reached"])

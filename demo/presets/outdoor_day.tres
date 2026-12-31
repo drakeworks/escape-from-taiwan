@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnvironmentPreset" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://framework/world/environment/environment_preset.gd" id="1_svlp2"]
+
+[resource]
+script = ExtResource("1_svlp2")
+sun_color = Color(1, 0.96, 0.9, 1)
+sun_energy = 1.1
+ambient_color = Color(0.62, 0.66, 0.72, 1)
+ambient_energy = 0.7
+sky_top_color = Color(0.38, 0.55, 0.8, 1)
+sky_horizon_color = Color(0.7, 0.75, 0.8, 1)
+fog_enabled = false
+fog_color = Color(0.7, 0.75, 0.8, 1)
+fog_density = 0.005

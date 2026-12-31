@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="KeyItemPD" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://modules/inventory/CustomResources/KeyItemPD.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/key_apt_4e.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"key_apt_4e"
+category = &"quest"
+weight_kg = 0.02
+value = 0
+rarity = 0
+tags = Array[StringName]([&"key", &"apartment"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+name = "Key: Flat 4E"
+descpription = "A door key on a red tag marked 4E. Walk-up on Lane B."
+icon = ExtResource("2_icon")
+discard_after_use = false
+is_stackable = false
+stack_size = 1
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")

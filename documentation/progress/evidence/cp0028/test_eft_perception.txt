@@ -1,0 +1,10 @@
+TEST START res://tools/qa/tests/test_eft_perception.gd
+  ok   sees the player 8 m ahead in daylight: calm -> suspicious -> alerted, last known position set (awareness 0.90)
+  ok   sight runs on a timer, not every frame (5 checks in 1 s at 0.2 s)
+  ok   not seen behind its back, behind a wall or beyond 18 m { "behind": 0, "out of range": 0, "behind a wall": 0 }; noticed 1 m behind it (0.64)
+  ok   crouching in the dark: visibility x0.17, awareness after 0.6 s 0.09 vs 0.44 standing in daylight
+  ok   unseen, awareness decays: alerted -> suspicious -> calm; the last known position is kept
+  ok   a gunshot 30 m away is heard (confidence 0.75, investigate within 0.3 m); a quiet far step and its own noise are not; noise alone never alerts (0.79)
+  ok   the F11 AI overlay shows the awareness label and cone; off hides them
+  ok   a dead infected stops seeing and hearing
+TEST PASS res://tools/qa/tests/test_eft_perception.gd

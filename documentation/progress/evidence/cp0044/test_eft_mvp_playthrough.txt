@@ -1,0 +1,14 @@
+TEST START res://tools/qa/tests/test_eft_mvp_playthrough.gd
+  ok   1. new story game: the player wakes in the safehouse and the Supply Run starts
+  ok   2. walking north on Lane A moves the player 5.5 m in 1.5 s, on the ground
+  ok   2b. pressed against walls, the camera (near plane 0.05 m) stays out of the geometry []
+  ok   3. the safehouse street door opens by interaction
+  ok   4. the bat is equipped and drawn
+  ok   5. searching the FamiWay fridges with guaranteed supplies (9 items) finds the drinks and meals (drinks 2/2, meals 2/2; carrying water 2, food 7; current medicine)
+  ok   6. walking up to an infected: it notices the player after 2.1 s, chases and lands a hit (health 65; carry state 0, 3.3 kg, walk 3.80 m/s)
+  ok   7. the bat kills it in 5 swings
+  ok   8. the clinic's shelf and cabinet (4 items) complete the medicine step; a bandage heals (50 -> 70)
+  ok   9. back in the safehouse the Supply Run is complete
+  ok   10. 2 water stored in the chest; resting on the bed saves the game
+  ok   11. after loading: mission done, the chest holds the water, the player is in the safehouse with the bat
+TEST PASS res://tools/qa/tests/test_eft_mvp_playthrough.gd

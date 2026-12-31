@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="meet"]
+script = ExtResource("2_obj")
+id = &"meet"
+text = "Find whoever is hammering on the beached boat (the beach, west of Fisherman's Wharf)"
+kind = 0
+flag = "a3_chen_met"
+marker_id = &"a3_chen"
+
+[sub_resource type="Resource" id="diesel"]
+script = ExtResource("2_obj")
+id = &"diesel"
+text = "Bring Captain Chen diesel (a jerry can from the Zhonghe depot's pump)"
+kind = 0
+flag = "a3_chen_diesel"
+marker_id = &"a3_chen_toolbox"
+
+[sub_resource type="Resource" id="find_rope"]
+script = ExtResource("2_obj")
+id = &"find_rope"
+text = "Then a rope: the ship chandler's, in the wharf hall"
+kind = 0
+flag = "a3_chen_rope_taken"
+marker_id = &"a3_chen_rope"
+
+[sub_resource type="Resource" id="rope"]
+script = ExtResource("2_obj")
+id = &"rope"
+text = "Bring Captain Chen the rope"
+kind = 0
+flag = "a3_chen_rope"
+marker_id = &"a3_chen_toolbox"
+
+[sub_resource type="Resource" id="hold"]
+script = ExtResource("2_obj")
+id = &"hold"
+text = "Bring him a radio (the tackle shop, next door), or find out what is knocking in the hold"
+kind = 0
+flag = "a3_chen_told"
+marker_id = &"a3_chen_errand"
+
+[sub_resource type="Resource" id="choice"]
+script = ExtResource("2_obj")
+id = &"choice"
+text = "Tell Captain Chen what you would do"
+kind = 0
+flag = "a3_chen_decided"
+marker_id = &"a3_chen_hatch"
+
+[sub_resource type="Resource" id="done"]
+script = ExtResource("2_obj")
+id = &"done"
+text = "See it through with him"
+kind = 0
+flag = "a3_chen_hold_done"
+marker_id = &"a3_chen"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a3_tamsui"
+title = "The Golden Harvest"
+description = "A fishing captain on the beach at Tamsui, hammering at a boat that looks sound. His crew are gone, he says. He will sail anywhere, once he has diesel. And then a rope."
+giver = "Act 3"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("meet"), SubResource("diesel"), SubResource("find_rope"), SubResource("rope"), SubResource("hold"), SubResource("choice"), SubResource("done")])
+reward_flags = Array[String](["a3_tamsui_done", "a3_chen_joined", "a3_route_boat"])

@@ -1,0 +1,1063 @@
+{
+ "about": "WP-100 (D-169): the machine-checked asset register. Every media file in the project (models, textures, images, audio, fonts) must match one entry's paths (from the project root; * and ? stay within one folder, a last part * takes the folder and everything below it), checked by tools/qa/tests/test_eft_licensing.gd. The credits screen and CREDITS.md are built from it. Human-readable details stay in assets/LICENSES.md (every key below appears there).",
+ "project": {
+  "title": "Escape from Taiwan",
+  "team": [
+   "The Escape from Taiwan project"
+  ],
+  "team_note": "The names to credit for the project itself are the owner's to give.",
+  "disclaimer": "This is a work of fiction. Its companies, brands, products and characters (7GO, FamiWay, Penglai Biomedical and the rest) are invented; any resemblance to real businesses or persons is coincidental. Real places are used fictitiously. Taipei 101 is a trademark of Taipei Financial Center Corporation; its use here does not imply endorsement."
+ },
+ "code": [
+  {
+   "name": "Godot Engine",
+   "author": "Juan Linietsky, Ariel Manzur and contributors",
+   "licence": "MIT",
+   "url": "https://godotengine.org/license",
+   "note": "Its full licence and its third-party components' notices are shown in the credits (from the engine)."
+  },
+  {
+   "name": "COGITO",
+   "author": "Phazorknight and contributors",
+   "licence": "MIT",
+   "url": "https://github.com/Phazorknight/Cogito",
+   "licence_file": "LICENSE",
+   "note": "The framework this game is built on (framework/, modules/). Footstep system by AC-Arcana; stairs handling based on GodotStairs by elvisish; quest system based on shomykohai's Godot 4 quest system."
+  },
+  {
+   "name": "Input Helper",
+   "author": "Nathan Hoad",
+   "licence": "MIT",
+   "url": "https://github.com/nathanhoad/godot_input_helper",
+   "licence_file": "addons/input_helper/LICENSE"
+  },
+  {
+   "name": "QuickAudio",
+   "author": "Bryce \"BtheDestroyer\" Dixon",
+   "licence": "MIT",
+   "url": "https://github.com/BtheDestroyer/Godot_QuickAudio",
+   "licence_file": "addons/quick_audio/LICENSE"
+  },
+  {
+   "name": "ICT Face Model Light (ICT-FaceKit)",
+   "author": "USC Institute for Creative Technologies",
+   "licence": "MIT",
+   "url": "https://github.com/ICT-VGL/ICT-FaceKit",
+   "licence_file": "assets/licences/ICT-FaceKit-LICENSE.txt",
+   "note": "The face model, made from scans, that every person's head in the game is shaped from (tools/assets/people)."
+  },
+  {
+   "name": "EZ-Tree",
+   "author": "Daniel Greenheck",
+   "licence": "MIT",
+   "url": "https://github.com/dgreenheck/ez-tree",
+   "licence_file": "assets/licences/ez-tree-LICENSE.txt",
+   "note": "Its pictures of leafy twigs are on the leaves of the city's trees (tools/assets/street/foliage.py)."
+  }
+ ],
+ "assets": [
+  {
+   "key": "quaternius_zombie_apocalypse",
+   "group": "Models",
+   "paths": [
+    "assets/Models/Quaternius/ZombieApocalypse/*",
+    "tools/assets/people/source/old/*"
+   ],
+   "source": "Quaternius, Zombie Apocalypse Kit",
+   "author": "Quaternius",
+   "licence": "CC0-1.0",
+   "licence_file": "assets/Models/Quaternius/ZombieApocalypse/License.txt",
+   "credit": "Rubbish bags and a crawl: Quaternius (quaternius.com), CC0"
+  },
+  {
+   "key": "quaternius_ultimate_nature",
+   "group": "Models",
+   "paths": [
+    "assets/Models/Quaternius/UltimateNature/*"
+   ],
+   "source": "Quaternius, Ultimate Nature Pack",
+   "author": "Quaternius",
+   "licence": "CC0-1.0",
+   "licence_file": "assets/Models/Quaternius/UltimateNature/License.txt",
+   "credit": "Trees: Quaternius (quaternius.com), CC0"
+  },
+  {
+   "key": "kenney_cogito_models",
+   "group": "Models",
+   "paths": [
+    "assets/Models/Kenney/Blaster/*",
+    "assets/Models/Kenney/Furniture/*",
+    "assets/Models/Kenney/SpaceInterior/*",
+    "assets/Models/Kenney/*.glb"
+   ],
+   "source": "Kenney (Blaster Kit, Furniture Kit, Space Interior Kit, single props), bundled with COGITO",
+   "author": "Kenney",
+   "licence": "CC0-1.0",
+   "credit": "Furniture and props: Kenney (kenney.nl), CC0"
+  },
+  {
+   "key": "cogito_models",
+   "group": "Models",
+   "paths": [
+    "assets/Models/*.glb",
+    "assets/Models/*.gltf",
+    "assets/Models/*.bin"
+   ],
+   "source": "COGITO demo assets (ladder, pistol, shelf, target, bottle, chest)",
+   "author": "Phazorknight and COGITO contributors",
+   "licence": "MIT",
+   "licence_file": "LICENSE",
+   "credit": "Props from COGITO by Phazorknight and contributors, MIT",
+   "risk": "COGITO's README covers its assets as Kenney or made by its authors (MIT); their individual origins are not documented upstream."
+  },
+  {
+   "key": "kenney_prototype_textures",
+   "group": "Textures",
+   "paths": [
+    "assets/Textures/Prototype Textures/*"
+   ],
+   "source": "Kenney, Prototype Textures, bundled with COGITO",
+   "author": "Kenney",
+   "licence": "CC0-1.0",
+   "licence_file": "assets/Textures/Prototype Textures/License.txt",
+   "credit": "Prototype textures: Kenney (kenney.nl), CC0"
+  },
+  {
+   "key": "ambientcg_textures",
+   "group": "Textures",
+   "paths": [
+    "assets/Textures/*"
+   ],
+   "exclude": [
+    "assets/Textures/ErDingGua_*/*",
+    "assets/Textures/Hillside/*",
+    "assets/Textures/ForestFloor/*",
+    "assets/Textures/Prototype Textures/*",
+    "assets/Textures/CameraDamageVignette.png"
+   ],
+   "source": "ambientCG (1K-JPG), re-encoded by tools/textures/import_textures.py",
+   "author": "ambientCG (Lennart Demes)",
+   "licence": "CC0-1.0",
+   "credit": "Surface textures: ambientCG (ambientcg.com), CC0"
+  },
+  {
+   "key": "forest_floor",
+   "group": "Textures",
+   "paths": [
+    "assets/Textures/ForestFloor/*"
+   ],
+   "source": "Poly Haven, brown_mud_leaves_01, resized: the ground of the wooded hills",
+   "author": "Poly Haven",
+   "licence": "CC0-1.0",
+   "credit": "Forest floor: Poly Haven (polyhaven.com), CC0"
+  },
+  {
+   "key": "erdinggua_generated",
+   "group": "Textures",
+   "paths": [
+    "assets/Textures/ErDingGua_*/*"
+   ],
+   "source": "Generated by tools/textures/make_erdinggua.py",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "car_models_generated",
+   "group": "Models",
+   "paths": [
+    "assets/vehicles/*"
+   ],
+   "source": "Built by tools/assets/cars/build_cars.py (WP-202): shapes, pictures, badges and plates of the project's own",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "item_models_generated",
+   "group": "Models",
+   "paths": [
+    "assets/items/*"
+   ],
+   "source": "Built by tools/assets/items/build_items.py (WP-200): shapes, labels and printed matter of the project's own, invented brands",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "fx_generated",
+   "group": "Textures",
+   "paths": [
+    "assets/VFX/fx/splat_*.png",
+    "assets/VFX/fx/spatter_*.png",
+    "assets/VFX/fx/pool.png",
+    "assets/VFX/fx/hole_*.png",
+    "assets/VFX/fx/drop.png",
+    "assets/VFX/fx/wet.png"
+   ],
+   "source": "Drawn by tools/assets/effects/make_fx.py (WP-206): blood, bullet holes, specks",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "street_parts_generated",
+   "group": "Models",
+   "paths": [
+    "assets/street/*"
+   ],
+   "source": "Built by tools/assets/street/build_street.py and signs.py, walls by tools/textures/make_walls.py (WP-208): shapes, wall tiles, and signs of invented shops painted with OFL typefaces (tools/assets/street/fonts); the leaves' sheet from EZ-Tree's twigs (MIT, listed under code) and the scanned plants potted_plant_01 and _02 of Poly Haven (CC0) by foliage.py; the grain of surfaces partly from Metal009 of ambientCG and bark_brown_02 of Poly Haven (CC0) by grain.py",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "power_models_generated",
+   "group": "Models",
+   "paths": [
+    "assets/powers/*"
+   ],
+   "source": "Built by tools/assets/powers (WP-218): Zhen's arms, the slipper, the stool, the rack and its rocket from fields and profiles, their pictures painted from the same; lettering with OFL typefaces; the sheets of effects partly from Kenney's particle pack (CC0, assets/open/effects)",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "store_goods_generated",
+   "group": "Models",
+   "paths": [
+    "assets/store/*"
+   ],
+   "source": "Built by tools/assets/store/build_goods.py (WP-204): what the two store brands sell, wrappings of invented brands painted with OFL typefaces",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "hillside_generated",
+   "group": "Textures",
+   "paths": [
+    "assets/Textures/Hillside/*"
+   ],
+   "source": "Generated by tools/textures/make_hillside.py (WP-191)",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "polyhaven_hdri",
+   "group": "Textures",
+   "paths": [
+    "assets/hdris/*"
+   ],
+   "source": "Poly Haven, kloofendal_48d_partly_cloudy_puresky (2K), bundled with COGITO",
+   "author": "Greg Zaal",
+   "licence": "CC0-1.0",
+   "credit": "Sky: Greg Zaal (polyhaven.com), CC0"
+  },
+  {
+   "key": "cogito_graphics",
+   "group": "Images",
+   "paths": [
+    "assets/Graphics/*",
+    "assets/Textures/CameraDamageVignette.png",
+    "assets/VFX/*",
+    "assets/branding/*",
+    "addons/input_helper/assets/*",
+    "addons/quick_audio/icon.svg",
+    "docs/cogito_original/*"
+   ],
+   "exclude": [
+    "assets/VFX/fx/*",
+    "assets/Graphics/InputIcons/PadGlyphs_*"
+   ],
+   "source": "COGITO (icons, input icons, crosshair, impact textures, branding) and its addons",
+   "author": "Phazorknight and COGITO contributors; Nathan Hoad; Bryce Dixon",
+   "licence": "MIT",
+   "licence_file": "LICENSE",
+   "credit": "Interface icons from COGITO by Phazorknight and contributors, MIT",
+   "risk": "As cogito_models: individual origins not documented upstream."
+  },
+  {
+   "key": "pad_glyphs_generated",
+   "group": "Images",
+   "paths": [
+    "assets/Graphics/InputIcons/PadGlyphs_*"
+   ],
+   "source": "Drawn by tools/ui/make_pad_glyphs.py (D-168)",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "branding_generated",
+   "group": "Images",
+   "paths": [
+    "game/assets/branding/*"
+   ],
+   "source": "The game's icon, boot splash and empty save-slot picture, drawn by tools/branding/make_branding.py (WP-148); the main menu's title, a lit exit sign, by tools/branding/make_title_sign.py, and its backdrop with the searchlight's beam, put together by tools/branding/make_menu_backdrop.py from pictures of the game's own Taipei (tools/branding/title_scene.gd) (WP-230); lettering with OFL typefaces (see fonts)",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "interface_generated",
+   "group": "Images",
+   "paths": [
+    "framework/ui/theme/icons/*"
+   ],
+   "source": "The small signs of the interface (ticks, arrows, grabbers), drawn by tools/ui/make_theme.py (WP-230)",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "item_icons_generated",
+   "group": "Images",
+   "paths": [
+    "game/items/icons/*",
+    "game/systems/*/icons/*"
+   ],
+   "source": "Drawn by tools/items/make_*_icons.py, make_money_items.py, make_parcel_items.py, make_research_items.py and make_clothing_items.py; 18 early placeholder icons (bandage, canned food, keys...) drawn by the project with no script kept",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "brand_assets_generated",
+   "group": "Images",
+   "paths": [
+    "game/world/stores/brand_assets/*"
+   ],
+   "source": "Generated by tools/brands/generate_brand_assets.py (7GO, FamiWay: logos, signs, labels, posters, chimes)",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned",
+   "risk": "The fictional brands echo real chains on purpose (D-027): see documentation/project/LEGAL_REVIEW.md."
+  },
+  {
+   "key": "kenney_audio",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/Kenney/*"
+   ],
+   "source": "Kenney audio packs, bundled with COGITO",
+   "author": "Kenney",
+   "licence": "CC0-1.0",
+   "credit": "Sound effects: Kenney (kenney.nl), CC0"
+  },
+  {
+   "key": "cogito_footsteps",
+   "group": "Audio",
+   "paths": [
+    "framework/audio/footsteps/*"
+   ],
+   "source": "COGITO's dynamic footstep system (AC-Arcana)",
+   "author": "COGITO contributors",
+   "licence": "MIT",
+   "licence_file": "LICENSE",
+   "credit": "Footsteps from COGITO's footstep system by AC-Arcana, MIT",
+   "risk": "COGITO says its audio is Kenney's or from freesound.org under CC0 or MIT; these files' sources are not documented upstream."
+  },
+  {
+   "key": "freesound_poyekhali",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/241842_poyekhali_running-water.ogg"
+   ],
+   "source": "freesound.org/s/241842, \"Running Water\", bundled with COGITO (used only by a COGITO demo scene)",
+   "author": "Poyekhali",
+   "licence": "CC-BY-3.0",
+   "attribution_required": true,
+   "credit": "\"Running Water\" by Poyekhali (freesound.org/s/241842), CC BY 3.0"
+  },
+  {
+   "key": "freesound_squidge316",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/squidge316_*"
+   ],
+   "source": "freesound.org, squidge316's sliding door sounds, bundled with COGITO (used only by a COGITO demo scene)",
+   "author": "squidge316",
+   "licence": "CC0-1.0",
+   "credit": "Sliding door sounds by squidge316 (freesound.org)",
+   "risk": "COGITO lists its freesound audio as CC0 or MIT; the sound's page was not found at 0156, so the licence is COGITO's statement, not verified."
+  },
+  {
+   "key": "ambience_generated",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/Ambience/wind_loop.wav",
+    "assets/Audio/Ambience/drip_loop.wav"
+   ],
+   "source": "Generated by tools/audio/make_ambience.py",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "ambience_beds_generated",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/Ambience/beds/*"
+   ],
+   "source": "Synthesised by tools/audio/make_beds.py (WP-092)",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "music_generated",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/Music/calm.ogg",
+    "assets/Audio/Music/tense.ogg",
+    "assets/Audio/Music/combat.ogg",
+    "assets/Audio/Music/safe.ogg",
+    "assets/Audio/Music/radio_song.ogg",
+    "assets/Audio/Music/ebs_tone.ogg"
+   ],
+   "source": "Composed and synthesised by tools/audio/make_music.py (WP-094)",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "footsteps_generated",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/Footsteps/*"
+   ],
+   "source": "Layered by tools/audio/make_footsteps.py (WP-172) from open_kenney_rpg's and open_rubberduck's CC0 recordings and synthesis",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "infected_voice_generated",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/Infected/*"
+   ],
+   "source": "Layered by tools/audio/make_infected_voice.py (WP-172) from CC0 recordings (assets/open/sounds/infected)",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "weapons_generated",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/Weapons/block.ogg",
+    "assets/Audio/Weapons/dry.ogg",
+    "assets/Audio/Weapons/hit_blunt_0.ogg",
+    "assets/Audio/Weapons/hit_blunt_1.ogg",
+    "assets/Audio/Weapons/hit_blunt_2.ogg",
+    "assets/Audio/Weapons/hit_hard_0.ogg",
+    "assets/Audio/Weapons/hit_hard_1.ogg",
+    "assets/Audio/Weapons/hit_hard_2.ogg",
+    "assets/Audio/Weapons/hit_sharp_0.ogg",
+    "assets/Audio/Weapons/hit_sharp_1.ogg",
+    "assets/Audio/Weapons/hit_sharp_2.ogg",
+    "assets/Audio/Weapons/hit_wood_0.ogg",
+    "assets/Audio/Weapons/hit_wood_1.ogg",
+    "assets/Audio/Weapons/hit_wood_2.ogg",
+    "assets/Audio/Weapons/impact_soft.ogg",
+    "assets/Audio/Weapons/reload.ogg",
+    "assets/Audio/Weapons/ricochet.ogg",
+    "assets/Audio/Weapons/shot_flare_0.ogg",
+    "assets/Audio/Weapons/shot_flare_1.ogg",
+    "assets/Audio/Weapons/shot_flare_2.ogg",
+    "assets/Audio/Weapons/shot_nailgun_0.ogg",
+    "assets/Audio/Weapons/shot_nailgun_1.ogg",
+    "assets/Audio/Weapons/shot_nailgun_2.ogg",
+    "assets/Audio/Weapons/shot_pneumatic_0.ogg",
+    "assets/Audio/Weapons/shot_pneumatic_1.ogg",
+    "assets/Audio/Weapons/shot_pneumatic_2.ogg",
+    "assets/Audio/Weapons/shot_slingshot_0.ogg",
+    "assets/Audio/Weapons/shot_slingshot_1.ogg",
+    "assets/Audio/Weapons/shot_slingshot_2.ogg",
+    "assets/Audio/Weapons/shot_speargun_0.ogg",
+    "assets/Audio/Weapons/shot_speargun_1.ogg",
+    "assets/Audio/Weapons/shot_speargun_2.ogg",
+    "assets/Audio/Weapons/spray.ogg",
+    "assets/Audio/Weapons/swing_heavy_0.ogg",
+    "assets/Audio/Weapons/swing_heavy_1.ogg",
+    "assets/Audio/Weapons/swing_heavy_2.ogg",
+    "assets/Audio/Weapons/swing_light_0.ogg",
+    "assets/Audio/Weapons/swing_light_1.ogg",
+    "assets/Audio/Weapons/swing_light_2.ogg"
+   ],
+   "source": "Layered by tools/audio/make_blows.py and make_weapons.py (WP-172) from CC0 recordings and synthesis; the shots named under shots_sevedge use a CC-BY one",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "vehicles_generated",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/Vehicles/*"
+   ],
+   "source": "Synthesised by tools/audio/make_weapons.py (WP-092)",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "ui_cues_generated",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/UI/*"
+   ],
+   "source": "Synthesised by tools/audio/make_ui.py (WP-092)",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "combat_cues_generated",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/Combat/*"
+   ],
+   "source": "Layered by tools/audio/make_blows.py (WP-172) from CC0 recordings and synthesis",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "boat_sounds_generated",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/Boat/*"
+   ],
+   "source": "Put together by tools/audio/make_boat.py (WP-210) from open_rubberduck's and open_kenney_rpg's CC0 sounds",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "story_sounds_generated",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/Story/*"
+   ],
+   "source": "Synthesised by tools/audio/make_story.py (WP-212)",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "fur_elise_generated",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/Ambience/fur_elise_truck.wav"
+   ],
+   "source": "Synthesised by tools/audio/make_fur_elise.py from Beethoven's score (public domain)",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "taiwan_sounds_generated",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/Taiwan/*"
+   ],
+   "source": "Made by tools/audio/make_taiwan.py (WP-172, the owner's sound pack) from CC0 recordings and synthesis; the tunes in them are its own",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "power_sounds_generated",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/Powers/*"
+   ],
+   "source": "Made by tools/audio/make_powers.py (WP-218) from synthesis and the CC0 recordings in assets/open/sounds; Uncle Kao's shouts with the voice tool's Kokoro voice (Apache-2.0)",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "truck_tunes_generated",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/Ambience/fur_elise_worn.ogg",
+    "assets/Audio/Ambience/maidens_prayer.ogg",
+    "assets/Audio/Ambience/maidens_prayer_worn.ogg",
+    "assets/Audio/Ambience/far_truck_elise.ogg",
+    "assets/Audio/Ambience/far_truck_maiden.ogg",
+    "assets/Audio/Ambience/store_chime.ogg",
+    "assets/Audio/Ambience/store_chime_dingdong.ogg",
+    "assets/Audio/Ambience/store_chime_dying.ogg"
+   ],
+   "source": "Synthesised by tools/audio/make_truck.py and make_taiwan.py from Beethoven's and Badarzewska's scores (public domain); the chimes are its own tunes",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "shots_sevedge",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/Weapons/shot_pistol_0.ogg",
+    "assets/Audio/Weapons/shot_pistol_1.ogg",
+    "assets/Audio/Weapons/shot_pistol_2.ogg",
+    "assets/Audio/Weapons/shot_shotgun_0.ogg",
+    "assets/Audio/Weapons/shot_shotgun_1.ogg",
+    "assets/Audio/Weapons/shot_shotgun_2.ogg"
+   ],
+   "source": "Cut, mixed and re-encoded by tools/audio/make_blows.py from Vincent Sevedge's gunshot recordings, https://opengameart.org/content/gunshot-sounds",
+   "author": "Vincent Sevedge",
+   "licence": "CC-BY-3.0",
+   "credit": "Pistol and shotgun shots made from gunshot recordings by Vincent Sevedge (2009), CC BY 3.0, cut, mixed and converted to Ogg Vorbis",
+   "attribution_required": true
+  },
+  {
+   "key": "gunshot_generated",
+   "group": "Audio",
+   "paths": [
+    "assets/Audio/Generated/*"
+   ],
+   "source": "Synthesised by tools/audio/make_gunshot.py",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned"
+  },
+  {
+   "key": "voice_kokoro",
+   "group": "Voices",
+   "paths": [
+    "game/audio/voice/*"
+   ],
+   "source": "Placeholder voices synthesised offline by tools/voice/generate_voice.py with the Kokoro-82M model (v1.0, v1.1-zh) through sherpa-onnx",
+   "author": "Escape from Taiwan project (model: hexgrad; runtime: k2-fsa)",
+   "licence": "Project-owned",
+   "credit": "Placeholder voices synthesised with Kokoro-82M (hexgrad, Apache-2.0) through sherpa-onnx (k2-fsa, Apache-2.0)"
+  },
+  {
+   "key": "overpass",
+   "group": "Fonts",
+   "paths": [
+    "assets/Fonts/Overpass/*"
+   ],
+   "source": "Overpass, github.com/RedHatOfficial/Overpass (npm @fontsource/overpass 6.0.1), turned into TTF by tools/ui/make_fonts.py",
+   "author": "The Overpass Project Authors",
+   "licence": "OFL-1.1",
+   "licence_file": "assets/Fonts/Overpass/OFL.txt",
+   "credit": "Overpass by The Overpass Project Authors, SIL Open Font License 1.1"
+  },
+  {
+   "key": "montserrat",
+   "group": "Fonts",
+   "paths": [
+    "assets/Fonts/Montserrat/*"
+   ],
+   "source": "Montserrat 8.000, github.com/JulietaUla/Montserrat",
+   "author": "The Montserrat Project Authors",
+   "licence": "OFL-1.1",
+   "licence_file": "assets/Fonts/Montserrat/OFL.txt",
+   "credit": "Montserrat by The Montserrat Project Authors, SIL Open Font License 1.1"
+  },
+  {
+   "key": "noto_sans_tc_signage",
+   "group": "Fonts",
+   "paths": [
+    "assets/Fonts/NotoSansTC/*",
+    "tools/fonts/source/*"
+   ],
+   "source": "Noto Sans CJK TC Bold (subset by tools/fonts/make_signage_font.py)",
+   "author": "Adobe / Google (Noto project)",
+   "licence": "OFL-1.1",
+   "licence_file": "assets/Fonts/NotoSansTC/LICENSE.txt",
+   "credit": "Noto Sans TC by Adobe and Google, SIL Open Font License 1.1"
+  },
+  {
+   "key": "documentation_images",
+   "group": "Development only",
+   "paths": [
+    "documentation/*"
+   ],
+   "source": "Screenshots and pictures of this game for the documentation",
+   "author": "Escape from Taiwan project",
+   "licence": "Project-owned",
+   "ship": false
+  },
+  {
+   "key": "open_polyhaven",
+   "group": "Models",
+   "paths": [
+    "assets/open/materials/aerial_beach_01/*",
+    "assets/open/materials/beige_wall_001/*",
+    "assets/open/materials/ceiling_interior/*",
+    "assets/open/materials/concrete_floor_worn_001/*",
+    "assets/open/materials/corrugated_iron/*",
+    "assets/open/materials/corrugated_iron_02/*",
+    "assets/open/materials/floor_tiles_06/*",
+    "assets/open/materials/granite_tile/*",
+    "assets/open/materials/green_metal_rust/*",
+    "assets/open/materials/grey_plaster/*",
+    "assets/open/materials/old_linoleum_flooring_01/*",
+    "assets/open/materials/painted_plaster_wall/*",
+    "assets/open/materials/pavement_02/*",
+    "assets/open/materials/pavement_03/*",
+    "assets/open/materials/red_brick_03/*",
+    "assets/open/materials/roof_09/*",
+    "assets/open/materials/rust_coarse_01/*",
+    "assets/open/materials/stone_tiles_02/*",
+    "assets/open/materials/white_plaster_02/*",
+    "assets/open/materials/wood_table_worn/*",
+    "assets/open/props/*",
+    "assets/open/skies/*"
+   ],
+   "source": "Poly Haven (polyhaven.com): props, wall and floor materials, skies; thinned and resized by tools/assets/intake.py",
+   "author": "Poly Haven and its artists",
+   "licence": "CC0-1.0",
+   "credit": "Street and room props, materials and skies: Poly Haven (polyhaven.com), CC0"
+  },
+  {
+   "key": "open_ambientcg",
+   "group": "Textures",
+   "paths": [
+    "assets/open/decals/asphaltdamageset001/*",
+    "assets/open/decals/asphaltdamageset002/*",
+    "assets/open/decals/graffitiset001/*",
+    "assets/open/decals/leaking012a/*",
+    "assets/open/decals/leaking013a/*",
+    "assets/open/decals/leaking019c/*",
+    "assets/open/decals/manholecover010/*",
+    "assets/open/decals/manholecover011/*",
+    "assets/open/materials/asphalt033/*",
+    "assets/open/materials/bricks105/*",
+    "assets/open/materials/bricks113a/*",
+    "assets/open/materials/concrete048/*",
+    "assets/open/materials/concrete049/*",
+    "assets/open/materials/corrugatedsteel008c/*",
+    "assets/open/materials/corrugatedsteel009/*",
+    "assets/open/materials/fabric087/*",
+    "assets/open/materials/facade021a/*",
+    "assets/open/materials/facade022a/*",
+    "assets/open/materials/facade023a/*",
+    "assets/open/materials/facade024a/*",
+    "assets/open/materials/ground054/*",
+    "assets/open/materials/ground080/*",
+    "assets/open/materials/metal063/*",
+    "assets/open/materials/metal064/*",
+    "assets/open/materials/metalplates006/*",
+    "assets/open/materials/paper005/*",
+    "assets/open/materials/road012a/*",
+    "assets/open/materials/sign031a/*",
+    "assets/open/materials/tiles141/*",
+    "assets/open/materials/tiles143/*"
+   ],
+   "source": "ambientCG (1K): facades, ground, metal, tiles, leaks, manholes, graffiti",
+   "author": "ambientCG (Lennart Demes)",
+   "licence": "CC0-1.0",
+   "credit": "More surfaces and decals: ambientCG (ambientcg.com), CC0"
+  },
+  {
+   "key": "open_quaternius_guns",
+   "group": "Models",
+   "paths": [
+    "assets/open/guns/*"
+   ],
+   "source": "Quaternius, Ultimate Gun Pack (July 2019), opengameart.org/content/low-poly-guns-pack",
+   "author": "Quaternius",
+   "licence": "CC0-1.0",
+   "credit": "Firearms: Quaternius (quaternius.com), CC0"
+  },
+  {
+   "key": "open_quaternius_survival",
+   "group": "Models",
+   "paths": [
+    "assets/open/gear/*"
+   ],
+   "source": "Quaternius, Survival Pack (September 2020)",
+   "author": "Quaternius",
+   "licence": "CC0-1.0",
+   "credit": "Survival gear: Quaternius (quaternius.com), CC0"
+  },
+  {
+   "key": "open_quaternius_animations",
+   "group": "Models",
+   "paths": [
+    "assets/open/animations/*"
+   ],
+   "source": "Quaternius, Universal Animation Library 1 and 2 (Standard), opengameart.org/content/universal-animation-library",
+   "author": "Quaternius",
+   "licence": "CC0-1.0",
+   "credit": "Animations: Quaternius, Universal Animation Library, CC0"
+  },
+  {
+   "key": "open_kenney_food",
+   "group": "Models",
+   "paths": [
+    "assets/open/food/*"
+   ],
+   "source": "Kenney, Food Kit, kenney.nl/assets/food-kit",
+   "author": "Kenney",
+   "licence": "CC0-1.0",
+   "credit": "Food: Kenney (kenney.nl), CC0"
+  },
+  {
+   "key": "open_kenney_watercraft",
+   "group": "Models",
+   "paths": [
+    "assets/open/boats/*"
+   ],
+   "source": "Kenney, Watercraft Kit, kenney.nl/assets/watercraft-kit",
+   "author": "Kenney",
+   "licence": "CC0-1.0",
+   "credit": "Boats and ships: Kenney (kenney.nl), CC0"
+  },
+  {
+   "key": "open_rgsdev_vehicles",
+   "group": "Models",
+   "paths": [
+    "assets/open/vehicles/*"
+   ],
+   "source": "rgsdev, Free Low Poly Vehicles Pack, opengameart.org/content/free-low-poly-vehicles-pack",
+   "author": "rgsdev",
+   "licence": "CC0-1.0",
+   "credit": "Buses, trucks and cars: rgsdev, CC0"
+  },
+  {
+   "key": "open_kenney_particles",
+   "group": "Textures",
+   "paths": [
+    "assets/open/effects/circle_05.png",
+    "assets/open/effects/dirt_01.png",
+    "assets/open/effects/dirt_02.png",
+    "assets/open/effects/dirt_03.png",
+    "assets/open/effects/flame_01.png",
+    "assets/open/effects/flame_02.png",
+    "assets/open/effects/flame_03.png",
+    "assets/open/effects/flame_04.png",
+    "assets/open/effects/flame_05.png",
+    "assets/open/effects/flame_06.png",
+    "assets/open/effects/light_01.png",
+    "assets/open/effects/muzzle_01.png",
+    "assets/open/effects/muzzle_02.png",
+    "assets/open/effects/muzzle_03.png",
+    "assets/open/effects/muzzle_04.png",
+    "assets/open/effects/muzzle_05.png",
+    "assets/open/effects/scorch_01.png",
+    "assets/open/effects/scorch_02.png",
+    "assets/open/effects/scorch_03.png",
+    "assets/open/effects/smoke_01.png",
+    "assets/open/effects/smoke_02.png",
+    "assets/open/effects/smoke_03.png",
+    "assets/open/effects/smoke_04.png",
+    "assets/open/effects/smoke_05.png",
+    "assets/open/effects/smoke_06.png",
+    "assets/open/effects/smoke_07.png",
+    "assets/open/effects/smoke_08.png",
+    "assets/open/effects/smoke_09.png",
+    "assets/open/effects/smoke_10.png",
+    "assets/open/effects/spark_01.png",
+    "assets/open/effects/spark_02.png",
+    "assets/open/effects/spark_03.png",
+    "assets/open/effects/spark_04.png",
+    "assets/open/effects/spark_05.png",
+    "assets/open/effects/spark_06.png",
+    "assets/open/effects/spark_07.png",
+    "assets/open/effects/trace_01.png",
+    "assets/VFX/fx/smoke_a.png",
+    "assets/VFX/fx/smoke_b.png",
+    "assets/VFX/fx/smoke_c.png",
+    "assets/VFX/fx/clods.png"
+   ],
+   "source": "Kenney, Particle Pack, opengameart.org/content/particle-pack-80-sprites",
+   "author": "Kenney",
+   "licence": "CC0-1.0",
+   "credit": "Flashes, smoke and sparks: Kenney (kenney.nl), CC0"
+  },
+  {
+   "key": "open_blood_overlay",
+   "group": "Textures",
+   "paths": [
+    "assets/open/effects/blood_overlay.png",
+    "assets/VFX/fx/hurt.png"
+   ],
+   "source": "1up Indie, Blood Overlay, opengameart.org/content/blood-overlay",
+   "author": "1up Indie",
+   "licence": "CC0-1.0",
+   "credit": "Hurt overlay: 1up Indie, CC0"
+  },
+  {
+   "key": "open_heavy_impacts",
+   "group": "Audio",
+   "paths": [
+    "assets/open/sounds/impacts/*"
+   ],
+   "source": "opengameart.org/content/impactsgunsfx",
+   "author": "the author of \"Impacts, guns SFX\" (opengameart.org)",
+   "licence": "CC0-1.0",
+   "credit": "Heavy impacts and shots: \"Impacts, guns SFX\" (opengameart.org), CC0"
+  },
+  {
+   "key": "open_zombies_pack",
+   "group": "Audio",
+   "paths": [
+    "assets/open/sounds/infected/zombie_*"
+   ],
+   "source": "artisticdude, Zombies Sound Pack, opengameart.org/content/zombies-sound-pack",
+   "author": "artisticdude",
+   "licence": "CC0-1.0",
+   "credit": "Infected voices: artisticdude, CC0"
+  },
+  {
+   "key": "open_zombie_noises",
+   "group": "Audio",
+   "paths": [
+    "assets/open/sounds/infected/fastzombie1.ogg",
+    "assets/open/sounds/infected/zombienoise1.ogg",
+    "assets/open/sounds/infected/zombienoise2.ogg",
+    "assets/open/sounds/infected/zombienoise3.ogg"
+   ],
+   "source": "opengameart.org/content/zombie-noises-and-moans",
+   "author": "ianzazz",
+   "licence": "CC0-1.0",
+   "credit": "Infected voices: ianzazz, CC0"
+  },
+  {
+   "key": "open_zombie_moans",
+   "group": "Audio",
+   "paths": [
+    "assets/open/sounds/infected/moans.ogg"
+   ],
+   "source": "opengameart.org/content/zombie-moans",
+   "author": "Darsycho",
+   "licence": "CC0-1.0",
+   "credit": "Infected moans: Darsycho, CC0"
+  },
+  {
+   "key": "open_sevedge_guns",
+   "group": "Audio",
+   "paths": [
+    "assets/open/sounds/guns/sevedge_*"
+   ],
+   "source": "Gunshot recordings (SKS, Mosin, CZ, shotgun), opengameart.org/content/gunshot-sounds; the licence is in the pack (creativecommons.txt)",
+   "author": "Vincent Sevedge",
+   "licence": "CC-BY-3.0",
+   "credit": "Gunshot recordings by Vincent Sevedge (2009), CC BY 3.0, converted to Ogg Vorbis",
+   "attribution_required": true
+  },
+  {
+   "key": "open_gunshot_22",
+   "group": "Audio",
+   "paths": [
+    "assets/open/sounds/guns/pistol_22.ogg"
+   ],
+   "source": "opengameart.org/content/gunshots",
+   "author": "the author of \"Gunshots\" (opengameart.org)",
+   "licence": "CC0-1.0",
+   "credit": "A .22 pistol: \"Gunshots\" (opengameart.org), CC0"
+  },
+  {
+   "key": "open_rubberduck",
+   "group": "Audio",
+   "paths": [
+    "assets/open/sounds/hits/*"
+   ],
+   "source": "rubberduck: 100 CC0 SFX 2, 100 CC0 metal and wood SFX, 75 CC0 breaking, falling, hit SFX (opengameart.org)",
+   "author": "rubberduck",
+   "licence": "CC0-1.0",
+   "credit": "Doors, glass, metal, wood and steps: rubberduck, CC0"
+  },
+  {
+   "key": "open_kenney_rpg",
+   "group": "Audio",
+   "paths": [
+    "assets/open/sounds/handling/*"
+   ],
+   "source": "Kenney, RPG Audio, opengameart.org/content/50-rpg-sound-effects",
+   "author": "Kenney",
+   "licence": "CC0-1.0",
+   "credit": "Handling and cloth sounds: Kenney (kenney.nl), CC0"
+  },
+  {
+   "key": "open_rain_loops",
+   "group": "Audio",
+   "paths": [
+    "assets/open/sounds/weather/rain_*"
+   ],
+   "source": "opengameart.org/content/rain-loopable",
+   "author": "Ylmir",
+   "licence": "CC0-1.0",
+   "credit": "Rain: Ylmir, CC0"
+  },
+  {
+   "key": "open_storm_siren",
+   "group": "Audio",
+   "paths": [
+    "assets/open/sounds/weather/storm_and_siren.ogg",
+    "assets/Audio/Ambience/far_storm.ogg"
+   ],
+   "source": "opengameart.org/content/storm-siren",
+   "author": "TinyWorlds",
+   "licence": "CC0-1.0",
+   "credit": "Storm and siren: TinyWorlds, CC0"
+  },
+  {
+   "key": "open_horror_loop",
+   "group": "Audio",
+   "paths": [
+    "assets/open/sounds/music/horror_loop.ogg",
+    "assets/Audio/Music/dread.ogg"
+   ],
+   "source": "opengameart.org/content/horror-loop",
+   "author": "TinyWorlds",
+   "licence": "CC0-1.0",
+   "credit": "Horror loop: TinyWorlds, CC0"
+  },
+  {
+   "key": "open_ambient_horror",
+   "group": "Audio",
+   "paths": [
+    "assets/open/sounds/music/ambient_horror.ogg",
+    "assets/Audio/Music/menu.ogg"
+   ],
+   "source": "opengameart.org/content/ambient-horror-track-01",
+   "author": "CleytonKauffman",
+   "licence": "CC0-1.0",
+   "credit": "Ambient horror track: CleytonKauffman, CC0"
+  },
+  {
+   "key": "open_helicopter",
+   "group": "Audio",
+   "paths": [
+    "assets/open/sounds/outbreak/helicopter.ogg",
+    "assets/Audio/Ambience/far_helicopter.ogg"
+   ],
+   "source": "opengameart.org/content/helicopter-sounds",
+   "author": "the author of \"Helicopter sounds\" (opengameart.org)",
+   "licence": "CC0-1.0",
+   "credit": "Helicopter: opengameart.org, CC0"
+  },
+  {
+   "key": "open_sirens",
+   "group": "Audio",
+   "paths": [
+    "assets/open/sounds/outbreak/sirens.ogg",
+    "assets/Audio/Ambience/far_sirens.ogg"
+   ],
+   "source": "opengameart.org/content/sirens-and-alarm-noise",
+   "author": "aquinn",
+   "licence": "CC0-1.0",
+   "credit": "Sirens: aquinn, CC0"
+  },
+  {
+   "key": "people_parts",
+   "group": "Models",
+   "paths": [
+    "tools/assets/people/source/men/*",
+    "tools/assets/people/source/women/*",
+    "assets/people/clips/*"
+   ],
+   "source": "Quaternius, Ultimate Modular Men (February 2022) and Women (April 2022): the skeletons and 24 of the clips of the game's people",
+   "author": "Quaternius",
+   "licence": "CC0-1.0",
+   "credit": "The people's skeletons and gestures: Quaternius (quaternius.com), CC0"
+  },
+  {
+   "key": "people_makehuman",
+   "group": "Models",
+   "paths": [
+    "tools/assets/people/source/makehuman/*",
+    "assets/people/*.gltf",
+    "assets/people/*.bin",
+    "assets/people/*.jpg",
+    "assets/people/*.png",
+    "assets/people/hair/*"
+   ],
+   "source": "MakeHuman 1.x, the base mesh with its targets and weights, and the system assets (skins, clothes, shoes): makehumancommunity.org; the heads are shaped from the ICT Face Model Light (MIT, listed under code)",
+   "author": "the MakeHuman team (Data Collection AB, Joel Palmius, Jonas Hauquier and contributors)",
+   "licence": "CC0-1.0",
+   "credit": "People's bodies and clothes: the MakeHuman team (makehumancommunity.org), CC0"
+  }
+ ],
+ "allowed_licences": [
+  "CC0-1.0",
+  "CC-BY-3.0",
+  "CC-BY-4.0",
+  "MIT",
+  "OFL-1.1",
+  "Apache-2.0",
+  "Project-owned"
+ ]
+}

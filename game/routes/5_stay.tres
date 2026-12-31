@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="RouteDefinition" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/systems/routes/route_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/routes/route_requirement.gd" id="2_req"]
+
+[sub_resource type="Resource" id="r0"]
+script = ExtResource("2_req")
+kind = 0
+text = "Dr. Lin alive and free to work (kept safe, or with the coast guard)"
+key = "a2_lin_protect|a2_lin_witness"
+value = ""
+at_departure = false
+consumed = false
+
+[sub_resource type="Resource" id="r1"]
+script = ExtResource("2_req")
+kind = 1
+text = "Her missing research"
+key = "lin_research"
+value = "1"
+at_departure = false
+consumed = false
+
+[sub_resource type="Resource" id="r2"]
+script = ExtResource("2_req")
+kind = 0
+text = "The bioreactor powered"
+key = "a4_bioreactor_power"
+value = ""
+at_departure = false
+consumed = false
+
+[resource]
+script = ExtResource("1_def")
+id = &"stay"
+title = "Stay for the cure"
+from_text = "The Nangang lab"
+region = &"taipei"
+faction = &""
+known_flags = Array[String](["a2_lab_done"])
+mission = &"a4_stay"
+mission_unless = Array[String](["a2_lin_given"])
+seats = 0
+note = "Everyone else leaves without him, or stays with him. Penglai Security comes for the lab."
+requirements = Array[ExtResource("2_req")]([SubResource("r0"), SubResource("r1"), SubResource("r2")])

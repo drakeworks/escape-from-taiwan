@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="phone"]
+script = ExtResource("2_obj")
+id = &"phone"
+text = "Look at the rider's phone"
+kind = 0
+flag = "side_order_phone"
+marker_id = &"side_order_scooter"
+
+[sub_resource type="Resource" id="doors"]
+script = ExtResource("2_obj")
+id = &"doors"
+text = "Read the notes on the three doors"
+kind = 0
+flag = "side_order_doors"
+marker_id = &"side_order_door"
+
+[sub_resource type="Resource" id="congee"]
+script = ExtResource("2_obj")
+id = &"congee"
+text = "Ask Ah-Hui for a congee, no scallions"
+kind = 0
+flag = "side_order_congee"
+marker_id = &"home"
+
+[sub_resource type="Resource" id="deliver"]
+script = ExtResource("2_obj")
+id = &"deliver"
+text = "Deliver order 2291 (fifth floor)"
+kind = 0
+flag = "side_order_done"
+marker_id = &"side_order_bell"
+
+[resource]
+script = ExtResource("1_def")
+id = &"side_order"
+title = "Order 2291"
+description = "Order 2291. One congee, no scallions. The customer is still waiting."
+giver = "Side story"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("phone"), SubResource("doors"), SubResource("congee"), SubResource("deliver")])

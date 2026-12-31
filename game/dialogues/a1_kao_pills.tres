@@ -1,0 +1,175 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" load_steps=29 format=3]
+
+[ext_resource type="Script" path="res://game/systems/dialogue/dialogue_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/dialogue/dialogue_condition.gd" id="2_cond"]
+[ext_resource type="Script" path="res://game/systems/dialogue/dialogue_action.gd" id="3_act"]
+[ext_resource type="Script" path="res://game/systems/dialogue/dialogue_choice.gd" id="4_ch"]
+[ext_resource type="Script" path="res://game/systems/dialogue/dialogue_node.gd" id="5_node"]
+
+[sub_resource type="Resource" id="c1"]
+script = ExtResource("2_cond")
+kind = 2
+key = "painkillers"
+value = "2"
+negate = false
+
+[sub_resource type="Resource" id="ch3"]
+script = ExtResource("4_ch")
+text = "What does she need?"
+next = &"need"
+conditions = Array[ExtResource("2_cond")]([])
+
+[sub_resource type="Resource" id="ch4"]
+script = ExtResource("4_ch")
+text = "Here are the painkillers."
+next = &"give"
+conditions = Array[ExtResource("2_cond")]([SubResource("c1")])
+
+[sub_resource type="Resource" id="ch5"]
+script = ExtResource("4_ch")
+text = "Come with me."
+next = &"follow"
+conditions = Array[ExtResource("2_cond")]([])
+
+[sub_resource type="Resource" id="ch6"]
+script = ExtResource("4_ch")
+text = "Hold the lobby."
+next = &"wait"
+conditions = Array[ExtResource("2_cond")]([])
+
+[sub_resource type="Resource" id="ch7"]
+script = ExtResource("4_ch")
+text = "Later, Uncle."
+next = &""
+conditions = Array[ExtResource("2_cond")]([])
+
+[sub_resource type="Resource" id="n8"]
+script = ExtResource("5_node")
+id = &"start"
+speaker = ""
+text = "Su. Ah-Hui's back is bad again. She won't say it. Too proud, that one."
+actions = Array[ExtResource("3_act")]([])
+choices = Array[ExtResource("4_ch")]([SubResource("ch3"), SubResource("ch4"), SubResource("ch5"), SubResource("ch6"), SubResource("ch7")])
+next = &""
+
+[sub_resource type="Resource" id="ch9"]
+script = ExtResource("4_ch")
+text = "I'll find some."
+next = &"look"
+conditions = Array[ExtResource("2_cond")]([])
+
+[sub_resource type="Resource" id="c10"]
+script = ExtResource("2_cond")
+kind = 2
+key = "painkillers"
+value = "2"
+negate = false
+
+[sub_resource type="Resource" id="ch11"]
+script = ExtResource("4_ch")
+text = "I have them here."
+next = &"give"
+conditions = Array[ExtResource("2_cond")]([SubResource("c10")])
+
+[sub_resource type="Resource" id="a12"]
+script = ExtResource("3_act")
+kind = 0
+key = "a1_kao_asked"
+value = "true"
+
+[sub_resource type="Resource" id="n12"]
+script = ExtResource("5_node")
+id = &"need"
+speaker = ""
+text = "Two packs of painkillers. The clinic pharmacy on Xinyi Road, if those people haven't eaten the pharmacist."
+actions = Array[ExtResource("3_act")]([SubResource("a12")])
+choices = Array[ExtResource("4_ch")]([SubResource("ch9"), SubResource("ch11")])
+next = &""
+
+[sub_resource type="Resource" id="a13"]
+script = ExtResource("3_act")
+kind = 1
+key = "a1_kao_pills"
+value = ""
+
+[sub_resource type="Resource" id="n14"]
+script = ExtResource("5_node")
+id = &"look"
+speaker = "Zhen"
+text = "I'll look."
+actions = Array[ExtResource("3_act")]([SubResource("a13")])
+choices = Array[ExtResource("4_ch")]([])
+next = &""
+
+[sub_resource type="Resource" id="a15"]
+script = ExtResource("3_act")
+kind = 3
+key = "painkillers"
+value = "2"
+
+[sub_resource type="Resource" id="a16"]
+script = ExtResource("3_act")
+kind = 0
+key = "a1_kao_pills_done"
+value = "true"
+
+[sub_resource type="Resource" id="n17"]
+script = ExtResource("5_node")
+id = &"give"
+speaker = ""
+text = "Good boy. Your grandpa raised you right."
+actions = Array[ExtResource("3_act")]([SubResource("a12"), SubResource("a15"), SubResource("a16")])
+choices = Array[ExtResource("4_ch")]([])
+next = &"after"
+
+[sub_resource type="Resource" id="a18"]
+script = ExtResource("3_act")
+kind = 2
+key = "kitchen_knife"
+value = "1"
+
+[sub_resource type="Resource" id="n19"]
+script = ExtResource("5_node")
+id = &"after"
+speaker = ""
+text = "Here. My old knife from the army kitchen. Older than you, and still sharp. Don't lose it."
+actions = Array[ExtResource("3_act")]([SubResource("a18")])
+choices = Array[ExtResource("4_ch")]([])
+next = &""
+
+[sub_resource type="Resource" id="a20"]
+script = ExtResource("3_act")
+kind = 4
+key = "set_mode"
+value = "Follow"
+
+[sub_resource type="Resource" id="n21"]
+script = ExtResource("5_node")
+id = &"follow"
+speaker = ""
+text = "I'm right behind you. Don't walk so fast, my knees are seventy-one."
+actions = Array[ExtResource("3_act")]([SubResource("a20")])
+choices = Array[ExtResource("4_ch")]([])
+next = &""
+
+[sub_resource type="Resource" id="a22"]
+script = ExtResource("3_act")
+kind = 4
+key = "set_mode"
+value = "Wait"
+
+[sub_resource type="Resource" id="n23"]
+script = ExtResource("5_node")
+id = &"wait"
+speaker = ""
+text = "I hold here. Nobody passes."
+actions = Array[ExtResource("3_act")]([SubResource("a22")])
+choices = Array[ExtResource("4_ch")]([])
+next = &""
+
+[resource]
+script = ExtResource("1_def")
+id = &"a1_kao_pills"
+speaker = "Uncle Kao"
+start = &"start"
+nodes = Array[ExtResource("5_node")]([SubResource("n8"), SubResource("n12"), SubResource("n14"), SubResource("n17"), SubResource("n19"), SubResource("n21"), SubResource("n23")])

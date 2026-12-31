@@ -1,0 +1,10 @@
+{
+ "_comment": "Performance budgets (WP-095, D-164). Measured per view by tools/qa/perf/perf_regions.tscn; checked by PerfBudgets. Target hardware: D-017 (GTX 1660 / RX 580, 1080p, 60 fps). On the software-rendered VM only the counts (draw calls, primitives, objects, nodes, memory) and the load time are compared; the frame and AI times are recorded for reference ('ms_on_hardware' budgets apply on target hardware).",
+ "draw_calls": 2000,
+ "primitives": 2000000,
+ "objects": 3000,
+ "nodes": 60000,
+ "static_memory_mb": 1500,
+ "load_seconds": 30.0,
+ "ms_on_hardware": {"frame": 16.6, "physics": 4.0, "ai": 2.0}
+}

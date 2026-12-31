@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://taipei101/exterior/tower_exterior.gd" id="1_taq1j"]
+
+[node name="TowerExterior" type="Node3D"]
+script = ExtResource("1_taq1j")
+podium_faces = Array[int]([1])
+podium_top_floor = 5
+entrance_width = 10.0
+build_on_ready = true
+far_lod_distance = 2500.0

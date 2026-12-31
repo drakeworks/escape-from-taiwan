@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MedicalItemPD" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/items/types/medical_item_pd.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/suppressant.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"suppressant"
+category = &"medical"
+weight_kg = 0.05
+value = 90
+rarity = 1
+tags = Array[StringName]([&"infection"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+value_to_change = 0
+applies = &"suppressant"
+exposure_change = 0.0
+name = "Suppressant"
+descpription = "Viral suppressant tablets from the outbreak relief packs. Hide the symptoms and halt the infection for a while."
+icon = ExtResource("2_icon")
+is_stackable = true
+stack_size = 5
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+hint_text_on_use = "You swallow a suppressant."
+metadata/eft = SubResource("EFTItemData_1")

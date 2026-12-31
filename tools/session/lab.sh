@@ -1,0 +1,1 @@
+cd /home/claude/wt219; rm -rf $1; MOTION_FILM=$1 MOTION_ONLY=$2 XDG_DATA_HOME=/tmp/xdgmotf VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json timeout ${T:-580} xvfb-run -a -s "-screen 0 1280x960x24" godot --fixed-fps 60 --path . --resolution ${RES:-480x360} res://tools/qa/test_runner.tscn -- res://tools/qa/visual/motion_lab.gd > /tmp/mv/labf.log 2>&1; ls $1 | wc -l

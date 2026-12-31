@@ -1,0 +1,49 @@
+{
+  "platform": "macos",
+  "preset": "macOS",
+  "export_seconds": 23.8,
+  "export_ok": true,
+  "bundle": {
+    "problems": [],
+    "plist": {
+      "CFBundleIdentifier": "com.escapefromtaiwan.game",
+      "CFBundleExecutable": "Escape from Taiwan",
+      "LSApplicationCategoryType": "public.app-category.games",
+      "LSMinimumSystemVersion": "10.15",
+      "NSHighResolutionCapable": true,
+      "CFBundleShortVersionString": "0.1.0"
+    },
+    "architectures": {
+      "x86_64": true,
+      "arm64": true
+    },
+    "sealed_files": 2
+  },
+  "pack_files": 4137,
+  "left_out_found": [],
+  "data_missing": [],
+  "files": {
+    "EscapeFromTaiwan-macOS.zip": {
+      "bytes": 115412294,
+      "sha256": "1371964978f1b922c6e86ff74e8ff9767baaf1c992ba5f84cc148378675e1f4d"
+    }
+  },
+  "smoke": [
+    "SMOKE start: Escape from Taiwan v0.1.0, export true, Linux",
+    "SMOKE ok   the asset register and the licence texts (credits 14460 characters)",
+    "SMOKE ok   data files read at runtime (6 checked; missing [])",
+    "SMOKE ok   the voice manifest (339 lines)",
+    "SMOKE ok   missions (36) and routes from their folders",
+    "SMOKE ok   items (124)",
+    "SMOKE ok   a new game in Taipei: the player in Xinyi South, 52 signs from its signage (2 s)",
+    "SMOKE OK: 0 failed, 6.1 s"
+  ],
+  "smoke_script_errors": 0,
+  "smoke_ok": true,
+  "ok": true,
+  "version": "0.1.0",
+  "checkpoint": "0196",
+  "commit": "7f671c0",
+  "debug": false,
+  "built": "2026-12-20 16:45:55"
+}

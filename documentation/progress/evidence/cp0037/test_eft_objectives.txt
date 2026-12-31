@@ -1,0 +1,11 @@
+TEST START res://tools/qa/tests/test_eft_objectives.gd
+  ok   the player has a mission tracker, hidden while no mission is active
+  ok   collect: picking up water counts (1/2 on the HUD ["• Carry 2 bottles of water  1/2"]), the second bottle completes it
+  ok   the HUD marks the area of the current objective; K hides and shows the marker
+  ok   reach: walking into the ObjectiveArea completes it
+  ok   interact: using the bolt (aimed at it, real dispatch) completes it
+  ok   kill: only the player's kills inside the area count (other kills 0, then 1/2, then done)
+  ok   return: after the area step the safehouse is marked, entering it completes the mission ["✓ Go to the lot", "• Return to the safehouse"]
+  ok   return: already inside when the step opens counts at once; the tracker hides with no mission left
+  ok   after loading, the collect objective still listens and completes
+TEST PASS res://tools/qa/tests/test_eft_objectives.gd

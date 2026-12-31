@@ -1,0 +1,23 @@
+SOAK DONE 8 min { "steps": 56, "saves": 1, "loads": 1, "swings": 9, "shots": 11, "searches": 2, "spawned": 12, "max_alive": 16, "casts": 5, "drives": 3, "floors": 8, "max_floors_loaded": 14 }
+HITCH play: 57013 frames, median 8.3 ms, p99 15.1 ms, max 3391.7 ms
+HITCH    3391.7 ms  start  (physics 0.3 ms, process 0.5 ms, +13194 nodes)
+HITCH     104.8 ms  taipei_region step 36 tower floor  (physics 6.8 ms, process 8.2 ms, +151 nodes)
+HITCH      97.8 ms  taipei_region step 15 tower floor  (physics 8.1 ms, process 7.3 ms, +150 nodes)
+HITCH      97.3 ms  taipei_region step 15 tower floor  (physics 74.7 ms, process 9.5 ms, +95 nodes)
+HITCH      93.6 ms  taipei_region step 36 tower floor  (physics 80.2 ms, process 32.6 ms, +95 nodes)
+HITCH      90.6 ms  taipei_region step 15 tower floor  (physics 74.7 ms, process 9.5 ms, +119 nodes)
+HITCH      85.0 ms  taipei_region step 36 tower floor  (physics 6.8 ms, process 8.2 ms, +0 nodes)
+HITCH      84.9 ms  taipei_region step 37 spawn  (physics 33.3 ms, process 10.0 ms, -96 nodes)
+HITCH      83.8 ms  taipei_region step 16 shot  (physics 9.4 ms, process 9.4 ms, +0 nodes)
+HITCH      82.1 ms  taipei_region step 15 tower floor  (physics 74.7 ms, process 9.5 ms, +119 nodes)
+HITCH loading: 1074 frames, median 8.6 ms, p99 14.4 ms, max 31.6 ms
+HITCH      31.6 ms  save and load  (physics 7.4 ms, process 11.8 ms, +0 nodes)
+HITCH      27.5 ms  save and load  (physics 7.4 ms, process 11.8 ms, +0 nodes)
+HITCH      15.5 ms  save and load  (physics 6.8 ms, process 7.5 ms, +0 nodes)
+HITCH      15.3 ms  save and load  (physics 7.0 ms, process 6.9 ms, +0 nodes)
+HITCH      15.2 ms  save and load  (physics 7.0 ms, process 7.2 ms, +0 nodes)
+HITCH      15.0 ms  save and load  (physics 6.4 ms, process 9.3 ms, +0 nodes)
+HITCH      14.8 ms  save and load  (physics 6.8 ms, process 7.5 ms, +0 nodes)
+HITCH      14.7 ms  save and load  (physics 8.0 ms, process 10.9 ms, +0 nodes)
+HITCH      14.5 ms  save and load  (physics 7.0 ms, process 6.9 ms, +0 nodes)
+HITCH      14.4 ms  save and load  (physics 7.6 ms, process 7.5 ms, +0 nodes)

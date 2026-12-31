@@ -1,0 +1,3213 @@
+[gd_resource type="Resource" script_class="AssetCatalog" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/assets/asset_catalog.gd" id="1_cat"]
+
+[resource]
+script = ExtResource("1_cat")
+entries = {
+	"character.humanoid_base": {
+		"kind": "character",
+		"path": "res://assets/people/neighbour.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.945,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.29,
+			"run": 2.91
+		}
+	},
+	"character.survivor_a": {
+		"kind": "character",
+		"path": "res://assets/people/neighbour.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.945,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.29,
+			"run": 2.91
+		}
+	},
+	"character.survivor_b": {
+		"kind": "character",
+		"path": "res://assets/people/neighbour_woman.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.88,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.88,
+			"run": 1.99
+		}
+	},
+	"character.survivor_c": {
+		"kind": "character",
+		"path": "res://assets/people/ting.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.885,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.89,
+			"run": 2.0
+		}
+	},
+	"character.zhen": {
+		"kind": "character",
+		"path": "res://assets/people/zhen.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.95,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"air": "Air",
+			"crouch_walk": "Crouch_Fwd",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.29,
+			"run": 2.93
+		}
+	},
+	"character.ah_hui": {
+		"kind": "character",
+		"path": "res://assets/people/ah_hui.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.855,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Front",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.85,
+			"run": 1.93
+		}
+	},
+	"character.mrs_tseng": {
+		"kind": "character",
+		"path": "res://assets/people/mrs_tseng.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.86,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Hip",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.86,
+			"run": 1.94
+		}
+	},
+	"character.grandma_lin": {
+		"kind": "character",
+		"path": "res://assets/people/grandma_lin.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.83,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Hip",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.83,
+			"run": 1.88
+		}
+	},
+	"character.kuei": {
+		"kind": "character",
+		"path": "res://assets/people/kuei.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.94,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Hip",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.94,
+			"run": 2.12
+		}
+	},
+	"character.a_zhu": {
+		"kind": "character",
+		"path": "res://assets/people/a_zhu.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.88,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.88,
+			"run": 1.99
+		}
+	},
+	"character.mrs_yeh": {
+		"kind": "character",
+		"path": "res://assets/people/mrs_yeh.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.85,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Old",
+			"walk": "Walk_Old",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Talk_Old",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.85,
+			"run": 1.92
+		}
+	},
+	"character.mrs_liao": {
+		"kind": "character",
+		"path": "res://assets/people/mrs_liao.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.86,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Front_Old",
+			"walk": "Walk_Old",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Talk_Old",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.86,
+			"run": 1.94
+		}
+	},
+	"character.fang": {
+		"kind": "character",
+		"path": "res://assets/people/fang.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.85,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Front_Old",
+			"walk": "Walk_Old",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Talk_Old",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.85,
+			"run": 1.92
+		}
+	},
+	"character.kao": {
+		"kind": "character",
+		"path": "res://assets/people/kao.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.91,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Back",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.24,
+			"run": 2.8
+		}
+	},
+	"character.lu": {
+		"kind": "character",
+		"path": "res://assets/people/lu.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.9,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Back",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.22,
+			"run": 2.77
+		}
+	},
+	"character.bao": {
+		"kind": "character",
+		"path": "res://assets/people/bao.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.92,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Front",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.25,
+			"run": 2.83
+		}
+	},
+	"character.guest": {
+		"kind": "character",
+		"path": "res://assets/people/guest.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.95,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.29,
+			"run": 2.93
+		}
+	},
+	"character.hsieh": {
+		"kind": "character",
+		"path": "res://assets/people/hsieh.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.91,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Back_Old",
+			"walk": "Walk_Old",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Talk_Old",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.24,
+			"run": 2.8
+		}
+	},
+	"character.a_tu": {
+		"kind": "character",
+		"path": "res://assets/people/a_tu.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.99,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Hip",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.35,
+			"run": 3.05
+		}
+	},
+	"character.chiu": {
+		"kind": "character",
+		"path": "res://assets/people/chiu.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.97,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Hip",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.32,
+			"run": 2.99
+		}
+	},
+	"character.groom": {
+		"kind": "character",
+		"path": "res://assets/people/groom.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.96,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.31,
+			"run": 2.96
+		}
+	},
+	"character.hung": {
+		"kind": "character",
+		"path": "res://assets/people/hung.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.98,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.33,
+			"run": 3.02
+		}
+	},
+	"character.mr_yeh": {
+		"kind": "character",
+		"path": "res://assets/people/mr_yeh.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.90,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Old",
+			"walk": "Walk_Old",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Talk_Old",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.22,
+			"run": 2.77
+		}
+	},
+	"character.mr_liao": {
+		"kind": "character",
+		"path": "res://assets/people/mr_liao.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.92,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Back_Old",
+			"walk": "Walk_Old",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Talk_Old",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.25,
+			"run": 2.83
+		}
+	},
+	"character.maya": {
+		"kind": "character",
+		"path": "res://assets/people/maya.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.87,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.87,
+			"run": 1.97
+		}
+	},
+	"character.captain_chen": {
+		"kind": "character",
+		"path": "res://assets/people/captain_chen.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.925,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Back",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.26,
+			"run": 2.85
+		}
+	},
+	"character.dr_lin": {
+		"kind": "character",
+		"path": "res://assets/people/dr_lin.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.885,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.89,
+			"run": 2.0
+		}
+	},
+	"character.lulu": {
+		"kind": "character",
+		"path": "res://assets/people/lulu.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.88,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Hip",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.88,
+			"run": 1.99
+		}
+	},
+	"character.pupil_girl": {
+		"kind": "character",
+		"path": "res://assets/people/pupil_girl.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.87,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.87,
+			"run": 1.97
+		}
+	},
+	"character.pei_shan": {
+		"kind": "character",
+		"path": "res://assets/people/pei_shan.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.88,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Front",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.88,
+			"run": 1.99
+		}
+	},
+	"character.bride_rain": {
+		"kind": "character",
+		"path": "res://assets/people/bride_rain.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.90,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Front",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.9,
+			"run": 2.03
+		}
+	},
+	"character.bride": {
+		"kind": "character",
+		"path": "res://assets/people/bride.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.90,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Front",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.9,
+			"run": 2.03
+		}
+	},
+	"character.amy": {
+		"kind": "character",
+		"path": "res://assets/people/amy.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.905,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Back",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.91,
+			"run": 2.05
+		}
+	},
+	"character.jun": {
+		"kind": "character",
+		"path": "res://assets/people/jun.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.955,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.3,
+			"run": 2.94
+		}
+	},
+	"character.victor": {
+		"kind": "character",
+		"path": "res://assets/people/victor.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.955,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Back",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.3,
+			"run": 2.94
+		}
+	},
+	"character.ho": {
+		"kind": "character",
+		"path": "res://assets/people/ho.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.955,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Back",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.3,
+			"run": 2.94
+		}
+	},
+	"character.fei": {
+		"kind": "character",
+		"path": "res://assets/people/fei.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.93,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Hip",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.26,
+			"run": 2.86
+		}
+	},
+	"character.wang": {
+		"kind": "character",
+		"path": "res://assets/people/wang.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.91,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Back_Old",
+			"walk": "Walk_Old",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Talk_Old",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.24,
+			"run": 2.8
+		}
+	},
+	"character.sister_hsu": {
+		"kind": "character",
+		"path": "res://assets/people/sister_hsu.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.85,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Front",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.85,
+			"run": 1.92
+		}
+	},
+	"character.mr_wu": {
+		"kind": "character",
+		"path": "res://assets/people/mr_wu.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.925,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.26,
+			"run": 2.85
+		}
+	},
+	"character.ting": {
+		"kind": "character",
+		"path": "res://assets/people/ting.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.885,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.89,
+			"run": 2.0
+		}
+	},
+	"character.porter": {
+		"kind": "character",
+		"path": "res://assets/people/porter.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.94,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.28,
+			"run": 2.9
+		}
+	},
+	"character.clerk": {
+		"kind": "character",
+		"path": "res://assets/people/clerk.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.94,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Front",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.28,
+			"run": 2.9
+		}
+	},
+	"character.neighbour": {
+		"kind": "character",
+		"path": "res://assets/people/neighbour.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.945,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.29,
+			"run": 2.91
+		}
+	},
+	"character.pupil_boy2": {
+		"kind": "character",
+		"path": "res://assets/people/pupil_boy2.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.945,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.29,
+			"run": 2.91
+		}
+	},
+	"character.pupil_boy": {
+		"kind": "character",
+		"path": "res://assets/people/pupil_boy.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.93,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.26,
+			"run": 2.86
+		}
+	},
+	"character.neighbour_woman": {
+		"kind": "character",
+		"path": "res://assets/people/neighbour_woman.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.88,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Front",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.88,
+			"run": 1.99
+		}
+	},
+	"character.mother": {
+		"kind": "character",
+		"path": "res://assets/people/mother.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.88,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.88,
+			"run": 1.99
+		}
+	},
+	"character.mei_hui": {
+		"kind": "character",
+		"path": "res://assets/people/mei_hui.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.855,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Front",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.85,
+			"run": 1.93
+		}
+	},
+	"character.watch_man": {
+		"kind": "character",
+		"path": "res://assets/people/watch_man.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.93,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.26,
+			"run": 2.86
+		}
+	},
+	"character.a_ming": {
+		"kind": "character",
+		"path": "res://assets/people/a_ming.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.935,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.27,
+			"run": 2.88
+		}
+	},
+	"character.hao": {
+		"kind": "character",
+		"path": "res://assets/people/hao.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.94,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.28,
+			"run": 2.9
+		}
+	},
+	"character.watch_woman": {
+		"kind": "character",
+		"path": "res://assets/people/watch_woman.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.87,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Idle_Neutral",
+			"walk": "Walk",
+			"run": "Run",
+			"attack_1": "Punch_Right",
+			"attack_2": "Sword_Slash",
+			"hit": "HitRecieve",
+			"stagger": "HitRecieve_2",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 0.87,
+			"run": 1.97
+		}
+	},
+	"character.penglai_guard": {
+		"kind": "character",
+		"path": "res://assets/people/penglai_guard.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.965,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Rifle_Idle",
+			"walk": "Rifle_Walk",
+			"run": "Rifle_Run",
+			"attack_1": "Rifle_Shot",
+			"attack_2": "Rifle_Shot",
+			"hit": "Rifle_Hit",
+			"stagger": "Rifle_Stagger",
+			"aim": "Rifle_Aim",
+			"aim_walk": "Rifle_Aim_Walk",
+			"reload": "Rifle_Reload",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.31,
+			"run": 2.97
+		},
+		"held": {
+			"path": "res://assets/open/guns/assaultrifle2_2.glb",
+			"socket": "hand_r",
+			"name": "Rifle",
+			"pos": Vector3(-0.006, 0.1, -0.034),
+			"rot": Vector3(0, 0, 90),
+			"scale": 0.16,
+			"muzzle": Vector3(3.26, 0.66, 0)
+		}
+	},
+	"character.ko": {
+		"kind": "character",
+		"path": "res://assets/people/ko.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.985,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Rifle_Idle",
+			"walk": "Rifle_Walk",
+			"run": "Rifle_Run",
+			"attack_1": "Rifle_Shot",
+			"attack_2": "Rifle_Shot",
+			"hit": "Rifle_Hit",
+			"stagger": "Rifle_Stagger",
+			"aim": "Rifle_Aim",
+			"aim_walk": "Rifle_Aim_Walk",
+			"reload": "Rifle_Reload",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.34,
+			"run": 3.03
+		},
+		"held": {
+			"path": "res://assets/open/guns/assaultrifle2_1.glb",
+			"socket": "hand_r",
+			"name": "Rifle",
+			"pos": Vector3(-0.006, 0.1, -0.034),
+			"rot": Vector3(0, 0, 90),
+			"scale": 0.16,
+			"muzzle": Vector3(3.6, 0.64, 0)
+		}
+	},
+	"character.port_guard": {
+		"kind": "character",
+		"path": "res://assets/people/port_guard.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.95,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Rifle_Idle",
+			"walk": "Rifle_Walk",
+			"run": "Rifle_Run",
+			"attack_1": "Rifle_Shot",
+			"attack_2": "Rifle_Shot",
+			"hit": "Rifle_Hit",
+			"stagger": "Rifle_Stagger",
+			"aim": "Rifle_Aim",
+			"aim_walk": "Rifle_Aim_Walk",
+			"reload": "Rifle_Reload",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.29,
+			"run": 2.93
+		},
+		"held": {
+			"path": "res://assets/open/guns/assaultrifle2_2.glb",
+			"socket": "hand_r",
+			"name": "Rifle",
+			"pos": Vector3(-0.006, 0.1, -0.034),
+			"rot": Vector3(0, 0, 90),
+			"scale": 0.16,
+			"muzzle": Vector3(3.26, 0.66, 0)
+		}
+	},
+	"character.crew_guard": {
+		"kind": "character",
+		"path": "res://assets/people/crew_guard.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.95,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Rifle_Idle",
+			"walk": "Rifle_Walk",
+			"run": "Rifle_Run",
+			"attack_1": "Rifle_Shot",
+			"attack_2": "Rifle_Shot",
+			"hit": "Rifle_Hit",
+			"stagger": "Rifle_Stagger",
+			"aim": "Rifle_Aim",
+			"aim_walk": "Rifle_Aim_Walk",
+			"reload": "Rifle_Reload",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"block": "Crouch_Idle",
+			"melee_1h": "Sword_Slash",
+			"melee_2h": "TreeChopping",
+			"pickup": "PickUp_Table",
+			"interact": "Interact",
+			"sit": "Sitting_Idle",
+			"talk": "Idle_Talking",
+			"fold": "Idle_FoldArms",
+			"phone": "Idle_TalkingPhone",
+			"nod": "Yes",
+			"kneel": "Fixing_Kneeling",
+			"crouch": "Crouch_Idle",
+			"jump": "Roll",
+			"wave": "Wave"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"clip_speeds": {
+			"walk": 1.29,
+			"run": 2.93
+		},
+		"held": {
+			"path": "res://assets/open/guns/assaultrifle_2.glb",
+			"socket": "hand_r",
+			"name": "Rifle",
+			"pos": Vector3(-0.006, 0.1, -0.034),
+			"rot": Vector3(0, 0, 90),
+			"scale": 0.16,
+			"muzzle": Vector3(3.82, 0.58, 0)
+		}
+	},
+	"character.infected_base": {
+		"kind": "character",
+		"path": "res://assets/people/infected.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.95,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Zombie_Idle",
+			"walk": "Zombie_Walk_Fwd",
+			"run": "Zombie_Run",
+			"attack_1": "Zombie_Scratch",
+			"attack_2": "Zombie_Bite",
+			"hit": "Zombie_Hit",
+			"stagger": "Zombie_Stagger",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"shamble": "Zombie_Walk_Fwd",
+			"idle_combat": "Zombie_Idle",
+			"jump": "Roll",
+			"crawl": "Crawl"
+		},
+		"clip_choices": {
+			"run": ["Zombie_Run", "Zombie_Run_B", "Zombie_Run_C", "Zombie_Run_D"]
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"strikes": {
+			"attack_1": 0.57,
+			"attack_2": 0.52
+		},
+		"clip_speeds": {
+			"walk": 1.05,
+			"run": 2.93
+		}
+	},
+	"character.infected_ming": {
+		"kind": "character",
+		"path": "res://assets/people/inf_ming.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.935,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Zombie_Idle_C",
+			"walk": "Zombie_Walk_C",
+			"run": "Zombie_Run",
+			"attack_1": "Zombie_Scratch",
+			"attack_2": "Zombie_Bite_C",
+			"hit": "Zombie_Hit_C",
+			"stagger": "Zombie_Stagger_C",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"shamble": "Zombie_Walk_C",
+			"idle_combat": "Zombie_Idle_C",
+			"jump": "Roll",
+			"crawl": "Crawl",
+			"rise": "LayToIdle"
+		},
+		"clip_choices": {
+			"run": ["Zombie_Run", "Zombie_Run_B", "Zombie_Run_C", "Zombie_Run_D"]
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"strikes": {
+			"attack_1": 0.57,
+			"attack_2": 0.52
+		},
+		"clip_speeds": {
+			"walk": 1.03,
+			"run": 2.88
+		}
+	},
+	"character.infected_victor": {
+		"kind": "character",
+		"path": "res://assets/people/inf_victor.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.955,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Zombie_Idle",
+			"walk": "Zombie_Walk_Fwd",
+			"run": "Zombie_Run",
+			"attack_1": "Zombie_Scratch",
+			"attack_2": "Zombie_Bite",
+			"hit": "Zombie_Hit",
+			"stagger": "Zombie_Stagger",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"shamble": "Zombie_Walk_Fwd",
+			"idle_combat": "Zombie_Idle",
+			"jump": "Roll",
+			"crawl": "Crawl",
+			"rise": "LayToIdle"
+		},
+		"clip_choices": {
+			"run": ["Zombie_Run", "Zombie_Run_B", "Zombie_Run_C", "Zombie_Run_D"]
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"strikes": {
+			"attack_1": 0.57,
+			"attack_2": 0.52
+		},
+		"clip_speeds": {
+			"walk": 1.06,
+			"run": 2.94
+		}
+	},
+	"character.infected_dress": {
+		"kind": "character",
+		"path": "res://assets/people/inf_dress.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.885,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Zombie_Idle_B",
+			"walk": "Zombie_Walk_B",
+			"run": "Zombie_Run",
+			"attack_1": "Zombie_Scratch",
+			"attack_2": "Zombie_Bite_B",
+			"hit": "Zombie_Hit_B",
+			"stagger": "Zombie_Stagger_B",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"shamble": "Zombie_Walk_B",
+			"idle_combat": "Zombie_Idle_B",
+			"jump": "Roll",
+			"crawl": "Crawl"
+		},
+		"clip_choices": {
+			"run": ["Zombie_Run", "Zombie_Run_B", "Zombie_Run_C", "Zombie_Run_D"]
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"strikes": {
+			"attack_1": 0.57,
+			"attack_2": 0.52
+		},
+		"clip_speeds": {
+			"walk": 0.93,
+			"run": 2.0
+		}
+	},
+	"character.infected_student": {
+		"kind": "character",
+		"path": "res://assets/people/inf_student.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.94,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Zombie_Idle_C",
+			"walk": "Zombie_Walk_C",
+			"run": "Zombie_Run",
+			"attack_1": "Zombie_Scratch",
+			"attack_2": "Zombie_Bite_C",
+			"hit": "Zombie_Hit_C",
+			"stagger": "Zombie_Stagger_C",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"shamble": "Zombie_Walk_C",
+			"idle_combat": "Zombie_Idle_C",
+			"jump": "Roll",
+			"crawl": "Crawl"
+		},
+		"clip_choices": {
+			"run": ["Zombie_Run", "Zombie_Run_B", "Zombie_Run_C", "Zombie_Run_D"]
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"strikes": {
+			"attack_1": 0.57,
+			"attack_2": 0.52
+		},
+		"clip_speeds": {
+			"walk": 1.04,
+			"run": 2.9
+		}
+	},
+	"character.infected_vendor": {
+		"kind": "character",
+		"path": "res://assets/people/inf_vendor.gltf",
+		"anims": "res://assets/people/clips/anim_women.glb",
+		"scale": 0.865,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Zombie_Idle_C",
+			"walk": "Zombie_Walk_C",
+			"run": "Zombie_Run",
+			"attack_1": "Zombie_Scratch",
+			"attack_2": "Zombie_Bite_C",
+			"hit": "Zombie_Hit_C",
+			"stagger": "Zombie_Stagger_C",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"shamble": "Zombie_Walk_C",
+			"idle_combat": "Zombie_Idle_C",
+			"jump": "Roll",
+			"crawl": "Crawl"
+		},
+		"clip_choices": {
+			"run": ["Zombie_Run", "Zombie_Run_B", "Zombie_Run_C", "Zombie_Run_D"]
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"strikes": {
+			"attack_1": 0.57,
+			"attack_2": 0.52
+		},
+		"clip_speeds": {
+			"walk": 0.91,
+			"run": 1.95
+		}
+	},
+	"character.infected_runner": {
+		"kind": "character",
+		"path": "res://assets/people/inf_runner.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.96,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Zombie_Idle",
+			"walk": "Zombie_Walk_Fwd",
+			"run": "Zombie_Run",
+			"attack_1": "Zombie_Scratch",
+			"attack_2": "Zombie_Bite",
+			"hit": "Zombie_Hit",
+			"stagger": "Zombie_Stagger",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"shamble": "Zombie_Walk_Fwd",
+			"idle_combat": "Zombie_Idle",
+			"jump": "Roll",
+			"crawl": "Crawl"
+		},
+		"clip_choices": {
+			"run": ["Zombie_Run", "Zombie_Run_B", "Zombie_Run_C", "Zombie_Run_D"]
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"strikes": {
+			"attack_1": 0.57,
+			"attack_2": 0.52
+		},
+		"clip_speeds": {
+			"walk": 1.06,
+			"run": 2.96
+		}
+	},
+	"character.infected_brute": {
+		"kind": "character",
+		"path": "res://assets/people/inf_brute.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 1.05,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Zombie_Idle",
+			"walk": "Zombie_Walk_Fwd",
+			"run": "Zombie_Run",
+			"attack_1": "Zombie_Scratch",
+			"attack_2": "Zombie_Slam",
+			"hit": "Zombie_Hit",
+			"stagger": "Zombie_Stagger",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"shamble": "Zombie_Walk_Fwd",
+			"idle_combat": "Zombie_Idle",
+			"jump": "Roll",
+			"crawl": "Crawl"
+		},
+		"clip_choices": {
+			"run": ["Zombie_Run", "Zombie_Run_B", "Zombie_Run_C", "Zombie_Run_D"]
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"strikes": {
+			"attack_1": 0.57,
+			"attack_2": 0.6
+		},
+		"clip_speeds": {
+			"walk": 1.16,
+			"run": 3.23
+		}
+	},
+	"character.infected_patient": {
+		"kind": "character",
+		"path": "res://assets/people/inf_patient.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.93,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Zombie_Idle_B",
+			"walk": "Zombie_Walk_B",
+			"run": "Zombie_Run",
+			"attack_1": "Zombie_Scratch",
+			"attack_2": "Zombie_Bite_B",
+			"hit": "Zombie_Hit_B",
+			"stagger": "Zombie_Stagger_B",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"shamble": "Zombie_Walk_B",
+			"idle_combat": "Zombie_Idle_B",
+			"jump": "Roll",
+			"crawl": "Crawl"
+		},
+		"clip_choices": {
+			"run": ["Zombie_Run", "Zombie_Run_B", "Zombie_Run_C", "Zombie_Run_D"]
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"strikes": {
+			"attack_1": 0.57,
+			"attack_2": 0.52
+		},
+		"clip_speeds": {
+			"walk": 1.03,
+			"run": 2.86
+		}
+	},
+	"character.infected_crawler": {
+		"kind": "character",
+		"path": "res://assets/people/inf_crawler.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.94,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Crawl_Idle",
+			"walk": "Crawl",
+			"run": "Crawl",
+			"attack_1": "Crawl_Attack",
+			"attack_2": "Crawl_Attack",
+			"hit": "Crawl_Hit",
+			"stagger": "Crawl_Hit",
+			"death_1": "Crawl_Death",
+			"death_2": "Crawl_Death",
+			"death_3": "Crawl_Death",
+			"shamble": "Crawl",
+			"idle_combat": "Crawl_Idle",
+			"jump": "Roll",
+			"crawl": "Crawl"
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"strikes": {
+			"attack_1": 0.4,
+			"attack_2": 0.4
+		},
+		"clip_speeds": {
+			"walk": 0.75,
+			"run": 0.75
+		}
+	},
+	"arms.first_person": {
+		"kind": "arms",
+		"path": "res://game/assets/models/fp_arms.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"hand_r": "HandR",
+			"hand_l": "HandL"
+		},
+		"license": "project"
+	},
+	"weapon.baseball_bat": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/baseball_bat.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.chef_cleaver": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/chef_cleaver.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.steering_wheel_lock": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/steering_wheel_lock.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.steel_pipe": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/steel_pipe.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.nail_gun": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/nail_gun.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"muzzle": "Muzzle",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.slingshot": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/slingshot.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"muzzle": "Muzzle",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.police_pistol": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/police_pistol.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"muzzle": "Muzzle",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.nailed_bat": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/nailed_bat.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.taped_cleaver": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/taped_cleaver.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.kitchen_knife": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/kitchen_knife.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.electrified_pipe": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/electrified_pipe.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.crowbar": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/crowbar.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.wok": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/wok.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.bamboo_spear": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/bamboo_spear.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.mrt_hammer": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/mrt_hammer.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.fire_extinguisher": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/fire_extinguisher.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.golf_umbrella": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/golf_umbrella.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.speargun": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/speargun.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"muzzle": "Muzzle",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.flare_gun": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/flare_gun.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"muzzle": "Muzzle",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.pvc_cannon": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/pvc_cannon.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"muzzle": "Muzzle",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.police_shotgun": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/police_shotgun.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"muzzle": "Muzzle",
+			"tip": "Tip"
+		},
+		"license": "project"
+	},
+	"weapon.gang_pistol": {
+		"kind": "weapon",
+		"path": "res://game/assets/models/weapons/gang_pistol.tscn",
+		"scale": 1.0,
+		"sockets": {
+			"grip": "Grip",
+			"muzzle": "Muzzle",
+			"tip": "Tip"
+		},
+		"license": "project"
+	}
+}

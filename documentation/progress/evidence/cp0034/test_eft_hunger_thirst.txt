@@ -1,0 +1,14 @@
+TEST START res://tools/qa/tests/test_eft_hunger_thirst.gd
+  ok   the EFT player has hunger and thirst (full at start) after health and stamina ["health", "stamina", "hunger", "thirst"]
+  ok   12 in-game hours: hunger 100 -> 75.0 (48 h to empty), thirst 100 -> 60.0 (30 h to empty)
+  ok   over 3.0 real seconds hunger drops 0.125 (expected 0.125 at 0.0200 in-game h/s)
+  ok   no decay while paused or while a UI (inventory) is open
+  ok   hunger below 25 % signals once, and stamina regenerates at x0.5
+  ok   eating the bento restores 45 hunger (24 -> 69) and lifts the penalty
+  ok   stamina regained in 3.5 s: 1.50 while hungry vs 7.03 fed
+  ok   water restores 50 thirst (40 -> 90); with everything full the bottle is kept
+  ok   starving and dehydrated for a minute costs 2.00 health (1 per minute each)
+  ok   ten more minutes stop at the 10 % floor (10.0 of 100)
+  ok   free roam: no decay, no starvation damage, no stamina penalty
+  ok   hunger and thirst are restored on load (42.0, 37.0)
+TEST PASS res://tools/qa/tests/test_eft_hunger_thirst.gd

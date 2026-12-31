@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="dusk"]
+script = ExtResource("2_obj")
+id = &"dusk"
+text = "Wait for nightfall: the hives are lit after dark (the cot: sleep until evening)"
+kind = 0
+flag = "a3_dusk"
+marker_id = &"a3_cot"
+
+[sub_resource type="Resource" id="hives"]
+script = ExtResource("2_obj")
+id = &"hives"
+text = "Join Master Wang at the fireworks hives"
+kind = 0
+flag = "a3_hives_lit"
+marker_id = &"a3_hives"
+
+[sub_resource type="Resource" id="hold"]
+script = ExtResource("2_obj")
+id = &"hold"
+text = "The noise carried: hold the Watch's gate"
+kind = 0
+flag = "a3_ming_dead"
+marker_id = &"a3_gate_hold"
+
+[sub_resource type="Resource" id="sleeve"]
+script = ExtResource("2_obj")
+id = &"sleeve"
+text = "The Watch wants to see your arms"
+kind = 0
+flag = "a3_sleeve"
+marker_id = &"a3_gate_hold"
+
+[sub_resource type="Resource" id="quiet"]
+script = ExtResource("2_obj")
+id = &"quiet"
+text = "Hold the temple lane until it is quiet"
+kind = 0
+flag = "a3_night_held"
+marker_id = &"a3_gate_hold"
+
+[sub_resource type="Resource" id="amy"]
+script = ExtResource("2_obj")
+id = &"amy"
+text = "Talk to the pilot in the Watch's camp"
+kind = 0
+flag = "a3_amy_met"
+marker_id = &"a3_amy"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a3_fireworks"
+reward_standing = {
+"temple_watch": 25
+}
+title = "The Night of the Fireworks"
+description = "The fireworks were for the festival. Tonight the Temple Watch lights them anyway."
+giver = "Act 3"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("dusk"), SubResource("hives"), SubResource("hold"), SubResource("sleeve"), SubResource("quiet"), SubResource("amy")])
+reward_flags = Array[String](["a3_fireworks_done"])

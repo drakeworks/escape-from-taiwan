@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PowerDefinition" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/systems/powers/power_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/powers/effects/regenerate.gd" id="2_fx"]
+[ext_resource type="Texture2D" path="res://game/items/icons/syringe_regen.png" id="3_icon"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"regenerate"
+display_name = "Regenerate"
+icon = ExtResource("3_icon")
+description = "再生. Let the virus mend you: 50 health over five seconds and the bleeding stops, but the infection takes its fee at once."
+serum_cost = 25.0
+cooldown = 30.0
+windup = 0.3
+effect = ExtResource("2_fx")
+unlock_item = &"syringe_regen"

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="trade"]
+script = ExtResource("2_obj")
+id = &"trade"
+text = "Trade with Sister Hsu, the Watch's quartermaster (by the market lane)"
+kind = 0
+flag = "a3_first_trade"
+marker_id = &"a3_trader"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a3_trade"
+reward_standing = {
+"temple_watch": 5
+}
+title = "The Watch's Stores"
+description = "The Temple Watch trades: what it has for what it needs."
+giver = "Act 3"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("trade")])
+reward_flags = Array[String](["a3_trade_done"])

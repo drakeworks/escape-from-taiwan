@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RegionDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/world/regions/region_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"new_taipei"
+title = "New Taipei"
+scene_path = "res://game/world/regions/new_taipei/new_taipei_landing.tscn"
+connectors = {
+"FuheBridgeEnd": "Yonghe, the foot of the Fuhe Bridge (WP-063's landing; WP-077 builds New Taipei out west from here)",
+"ZhulinRoadNorth": "Yonghe, Zhulin Road's north end, by the temple lane (the road back from Tamsui; WP-079 stage 2)"
+}
+default_connector = &"FuheBridgeEnd"
+neighbours = Array[StringName]([&"taipei", &"tamsui"])
+threat = 1.2
+loot_scale = 1.0
+map_rect = Rect2(-476, -216, 588, 304)

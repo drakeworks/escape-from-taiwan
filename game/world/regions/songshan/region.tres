@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RegionDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/world/regions/region_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"songshan"
+title = "Songshan Airport"
+scene_path = "res://game/world/regions/songshan/songshan_region.tscn"
+connectors = {
+"DunhuaNorth": "Songshan Airport, Dunhua North Road at Minquan East Road (the road from Taipei; WP-082 stage 4a)"
+}
+default_connector = &"DunhuaNorth"
+neighbours = Array[StringName]([&"taipei"])
+threat = 1.4
+loot_scale = 1.1
+map_rect = Rect2(-300, -150, 600, 260)

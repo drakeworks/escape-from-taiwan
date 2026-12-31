@@ -1,0 +1,15 @@
+TEST START res://tools/qa/tests/test_eft_missions.gd
+  ok   mission definitions load from .tres resources (3 fixtures)
+  ok   a mission without prerequisites is available; the follow-up is locked (needs mission qa_intro)
+  ok   starting a mission makes it active (once)
+  ok   setting the flag and collecting 3 completes it; the optional objective does not block ["qa_intro.open_door", "qa_intro.collect", "done:qa_intro"]
+  ok   rewards: 2 bandages in the inventory and the flag qa_intro_done
+  ok   a completed non-repeatable mission cannot start again
+  ok   the follow-up needs the flag, then the item, then it starts (needs flag qa_radio; needs 1 x bottled_water)
+  ok   loading the save mid-mission restores it active, with the earlier mission and flags
+  ok   a failure flag fails the active mission ["fail:qa_followup:flag qa_ally_dead"]
+  ok   the time limit fails it after 1 minute; being repeatable it is available again
+  ok   the player's death fails a fail-on-death mission ["fail:qa_timed:player died"]
+  ok   a repeatable mission can be completed and started again (1 completion)
+  ok   a new game resets mission state and flags
+TEST PASS res://tools/qa/tests/test_eft_missions.gd

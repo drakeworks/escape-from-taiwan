@@ -1,0 +1,145 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://framework/player/player_controller.gd" id="1_wkneb"]
+[ext_resource type="AudioStream" uid="uid://ba8gpptnnapyh" path="res://assets/Audio/Kenney/cloth2.ogg" id="3_1sodd"]
+[ext_resource type="AudioStream" uid="uid://up2hfhgq1qx6" path="res://assets/Audio/Kenney/Footsteps/footstep00.ogg" id="4_d51ss"]
+[ext_resource type="AnimationLibrary" uid="uid://cdchpsv104er2" path="res://framework/animation/player_eyes.tres" id="4_juktk"]
+[ext_resource type="AudioStream" uid="uid://crj07wq4oocwi" path="res://assets/Audio/Kenney/Footsteps/footstep01.ogg" id="5_6htai"]
+[ext_resource type="AudioStream" uid="uid://dewyukd562k37" path="res://assets/Audio/Kenney/Footsteps/footstep02.ogg" id="6_nrttm"]
+[ext_resource type="AudioStream" uid="uid://c5kfw4o57foju" path="res://assets/Audio/Kenney/Footsteps/footstep03.ogg" id="7_swbyy"]
+[ext_resource type="AudioStream" uid="uid://b4mt1tuxo2144" path="res://assets/Audio/Kenney/Footsteps/footstep04.ogg" id="8_2tp8b"]
+[ext_resource type="PackedScene" uid="uid://dy3tudla5p2nc" path="res://framework/interaction/player_interaction_component.tscn" id="13_rawn6"]
+[ext_resource type="Script" path="res://framework/audio/footsteps/Scripts/footstep_surface_detector.gd" id="16_a6uam"]
+[ext_resource type="AudioStream" uid="uid://dc03jiw2a6y3j" path="res://framework/audio/footsteps/FootstepProfiles/generic_footstep_profile.tres" id="17_rmtvn"]
+[ext_resource type="Resource" uid="uid://ca0q2t6w08ubh" path="res://framework/audio/footsteps/FootstepMaterialLibrary/sample_footstep_material_library.tres" id="18_q6u2l"]
+[ext_resource type="Script" path="res://framework/camera/player_camera_controller.gd" id="fw_camctl"]
+[ext_resource type="Material" path="res://framework/player/player_body_material.tres" id="fw_bodymat"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bvi11"]
+size = Vector3(0.7, 1.6, 0.7)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fgxde"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_af0lu"]
+streams_count = 5
+stream_0/stream = ExtResource("4_d51ss")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("5_6htai")
+stream_1/weight = 1.0
+stream_2/stream = ExtResource("6_nrttm")
+stream_2/weight = 1.0
+stream_3/stream = ExtResource("7_swbyy")
+stream_3/weight = 1.0
+stream_4/stream = ExtResource("8_2tp8b")
+stream_4/weight = 1.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+material = ExtResource("fw_bodymat")
+radius = 0.35
+height = 1.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_visor"]
+material = ExtResource("fw_bodymat")
+size = Vector3(0.4, 0.12, 0.2)
+
+[node name="Player" type="CharacterBody3D" groups=["Player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+script = ExtResource("1_wkneb")
+jump_sound = ExtResource("3_1sodd")
+HEADBOBBLE = 7
+STEP_MAX_SLOPE_DEGREE = 1.0
+
+[node name="StandingCollisionShape" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_bvi11")
+
+[node name="CrouchingCollisionShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+shape = SubResource("CapsuleShape3D_fgxde")
+disabled = true
+
+[node name="StaircheckRayCast3D" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
+target_position = Vector3(0, -0.5, 0)
+
+[node name="CrouchRayCast" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
+target_position = Vector3(0, 1.6, 0)
+collision_mask = 3
+
+[node name="CarryablePosition" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.2, 0.341, -0.3)
+
+[node name="Neck" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+
+[node name="Head" type="Node3D" parent="Neck"]
+
+[node name="Eyes" type="Node3D" parent="Neck/Head"]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Neck/Head/Eyes"]
+reset_on_save = false
+root_node = NodePath("../..")
+libraries = {
+"": ExtResource("4_juktk")
+}
+
+[node name="Camera" type="Camera3D" parent="Neck/Head/Eyes"]
+
+[node name="InteractionRaycast" type="RayCast3D" parent="Neck/Head/Eyes/Camera"]
+target_position = Vector3(0, 0, -2.5)
+collision_mask = 7
+
+[node name="SlidingTimer" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
+
+[node name="FootstepPlayer" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.488, 0)
+stream = SubResource("AudioStreamRandomizer_af0lu")
+volume_db = -38.0
+bus = &"SFX"
+script = ExtResource("16_a6uam")
+generic_fallback_footstep_profile = ExtResource("17_rmtvn")
+footstep_material_library = ExtResource("18_q6u2l")
+
+[node name="FootstepTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="JumpCooldownTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="PlayerInteractionComponent" parent="." node_paths=PackedStringArray("interaction_raycast", "carryable_position") instance=ExtResource("13_rawn6")]
+interaction_raycast = NodePath("../Neck/Head/Eyes/Camera/InteractionRaycast")
+carryable_position = NodePath("../CarryablePosition")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+layers = 2
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="Visor" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -0.28)
+layers = 2
+mesh = SubResource("BoxMesh_visor")
+
+[node name="ThirdPersonArm" type="SpringArm3D" parent="Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.15, 0)
+collision_mask = 1
+spring_length = 3.0
+margin = 0.2
+
+[node name="ThirdPersonCamera" type="Camera3D" parent="Neck/Head/ThirdPersonArm"]
+fov = 70.0
+
+[node name="CameraController" type="Node" parent="." node_paths=PackedStringArray("first_person_camera", "third_person_camera", "third_person_arm", "body_visual")]
+script = ExtResource("fw_camctl")
+first_person_camera = NodePath("../Neck/Head/Eyes/Camera")
+third_person_camera = NodePath("../Neck/Head/ThirdPersonArm/ThirdPersonCamera")
+third_person_arm = NodePath("../Neck/Head/ThirdPersonArm")
+body_visual = NodePath("../Body")
+
+[connection signal="animation_finished" from="Neck/Head/Eyes/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="SlidingTimer" to="." method="_on_sliding_timer_timeout"]

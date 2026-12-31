@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="InfectedSettings" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/characters/infected/infected_settings.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+voice_pitch = 1.08
+step_length = 0.7
+variant_id = &"patient"
+catalog_id = &"character.infected_patient"
+model_scale = 1.0
+max_health = 110.0
+walk_speed = 0.9
+run_speed = 3.4
+acceleration = 7.0
+turn_speed_deg = 260.0
+wander_radius = 4.0
+idle_time_min = 2.0
+idle_time_max = 6.0
+regen_per_sec = 8.0
+regen_delay = 4.0
+dark_visibility = 1.0
+hearing = 1.4
+awareness_gain = 1.8
+search_time = 14.0
+search_radius = 7.0

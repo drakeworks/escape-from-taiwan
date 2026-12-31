@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="asked"]
+script = ExtResource("2_obj")
+id = &"asked"
+text = "Auntie Chin is waiting for thirty-one guests"
+kind = 0
+flag = "side_class_asked"
+marker_id = &"side_class_chin"
+
+[sub_resource type="Resource" id="heard"]
+script = ExtResource("2_obj")
+id = &"heard"
+text = "Go to Yonghe High"
+kind = 0
+flag = "side_class_heard"
+marker_id = &"side_class_gate"
+
+[sub_resource type="Resource" id="met"]
+script = ExtResource("2_obj")
+id = &"met"
+text = "Find out who answers the register"
+kind = 0
+flag = "side_class_met"
+marker_id = &"side_class_room"
+
+[sub_resource type="Resource" id="done"]
+script = ExtResource("2_obj")
+id = &"done"
+text = "Bring class 3-2 to the temple"
+kind = 0
+flag = "side_class_done"
+marker_id = &"side_class_temple"
+
+[resource]
+script = ExtResource("1_def")
+id = &"side_class"
+title = "Class 3-2"
+description = "Thirty-one students of Yonghe High were on their way to the Temple Watch. The noodles are still waiting."
+giver = "Side story"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("asked"), SubResource("heard"), SubResource("met"), SubResource("done")])

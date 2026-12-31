@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="announce"]
+script = ExtResource("2_obj")
+id = &"announce"
+text = "The harbour's speakers"
+kind = 0
+flag = "a3_ho_announce"
+marker_id = &""
+
+[sub_resource type="Resource" id="line"]
+script = ExtResource("2_obj")
+id = &"line"
+text = "Tell Colonel Ho, or tell the whole island over the terminal's radio. Or say nothing, and let them board (the berth)"
+kind = 0
+flag = "a3_line_decided"
+marker_id = &"a3_check"
+
+[sub_resource type="Resource" id="after"]
+script = ExtResource("2_obj")
+id = &"after"
+text = "See what comes of it"
+kind = 0
+flag = "a3_line_done"
+marker_id = &"a3_ho"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a3_lastship"
+title = "The Blue Line"
+description = "The last evacuation ship is boarding, and the people with blue bands go first: three hundred and forty of them. Zhen knows what a blue band is."
+giver = "Act 3"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("announce"), SubResource("line"), SubResource("after")])
+completion_message = "Act 3 is over. Every way off the island is in sight: choose one at its departure (the journal, J, lists what each needs)."
+reward_flags = Array[String](["a3_done"])

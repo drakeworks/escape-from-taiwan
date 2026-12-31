@@ -1,0 +1,257 @@
+{
+ "_comment": "Nangang lab signs (WP-076 stage 5): Penglai Biotech's R&D centre, Traditional Chinese + English. faces = the direction the text faces (n = -z, s = +z, e = +x, w = -x). tools/fonts/make_signage_font.py subsets the CJK font to every *signage.json: rerun it after editing.",
+ "signs": [
+  {
+   "id": "lab_monument",
+   "kind": "shop",
+   "zh": "蓬萊生技",
+   "en": "PENGLAI BIOTECH  NANGANG R&D",
+   "pos": [
+    341.68,
+    1.8499999999999999,
+    -34.0
+   ],
+   "faces": "w",
+   "width": 4.6,
+   "color": [
+    0.05,
+    0.42,
+    0.45
+   ]
+  },
+  {
+   "id": "lab_entrance",
+   "kind": "shop",
+   "zh": "蓬萊生技",
+   "en": "PENGLAI BIOTECH",
+   "pos": [
+    388.0,
+    3.98,
+    -41.3
+   ],
+   "faces": "s",
+   "width": 6.0,
+   "color": [
+    0.05,
+    0.42,
+    0.45
+   ]
+  },
+  {
+   "id": "lab_gatehouse",
+   "kind": "plate",
+   "zh": "警衛室",
+   "en": "SECURITY",
+   "pos": [
+    349.0,
+    2.4499999999999997,
+    -32.48
+   ],
+   "faces": "s",
+   "width": 2.4,
+   "color": [
+    0.92,
+    0.93,
+    0.92
+   ]
+  },
+  {
+   "id": "lab_dock_gate",
+   "kind": "plate",
+   "zh": "物流出入口",
+   "en": "DELIVERIES ONLY",
+   "pos": [
+    421.0,
+    2.15,
+    40.0
+   ],
+   "faces": "s",
+   "width": 3.2,
+   "color": [
+    0.92,
+    0.75,
+    0.1
+   ]
+  },
+  {
+   "id": "lab_main_gate",
+   "kind": "plate",
+   "zh": "非請勿入",
+   "en": "AUTHORISED PERSONNEL ONLY",
+   "pos": [
+    344.98,
+    2.15,
+    -16.5
+   ],
+   "faces": "w",
+   "width": 3.6,
+   "color": [
+    0.7,
+    0.12,
+    0.1
+   ]
+  },
+  {
+   "id": "lab_truck_a",
+   "kind": "plate",
+   "zh": "蓬萊生技",
+   "en": "PENGLAI BIOTECH  COLD CHAIN",
+   "pos": [
+    423.27,
+    2.35,
+    -37.0
+   ],
+   "faces": "e",
+   "width": 4.0,
+   "color": [
+    0.05,
+    0.42,
+    0.45
+   ]
+  },
+  {
+   "id": "lab_truck_b",
+   "kind": "plate",
+   "zh": "蓬萊生技",
+   "en": "PENGLAI BIOTECH  COLD CHAIN",
+   "pos": [
+    433.27,
+    2.35,
+    -37.0
+   ],
+   "faces": "e",
+   "width": 4.0,
+   "color": [
+    0.05,
+    0.42,
+    0.45
+   ]
+  },
+  {
+   "id": "lab_containment",
+   "kind": "plate",
+   "zh": "隔離觀察室",
+   "en": "ISOLATION  BSL-3",
+   "pos": [
+    422.0,
+    3.4499999999999997,
+    -64.98
+   ],
+   "faces": "s",
+   "width": 3.4,
+   "color": [
+    0.7,
+    0.12,
+    0.1
+   ]
+  },
+  {
+   "id": "lab_hall",
+   "kind": "plate",
+   "zh": "生物反應槽",
+   "en": "BIOREACTOR HALL",
+   "pos": [
+    437.98,
+    3.35,
+    -63.0
+   ],
+   "faces": "w",
+   "width": 3.0,
+   "color": [
+    0.92,
+    0.75,
+    0.1
+   ]
+  },
+  {
+   "id": "lab_lab_a",
+   "kind": "plate",
+   "zh": "研究室 A",
+   "en": "LAB A",
+   "pos": [
+    408.6,
+    3.05,
+    -64.98
+   ],
+   "faces": "s",
+   "width": 1.8,
+   "color": [
+    0.92,
+    0.93,
+    0.92
+   ]
+  },
+  {
+   "id": "lab_lab_b",
+   "kind": "plate",
+   "zh": "研究室 B",
+   "en": "LAB B",
+   "pos": [
+    408.6,
+    3.05,
+    -61.02
+   ],
+   "faces": "n",
+   "width": 1.8,
+   "color": [
+    0.92,
+    0.93,
+    0.92
+   ]
+  },
+  {
+   "id": "lab_packing",
+   "kind": "plate",
+   "zh": "包裝出貨",
+   "en": "PACKING",
+   "pos": [
+    429.6,
+    3.05,
+    -61.02
+   ],
+   "faces": "n",
+   "width": 1.8,
+   "color": [
+    0.92,
+    0.93,
+    0.92
+   ]
+  },
+  {
+   "id": "lab_records",
+   "kind": "plate",
+   "zh": "檔案室",
+   "en": "RECORDS",
+   "pos": [
+    400.5,
+    7.550000000000001,
+    -64.98
+   ],
+   "faces": "s",
+   "width": 1.8,
+   "color": [
+    0.92,
+    0.93,
+    0.92
+   ]
+  },
+  {
+   "id": "lab_ceo",
+   "kind": "plate",
+   "zh": "執行長室",
+   "en": "CHIEF EXECUTIVE",
+   "pos": [
+    428.4,
+    7.550000000000001,
+    -64.98
+   ],
+   "faces": "s",
+   "width": 2.2,
+   "color": [
+    0.05,
+    0.42,
+    0.45
+   ]
+  }
+ ]
+}

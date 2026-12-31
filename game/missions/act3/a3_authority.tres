@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="gate"]
+script = ExtResource("2_obj")
+id = &"gate"
+text = "The Port Authority's gate (west of the plaza): hear what Colonel Ho has to say"
+kind = 0
+flag = "a3_ho_met"
+marker_id = &"a3_ho"
+
+[sub_resource type="Resource" id="check"]
+script = ExtResource("2_obj")
+id = &"check"
+text = "Go through the infection check at Colonel Ho's desk"
+kind = 0
+flag = "a3_ho_pass"
+marker_id = &"a3_check"
+
+[sub_resource type="Resource" id="queue"]
+script = ExtResource("2_obj")
+id = &"queue"
+text = "The passenger terminal: somebody in the short line is calling your name"
+kind = 0
+flag = "a3_wu_met"
+marker_id = &"a3_wu"
+
+[sub_resource type="Resource" id="berth"]
+script = ExtResource("2_obj")
+id = &"berth"
+text = "See the evacuation ship's berth (the west quay, past the terminal)"
+kind = 0
+flag = "a3_berth_seen"
+marker_id = &"a3_berth"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a3_authority"
+title = "The Check"
+description = "The Port Authority holds the west quay, the terminal and the evacuation ship. Everyone goes through Colonel Ho's check. The infected do not board."
+giver = "Act 3"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("gate"), SubResource("check"), SubResource("queue"), SubResource("berth")])
+reward_flags = Array[String](["a3_authority_done"])
+reward_standing = {
+"port_authority": 10
+}

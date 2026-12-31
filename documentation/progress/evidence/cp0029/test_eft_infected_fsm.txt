@@ -1,0 +1,12 @@
+TEST START res://tools/qa/tests/test_eft_infected_fsm.gd
+  ok   the infected has the framework Idle/Wander and the WP-023 states, and starts calm (Idle)
+  ok   a noise 10 m away: Investigate (got within 3.0 m), looks around, Return, Idle at home [&"Investigate", &"Return", &"Idle"]
+  ok   seen 12 m ahead: Chase at 2.8 m/s, holds 1.37 m from the player (attack range 1.4)
+  ok   it follows the player to a new spot (1.4 m)
+  ok   out of sight: it reaches the last known position, Search, then Return [&"Investigate", &"Chase", &"Search", &"Return"]
+  ok   seen again while searching: back to Chase
+  ok   a heavy hit makes it suspicious and stuns it (0.9 s), then it investigates where the hit came from
+  ok   a light hit while calm: Investigate (no stun)
+  ok   beyond the leash (45 m from home) it gives up and returns
+  ok   death: Dead state, the machine stops, noises change nothing
+TEST PASS res://tools/qa/tests/test_eft_infected_fsm.gd

@@ -1,0 +1,2 @@
+# look.sh <tag> <region> "x,y,z,yaw[,pitch];..." : 1920x1080 pictures from the worktree
+rm -f /tmp/look/$2_*.jpg; LOOK="$2;$3" LOOK_HOUR=${HOUR_:-12} T=${T:-590} bash /tmp/shotw.sh res://tools/qa/shots/look_at.gd look_$1 ${RES:-1920x1080}; mkdir -p /tmp/sweep/look; for f in /tmp/look/$2_*.jpg; do mv $f /tmp/sweep/look/$1_$(basename $f); done; ls /tmp/sweep/look/$1_*; grep -E "SCRIPT ERROR|SHADER|Parse Error|ERROR: .*shader" /tmp/sweep/logs/look_$1.log | head -5

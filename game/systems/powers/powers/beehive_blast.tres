@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PowerDefinition" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/systems/powers/power_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/powers/effects/beehive_blast.gd" id="2_fx"]
+[ext_resource type="Texture2D" path="res://game/items/icons/syringe_beehive.png" id="3_icon"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"beehive_blast"
+display_name = "Beehive Blast"
+icon = ExtResource("3_icon")
+description = "蜂炮. A Yanshui beehive fireworks rack erupts into a rocket storm in front of you."
+serum_cost = 35.0
+cooldown = 25.0
+windup = 0.3
+effect = ExtResource("2_fx")
+unlock_item = &"syringe_beehive"

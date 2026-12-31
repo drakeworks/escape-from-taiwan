@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="RouteDefinition" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/systems/routes/route_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/routes/route_requirement.gd" id="2_req"]
+
+[sub_resource type="Resource" id="r0"]
+script = ExtResource("2_req")
+kind = 0
+text = "Boss Fei's price paid: fuel, medicine or doses"
+key = "a4_fei_paid"
+value = ""
+at_departure = false
+consumed = false
+
+[sub_resource type="Resource" id="r1"]
+script = ExtResource("2_req")
+kind = 0
+text = "A way through the port at night"
+key = "a4_port_night_way"
+value = ""
+at_departure = false
+consumed = false
+
+[sub_resource type="Resource" id="r2"]
+script = ExtResource("2_req")
+kind = 4
+text = "Sail at night: 22:00 to 04:00"
+key = ""
+value = "22-4"
+at_departure = true
+consumed = false
+
+[resource]
+script = ExtResource("1_def")
+id = &"freighter"
+title = "The freighter Orient Star"
+from_text = "Keelung, the Harbour Crew's container terminal"
+region = &"keelung"
+faction = &"harbour_crew"
+known_flags = Array[String](["a3_fei_met"])
+mission = &"a4_freighter"
+seats = 0
+note = "Victor is aboard. The crew sells out whoever pays less."
+requirements = Array[ExtResource("2_req")]([SubResource("r0"), SubResource("r1"), SubResource("r2")])

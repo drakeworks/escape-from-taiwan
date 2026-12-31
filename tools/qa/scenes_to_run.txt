@@ -1,0 +1,18 @@
+# Scenes run headless for 600 frames by tools/qa/run_checks.sh (missing files are skipped).
+res://game/menus/eft_main_menu.tscn
+res://game/world/regions/taipei/taipei_region.tscn
+res://demo/demo_main_menu.tscn
+res://demo/demo_world.tscn
+res://demo/demo_interior.tscn
+res://modules/cogito_kit/demo_scenes/COGITO_MainMenu.tscn
+res://modules/cogito_kit/demo_scenes/COGITO_01_Demo.tscn
+res://modules/cogito_kit/demo_scenes/COGITO_02_SceneTransitionsA.tscn
+res://modules/cogito_kit/demo_scenes/COGITO_03_SceneTransitionsB.tscn
+res://modules/cogito_kit/demo_scenes/COGITO_04_Demo_Lobby.tscn
+res://modules/cogito_kit/demo_scenes/COGITO_05_Demo_Laboratory.tscn
+res://taipei101/scenes/taipei101.tscn
+res://game/world/stores/brand_preview.tscn
+res://game/world/regions/new_taipei/new_taipei_landing.tscn
+res://game/world/regions/tamsui/tamsui_region.tscn
+res://game/world/regions/keelung/keelung_region.tscn
+res://game/world/regions/songshan/songshan_region.tscn

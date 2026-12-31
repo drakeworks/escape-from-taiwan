@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="StoryItemPD" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/items/types/story_item_pd.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/wu_receipt.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"wu_receipt"
+category = &"quest"
+weight_kg = 0.001
+value = 0
+rarity = 1
+tags = Array[StringName]([&"story"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+seen = "One green tea, twenty-five dollars. Number AB-00000291."
+name = "Mr. Wu's Receipt"
+descpription = "For a tea Zhen gave him, the first night. Everybody keeps them, for the draw."
+icon = ExtResource("2_icon")
+is_stackable = false
+stack_size = 1
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")

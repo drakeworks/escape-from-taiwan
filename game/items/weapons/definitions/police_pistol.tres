@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/systems/combat/weapon_definition.gd" id="1_w"]
+
+[resource]
+script = ExtResource("1_w")
+kind = 1
+catalog_model_id = &"weapon.police_pistol"
+two_handed = false
+damage_type = 2
+fire_mode = 0
+ranged_damage = 34
+fire_interval = 0.25
+magazine = 12
+ammo_item_id = &"ammo_9mm"
+reload_time = 1.8
+auto_reload = false
+spread_hip_deg = 3.0
+spread_ads_deg = 0.5
+recoil_deg = 3.5
+ads_fov = 55.0
+max_range = 60.0
+falloff_start = 25.0
+falloff_min = 0.6
+shot_noise_radius = 45.0
+impact_noise_radius = 3.0
+projectile_speed = 30.0
+projectile_gravity = 9.8

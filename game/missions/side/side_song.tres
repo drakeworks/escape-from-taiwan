@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="asked"]
+script = ExtResource("2_obj")
+id = &"asked"
+text = "Somebody is whispering from the third floor"
+kind = 0
+flag = "side_song_asked"
+marker_id = &"side_song_window"
+
+[sub_resource type="Resource" id="bao"]
+script = ExtResource("2_obj")
+id = &"bao"
+text = "Ask the man next door"
+kind = 0
+flag = "side_song_bao"
+marker_id = &"side_song_bao"
+
+[sub_resource type="Resource" id="ready"]
+script = ExtResource("2_obj")
+id = &"ready"
+text = "Loudspeaker, cable, petrol, gate"
+kind = 0
+flag = "side_song_ready"
+marker_id = &"side_song_yard"
+
+[sub_resource type="Resource" id="done"]
+script = ExtResource("2_obj")
+id = &"done"
+text = "Bring Mrs. Tseng out, and shut the gate"
+kind = 0
+flag = "side_song_done"
+marker_id = &"side_song_gate"
+
+[resource]
+script = ExtResource("1_def")
+id = &"side_song"
+title = "One Last Song"
+description = "Mrs. Tseng is on the third floor. Forty of the dead are under her window. Next door lives a man with a karaoke machine."
+giver = "Side story"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("asked"), SubResource("bao"), SubResource("ready"), SubResource("done")])

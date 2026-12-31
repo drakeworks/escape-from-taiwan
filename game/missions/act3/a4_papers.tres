@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="ask"]
+script = ExtResource("2_obj")
+id = &"ask"
+text = "Ask Colonel Ho for papers (his desk, by the gate)"
+kind = 0
+flag = "a4_ho_asked"
+marker_id = &"a3_check"
+
+[sub_resource type="Resource" id="medicine"]
+script = ExtResource("2_obj")
+id = &"medicine"
+text = "The terminal's infirmary: two first-aid kits for Maya"
+kind = 0
+flag = "a4_ho_medicine"
+marker_id = &"a4_cart"
+
+[sub_resource type="Resource" id="fuel"]
+script = ExtResource("2_obj")
+id = &"fuel"
+text = "A can of petrol for the terminal's generator (outside the hall's south door)"
+kind = 0
+flag = "a4_ho_fuel"
+marker_id = &"a4_genset"
+
+[sub_resource type="Resource" id="maya"]
+script = ExtResource("2_obj")
+id = &"maya"
+text = "Go back to Maya"
+kind = 0
+flag = "a4_night_ready"
+marker_id = &"a4_infirmary"
+
+[sub_resource type="Resource" id="night"]
+script = ExtResource("2_obj")
+id = &"night"
+text = "Bed nine: sit with her until morning"
+kind = 0
+flag = "a4_night_done"
+marker_id = &"a4_bed_nine"
+
+[sub_resource type="Resource" id="papers"]
+script = ExtResource("2_obj")
+id = &"papers"
+text = "Colonel Ho's boarding papers"
+kind = 0
+flag = "a4_ship_papers"
+marker_id = &"a3_check"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a4_papers"
+title = "Papers for the Ship"
+description = "Colonel Ho once had a list, and let a ferry go by it. He does not write papers from a list any more. There is an infirmary in the terminal, with nine beds and one nurse."
+giver = "Act 4"
+completion_message = "Colonel Ho's papers, written by hand: the evacuation ship will take you, if you pass the check at the gangway."
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("ask"), SubResource("medicine"), SubResource("fuel"), SubResource("maya"), SubResource("night"), SubResource("papers")])
+reward_flags = Array[String](["a4_papers_done"])
+reward_standing = {
+"port_authority": 15
+}

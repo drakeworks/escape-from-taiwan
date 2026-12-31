@@ -1,0 +1,6 @@
+SHOT lane_far true draws 865
+SHOT xinyi_far true draws 1551
+SHOT mid true draws 1844
+SHOT lane_far false draws 1030
+SHOT xinyi_far false draws 1936
+SHOT mid false draws 1940

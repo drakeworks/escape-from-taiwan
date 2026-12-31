@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/collect_items_objective.gd" id="3_col"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/return_to_safehouse_objective.gd" id="4_ret"]
+
+[sub_resource type="Resource" id="drinks"]
+script = ExtResource("3_col")
+category = &"water"
+id = &"drinks"
+text = "Find 2 drinks (FamiWay on Lane A)"
+kind = 1
+goal = 2
+marker_id = &"supply_store"
+
+[sub_resource type="Resource" id="meals"]
+script = ExtResource("3_col")
+category = &"food"
+id = &"meals"
+text = "Find 2 meals (FamiWay on Lane A)"
+kind = 1
+goal = 2
+marker_id = &"supply_store"
+
+[sub_resource type="Resource" id="medicine"]
+script = ExtResource("3_col")
+category = &"medical"
+id = &"medicine"
+text = "Find 2 medical supplies (clinic on Xinyi Rd)"
+kind = 1
+goal = 2
+marker_id = &"supply_clinic"
+
+[sub_resource type="Resource" id="back"]
+script = ExtResource("4_ret")
+zone_name = "Safehouse"
+id = &"back"
+text = "Return to the safehouse"
+kind = 1
+
+[sub_resource type="Resource" id="key"]
+script = ExtResource("3_col")
+item_id = &"key_apt_4e"
+id = &"key"
+text = "Find the key to flat 4E"
+kind = 1
+goal = 1
+optional = true
+
+[resource]
+script = ExtResource("1_def")
+id = &"supply_run"
+title = "Supply Run"
+description = "The flat is safe for now, but the cupboards are empty. Bring back water, food and medicine from the shops around Lane A before the lanes fill up again."
+giver = "You"
+start_message = "New mission: Supply Run. Water and food at the FamiWay, medicine at the clinic."
+completion_message = "Supply Run complete. You can hold out here for a while."
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("drinks"), SubResource("meals"), SubResource("medicine"), SubResource("back"), SubResource("key")])
+reward_flags = Array[String](["supply_run_done", "chapter_1_unlocked"])

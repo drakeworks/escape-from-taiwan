@@ -1,0 +1,10 @@
+SMOKE start: Escape from Taiwan v0.1.0, export false, Linux
+SMOKE ok   the asset register and the licence texts (credits 14460 characters)
+SMOKE ok   data files read at runtime (6 checked; missing [])
+SMOKE ok   the voice manifest (339 lines)
+SMOKE ok   missions (36) and routes from their folders
+SMOKE ok   items (124)
+SMOKE ok   a new game in Taipei: the player in Xinyi South, 52 signs from its signage (2 s)
+SMOKE OK: 0 failed, 5.9 s
+Leaked instance: SceneTreeTimer:9223373072747229459
+Hint: Leaked instances typically happen when nodes are removed from the scene tree (with `remove_child()`) but not freed (with `free()` or `queue_free()`).

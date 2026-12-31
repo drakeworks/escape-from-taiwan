@@ -1,0 +1,58 @@
+{
+  "attributes": {
+    "fatigue": 99.868924,
+    "health": 80,
+    "hunger": 99.8907700000011,
+    "serum": 50,
+    "stamina": 30,
+    "thirst": 99.8252320000011
+  },
+  "committed": "",
+  "engine": "4.2.2-stable (official)",
+  "equipment": {
+
+  },
+  "factions": {
+    "harbour_crew": 0,
+    "penglai": -80,
+    "port_authority": 0,
+    "temple_watch": -5
+  },
+  "flags": {
+    "a1_done": true,
+    "a1_hui_home": true,
+    "a1_hui_met": true,
+    "a1_prologue_done": true,
+    "chapter_1_unlocked": true,
+    "supply_run_done": true
+  },
+  "inventory": {
+    "ammo_9mm": 24,
+    "bandage": 2,
+    "police_pistol": 1
+  },
+  "missions": {
+    "a1_ah_hui": 3,
+    "a1_fever": 3,
+    "a1_kao_pills": 3,
+    "a1_morning": 3,
+    "a1_prologue": 3,
+    "a1_rage": 3,
+    "a1_raid": 3,
+    "a1_tower": 3,
+    "a2_daan": 2,
+    "supply_run": 3
+  },
+  "position": [
+    -60,
+    0.950781226158142,
+    150
+  ],
+  "routes_known": [],
+  "scene": "res://game/world/regions/taipei/taipei_region.tscn",
+  "scene_states": [
+    "TaipeiRegion"
+  ],
+  "slot": "fx0159_act2",
+  "version": 2
+}

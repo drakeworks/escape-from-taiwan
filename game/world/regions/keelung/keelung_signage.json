@@ -1,0 +1,444 @@
+{
+ "_comment": "Keelung's signs (WP-080, D-138), Traditional Chinese + English. faces = the direction the text faces (n = -z, s = +z, e = +x, w = -x). tools/fonts/make_signage_font.py subsets the CJK font to every *signage.json: rerun it after editing.",
+ "signs": [
+  {
+   "id": "kl_gantry",
+   "kind": "shop",
+   "zh": "基隆 隧道 1 公里",
+   "en": "KEELUNG · TUNNEL 1 km",
+   "pos": [
+    -470.45,
+    6.9,
+    0.0
+   ],
+   "faces": "w",
+   "width": 12.0,
+   "color": [
+    0.1,
+    0.42,
+    0.22
+   ]
+  },
+  {
+   "id": "kl_tunnel_w",
+   "kind": "plate",
+   "zh": "基隆隧道",
+   "en": "KEELUNG TUNNEL",
+   "pos": [
+    -330.62,
+    9.4,
+    0.0
+   ],
+   "faces": "w",
+   "width": 6.0,
+   "color": [
+    0.92,
+    0.92,
+    0.88
+   ]
+  },
+  {
+   "id": "kl_tunnel_e",
+   "kind": "plate",
+   "zh": "基隆隧道",
+   "en": "KEELUNG TUNNEL",
+   "pos": [
+    -189.38,
+    9.4,
+    0.0
+   ],
+   "faces": "e",
+   "width": 6.0,
+   "color": [
+    0.92,
+    0.92,
+    0.88
+   ]
+  },
+  {
+   "id": "kl_station",
+   "kind": "shop",
+   "zh": "基隆車站",
+   "en": "KEELUNG STATION",
+   "pos": [
+    -64.0,
+    12.2,
+    18.0
+   ],
+   "faces": "n",
+   "width": 14.0,
+   "color": [
+    0.15,
+    0.3,
+    0.55
+   ]
+  },
+  {
+   "id": "kl_plaza",
+   "kind": "plate",
+   "zh": "海洋廣場",
+   "en": "OCEAN PLAZA",
+   "pos": [
+    0.0,
+    0.8,
+    -29.64
+   ],
+   "faces": "s",
+   "width": 3.0,
+   "color": [
+    0.15,
+    0.35,
+    0.55
+   ]
+  },
+  {
+   "id": "kl_authority",
+   "kind": "shop",
+   "zh": "港務警備 · 檢查站",
+   "en": "PORT AUTHORITY · CHECKPOINT",
+   "pos": [
+    -104.0,
+    5.05,
+    -15.84
+   ],
+   "faces": "s",
+   "width": 9.0,
+   "color": [
+    0.75,
+    0.12,
+    0.1
+   ]
+  },
+  {
+   "id": "kl_crew",
+   "kind": "plate",
+   "zh": "私人碼頭 閒人勿入",
+   "en": "PRIVATE QUAY · KEEP OUT",
+   "pos": [
+    90.0,
+    1.8,
+    -15.95
+   ],
+   "faces": "s",
+   "width": 4.0,
+   "color": [
+    0.9,
+    0.75,
+    0.15
+   ]
+  },
+  {
+   "id": "kl_miaokou",
+   "kind": "shop",
+   "zh": "基隆廟口",
+   "en": "MIAOKOU NIGHT MARKET",
+   "pos": [
+    65.0,
+    6.6,
+    12.78
+   ],
+   "faces": "n",
+   "width": 9.0,
+   "color": [
+    0.95,
+    0.78,
+    0.15
+   ],
+   "lit": true
+  },
+  {
+   "id": "kl_road",
+   "kind": "plate",
+   "zh": "中正路",
+   "en": "ZHONGZHENG RD",
+   "pos": [
+    -150.0,
+    2.6,
+    15.98
+   ],
+   "faces": "n",
+   "width": 2.4,
+   "color": [
+    0.1,
+    0.35,
+    0.6
+   ]
+  },
+  {
+   "id": "kl_terminal",
+   "kind": "shop",
+   "zh": "西岸旅客碼頭",
+   "en": "WEST PASSENGER TERMINAL",
+   "pos": [
+    -69.98,
+    8.5,
+    -160.0
+   ],
+   "faces": "e",
+   "width": 16.0,
+   "color": [
+    0.15,
+    0.3,
+    0.55
+   ]
+  },
+  {
+   "id": "kl_terminal_s",
+   "kind": "plate",
+   "zh": "入境大廳",
+   "en": "ARRIVALS HALL",
+   "pos": [
+    -110.0,
+    4.6,
+    -119.98
+   ],
+   "faces": "s",
+   "width": 3.6,
+   "color": [
+    0.92,
+    0.92,
+    0.88
+   ]
+  },
+  {
+   "id": "kl_berth",
+   "kind": "shop",
+   "zh": "撤離船 登船區",
+   "en": "EVACUATION SHIP · BOARDING",
+   "pos": [
+    -91.95,
+    0.95,
+    -232.0
+   ],
+   "faces": "e",
+   "width": 6.0,
+   "color": [
+    0.75,
+    0.12,
+    0.1
+   ]
+  },
+  {
+   "id": "kl_fort",
+   "kind": "plate",
+   "zh": "白米甕砲台",
+   "en": "BAIMIWENG FORT",
+   "pos": [
+    -146.0,
+    6.2,
+    -369.98
+   ],
+   "faces": "s",
+   "width": 3.2,
+   "color": [
+    0.4,
+    0.32,
+    0.22
+   ]
+  },
+  {
+   "id": "kl_containers",
+   "kind": "shop",
+   "zh": "東岸貨櫃場",
+   "en": "EAST CONTAINER TERMINAL",
+   "pos": [
+    121.0,
+    2.5,
+    -15.95
+   ],
+   "faces": "s",
+   "width": 8.0,
+   "color": [
+    0.1,
+    0.3,
+    0.45
+   ]
+  },
+  {
+   "id": "kl_crew_office",
+   "kind": "plate",
+   "zh": "港工 辦公室",
+   "en": "HARBOUR CREW · OFFICE",
+   "pos": [
+    125.98,
+    3.0,
+    -51.0
+   ],
+   "faces": "w",
+   "width": 3.4,
+   "color": [
+    0.9,
+    0.75,
+    0.15
+   ]
+  },
+  {
+   "id": "kl_rensan",
+   "kind": "plate",
+   "zh": "仁三路",
+   "en": "REN 3RD RD",
+   "pos": [
+    50.0,
+    2.6,
+    15.98
+   ],
+   "faces": "n",
+   "width": 2.4,
+   "color": [
+    0.1,
+    0.35,
+    0.6
+   ]
+  },
+  {
+   "id": "kl_aisi",
+   "kind": "plate",
+   "zh": "愛四路",
+   "en": "AI 4TH RD",
+   "pos": [
+    96.0,
+    2.6,
+    91.98
+   ],
+   "faces": "n",
+   "width": 2.4,
+   "color": [
+    0.1,
+    0.35,
+    0.6
+   ]
+  },
+  {
+   "id": "kl_dianji",
+   "kind": "shop",
+   "zh": "奠濟宮",
+   "en": "DIANJI TEMPLE",
+   "pos": [
+    65.0,
+    5.6,
+    106.98
+   ],
+   "faces": "n",
+   "width": 5.0,
+   "color": [
+    0.6,
+    0.1,
+    0.08
+   ],
+   "lit": true
+  },
+  {
+   "id": "kl_herbal",
+   "kind": "shop",
+   "zh": "中藥行",
+   "en": "HERBAL PHARMACY",
+   "pos": [
+    56.02,
+    4.4,
+    31.0
+   ],
+   "faces": "e",
+   "width": 4.0,
+   "color": [
+    0.15,
+    0.4,
+    0.25
+   ],
+   "lit": true
+  },
+  {
+   "id": "kl_dingbian",
+   "kind": "shop",
+   "zh": "鼎邊趖",
+   "en": "DINGBIANCUO",
+   "pos": [
+    56.02,
+    4.4,
+    53.0
+   ],
+   "faces": "e",
+   "width": 4.0,
+   "color": [
+    0.85,
+    0.2,
+    0.1
+   ],
+   "lit": true
+  },
+  {
+   "id": "kl_tea",
+   "kind": "shop",
+   "zh": "泡沫紅茶",
+   "en": "BUBBLE TEA",
+   "pos": [
+    56.02,
+    4.4,
+    71.0
+   ],
+   "faces": "e",
+   "width": 4.0,
+   "color": [
+    0.95,
+    0.85,
+    0.7
+   ],
+   "lit": true
+  },
+  {
+   "id": "kl_corner_shop",
+   "kind": "shop",
+   "zh": "便利商店",
+   "en": "CORNER SHOP",
+   "pos": [
+    73.98,
+    4.4,
+    31.0
+   ],
+   "faces": "w",
+   "width": 4.0,
+   "color": [
+    0.15,
+    0.45,
+    0.7
+   ],
+   "lit": true
+  },
+  {
+   "id": "kl_tempura",
+   "kind": "shop",
+   "zh": "天婦羅",
+   "en": "TEMPURA",
+   "pos": [
+    73.98,
+    4.4,
+    61.0
+   ],
+   "faces": "w",
+   "width": 4.0,
+   "color": [
+    0.95,
+    0.75,
+    0.2
+   ],
+   "lit": true
+  },
+  {
+   "id": "kl_steps",
+   "kind": "plate",
+   "zh": "石階 · 往山上",
+   "en": "STEPS UP THE HILL",
+   "pos": [
+    36.0,
+    4.6,
+    92.12
+   ],
+   "faces": "n",
+   "width": 3.2,
+   "color": [
+    0.6,
+    0.1,
+    0.08
+   ]
+  }
+ ]
+}

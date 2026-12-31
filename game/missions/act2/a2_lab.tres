@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="lead"]
+script = ExtResource("2_obj")
+id = &"lead"
+text = "Hear Lulu's news at the studio"
+kind = 0
+flag = "a2_lab_lead"
+marker_id = &"a4_lulu"
+
+[sub_resource type="Resource" id="in"]
+script = ExtResource("2_obj")
+id = &"in"
+text = "Get into Penglai's Nangang lab: quietly, by the breach in the north wall; or by the main gate, in the garbage truck (one can of petrol)"
+kind = 0
+flag = "a2_lab_in"
+marker_id = &"a2_lab_gate"
+
+[sub_resource type="Resource" id="schedule"]
+script = ExtResource("2_obj")
+id = &"schedule"
+text = "Find the trial schedule (records, upstairs)"
+kind = 0
+flag = "a2_evidence_3"
+marker_id = &"a2_evidence_3"
+
+[sub_resource type="Resource" id="victor"]
+script = ExtResource("2_obj")
+id = &"victor"
+text = "Search Victor Tsai's office (upstairs)"
+kind = 0
+flag = "a2_victor_seen"
+marker_id = &"a2_victor"
+
+[sub_resource type="Resource" id="pb7c"]
+script = ExtResource("2_obj")
+id = &"pb7c"
+text = "Find out what the bioreactor is making"
+kind = 0
+flag = "a2_pb7c_seen"
+marker_id = &"a2_pb7c"
+
+[sub_resource type="Resource" id="out"]
+script = ExtResource("2_obj")
+id = &"out"
+text = "Get out of the compound"
+kind = 0
+flag = "a2_lab_out"
+marker_id = &"a2_lab_gate"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a2_lab"
+title = "The Last Truck"
+description = "Penglai is emptying its Nangang lab for the port. The trial schedule, the third piece of evidence, is going with it."
+giver = "Act 2"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("lead"), SubResource("in"), SubResource("schedule"), SubResource("victor"), SubResource("pb7c"), SubResource("out")])
+reward_flags = Array[String](["a2_lab_done"])

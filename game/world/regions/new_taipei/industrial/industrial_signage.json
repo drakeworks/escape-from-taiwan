@@ -1,0 +1,203 @@
+{
+ "_comment": "Zhonghe industrial park signs (WP-077 stage 2, D-130), Traditional Chinese + English. faces = the direction the text faces (n = -z, s = +z, e = +x, w = -x). tools/fonts/make_signage_font.py subsets the CJK font to every *signage.json: rerun it after editing.",
+ "signs": [
+  {
+   "id": "zh_park_gate",
+   "kind": "shop",
+   "zh": "中和工業區",
+   "en": "ZHONGHE INDUSTRIAL PARK",
+   "pos": [
+    -299.69,
+    6.2,
+    0.0
+   ],
+   "faces": "e",
+   "width": 8.0,
+   "color": [
+    0.1,
+    0.3,
+    0.55
+   ]
+  },
+  {
+   "id": "zh_jian1",
+   "kind": "plate",
+   "zh": "建一路",
+   "en": "JIAN 1ST RD.",
+   "pos": [
+    -301.94,
+    2.9,
+    -9.4
+   ],
+   "faces": "e",
+   "width": 1.6,
+   "color": [
+    0.1,
+    0.3,
+    0.55
+   ]
+  },
+  {
+   "id": "zh_wh_a",
+   "kind": "shop",
+   "zh": "永豐物流 A倉",
+   "en": "YONG-FENG LOGISTICS A",
+   "pos": [
+    -369.0,
+    7.0,
+    19.99
+   ],
+   "faces": "n",
+   "width": 10.0,
+   "color": [
+    0.15,
+    0.4,
+    0.25
+   ]
+  },
+  {
+   "id": "zh_wh_b",
+   "kind": "shop",
+   "zh": "永豐物流 B倉",
+   "en": "YONG-FENG LOGISTICS B",
+   "pos": [
+    -441.0,
+    7.0,
+    19.99
+   ],
+   "faces": "n",
+   "width": 10.0,
+   "color": [
+    0.15,
+    0.4,
+    0.25
+   ]
+  },
+  {
+   "id": "zh_loading",
+   "kind": "plate",
+   "zh": "卸貨區",
+   "en": "LOADING BAY",
+   "pos": [
+    -382.75,
+    5.6,
+    19.99
+   ],
+   "faces": "n",
+   "width": 2.4,
+   "color": [
+    0.9,
+    0.75,
+    0.1
+   ]
+  },
+  {
+   "id": "zh_garage",
+   "kind": "shop",
+   "zh": "大發汽車修理廠",
+   "en": "TA-FA AUTO REPAIR",
+   "pos": [
+    -321.0,
+    4.9,
+    15.99
+   ],
+   "faces": "n",
+   "width": 10.0,
+   "color": [
+    0.85,
+    0.2,
+    0.1
+   ]
+  },
+  {
+   "id": "zh_diesel",
+   "kind": "shop",
+   "zh": "中和油料",
+   "en": "DIESEL",
+   "pos": [
+    -455.0,
+    4.6,
+    -15.66
+   ],
+   "faces": "s",
+   "width": 8.0,
+   "color": [
+    0.9,
+    0.6,
+    0.1
+   ]
+  },
+  {
+   "id": "zh_no_flames",
+   "kind": "plate",
+   "zh": "嚴禁煙火",
+   "en": "NO SMOKING, NO FLAMES",
+   "pos": [
+    -454.0,
+    0.7,
+    -27.79
+   ],
+   "faces": "s",
+   "width": 2.4,
+   "color": [
+    0.92,
+    0.9,
+    0.82
+   ]
+  },
+  {
+   "id": "zh_truck_park",
+   "kind": "plate",
+   "zh": "貨運停車場",
+   "en": "TRUCK PARK",
+   "pos": [
+    -362.0,
+    2.25,
+    -12.79
+   ],
+   "faces": "s",
+   "width": 2.2,
+   "color": [
+    0.1,
+    0.3,
+    0.55
+   ]
+  },
+  {
+   "id": "zh_factory",
+   "kind": "shop",
+   "zh": "新義精密五金",
+   "en": "HSIN-YI PRECISION METAL",
+   "pos": [
+    -317.0,
+    7.5,
+    -13.99
+   ],
+   "faces": "s",
+   "width": 12.0,
+   "color": [
+    0.2,
+    0.2,
+    0.5
+   ]
+  },
+  {
+   "id": "zh_tucheng",
+   "kind": "plate",
+   "zh": "往 土城 道路封閉",
+   "en": "To Tucheng: road closed",
+   "pos": [
+    -475.99,
+    2.6,
+    0.0
+   ],
+   "faces": "e",
+   "width": 3.6,
+   "color": [
+    0.9,
+    0.75,
+    0.1
+   ]
+  }
+ ]
+}

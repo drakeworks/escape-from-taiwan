@@ -1,0 +1,59 @@
+{
+ "_comment": "Travel exit signs (WP-063), for the sign font only: the exits' sign_zh / sign_en (taipei_region.gd EXITS, new_taipei_landing.gd).",
+ "signs": [
+  {
+   "id": "exit_west",
+   "kind": "plate",
+   "zh": "往 永和 福和橋",
+   "en": "To Yonghe, Fuhe Bridge",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "faces": "w",
+   "width": 1,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "exit_east",
+   "kind": "plate",
+   "zh": "往 基隆 國道三號",
+   "en": "To Keelung, Freeway 3",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "faces": "w",
+   "width": 1,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "exit_back",
+   "kind": "plate",
+   "zh": "往 台北 信義",
+   "en": "To Taipei, Xinyi",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "faces": "w",
+   "width": 1,
+   "color": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

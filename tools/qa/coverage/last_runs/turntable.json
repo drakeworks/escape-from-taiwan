@@ -1,0 +1,329 @@
+{
+ "source": "turntables at checkpoint 0241 (WP-193)",
+ "subjects": [
+  {
+   "id": "player_zhen_body",
+   "kind": "characters",
+   "source": "res://game/player/eft_player.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "infected_walker",
+   "kind": "characters",
+   "source": "res://game/characters/infected/infected.tscn + res://game/characters/infected/walker.tres",
+   "placeholder": false
+  },
+  {
+   "id": "infected_brute",
+   "kind": "characters",
+   "source": "res://game/characters/infected/infected.tscn + res://game/characters/infected/variants/brute.tres",
+   "placeholder": false
+  },
+  {
+   "id": "infected_crawler",
+   "kind": "characters",
+   "source": "res://game/characters/infected/infected.tscn + res://game/characters/infected/variants/crawler.tres",
+   "placeholder": false
+  },
+  {
+   "id": "infected_patient",
+   "kind": "characters",
+   "source": "res://game/characters/infected/infected.tscn + res://game/characters/infected/variants/patient.tres",
+   "placeholder": false
+  },
+  {
+   "id": "infected_runner",
+   "kind": "characters",
+   "source": "res://game/characters/infected/infected.tscn + res://game/characters/infected/variants/runner.tres",
+   "placeholder": false
+  },
+  {
+   "id": "survivor_npc",
+   "kind": "characters",
+   "source": "res://game/characters/survivor/survivor.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "penglai_guard",
+   "kind": "characters",
+   "source": "res://game/characters/penglai/penglai_guard.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "humanoid_npc",
+   "kind": "characters",
+   "source": "res://game/characters/humanoid/humanoid_npc.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "character.humanoid_base",
+   "kind": "characters",
+   "source": "res://assets/Models/Quaternius/ZombieApocalypse/Characters_Shaun.gltf",
+   "placeholder": false
+  },
+  {
+   "id": "character.infected_base",
+   "kind": "characters",
+   "source": "res://assets/Models/Quaternius/ZombieApocalypse/Zombie_Basic.gltf",
+   "placeholder": false
+  },
+  {
+   "id": "character.infected_brute",
+   "kind": "characters",
+   "source": "res://assets/Models/Quaternius/ZombieApocalypse/Zombie_Arm.gltf",
+   "placeholder": false
+  },
+  {
+   "id": "character.infected_crawler",
+   "kind": "characters",
+   "source": "res://assets/Models/Quaternius/ZombieApocalypse/Zombie_Basic.gltf",
+   "placeholder": false
+  },
+  {
+   "id": "character.infected_runner",
+   "kind": "characters",
+   "source": "res://assets/Models/Quaternius/ZombieApocalypse/Zombie_Chubby.gltf",
+   "placeholder": false
+  },
+  {
+   "id": "character.penglai_guard",
+   "kind": "characters",
+   "source": "res://assets/Models/Quaternius/ZombieApocalypse/Characters_Shaun.gltf",
+   "placeholder": false
+  },
+  {
+   "id": "character.survivor_a",
+   "kind": "characters",
+   "source": "res://assets/Models/Quaternius/ZombieApocalypse/Characters_Matt.gltf",
+   "placeholder": false
+  },
+  {
+   "id": "character.survivor_b",
+   "kind": "characters",
+   "source": "res://assets/Models/Quaternius/ZombieApocalypse/Characters_Lis.gltf",
+   "placeholder": false
+  },
+  {
+   "id": "character.survivor_c",
+   "kind": "characters",
+   "source": "res://assets/Models/Quaternius/ZombieApocalypse/Characters_Sam.gltf",
+   "placeholder": false
+  },
+  {
+   "id": "weapon.bamboo_spear",
+   "kind": "weapons",
+   "source": "res://game/assets/models/weapons/bamboo_spear.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "weapon.baseball_bat",
+   "kind": "weapons",
+   "source": "res://game/assets/models/weapons/baseball_bat.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "weapon.chef_cleaver",
+   "kind": "weapons",
+   "source": "res://game/assets/models/weapons/chef_cleaver.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "weapon.fire_extinguisher",
+   "kind": "weapons",
+   "source": "res://game/assets/models/weapons/fire_extinguisher.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "weapon.flare_gun",
+   "kind": "weapons",
+   "source": "res://game/assets/models/weapons/flare_gun.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "weapon.gang_pistol",
+   "kind": "weapons",
+   "source": "res://game/assets/models/weapons/gang_pistol.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "weapon.golf_umbrella",
+   "kind": "weapons",
+   "source": "res://game/assets/models/weapons/golf_umbrella.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "weapon.mrt_hammer",
+   "kind": "weapons",
+   "source": "res://game/assets/models/weapons/mrt_hammer.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "weapon.nail_gun",
+   "kind": "weapons",
+   "source": "res://game/assets/models/weapons/nail_gun.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "weapon.police_pistol",
+   "kind": "weapons",
+   "source": "res://game/assets/models/weapons/police_pistol.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "weapon.police_shotgun",
+   "kind": "weapons",
+   "source": "res://game/assets/models/weapons/police_shotgun.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "weapon.pvc_cannon",
+   "kind": "weapons",
+   "source": "res://game/assets/models/weapons/pvc_cannon.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "weapon.slingshot",
+   "kind": "weapons",
+   "source": "res://game/assets/models/weapons/slingshot.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "weapon.speargun",
+   "kind": "weapons",
+   "source": "res://game/assets/models/weapons/speargun.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "weapon.steel_pipe",
+   "kind": "weapons",
+   "source": "res://game/assets/models/weapons/steel_pipe.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "weapon.steering_wheel_lock",
+   "kind": "weapons",
+   "source": "res://game/assets/models/weapons/steering_wheel_lock.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "weapon.wok",
+   "kind": "weapons",
+   "source": "res://game/assets/models/weapons/wok.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "arms.first_person",
+   "kind": "weapons",
+   "source": "res://game/assets/models/fp_arms.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "pickup.pickup_battery",
+   "kind": "weapons",
+   "source": "res://modules/wieldables/pickups/pickup_battery.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "pickup.pickup_flashlight",
+   "kind": "weapons",
+   "source": "res://modules/wieldables/pickups/pickup_flashlight.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "pickup.pickup_laser_ammo",
+   "kind": "weapons",
+   "source": "res://modules/wieldables/pickups/pickup_laser_ammo.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "pickup.pickup_laser_rifle",
+   "kind": "weapons",
+   "source": "res://modules/wieldables/pickups/pickup_laser_rifle.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "pickup.pickup_pickaxe",
+   "kind": "weapons",
+   "source": "res://modules/wieldables/pickups/pickup_pickaxe.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "pickup.pickup_pistol",
+   "kind": "weapons",
+   "source": "res://modules/wieldables/pickups/pickup_pistol.tscn",
+   "placeholder": false
+  },
+  {
+   "id": "drivable.sedan",
+   "kind": "vehicles",
+   "source": "DrivableCar body_kind sedan",
+   "placeholder": false
+  },
+  {
+   "id": "drivable.delivery",
+   "kind": "vehicles",
+   "source": "DrivableCar body_kind delivery",
+   "placeholder": false
+  },
+  {
+   "id": "drivable.scooter",
+   "kind": "vehicles",
+   "source": "DrivableCar body_kind scooter",
+   "placeholder": false
+  },
+  {
+   "id": "carkit.delivery",
+   "kind": "vehicles",
+   "source": "res://assets/Models/Kenney/CarKit/delivery.glb",
+   "placeholder": false
+  },
+  {
+   "id": "carkit.garbage-truck",
+   "kind": "vehicles",
+   "source": "res://assets/Models/Kenney/CarKit/garbage-truck.glb",
+   "placeholder": false
+  },
+  {
+   "id": "carkit.hatchback-sports",
+   "kind": "vehicles",
+   "source": "res://assets/Models/Kenney/CarKit/hatchback-sports.glb",
+   "placeholder": false
+  },
+  {
+   "id": "carkit.police",
+   "kind": "vehicles",
+   "source": "res://assets/Models/Kenney/CarKit/police.glb",
+   "placeholder": false
+  },
+  {
+   "id": "carkit.sedan",
+   "kind": "vehicles",
+   "source": "res://assets/Models/Kenney/CarKit/sedan.glb",
+   "placeholder": false
+  },
+  {
+   "id": "carkit.suv-luxury",
+   "kind": "vehicles",
+   "source": "res://assets/Models/Kenney/CarKit/suv-luxury.glb",
+   "placeholder": false
+  },
+  {
+   "id": "carkit.suv",
+   "kind": "vehicles",
+   "source": "res://assets/Models/Kenney/CarKit/suv.glb",
+   "placeholder": false
+  },
+  {
+   "id": "carkit.taxi",
+   "kind": "vehicles",
+   "source": "res://assets/Models/Kenney/CarKit/taxi.glb",
+   "placeholder": false
+  },
+  {
+   "id": "carkit.van",
+   "kind": "vehicles",
+   "source": "res://assets/Models/Kenney/CarKit/van.glb",
+   "placeholder": false
+  }
+ ]
+}

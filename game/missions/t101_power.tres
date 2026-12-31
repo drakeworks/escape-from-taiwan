@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/interact_objective.gd" id="3_int"]
+
+[sub_resource type="Resource" id="power"]
+script = ExtResource("3_int")
+target_id = &"t101_generator"
+id = &"power"
+text = "Fuel and start the building generator in B2"
+
+[resource]
+script = ExtResource("1_def")
+id = &"t101_power"
+title = "Restore the Power"
+description = "The Taipei 101 lifts are dead. The building's emergency generator is on parking level B2 (take the parking ramp or the mall stairs down). It needs a fuel can: the cars parked down there may still have fuel in their boots."
+giver = "A dead lift in Taipei 101"
+start_message = "Mission: restore the power. The generator is in B2."
+completion_message = "The generator is running: the Taipei 101 lifts have power."
+objectives = Array[ExtResource("2_obj")]([SubResource("power")])
+reward_flags = Array[String](["t101_power_on"])

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/collect_items_objective.gd" id="3_col"]
+
+[sub_resource type="Resource" id="lobby"]
+script = ExtResource("2_obj")
+id = &"lobby"
+text = "See who is in the lobby"
+kind = 0
+flag = "a1_morning_done"
+marker_id = &"a1_kao"
+
+[resource]
+script = ExtResource("1_def")
+id = &"a1_morning"
+title = "Morning"
+description = "The fever broke. The garbage truck still plays its tune, and someone is sitting in the lobby downstairs."
+giver = "Act 1"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("lobby")])

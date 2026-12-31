@@ -1,0 +1,12 @@
+TEST START res://tools/qa/tests/test_eft_death.gd
+  ok   with no save, there is nothing to load
+  ok   death pauses the game and opens the EFT death screen (load disabled without a save; the framework screen stays hidden)
+  ok   'Return to safehouse': unpaused, alive with half health, at the safehouse start (inside its safe zone: true)
+  ok   the backpack is empty; equipped vest and bat and the quick slot are kept
+  ok   hunger is back to at least 30 and status effects are cleared
+  ok   a bag with the backpack's 4 items lies where the player died { "bandage": 2, "bottled_water": 1, "metal_pipe": 1 }
+  ok   after a save and load the bag is still there with its contents
+  ok   emptying the bag gives everything back; the bag disappears and is forgotten
+  ok   'Load last save' loads the newest save: alive at full health
+  ok   'Main menu' opens the main menu, unpaused
+TEST PASS res://tools/qa/tests/test_eft_death.gd

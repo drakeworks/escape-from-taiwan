@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/characters/humanoid/humanoid_visual.gd" id="1_s"]
+
+[node name="HumanoidVisual" type="Node3D"]
+script = ExtResource("1_s")
+catalog_id = &"character.humanoid_base"
+placeholder_kind = "character"

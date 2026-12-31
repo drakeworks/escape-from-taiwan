@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+
+[sub_resource type="Resource" id="stop"]
+script = ExtResource("2_obj")
+id = &"stop"
+text = "Stop the window-screen van"
+kind = 0
+flag = "side_screens_met"
+marker_id = &"side_screens_van"
+
+[sub_resource type="Resource" id="batteries"]
+script = ExtResource("2_obj")
+id = &"batteries"
+text = "Two batteries for the loudspeaker"
+kind = 0
+flag = "side_screens_batteries"
+marker_id = &"side_screens_van"
+
+[sub_resource type="Resource" id="windows"]
+script = ExtResource("2_obj")
+id = &"windows"
+text = "Show him the windows at home"
+kind = 0
+flag = "side_screens_done"
+marker_id = &"side_screens_van"
+
+[resource]
+script = ExtResource("1_def")
+id = &"side_screens"
+title = "Fix Your Window Screens"
+description = "The window-screen van still goes round. Its loudspeaker is dying."
+giver = "Side story"
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("stop"), SubResource("batteries"), SubResource("windows")])

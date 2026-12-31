@@ -1,0 +1,238 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=33 format=3]
+
+[ext_resource type="Script" path="res://game/systems/loot/loot_table.gd" id="1_lt"]
+[ext_resource type="Script" path="res://game/systems/loot/loot_entry.gd" id="2_le"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/clothing_wear.tres" id="9_cw"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/tracking_slips.tres" id="9_slp"]
+
+[sub_resource type="Resource" id="e1"]
+script = ExtResource("2_le")
+item_id = &"metal_pipe"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e2"]
+script = ExtResource("2_le")
+item_id = &"duct_tape"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e3"]
+script = ExtResource("2_le")
+item_id = &"bottled_water"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 3
+
+[sub_resource type="Resource" id="e4"]
+script = ExtResource("2_le")
+item_id = &"backpack"
+weight = 0.5
+chance = 0.5
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e5"]
+script = ExtResource("2_le")
+item_id = &"canned_food"
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="wp018"]
+script = ExtResource("2_le")
+item_id = &"steering_wheel_lock"
+weight = 1.5
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_wp019_0"]
+script = ExtResource("2_le")
+item_id = &"nail_gun"
+weight = 0.5
+chance = 0.25
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_wp019_1"]
+script = ExtResource("2_le")
+item_id = &"nails"
+weight = 1.0
+chance = 0.6
+min_count = 10
+max_count = 30
+
+[sub_resource type="Resource" id="e_fuel"]
+script = ExtResource("2_le")
+item_id = &"fuel_can"
+weight = 1.2
+chance = 0.5
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_scrap"]
+script = ExtResource("2_le")
+item_id = &"scrap_wood"
+weight = 1.0
+chance = 0.5
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e_fire"]
+script = ExtResource("2_le")
+item_id = &"firecracker_string"
+weight = 0.8
+chance = 0.4
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_bottle"]
+script = ExtResource("2_le")
+item_id = &"glass_bottle"
+weight = 1.5
+chance = 0.7
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e_brick"]
+script = ExtResource("2_le")
+item_id = &"brick"
+weight = 0.8
+chance = 0.5
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_golf_umbrella"]
+script = ExtResource("2_le")
+item_id = &"golf_umbrella"
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_bamboo_spear"]
+script = ExtResource("2_le")
+item_id = &"bamboo_spear"
+weight = 0.6
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_mrt_hammer"]
+script = ExtResource("2_le")
+item_id = &"mrt_hammer"
+weight = 0.4
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_speargun"]
+script = ExtResource("2_le")
+item_id = &"speargun"
+weight = 0.25
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_speargun_spear"]
+script = ExtResource("2_le")
+item_id = &"speargun_spear"
+weight = 0.6
+chance = 1.0
+min_count = 1
+max_count = 3
+
+[sub_resource type="Resource" id="e_flare_gun"]
+script = ExtResource("2_le")
+item_id = &"flare_gun"
+weight = 0.35
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_flare_cartridge"]
+script = ExtResource("2_le")
+item_id = &"flare_cartridge"
+weight = 0.6
+chance = 1.0
+min_count = 1
+max_count = 3
+
+[sub_resource type="Resource" id="e_rebar"]
+script = ExtResource("2_le")
+item_id = &"rebar"
+weight = 0.6
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e6"]
+script = ExtResource("2_le")
+item_id = &"tyre_repair_kit"
+weight = 1.5
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e7"]
+script = ExtResource("2_le")
+item_id = &"toolbox"
+weight = 0.4
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_wp119_cash"]
+script = ExtResource("2_le")
+item_id = &"cash"
+weight = 0.6
+chance = 1.0
+min_count = 1
+max_count = 3
+
+[sub_resource type="Resource" id="e_wp119_card"]
+script = ExtResource("2_le")
+item_id = &"bank_card"
+weight = 0.3
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_wp119_receipt"]
+script = ExtResource("2_le")
+item_id = &"receipt"
+weight = 0.6
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e_wp117_slip"]
+script = ExtResource("2_le")
+table = ExtResource("9_slp")
+weight = 0.3
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e_wp091_wear"]
+script = ExtResource("2_le")
+table = ExtResource("9_cw")
+weight = 0.15
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[resource]
+script = ExtResource("1_lt")
+guaranteed = Array[ExtResource("2_le")]([])
+entries = Array[ExtResource("2_le")]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("wp018"), SubResource("e_wp019_0"), SubResource("e_wp019_1"), SubResource("e_fuel"), SubResource("e_scrap"), SubResource("e_fire"), SubResource("e_bottle"), SubResource("e_brick"), SubResource("e_golf_umbrella"), SubResource("e_bamboo_spear"), SubResource("e_mrt_hammer"), SubResource("e_speargun"), SubResource("e_speargun_spear"), SubResource("e_flare_gun"), SubResource("e_flare_cartridge"), SubResource("e_rebar"), SubResource("e6"), SubResource("e7"), SubResource("e_wp119_cash"), SubResource("e_wp119_card"), SubResource("e_wp119_receipt"), SubResource("e_wp117_slip"), SubResource("e_wp091_wear")])
+rolls_min = 1
+rolls_max = 3
+empty_chance = 0.25

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="InfectedSettings" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/characters/infected/infected_settings.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+voice_pitch = 0.78
+step_length = 0.9
+variant_id = &"brute"
+catalog_id = &"character.infected_brute"
+model_scale = 1.05
+max_health = 260.0
+head_multiplier = 1.3
+head_bullet_multiplier = 2.0
+limb_multiplier = 0.5
+stagger_damage = 60.0
+stagger_min_damage = 30.0
+walk_speed = 0.7
+run_speed = 2.4
+acceleration = 4.0
+turn_speed_deg = 150.0
+wander_radius = 4.0
+idle_time_min = 3.0
+idle_time_max = 8.0
+attack_damage = 32.0
+attack_range = 1.7
+attack_cooldown = 2.4
+attack_windup = 0.9
+attack_recovery = 0.8
+attack_hit_radius = 0.75
+attack_reach = 1.25
+attack_height = 1.3
+bite_chance = 0.1
+attack_knockback = 7.0
+stun_time = 0.6
+sight_range = 16.0
+eye_height = 1.85
+scream_radius = 12.0
+flock_spread = 0.6
+separation_radius = 2.0
+avoidance_priority = 1.0

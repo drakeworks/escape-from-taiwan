@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
+[ext_resource type="Script" path="res://game/systems/missions/objectives/interact_objective.gd" id="3_int"]
+
+[sub_resource type="Resource" id="power"]
+script = ExtResource("3_int")
+target_id = &"t101_generator"
+id = &"power"
+text = "Start the building generator in B2"
+
+[sub_resource type="Resource" id="radio"]
+script = ExtResource("3_int")
+target_id = &"t101_radio"
+id = &"radio"
+text = "Use the radio on the 89F observatory"
+
+[resource]
+script = ExtResource("1_def")
+id = &"t101_radio"
+title = "Radio on 89F"
+description = "A note at the lobby security desk: the observatory on 89F has an emergency radio. Get the building's power back, find the keycards, and call out."
+giver = "Note at the Taipei 101 security desk"
+start_message = "Mission: reach the emergency radio on 89F. First the building needs power."
+completion_message = "Static, then a voice. Someone out there answered."
+sequential = true
+objectives = Array[ExtResource("2_obj")]([SubResource("power"), SubResource("radio")])
+reward_flags = Array[String](["t101_radio_done", "m3_radio_contact"])

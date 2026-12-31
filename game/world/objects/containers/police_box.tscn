@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/systems/loot/loot_container.gd" id="1_loot"]
+[ext_resource type="PackedScene" path="res://framework/interaction/components/BasicInteraction.tscn" id="2_inter"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/police_locker.tres" id="3_table"]
+
+[sub_resource type="BoxShape3D" id="shape_body"]
+size = Vector3(1.05, 0.6, 0.66)
+
+[node name="PoliceBox" type="StaticBody3D"]
+collision_layer = 3
+script = ExtResource("1_loot")
+look = &"box_police"
+inventory_name = "Police Scooter Box"
+loot_table = ExtResource("3_table")
+slots = 12
+search_time = 3.5
+noise_radius = 8.0
+
+[node name="BasicInteraction" parent="." instance=ExtResource("2_inter")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("shape_body")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

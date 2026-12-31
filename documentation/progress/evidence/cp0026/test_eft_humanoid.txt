@@ -1,0 +1,11 @@
+TEST START res://tools/qa/tests/test_eft_humanoid.gd
+  ok   humanoid NPC: catalog model with an active AnimationTree, driven by the agent's LocomotionAnimator (no bob)
+  ok   blend follows speed: idle 0.00, walking at 1.50 m/s 1.00, playback x1.00
+  ok   the model faces where it walks (forward·motion 1.00, right hand on the right) and its hand swings 0.29 m
+  ok   running blends to run (2.00, x1.25); a slow walk slows the clip (x0.60); stopping returns to idle
+  ok   one-shots: a light hit plays hit, a heavy one stagger, play_action plays an attack [&"hit", &"stagger", &"attack_1"]
+  ok   death from the Damageable: dead state, the body stays down (head 1.13 -> 0.42 m), no more actions
+  ok   swapping to the infected model rebuilds the tree: it shambles ('Walking_D_Skeletons', blend 1.00)
+  ok   variants: scale x1.2 (1.75 -> 2.10 m), tint on 9 meshes
+  ok   a placeholder model without animations walks without a tree and without errors
+TEST PASS res://tools/qa/tests/test_eft_humanoid.gd

@@ -1,0 +1,10 @@
+# Rebuilt by Godot on first open
+.godot/
+# Test logs, builds, checkpoints
+.qa_logs/
+/exports/
+/build/
+/deliveries/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AmmoItemPD" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://modules/wieldables/item_types/AmmoItemPD.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/steel_balls.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"steel_balls"
+category = &"ammo"
+weight_kg = 0.01
+value = 3
+rarity = 0
+tags = Array[StringName]([&"slingshot_ammo"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+name = "Steel Balls"
+descpription = "Small steel balls for a slingshot."
+icon = ExtResource("2_icon")
+is_stackable = true
+stack_size = 40
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")

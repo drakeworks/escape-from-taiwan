@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="PowerUnlockItemPD" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/systems/powers/power_unlock_item_pd.gd" id="1_cls"]
+[ext_resource type="Texture2D" path="res://game/items/icons/syringe_beehive.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/items/eft_item_data.gd" id="3_eft"]
+
+[sub_resource type="Resource" id="EFTItemData_1"]
+script = ExtResource("3_eft")
+id = &"syringe_beehive"
+category = &"quest"
+weight_kg = 0.05
+value = 0
+rarity = 4
+tags = Array[StringName]([&"power", &"serum"])
+model_id = &""
+
+[resource]
+script = ExtResource("1_cls")
+power_id = &"beehive_blast"
+name = "Serum Syringe: Beehive Blast"
+descpription = "A syringe of orange serum that smells of gunpowder and temple incense. Use it to gain Beehive Blast."
+icon = ExtResource("2_icon")
+is_stackable = false
+stack_size = 1
+drop_scene = "res://game/items/pickups/generic_item_pickup.tscn"
+metadata/eft = SubResource("EFTItemData_1")
