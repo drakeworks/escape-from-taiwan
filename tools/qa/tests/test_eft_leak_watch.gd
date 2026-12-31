@@ -123,8 +123,8 @@ func run() -> void:
 			var margin := 0.0
 			if k == "objects":
 				margin = 40.0
-			elif k == "nodes" and pair[1] == at_keelung:
-				margin = 5.0
+			elif k == "nodes":
+				margin = 5.0   # the yard's too: its pool holds other bodies at every visit, of more or fewer parts (0268, ten trips: 1456, 1461, 1455, 1452, 1459)
 			elif k == "resources":
 				margin = 10.0
 			if per > margin:

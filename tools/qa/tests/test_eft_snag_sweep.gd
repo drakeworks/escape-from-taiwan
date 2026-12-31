@@ -18,6 +18,18 @@ const KNOWN := {}
 var snags := []
 
 
+## The side on which the way ahead is open after the fewest steps, as a player sees it. (By a coin's toss he went the wrong way
+## beside the arcade at the 7GO now and then and leaned on the house's wall until he counted as held: full QA of 0268.)
+func _free_side(p: Node3D) -> StringName:
+	var ahead : Vector3 = -p.global_basis.z * 0.6
+	for k in range(1, 9):
+		for side in [&"right", &"left"]:
+			var step : Vector3 = p.global_basis.x * (0.25 * k if side == &"right" else -0.25 * k)
+			if !p.test_move(p.global_transform, step) and !p.test_move(p.global_transform.translated(step), ahead):
+				return side
+	return &"left" if randf() < 0.5 else &"right"
+
+
 func _walk(p: Node3D, path: PackedVector3Array, key: String) -> Dictionary:
 	var i := 1
 	var t_total := 0.0
@@ -58,7 +70,7 @@ func _walk(p: Node3D, path: PackedVector3Array, key: String) -> Dictionary:
 		if still > 1.2 and !nudged:
 			nudged = true   # a player would hop and side-step
 			Input.action_press(&"jump")
-			Input.action_press(&"left" if randf() < 0.5 else &"right")
+			Input.action_press(_free_side(p))
 			await seconds(0.5)
 			Input.action_release(&"jump")
 			Input.action_release(&"left")

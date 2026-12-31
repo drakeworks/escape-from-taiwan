@@ -17,8 +17,8 @@ fail=0
 use_data_folder "${XDG_DATA_HOME:-$LOG/userdata}"
 
 # Errors that are artefacts of the headless dummy renderer or engine shutdown, not project bugs.
-# The RID and PagedAllocator lines are the details of "Resources still in use at exit", printed on macOS (KI-085).
-IGNORE='Resources still in use at exit|RID allocations of type .* were leaked at exit|Pages in use exist at exit in PagedAllocator|ObjectDB instances leaked|mesh_get_surface_count|Parameter "m" is null|Custom cursor shape not supported|Blend file import is enabled|at: |^\s*$'
+# The RID, PagedAllocator and "shaders ... were never freed" lines are the details of "Resources still in use at exit", printed on macOS (KI-085).
+IGNORE='Resources still in use at exit|shaders of type .* were never freed|RID allocations of type .* were leaked at exit|Pages in use exist at exit in PagedAllocator|ObjectDB instances leaked|mesh_get_surface_count|Parameter "m" is null|Custom cursor shape not supported|Blend file import is enabled|at: |^\s*$'
 
 if [ ! -f .godot/global_script_class_cache.cfg ]; then
   echo "== cold import"

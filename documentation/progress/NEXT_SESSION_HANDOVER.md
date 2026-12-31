@@ -6,7 +6,7 @@
 
 ## Stopping point (0268)
 
-WP-238 is done: what could be put right without the owner's playthrough (CHANGELOG 0268). He said he plays it through next.
+WP-238 is done: what could be put right without the owner's playthrough (CHANGELOG 0268). He said he plays it through next: wait for what he finds. The full QA ran on it (301 tests; three faults of tests put right; DEVELOPMENT_LOG 0268) and a Mac app was built from it; no ZIP.
 
 ## Before it (0267, no ZIP and no app made: D-307)
 
