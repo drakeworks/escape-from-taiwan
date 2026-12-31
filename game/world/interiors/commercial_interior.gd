@@ -254,6 +254,14 @@ func _ground_floor() -> void:
 	home.thing("med_cart", -87.2, 113.0, Vector2(-0.3, 1))
 	home.thing("crates", -84.0, 111.5, Vector2(0, 1))
 	home.papers(Rect2(-92.0, 112.0, 6.0, 3.5), y + 0.01, 5)
+	# The corridor: rails for the patients, notices, papers on the floor.
+	home.handrail(false, 112.15, 124.5, -95.94, 1.0, y, [Vector2(113.4, 114.6), Vector2(120.9, 122.1)])
+	home.handrail(false, 112.15, 124.5, -94.06, -1.0, y, [Vector2(119.4, 121.4), Vector2(122.9, 124.1)])
+	home.thing("noticeboard", -95.93, 117.2, Vector2(1, 0), 1.6)
+	home.thing("mrt_ad_clinic", -94.07, 113.6, Vector2(-1, 0), 1.25)
+	home.thing("pictures", -94.07, 117.0, Vector2(-1, 0), 1.7)
+	home.thing("calendar", -95.93, 123.6, Vector2(1, 0), 1.65)
+	home.papers(Rect2(-95.7, 112.0, 1.4, 12.5), y + 0.01, 9)
 	# Consultation: desk, chairs, drawers (loot), examination couch.
 	home.thing("desk", -102.6, 113.45, Vector2(0, 1))
 	home.thing("table_set", -99.0, 116.9, Vector2(0, -1))

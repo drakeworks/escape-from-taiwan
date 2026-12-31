@@ -96,6 +96,7 @@ func _parts() -> void:
 				bad.append(name + " uv2")
 				break
 	check(n > 150 and bad.is_empty(), "%d parts load, light enough near and far %s" % [n, bad])
+	_ceiling()
 	var up := []
 	for k in ["scooter", "scooter_far"]:
 		var m := VehicleModels.mesh(k)
@@ -103,6 +104,34 @@ func _parts() -> void:
 		if absf(foot) > 0.04:
 			up.append("%s %.2f" % [k, foot])
 	check(up.is_empty(), "the scooters' wheels touch the ground they are placed over %s" % [up])
+
+
+## WP-238: under a temple's roof one sees its ceiling, boards that face down, nowhere the tiles' ribs (they came through the one sheet there was).
+func _ceiling() -> void:
+	for k in ["temple_roof", "temple_roof_far"]:
+		var a := (StreetKit.part_mesh(k) as ArrayMesh).surface_get_arrays(0)
+		var at : PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var out : PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+		var of : PackedInt32Array = a[Mesh.ARRAY_INDEX]
+		var bare := 0
+		var looked := 0
+		for ix in 23:
+			for iz in 9:
+				var p := Vector2(-4.4 + ix * 0.4 + 0.013, -2.2 + iz * 0.55 + 0.017)
+				var low := INF
+				var down := false
+				for t in range(0, of.size(), 3):
+					var q := [at[of[t]], at[of[t + 1]], at[of[t + 2]]]
+					if maxf(maxf(q[0].x, q[1].x), q[2].x) < p.x or minf(minf(q[0].x, q[1].x), q[2].x) > p.x or maxf(maxf(q[0].z, q[1].z), q[2].z) < p.y or minf(minf(q[0].z, q[1].z), q[2].z) > p.y:
+						continue
+					var h = Geometry3D.ray_intersects_triangle(Vector3(p.x, -5.0, p.y), Vector3.UP, q[0], q[1], q[2])
+					if h != null and h.y < low:
+						low = h.y
+						down = out[of[t]].y < -0.3
+				looked += 1
+				if !down:
+					bare += 1
+		check(looked == 207 and bare == 0, "%s: from below one sees its ceiling at all of %d points (%d without)" % [k, looked, bare])
 
 
 func _signs() -> void:

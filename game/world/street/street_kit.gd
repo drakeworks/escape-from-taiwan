@@ -79,6 +79,7 @@ const WALLS := {
 	"indoor_metro_dark": ["", Vector2(1.2, 0.62), Color(0.54, 0.535, 0.51), Color(0.54, 0.535, 0.51), Color.WHITE, 0.45],   # over its tracks, grey with brake dust
 	"indoor_metro_stone": ["", Vector2(1.8, 0.9), Color(0.50, 0.45, 0.375), Color(0.50, 0.45, 0.375), Color.WHITE, 0.10],   # Taipei 101's stone, in sheets
 	"indoor_tower_dark": ["", Vector2(1.5, 0.9), Color(0.27, 0.27, 0.275), Color(0.27, 0.27, 0.275), Color.WHITE, 0.08],   # its observatory's walls, in dark sheets (WP-232)
+	"indoor_store": ["", Vector2.ONE, Color(0.87, 0.87, 0.85), Color(0.87, 0.87, 0.85), Color.WHITE, 0.08],   # a convenience store's, a grey skirting (WP-238: they were one flat white)
 	"indoor_lab": ["", Vector2.ONE, Color(0.80, 0.82, 0.81), Color(0.80, 0.82, 0.81), Color.WHITE, 0.10],   # white, a teal skirting
 	"indoor_home": ["", Vector2.ONE, Color(0.80, 0.77, 0.69), Color(0.80, 0.77, 0.69), Color.WHITE, 0.07],   # a flat's painted walls with a wooden skirting
 	"indoor_home_green": ["", Vector2.ONE, Color(0.66, 0.72, 0.64), Color(0.66, 0.72, 0.64), Color.WHITE, 0.07],
@@ -215,7 +216,7 @@ static func _wall_material(key: String, floor_y := 3.3, storey := 3.0, ground_y 
 	m.set_shader_parameter("coat", (1.53 if key in ["paint_temple", "paint_stone", "paint_fort"] else 1.0) if key.begins_with("paint") else 0.0)
 	m.set_shader_parameter("pitched", 1.0 if key == "roof_tile" else 0.0)
 	m.set_shader_parameter("indoors", 1.0 if key.begins_with("indoor") else 0.0)
-	m.set_shader_parameter("dado", Color(0.10, 0.36, 0.37, 0.022) if key == "indoor_lab" else (Color(0.30, 0.195, 0.125, 0.009) if key.begins_with("indoor_home") else Color(0.10, 0.10, 0.105, 0.009) if key == "indoor_office" else Color(0.27, 0.43, 0.36, 0.120) if key == "indoor_school" else Color(0.42, 0.55, 0.49, 0.115)))
+	m.set_shader_parameter("dado", Color(0.10, 0.36, 0.37, 0.022) if key == "indoor_lab" else (Color(0.30, 0.195, 0.125, 0.009) if key.begins_with("indoor_home") else Color(0.10, 0.10, 0.105, 0.009) if key in ["indoor_office", "indoor_store"] else Color(0.27, 0.43, 0.36, 0.120) if key == "indoor_school" else Color(0.42, 0.55, 0.49, 0.115)))
 	m.set_shader_parameter("panels", w[1] if key.begins_with("panel") or key.begins_with("indoor_metro") or key == "indoor_tower_dark" else Vector2.ZERO)
 	m.set_shader_parameter("upstairs", 1.0 if key in ["indoor_floors", "indoor_lab", "indoor_office", "indoor_school"] or key.begins_with("indoor_home") else 0.0)
 	m.set_shader_parameter("floor_y", floor_y)
@@ -709,6 +710,11 @@ func next_sign(kind: String) -> String:
 				least = n
 				best = s.id
 	return best
+
+
+## Where a road was dug up and mended: a shade darker than the rest, and whole (WP-238: black and worn through it looked like soot in squares).
+const MENDED := Color(0.215, 0.215, 0.215)
+const MENDED_OLD := Color(0.31, 0.305, 0.29)
 
 
 ## Paint on the road: [param what] a mark of the sheet or "" for a stripe w x h, at [param at], its foot towards [param yaw].
@@ -1522,7 +1528,7 @@ const FITTINGS := {
 	"kitchen": [["shelf_bowls"], [["counter_kitchen", 0.5, 0.72, 0.0], ["table_set", 0.30, 0.30, 0.0], ["table_set", 0.70, 0.30, 0.0], ["crates", 0.12, 0.60, 0.5]], "m_rice"],
 	"tea": [["shelf_tea", "shelf_tea", "shelf_drink"], [["counter_tea", 0.35, 0.28, 0.0], ["counter_tea", 0.62, 0.28, 0.0], ["table_set", 0.30, 0.62, 0.0], ["table_set", 0.72, 0.62, 0.0]], "m_drink"],
 	"clothes": [["shelf_clothes"], [["rail_clothes", 0.32, 0.30, 0.0], ["rail_clothes", 0.32, 0.60, 0.0], ["rail_clothes", 0.72, 0.45, 0.5], ["counter_clothes", 0.70, 0.82, 0.0]], ""],
-	"laundromat": [["washer"], [], ""],
+	"laundromat": [["washer"], [["seats", 0.42, 0.30, 0.0], ["seats", 0.42, 0.372, 1.0], ["counter_clothes", 0.62, 0.56, 0.0], ["counter_clothes", 0.62, 0.62, 1.0]], ""],
 	"clinic": [["shelf_clinic"], [["cot", 0.20, 0.62, 0.0], ["cot", 0.40, 0.62, 0.0], ["cot", 0.60, 0.62, 0.0], ["cot", 0.80, 0.62, 0.0], ["counter_drug", 0.72, 0.22, 0.0]], ""],
 	"store": [["shelf_grocery", "crates", "shelf_daily"], [["crates", 0.35, 0.50, 0.2], ["crates", 0.62, 0.55, -0.2]], ""],
 	"produce": [["crates"], [["produce_stand", 0.32, 0.20, 0.0], ["produce_stand", 0.40, 0.55, 0.0], ["crates", 0.75, 0.62, 0.3]], ""],
@@ -1532,7 +1538,7 @@ const FITTINGS := {
 }
 ## Room each takes on the floor (x, height, z).
 const TAKES := {"produce_stand": Vector3(2.4, 0.9, 1.0), "shelf_drug": Vector3(1.22, 1.8, 0.38), "shelf_clinic": Vector3(1.22, 1.8, 0.38), "shelf_herb": Vector3(1.22, 1.8, 0.38), "shelf_tea": Vector3(1.22, 1.8, 0.38), "shelf_drink": Vector3(1.22, 1.8, 0.38), "shelf_incense": Vector3(1.22, 1.8, 0.38), "shelf_grocery": Vector3(1.22, 1.8, 0.38), "shelf_daily": Vector3(1.22, 1.8, 0.38), "shelf_fire": Vector3(1.22, 1.8, 0.38), "shelf_clothes": Vector3(1.22, 1.8, 0.38), "shelf_bowls": Vector3(1.22, 1.8, 0.38), "shelf_store": Vector3(1.22, 1.8, 0.38), "counter_drug": Vector3(1.8, 1.0, 0.56), "counter_tea": Vector3(1.8, 1.0, 0.56), "counter_shrine": Vector3(1.8, 1.0, 0.56), "counter_fire": Vector3(1.8, 1.0, 0.56), "counter_hard": Vector3(1.8, 1.0, 0.56), "counter_clothes": Vector3(1.8, 1.0, 0.56), "shelf_tools": Vector3(1.24, 1.9, 0.42), "counter_glass": Vector3(1.8, 1.0, 0.56), "counter_kitchen": Vector3(2.6, 0.9, 0.78),
-	"table_set": Vector3(1.0, 0.74, 0.62), "crates": Vector3(1.2, 0.85, 0.45), "rail_clothes": Vector3(1.8, 1.6, 0.36), "washer": Vector3(0.76, 1.85, 0.76), "cot": Vector3(0.8, 0.45, 1.9), "altar": Vector3(2.2, 1.0, 0.72), "clutter": Vector3(0.9, 0.5, 0.35)}
+	"table_set": Vector3(1.0, 0.74, 0.62), "seats": Vector3(2.5, 0.46, 0.5), "crates": Vector3(1.2, 0.85, 0.45), "rail_clothes": Vector3(1.8, 1.6, 0.36), "washer": Vector3(0.76, 1.85, 0.76), "cot": Vector3(0.8, 0.45, 1.9), "altar": Vector3(2.2, 1.0, 0.72), "clutter": Vector3(0.9, 0.5, 0.35)}
 
 
 ## Fits a shop [param w] wide and [param d] deep behind its front at [param at] (z 0 the front, -d the back wall): shelves along the walls, what
@@ -1591,6 +1597,11 @@ func fit_shop(at: Transform3D, w: float, d: float, kind: String, keep := [], old
 				part(v[0], at_wall(at, p.x, ground, p.z, v[3]), Color.WHITE, old)
 		for k in 5:
 			part("litter_paper", at_wall(at, w * (0.2 + 0.15 * k), ground + 0.012, -d * (0.25 + 0.12 * (k % 3)), k * 1.7), Color.WHITE, 0.3)
+	if kind == "laundromat":    # what the last customers left: baskets, a heap on the floor, magazines to wait with
+		for v : Array in [["st_magazines", 0.42, 0.45, 0.0], ["st_baskets", 0.52, 0.55, 0.3], ["st_baskets", 0.72, 0.64, 1.2], ["clothes_heap", 0.32, 0.60, 0.8], ["clothes_heap", 0.66, 0.34, 2.4], ["litter_paper", 0.55, 0.20, 1.0], ["litter_paper", 0.30, 0.48, 2.0]]:
+			var p := Vector3(float(v[1]) * w, 0.0, -float(v[2]) * d)
+			if free.call(p, 1.0):
+				part(v[0], at_wall(at, p.x, ground + 0.012, p.z, v[3]), Color.WHITE, old)
 	if kind in ["noodle", "breakfast", "kitchen", "tea", "clinic"]:
 		part("fan_wall", at_wall(at, 0.22, ground + 2.35, -d * 0.45, PI * 0.5), Color.WHITE, old)
 	for z : float in [-d * 0.28, -d * 0.70]:
@@ -1662,7 +1673,7 @@ func road(r: Rect2, y: float, yellow := false, wear := 0.78) -> void:
 			put.call(a, mid + s * (half - 0.28), 5.0, 0.12, Color(0.70, 0.16, 0.12) if rng.randf() < 0.3 else white, wear)
 		a += 5.2
 	for k in int((a1 - a0) / 7.0):
-		put.call(rng.randf_range(a0 + 3.0, a1 - 3.0), mid + rng.randf_range(-0.8, 0.8) * (half - 1.2), rng.randf_range(1.0, 7.0), rng.randf_range(0.7, 1.9), Color(0.055, 0.055, 0.058) if k % 3 else Color(0.16, 0.155, 0.145), 0.95, -0.004)
+		put.call(rng.randf_range(a0 + 3.0, a1 - 3.0), mid + rng.randf_range(-0.8, 0.8) * (half - 1.2), rng.randf_range(1.0, 7.0), rng.randf_range(0.7, 1.9), MENDED if k % 3 else MENDED_OLD, 0.1, -0.004)
 	var turn := Basis.IDENTITY if along_x_ else Basis(Vector3.UP, PI * 0.5)
 	a = a0 + 6.0
 	while a < a1 - 3.0:

@@ -171,6 +171,9 @@ const FILLS := {
 	"meeting": {"tall": ["bookcase", "office_plant"], "low": ["office_cooler", "office_copier", "seats", "office_plant", "sofa"], "hung": ["whiteboard", "pictures", "noticeboard"], "middle": ["meeting"], "about": ["litter_paper"]},
 	"office": {"tall": ["bookcase", "file_cabinets", "office_plant"], "low": ["office_copier", "office_cooler", "file_cabinets", "seats"], "hung": ["whiteboard", "noticeboard", "calendar", "pictures"], "middle": ["office_station"], "about": ["litter_paper", "litter_box"]},
 	"lab": {"tall": ["shelf_clinic", "server_rack", "s_locker"], "low": ["lab_counter", "med_cart", "oxygen_bottle"], "hung": ["whiteboard", "calendar", "noticeboard"], "middle": ["lab_bench"], "about": ["litter_paper"]},
+	"boss": {"tall": ["bookcase", "bookcase", "office_plant"], "low": ["office_plant", "sofa", "office_cooler", "office_plant"], "hung": ["pictures", "pictures", "calendar"], "middle": [], "about": ["litter_paper"]},
+	"isolation": {"tall": ["shelf_clinic", "s_locker"], "low": ["med_cart", "oxygen_bottle", "iv_stand", "lab_counter", "wheelchair"], "hung": ["whiteboard", "calendar"], "middle": ["gurney", "gurney", "med_cart"], "about": ["litter_paper"]},
+	"garage": {"tall": ["shelf_tools", "shelf_store", "s_locker", "shelf_store"], "low": ["workbench_home", "tyres", "drum", "tool_chest", "crates", "jerrycans", "tyres", "pallet"], "hung": ["calendar", "noticeboard"], "middle": [], "about": ["litter_paper", "litter_paper", "litter_box"]},
 	"cold": {"tall": ["shelf_clinic", "server_rack", "shelf_clinic"], "low": ["cases_pb", "crates", "med_cart"], "hung": ["calendar"], "middle": ["cases_pb"], "about": ["litter_box"]},
 	"packing": {"tall": ["rack_bay", "shelf_store", "rack_bay"], "low": ["cases_pb", "crates", "pallet", "tool_chest", "desk"], "hung": ["whiteboard", "calendar"], "middle": ["cases_pb", "pallet"], "about": ["litter_box", "litter_paper"]},
 }

@@ -278,6 +278,30 @@ func _falling() -> void:
 		off.append(p.y - g.position.y if !g.is_empty() else INF)
 	check(off.min() > -0.05 and off.max() < 0.6, "a big one lies along a steep stair: head, chest and hips %.2f, %.2f, %.2f m over the steps" % off)
 	h.get_parent().queue_free()
+	# ... and whichever way he stood on it: across the stair he leans with it, not against it, and his hands lie on the steps (WP-238: a whole arm lay 60 cm deep in them).
+	fallen = []
+	for v in 3:
+		for k in 8:
+			var f := _somebody("character.infected_base", Vector3(-2.7 + 0.24 * fallen.size(), -1.4, 152.55))
+			f.get_parent().collision_layer = 0
+			f.get_parent().rotation.y = TAU * k / 8.0
+			fallen.append([f, v])
+	await frames(5)
+	for f : Array in fallen:
+		f[0].die(f[1])
+	await frames(210)
+	deep = 0.0
+	var who := ""
+	for f : Array in fallen:
+		var sk := (f[0] as HumanoidCharacter).visual.skeleton()
+		for b in sk.get_bone_count():
+			var p := sk.global_transform * sk.get_bone_global_pose(b).origin
+			var g := get_viewport().world_3d.direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(p + Vector3(0, 0.7, 0), p - Vector3(0, 2, 0), 1))
+			if !g.is_empty() and g.position.y - p.y > deep:
+				deep = g.position.y - p.y
+				who = "%s, fall %d, turned %d" % [sk.get_bone_name(b), f[1], roundi(rad_to_deg(f[0].get_parent().rotation.y))]
+		f[0].get_parent().queue_free()
+	check(deep < 0.10, "twenty-four who fall on a stair every way lie on the steps, not in them: %.2f m deep at most (%s)" % [deep, who])
 	for s in steps_:
 		s.queue_free()
 	# ... and level at the edge of a platform, though there is ground 1.2 m further down.

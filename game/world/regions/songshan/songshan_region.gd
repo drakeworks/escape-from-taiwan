@@ -500,6 +500,7 @@ func _apron_masts() -> void:
 		l.spot_angle = 55.0
 		l.shadow_enabled = false
 		add_child(l)
+		StreetLights.at_dusk(l)
 		floodlights += 1
 
 

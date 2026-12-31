@@ -4,7 +4,11 @@
 
 **In a new conversation, read [../development/NEW_SESSION_SETUP.md](../development/NEW_SESSION_SETUP.md) first:** what the ZIP holds, the setup, the commands and the way of working.
 
-## Stopping point (0267, no ZIP and no app made: D-307)
+## Stopping point (0268)
+
+WP-238 is done: what could be put right without the owner's playthrough (CHANGELOG 0268). He said he plays it through next.
+
+## Before it (0267, no ZIP and no app made: D-307)
 
 WP-237 is done: falls beside parked scooters, the null meshes at every load (KI-099), and flashing the owner saw (KI-100: the filming tool's two cameras in one window, and the red lamps of the hospital's trial ward). The last ZIP and Mac app are 0266's. **Since 2026-12-31 the full QA, the ZIP and the app are made only when the owner asks (D-307).**
 
@@ -21,7 +25,7 @@ Lips, cloth and hair, KI-074, KI-075 and the owner's list of visual problems (1 
   **When the owner says "go": begin here.** In this order:
   a. If he sent EFT-report-….zip files: open each (tools/qa/open_report.sh), put them right first.
   b. If he sent frame rates (item 13 of his list: near fires, crowds, trees, at the top of the tower; and which Mac): put right what is slow (KI-062, KI-004). From the top the nearest blocks cost up to about 170 more draw calls since KI-095: look there first.
-  c. Otherwise no package is entered. Left: on stairs a body that falls aslant dips its fingertips into a step. KI-101: the walking surface's message, about once in ten loads. Next free: WP-238, D-308, KI-102, version 0268.
+  c. Otherwise no package is entered. Next free: WP-239, D-308, KI-102, version 0269.
   1. The owner's playthrough on his Mac, with the test menu (the key left of 1, or Cmd+T). A build went out with 0266.
   2. The owner's word on the city from the tower and the menus (cp0264, cp0265), the faces and the powers (cp0263), the Golden Harvest's singing, the night of the fireworks, the night and menu music (WP-206) and the voices (WP-171); the names in the credits; commercial or not (RF-28).
   3. Polish before new features; no more download requests; no extra agents if they slow the work down (the owner).

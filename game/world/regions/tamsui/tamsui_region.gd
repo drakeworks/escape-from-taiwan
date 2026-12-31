@@ -878,6 +878,19 @@ func _wharf() -> void:
 		furn.solid_box("wood_light", Vector3(h.position.x + 8.9, 0.9, z + 0.25), Vector3(9.2, 1.8, 0.44))
 		street.part("counter_hard", Transform3D(Basis(Vector3.UP, -PI * 0.5), Vector3(h.position.x + 6.0, G, z + 4.6)), Color.WHITE, 0.3)
 		furn.solid_box("wood_light", Vector3(h.position.x + 6.0, 0.5, z + 4.6), Vector3(0.6, 1.0, 1.8))
+		# The store room's half of each, to the back (WP-238: twelve metres of bare floor): shelves on, a pallet of boxes, nets and drums.
+		for i in 5:
+			street.part("shelf_store" if (i + k) % 2 else "shelf_tools", Transform3D(Basis.IDENTITY, Vector3(h.position.x + 15.2 + i * 1.3, G, z + 0.25)), Color.WHITE, -0.3)
+		furn.solid_box("wood_light", Vector3(h.position.x + 17.8, 0.9, z + 0.25), Vector3(6.6, 1.8, 0.44))
+		var heap := Vector3(h.position.x + 16.6, G + 0.02, z + 4.4)
+		street.part("pallet", Transform3D(Basis(Vector3.UP, 0.12 - 0.3 * k), heap), Color.WHITE, -0.3)
+		street.part("crates", Transform3D(Basis(Vector3.UP, 1.4 + k), heap + Vector3(1.9, 0, 0.5)), Color.WHITE, -0.3)
+		furn.solid_box("wood_light", heap + Vector3(0, 0.5, 0), Vector3(1.2, 1.0, 1.1))
+		furn.solid_box("wood_light", heap + Vector3(1.9, 0.4, 0.5), Vector3(0.7, 0.8, 0.7))
+		street.part("net_heap", Transform3D(Basis(Vector3.UP, 2.2 - k), Vector3(h.end.x - 7.4, G + 0.02, z + 6.9)), Color.WHITE, -0.3)
+		for i in 3:
+			street.part("drum", Transform3D(Basis(Vector3.UP, i * 2.0), Vector3(h.end.x - 1.0 - (i % 2) * 0.66, G + 0.02, z + 0.95 + (i / 2) * 0.66)), [Color(0.12, 0.26, 0.46), Color(0.50, 0.16, 0.10), Color(0.16, 0.34, 0.24)][i], -0.3)
+		furn.solid_box("black_metal", Vector3(h.end.x - 1.33, 0.45, z + 1.25), Vector3(1.2, 0.9, 1.2))
 		street.part("net_heap", Transform3D(Basis(Vector3.UP, 1.2 + k), Vector3(h.position.x - 1.6, G, h.position.y + 1.8 + k * 14.4)), Color.WHITE, 0.4)
 	deco.box("plank", Vector3(-170.0, G + 0.01, 44.0), Vector3(26.0, 0.02, 24.0))   # the boardwalk east of the basin
 	for k in 4:
@@ -900,7 +913,7 @@ func _wharf() -> void:
 	for z : float in [c.position.y + 3.4, c.end.y - 11.4]:
 		street.mark("", Vector3(c.get_center().x, G + 0.018, z), 0.0, white, Vector2(c.size.x - 4.0, 0.12), 0.8)
 	for k in 5:
-		street.mark("", Vector3(c.position.x + 8.0 + k * 15.0, G + 0.017, c.get_center().y + 3.0 * sin(k * 2.0)), 0.0, Color(0.055, 0.055, 0.058), Vector2(3.0 + k, 1.6), 0.95)
+		street.mark("", Vector3(c.position.x + 8.0 + k * 15.0, G + 0.017, c.get_center().y + 3.0 * sin(k * 2.0)), 0.0, StreetKit.MENDED, Vector2(3.0 + k, 1.6), 0.1)
 	for k in 5:   # trees in the strip between the rows
 		var at := Vector3(c.position.x + 8.0 + k * 16.0, G, c.position.y + 24.0)
 		_tree(at, "tree_slim" if k % 2 else "tree_camphor", 0.95)

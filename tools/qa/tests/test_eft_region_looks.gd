@@ -21,6 +21,18 @@ func _load(id: StringName) -> Node:
 	return get_tree().current_scene
 
 
+## WP-238: a region's masts and lamps burn at night and not at noon.
+func _dusk(where: String, at_least: int) -> void:
+	var sky := get_tree().get_first_node_in_group(&"t101_lighting")
+	var lit := []
+	for hour : float in [12.0, 21.5]:
+		sky.set_time_of_day(hour)
+		await frames(3)
+		lit.append(get_tree().get_nodes_in_group(&"dusk_light").filter(func(l: Light3D) -> bool: return l.visible and l.light_energy > 0.3).size())
+	var all := get_tree().get_nodes_in_group(&"dusk_light").size()
+	check(all >= at_least and lit == [0, all], "%s's %d floodlights and lamps: %d lit at noon, %d at night" % [where, all, lit[0], lit[1]])
+
+
 func run() -> void:
 	GameMode.set_mode(GameMode.Mode.FREE_ROAM)
 	EFTSave.autosave_on_region_change = false
@@ -35,6 +47,7 @@ func run() -> void:
 	var songshan := (await _load(&"songshan")).find_child("Songshan", true, false)
 	if songshan == null:
 		songshan = get_tree().current_scene
+	await _dusk("Songshan", SongshanRegion.MASTS.size())      # (leaves it at night)
 	var spots : Array = songshan.find_children("*", "SpotLight3D", false, false)
 	var bad := []
 	for l in spots:
@@ -51,6 +64,9 @@ func run() -> void:
 			clear = false
 	check(songshan.get("floodlights") == SongshanRegion.MASTS.size() and spots.size() >= SongshanRegion.MASTS.size() and bad.is_empty() and clear,
 		"Songshan's apron: %d floodlight masts, lit, aimed down and north over the apron (%s), clear of the airliners' wings" % [spots.size(), bad])
+
+	await _load(&"keelung")
+	await _dusk("Keelung", 20)
 
 	var doc := FileAccess.get_file_as_string(CHECKLIST)
 	var missing := []

@@ -24,6 +24,7 @@ signal navigation_ready(region: NavigationAutoBaker)
 @export var bake_bounds : AABB
 
 var is_baked : bool = false
+var _fresh : NavigationMesh      # what is being baked
 
 
 func _ready() -> void:
@@ -52,21 +53,24 @@ func _ready() -> void:
 
 func bake() -> void:
 	is_baked = false
-	# As bake_navigation_mesh() does it, but the mesh is tidied before the server sees it.
+	# As bake_navigation_mesh() does it, but the mesh is tidied before the server sees it. Baked into a mesh of its own:
+	# the region's one is read by the server whenever the map changes, on a busy machine also between the bake and the tidying (KI-101).
+	_fresh = navigation_mesh.duplicate()
 	var source := NavigationMeshSourceGeometryData3D.new()
 	NavigationServer3D.parse_source_geometry_data(navigation_mesh, source, self)
 	if bake_on_thread:
-		NavigationServer3D.bake_from_source_geometry_data_async(navigation_mesh, source, _on_baked)
+		NavigationServer3D.bake_from_source_geometry_data_async(_fresh, source, _on_baked.bind(_fresh))
 	else:
-		NavigationServer3D.bake_from_source_geometry_data(navigation_mesh, source)
-		_on_baked()
+		NavigationServer3D.bake_from_source_geometry_data(_fresh, source)
+		_on_baked(_fresh)
 
 
-func _on_baked() -> void:
-	if !is_inside_tree():
+func _on_baked(mesh: NavigationMesh) -> void:
+	if !is_inside_tree() or mesh != _fresh:         # (baked again meanwhile: that one counts)
 		return
-	tidy()
-	navigation_mesh = navigation_mesh   # hands the server the finished mesh
+	_fresh = null
+	tidy(mesh, global_transform, get_world_3d().navigation_map)
+	navigation_mesh = mesh   # hands the server the finished mesh
 	bake_finished.emit()
 
 
@@ -78,21 +82,18 @@ func _on_bake_finished() -> void:
 ## Takes the slivers out of the baked mesh: polygons so thin that two or more of their corners fall into one cell of
 ## the navigation map. The map joins polygons by the cells of their corners, so a sliver puts a third edge where only
 ## two can meet ("edge with another already-merged edge", KI-055) and may stand between two neighbours that belong
-## together. Without it they meet directly. Returns how many were taken out. (Set the mesh again afterwards.)
-func tidy() -> int:
-	if navigation_mesh == null or !is_inside_tree():
-		return 0
-	var map := get_world_3d().navigation_map
+## together. Without it they meet directly. [param at_] is where the mesh will stand. Returns how many were taken out.
+static func tidy(mesh: NavigationMesh, at_: Transform3D, map: RID) -> int:
 	var cell := NavigationServer3D.map_get_cell_size(map)
 	var tall := NavigationServer3D.map_get_cell_height(map)
 	var at : Array[Vector3i] = []
-	for v in navigation_mesh.get_vertices():
-		var g := global_transform * v
+	for v in mesh.get_vertices():
+		var g := at_ * v
 		at.append(Vector3i(floori(g.x / cell), floori(g.y / tall), floori(g.z / cell)))
 	var keep : Array[PackedInt32Array] = []
-	var count := navigation_mesh.get_polygon_count()
+	var count := mesh.get_polygon_count()
 	for i in count:
-		var polygon := navigation_mesh.get_polygon(i)
+		var polygon := mesh.get_polygon(i)
 		var cells := {}
 		for corner in polygon:
 			cells[at[corner]] = true
@@ -100,7 +101,7 @@ func tidy() -> int:
 			keep.append(polygon)
 	if keep.size() == count:
 		return 0
-	navigation_mesh.clear_polygons()
+	mesh.clear_polygons()
 	for polygon in keep:
-		navigation_mesh.add_polygon(polygon)
+		mesh.add_polygon(polygon)
 	return count - keep.size()

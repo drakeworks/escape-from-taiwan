@@ -12,15 +12,28 @@ const REGIONS := {
 }
 
 
+var early := {}
+
+
+## (Each frame: a baker that has polygons and says it is not done has let the server see them untidied.)
+func _process(_delta: float) -> void:
+	var scene := get_tree().current_scene
+	for b in (scene.find_children("*", "NavigationAutoBaker", true, false) if scene else []):
+		if !b.is_baked and b.navigation_mesh and b.navigation_mesh.get_polygon_count() > 0:
+			early[str(b.name)] = b.navigation_mesh.get_polygon_count()
+
+
 func run() -> void:
 	for name in REGIONS:
 		var before := _scene_id()
 		CogitoSceneManager.start_new_game(REGIONS[name])
 		await wait_until(func(): return _scene_id() != before and find_player() != null, 150.0)
 		var scene := get_tree().current_scene
+		early.clear()
 		var baked := func(): return scene.find_children("*", "NavigationAutoBaker", true, false).all(func(b): return b.is_baked)
 		check(await wait_until(baked, 60.0), "%s: the walking surface is baked" % name)
 		await seconds(1.0)
+		check(early.is_empty(), "%s: no region shows a surface that is not finished (KI-101: %s)" % [name, early.keys()])
 		var crowded := _crowded(scene)
 		check(crowded.is_empty(), "%s: no edge is shared by more than two polygons (%d; %s)" % [name, crowded.size(), crowded.slice(0, 3)])
 		if name == "new_taipei":

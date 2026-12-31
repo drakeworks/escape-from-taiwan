@@ -254,7 +254,7 @@ func _road() -> void:
 		var lane_a := k % 2 == 0
 		var at := Vector3(lerpf(-42.6, -37.6, a), GROUND + XinyiSouthBuilder.OVERLAY_LANE_B_Y + 0.004, lerpf(104.0, 187.0, b)) if lane_a else Vector3(lerpf(-106.0, -14.0, b), GROUND + XinyiSouthBuilder.OVERLAY_LANE_B_Y + 0.004, lerpf(148.6, 151.4, a))
 		var size := Vector2(lerpf(0.8, 1.9, b), lerpf(1.0, 6.0, a))
-		street.mark("", at, 0.0, Color(0.055, 0.055, 0.058) if k % 3 else Color(0.15, 0.147, 0.14), size if lane_a else Vector2(size.y, size.x), 0.95)
+		street.mark("", at, 0.0, StreetKit.MENDED if k % 3 else StreetKit.MENDED_OLD, size if lane_a else Vector2(size.y, size.x), 0.1)
 	for k in 8:
 		street.part("drain", Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(-36.55, GROUND + 0.02, 104.0 + k * 11.0)), Color.WHITE, 0.6)
 		street.part("drain", Transform3D(Basis.IDENTITY, Vector3(-104.0 + k * 11.6, GROUND + 0.03, 146.72)), Color.WHITE, 0.6)

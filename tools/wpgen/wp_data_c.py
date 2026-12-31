@@ -2986,6 +2986,22 @@ wp(id="WP-237", title="Small leftovers of 0266: falls among scooters, the null m
    risks=["Every death goes through _lie_down: walls, stairs and platforms are tested again."],
    evidence="Before: a leg up to 20 cm in a scooter, or tilted 34 degrees on one with a hand in the ground; after: beside them. KI-099 gone: two places threw a model away before the copy of its mesh was free. The bride's shin: nothing to put right.", followups=[])
 
+wp(id="WP-238", title="Everything that can be put right without the owner's playthrough", phase="P25", priority="P1", status="COMPLETE", completed_in="0268", size="M", milestone="M5",
+   deps=["WP-237"],
+   objective="Before he plays it through, the owner gets a game in which everything that can be seen, measured or tested without him has been looked at and put right.",
+   context="The owner on 2026-12-31: do everything you can without my game play first, so we have all issues fixed and good polish on the game. Left open: arms in the steps on stairs, KI-101, whether anything flashes on Taipei 101's upper floors.",
+   files=["game/characters/humanoid/humanoid_character.gd", "framework/world/navigation/navigation_auto_baker.gd", "game/world/street/street_kit.gd, room_kit.gd, street_lights.gd", "game/world/regions/**", "game/world/stores/store_builder.gd", "game/world/interiors/commercial_interior.gd", "taipei101/interiors/*.gd", "assets/street/temple_roof*", "tools/qa/tests/test_eft_*.gd, test_t101_upper.gd"],
+   prereqs=["None"],
+   scope=["The small leftovers of 0267.", "Pictures of every place of the five regions by day, and of a part of them at night and in rain, looked at one by one.", "Taipei 101's upper floors: surfaces that fight, pictures by day and night."],
+   excluded=["New features.", "What needs the owner: frame rates, his opinion of faces, powers, music and voices."],
+   steps=["The leftovers.", "Photographs; what looks wrong is corrected and photographed again.", "Surface check of the tower.", "Tests that would have found it."],
+   expected=["No arm in a step, no unfinished walking surface, no lamp burning at noon, no bare story room, nothing that flickers"],
+   tech=["Pictures: tools/qa/visual/shot_grid.gd --places. Surfaces: scene_audit.gd --within the tower's rectangle, with the upper floors loaded.", "A new thing on a floor stands 5 mm or more over what it lies on (test_eft_graphics_audit)."],
+   acceptance=["What was found is corrected and seen again; each kind of fault has a check that fails on the old state."],
+   testing=["test_eft_body_motion (24 falls on a stair), test_eft_nav_joins (no unfinished surface), test_eft_region_looks (lamps dark at noon), test_eft_route_departure (names stay on their boards), test_eft_street_kit (the temple roof's ceiling), test_eft_nangang_lab (rooms furnished), test_t101_upper (pictures clear of their frames).", "The tests of every place touched."],
+   risks=["Furniture in story rooms: doors, what is searched and where people come from are kept free, and the acts' tests walk there."],
+   evidence="documentation/progress/evidence/cp0268. KI-101's cause was a surface handed over before it was finished; the stairs' was a wrong sign (arms up to 60 cm in the steps).", followups=[])
+
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
    objective="Free open-licence assets that beat what AI can make (characters, animations, materials, sounds) arrive in the project with their licences recorded, ready for the style sheet and the presentation packages.",

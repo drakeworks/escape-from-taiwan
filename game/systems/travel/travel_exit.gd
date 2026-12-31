@@ -101,6 +101,9 @@ func _sign() -> void:
 	label.double_sided = false
 	label.shaded = false
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# (as large as the board takes: "To Taipei, Freeway 3" ran off a narrow one; WP-238)
+	var text := label.font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_CENTER, -1, label.font_size) * label.pixel_size
+	label.pixel_size *= minf(1.0, minf((board_w - 0.5) / maxf(text.x, 0.01), 1.8 / maxf(text.y, 0.01)))
 	label.position = Vector3(x + 0.26, top - 1.2, 0.0)
 	label.rotation.y = PI * 0.5   # faces local +x: back along the road, at the player coming out (who heads to -x)
 	add_child(label)

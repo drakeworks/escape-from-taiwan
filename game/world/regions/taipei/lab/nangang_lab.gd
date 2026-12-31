@@ -578,7 +578,7 @@ func _furnish() -> void:
 			rooms.put("fume_hood", Vector3(room[0] + 4.0 + k * 5.0, G, wall_z), 0.0 if north else PI, Color.WHITE, 0.1)
 		rooms.put("lab_counter", Vector3(415.45, G, cz + (0.6 if north else -0.4)), -PI * 0.5, Color.WHITE, 0.1)
 		rooms.put("gurney" if north else "med_cart", Vector3(398.4, G, cz - 3.0 if north else cz + 2.6), 1.2, Color.WHITE, 0.1)
-		rooms.papers(Rect2(room[0] + 2.0, cz + 1.2, 14.0, 1.4), G, 9)
+		rooms.papers(Rect2(room[0] + 2.0, cz + 1.2, 14.0, 1.4), G + 0.012, 9)
 	# Containment: tables with straps behind the glass, drips, what dried on the floor.
 	for k in 3:
 		var p := Vector3(418.5 + k * 3.5, G, -79.0)
@@ -611,7 +611,7 @@ func _furnish() -> void:
 		rooms.put("bookcase", Vector3(405.6 + k * 1.52, L1, -81.45))
 	rooms.put("desk", Vector3(SCHEDULE.x + 0.55, L1, SCHEDULE.z + 0.12))
 	rooms.put("file_cabinets", Vector3(409.6, L1, -70.0), -PI * 0.5)
-	rooms.papers(Rect2(399.0, -78.0, 8.0, 9.0), L1, 26)
+	rooms.papers(Rect2(399.0, -78.0, 8.0, 9.0), L1 + 0.012, 26)
 	# The server room: racks with lights, cable trays over them.
 	for k in 4:
 		var rx := 412.5 + k * 3.0
@@ -629,6 +629,13 @@ func _furnish() -> void:
 	rooms.put("tree_pot", Vector3(436.8, L1, -66.6), 0.7)
 	deco.box("lab_carpet", Vector3(431.0, L1 + 0.016, -74.6), Vector3(5.4, 0.012, 6.6))
 	detail.add_child(StreetKit.letters("蓬萊生技", Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(424.12, L1 + 2.35, -73.6)), 0.62, 0.05, Color(0.05, 0.34, 0.36)))
+	for k in 2:   # who comes to see him sits before the desk, or in the corner by the bookcases
+		rooms.put("office_chair", Vector3(LAPTOP.x - 1.2 + k * 2.4, L1, LAPTOP.z + 2.7), PI + 0.35 * (1 - 2 * k), Color.WHITE, 0.1)
+		rooms.put("lobby_sofa", Vector3(427.4, L1, -70.4 + k * 2.9), PI * k, Color.WHITE, 0.1)
+		furn.solid_box("wood_dark", Vector3(427.4, L1 + 0.35, -70.4 + k * 2.9), Vector3(2.2, 0.7, 0.8))
+	street.part("tea_table", Transform3D(Basis.IDENTITY, Vector3(427.4, L1 + 0.022, -68.95)), Color.WHITE, -0.1)
+	furn.solid_box("wood_dark", Vector3(427.4, L1 + 0.25, -68.95), Vector3(1.1, 0.5, 0.6))
+	deco.box("lab_carpet", Vector3(427.4, L1 + 0.016, -68.95), Vector3(3.4, 0.012, 3.0))
 	# Meeting room and open office.
 	rooms.put("meeting", Vector3(406.0, L1, -52.5))
 	deco.box("frame_steel", Vector3(415.86, L1 + 1.65, -52.5), Vector3(0.05, 1.32, 2.3))
@@ -642,7 +649,7 @@ func _furnish() -> void:
 		furn.box("lab_carpet", p + Vector3(0, 0.62, 0.52), Vector3(1.95, 1.24, 0.05))
 	rooms.put("file_cabinets", Vector3(437.6, L1, -52.0), -PI * 0.5)
 	rooms.put("tree_pot", Vector3(417.0, L1, -45.2), 1.2)
-	rooms.papers(Rect2(417.0, -58.0, 18.0, 9.0), L1, 24)
+	rooms.papers(Rect2(417.0, -58.0, 18.0, 9.0), L1 + 0.012, 24)
 	# The upper hall over the lobby: a sofa and a plant.
 	rooms.put("sofa", Vector3(393.0, L1, -81.2))
 	rooms.put("tree_pot", Vector3(390.9, L1, -81.0), 0.3)
@@ -687,6 +694,9 @@ func _fill_rooms() -> void:
 		var x0 : float = r[1] + (0.15 if r[1] <= LOBBY_X else 0.075)
 		var x1 : float = r[2] - 0.075
 		rooms.fill_room(Rect2(x0, z0, x1 - x0, z1 - z0), y, KIND[r[0]], keep[y] + [Vector3(r[5], CORR.x - 0.1 if north else CORR.y + 0.1, 2.0)], "n" if north else "s", "", 0.85)
+	# Behind the glass; and Victor Tsai's own room: windows on the yard and on the hall, the company's name on the wall left free.
+	rooms.fill_room(Rect2(416.075, B.position.y + WT, 11.85, CORR.x - 0.15 - B.position.y - WT), L0, "isolation", [], "", "s", 0.55)
+	rooms.fill_room(Rect2(424.075, B.position.y + WT, HALL_X - 424.15, CORR.x - 0.15 - B.position.y - WT), L1, "boss", keep[L1] + [Vector3(431.0, CORR.x - 0.1, 2.0), Vector3(424.1, -73.6, 1.7)], "ne", "", 0.85)
 	# The lobby, round the stair's core.
 	rooms.fill_room(Rect2(B.position.x + WT, B.position.y + WT, LOBBY_X - B.position.x - WT, B.size.y - 2.0 * WT), L0, "lobby", keep[L0] + [Vector3((ENTRANCE.x + ENTRANCE.y) * 0.5, B.end.y - WT, 3.6), Vector3(LOBBY_X, CORR.x + 2.0, 3.2), Vector3(388.0, -58.0, 2.6),
 			Vector3(382.6, -69.5, 2.7), Vector3(382.6, -66.5, 2.7), Vector3(382.6, -63.5, 2.7), Vector3(382.6, -60.5, 2.7)], "wns", "", 0.7)

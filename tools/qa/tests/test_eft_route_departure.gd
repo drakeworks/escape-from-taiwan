@@ -57,6 +57,17 @@ func run() -> void:
 	var on_ground := ship.global_position.distance_to(KeelungRegion.SHIP_DEPARTURE) < 0.1 and freighter.global_position.distance_to(KeelungRegion.FREIGHTER_DEPARTURE) < 0.1
 	check(posts.has("ship") and posts.has("freighter") and on_ground, "Keelung in story mode: the ship's and the freighter's departures %s" % [posts])
 
+	# WP-238: every route's name stays on the pale part of its board, below the band; the road's sign on its board.
+	var over := []
+	for d : RouteDeparture in k.departures:
+		for l : Label3D in d.find_children("*", "Label3D", true, false):
+			var box := l.get_aabb()
+			if box.size.x > 0.96 or (l.position.y < 1.4 and l.position.y + box.end.y > 1.44) or l.position.y + box.position.y < 0.99:
+				over.append("%s: %.2f wide, from %.2f to %.2f" % [l.text, box.size.x, l.position.y + box.position.y, l.position.y + box.end.y])
+	for e in get_tree().root.find_children("*", "TravelExit", true, false):
+		if e.label and (e.label.get_aabb().size.x > minf(7.0, e.size.z - 3.0) - 0.3 or e.label.get_aabb().size.y > 1.95):
+			over.append("%s: %s" % [e.label.text, e.label.get_aabb().size])
+	check(over.is_empty(), "the names stay on their boards %s" % [over])
 	var offered_unknown := await _use(ship)
 	mm.set_flag("a3_authority_done", true)
 	mm.set_flag("a3_fei_met", true)

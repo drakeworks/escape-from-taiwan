@@ -456,7 +456,7 @@ func _lie_down(forward: bool, tries := 0) -> void:
 	if !is_nan(at[0]) and !is_nan(at[1]):
 		pitch = clampf(atan2(at[1] - at[0], tall * 0.7), -0.7, 0.7)
 	if !is_nan(at[2]) and !is_nan(at[3]):
-		roll = clampf(atan2(at[2] - at[3], 0.6), -0.6, 0.6)
+		roll = clampf(atan2(at[3] - at[2], 0.6), -0.6, 0.6)          # (about the way he lies a positive turn lowers the first side)
 	# What lies behind his feet: there he needs room too, his knees on his face; he slides on as far as that takes, and as there is room ahead.
 	var behind : float = BEHIND[1 if forward else 0] * tall / 1.65
 	var slide := minf(behind - _room(up, -way, behind, out), maxf(_room(up, way, tall + 0.15 + behind, out) - tall - 0.15, 0.0))
@@ -470,6 +470,64 @@ func _lie_down(forward: bool, tries := 0) -> void:
 	tw.tween_method(func(k: float) -> void:
 		visual.quaternion = from.slerp(to, k)
 		visual.position = there * k, 0.0, 1.0, 0.55).set_trans(Tween.TRANS_SINE)
+	if absf(pitch) + absf(roll) > 0.05:
+		get_tree().create_timer(maxf(_length(&"death_3" if forward else &"death_1"), _length(&"death_2")) + 0.1).timeout.connect(_rest_hands)
+
+
+## On stairs and slopes a hand of the flat clip hangs in the air or lies in a step: lifted onto what is under it once he lies still (WP-238). The animation is over then and is switched off.
+func _rest_hands() -> void:
+	var sk := visual.skeleton() if visual and is_dead and is_inside_tree() else null
+	if sk == null or tree == null or sk.find_bone("Wrist.L") < 0:
+		return
+	tree.active = false
+	var was := {}
+	for s : String in ["L", "R"]:
+		var upper := sk.find_bone("UpperArm." + s)
+		var wrist := sk.find_bone("Wrist." + s)
+		was[upper] = sk.get_bone_pose_rotation(upper)
+		was[wrist] = sk.get_bone_pose_rotation(wrist)
+		for i in 3:
+			_lift(sk, upper, [sk.find_bone("LowerArm." + s), wrist], 0.045)
+		var tips := []
+		for f : String in ["Index", "Middle", "Ring", "Pinky", "Thumb"]:
+			for n : String in ["2.", "4.", "3."]:
+				if sk.find_bone(f + n + s) >= 0:
+					tips.append(sk.find_bone(f + n + s))
+		for i in 3:
+			_lift(sk, wrist, tips, 0.02)
+	var to := {}
+	for b : int in was:
+		to[b] = sk.get_bone_pose_rotation(b)
+	var tw := create_tween()
+	tw.tween_method(func(k: float) -> void:
+		if is_dead:
+			for b : int in was:
+				sk.set_bone_pose_rotation(b, (was[b] as Quaternion).slerp(to[b], k)), 0.0, 1.0, 0.25)
+
+
+## Turns [param bone] up until none of [param ends] is nearer the ground under it than [param clear] metres.
+func _lift(sk: Skeleton3D, bone: int, ends: Array, clear: float) -> void:
+	var G := sk.global_transform
+	var from : Vector3 = G * sk.get_bone_global_pose(bone).origin
+	var most := 0.0
+	var dir := Vector3.ZERO
+	for e : int in ends:
+		var p : Vector3 = G * sk.get_bone_global_pose(e).origin
+		var q := PhysicsRayQueryParameters3D.create(p + Vector3(0, 0.45, 0), p - Vector3(0, 0.2, 0), 1)
+		q.exclude = [body.get_rid()] if body else []
+		var hit := get_world_3d().direct_space_state.intersect_ray(q)
+		var flat := Vector2(p.x - from.x, p.z - from.z).length()
+		if hit.is_empty() or flat < 0.02:
+			continue
+		var a := ((hit.position as Vector3).y + clear - p.y) / maxf(flat, 0.08)
+		if a > most:
+			most = a
+			dir = p - from
+	if most <= 0.0:
+		return
+	var axis := (G.basis.orthonormalized().inverse() * dir.cross(Vector3.UP)).normalized()
+	var turned := Quaternion(axis, atan(minf(most, 0.7))) * sk.get_bone_global_pose(bone).basis.get_rotation_quaternion()
+	sk.set_bone_pose_rotation(bone, sk.get_bone_global_pose(sk.get_bone_parent(bone)).basis.get_rotation_quaternion().inverse() * turned)
 
 
 ## How far somebody [param tall] metres long finds room from [param from] along [param way], at most: as wide as he is, not a line that slips between two parked scooters (WP-237).
@@ -503,6 +561,7 @@ func revive() -> void:
 		visual.quaternion = Quaternion.IDENTITY
 		visual.position = Vector3.ZERO
 	if tree:
+		tree.active = true
 		tree.set(PARAM_STATE, STATE_ALIVE)
 
 

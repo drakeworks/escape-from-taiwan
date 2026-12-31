@@ -4,6 +4,8 @@ class_name T101Prints
 
 const SHEET := "res://assets/street/tower_prints.webp"
 const PLACES := "res://assets/street/tower_prints.json"
+## How far a picture stands out from its frame. It was 1.5 mm: from across the floor picture and frame fell together and flickered (WP-238).
+const PROUD := 0.008
 static var _places := {}
 static var _mat : StandardMaterial3D
 
@@ -42,7 +44,7 @@ static func flush(root: Node3D) -> void:
 			var q : Vector2 = [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)][i]
 			st.set_normal(n)
 			st.set_uv(Vector2(float(r[0]) + float(r[2]) * q.x, float(r[1]) + float(r[3]) * q.y))
-			st.add_vertex(xf * Vector3((q.x - 0.5) * float(size[0]), (0.5 - q.y) * float(size[1]), 0.0))
+			st.add_vertex(xf * Vector3((q.x - 0.5) * float(size[0]), (0.5 - q.y) * float(size[1]), PROUD))
 	root.remove_meta(&"prints")
 	if _mat == null:
 		_mat = StandardMaterial3D.new()

@@ -58,6 +58,10 @@ func run() -> void:
 		if hit.is_empty() or absf(hit.position.y - f[2]) > 0.1:
 			bad.append("%s (%s)" % [f[0], "nothing" if hit.is_empty() else "%.2f" % hit.position.y])
 	check(bad.is_empty(), "solid underfoot in the yard, the building and upstairs: %s" % [bad])
+	# WP-238: Victor Tsai's office and the isolation room are furnished like the others (they were halls with a desk, or three gurneys).
+	var isolated := lab.street.taken(Rect2(416.0, -82.0, 12.0, 17.0), G).size()
+	var office := lab.street.taken(Rect2(424.0, -82.0, 14.0, 17.0), L1).size()
+	check(isolated >= 20 and office >= 16, "furnished: the isolation room (%d things), Victor Tsai's office (%d)" % [isolated, office])
 
 	if !lab.navigation.is_baked:
 		await lab.navigation.navigation_ready

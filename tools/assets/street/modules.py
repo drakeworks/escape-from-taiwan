@@ -502,6 +502,16 @@ def temple_roof(i):
         for x in np.arange(-W2 + .1, W2, .49 if FAR(i) else .245): pts = [(x, slope(t) + lift(x) * (1 - .35 * t) + .035, s * D2 * (1 - t)) for t in (0, .25, .5, .75, .97)]; i.tube(pts, .062, "tile_o", 5); i.cyl(.072, .03, "tile_g", (x, lift(x) + .035, s * (D2 + .012)), (90, 0, 0), 9, 0)
         i.tube([(x, lift(x) - .05, s * (D2 - .03)) for x in np.linspace(-W2, W2, 13)], .075, "tile_g", 6); i.tube([(x, lift(x) - .22, s * (D2 - .25)) for x in np.linspace(-W2, W2, 13)], .09, "vermil", 4)
         [i.box(.07, .07, .55, "vermil", (x, lift(x) - .17, s * (D2 - .45)), bevel=0) for x in np.arange(-W2 + .2, W2, .84 if FAR(i) else .42)]
+    # Its ceiling: boards under the tiles, facing down (the ribs came through the one sheet that was seen from both sides), on rafters (WP-238)
+    def under(P, mat): P = [np.array(p, float) for p in P]; n = np.cross(P[1] - P[0], P[2] - P[0]); n /= max(np.linalg.norm(n), 1e-9); n = -n if n[1] > 0 else n; col, ro, me, _ = M[mat]; rm = np.array(i.T.to_3x3()); of = np.array(i.T.translation); i.parts.append(([rm @ p + of for p in P], [rm @ n] * 3, [col] * 3, [(ro, me)] * 3, [(.004, .004)] * 3)); i.made[len(i.parts) - 1] = mat
+    for s in (-1, 1):
+        low = lambda x, t, d=.13: (x, slope(t) + lift(x) * (1 - .35 * t) - d, s * D2 * (1 - t)); T = np.linspace(0, 1, 6); X = np.linspace(-W2 + .08, W2 - .08, 9 if FAR(i) else 13)
+        for a, b in zip(X, X[1:]):
+            for t0, t1 in zip(T, T[1:]): under([low(a, t0), low(b, t0), low(b, t1)], "wood"); under([low(a, t0), low(b, t1), low(a, t1)], "wood")
+        for x in () if FAR(i) else np.linspace(-W2 + .5, W2 - .5, 11):
+            for t0, t1 in zip(T, T[1:]):
+                p, q, r, u = low(x - .035, t0, .20), low(x + .035, t0, .20), low(x + .035, t1, .20), low(x - .035, t1, .20); under([p, q, r], "vermil"); under([p, r, u], "vermil")
+                for dx in (-.035, .035): p, q, r, u = low(x + dx, t0, .12), low(x + dx, t0, .20), low(x + dx, t1, .20), low(x + dx, t1, .12); under([p, q, r], "vermil"); under([p, r, u], "vermil")
     # Falling ridges with their curled ends
     for sx in (-1, 1):
         for s in (-1, 1):

@@ -2,6 +2,22 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0268 – 2026-12-31 – WP-238: everything that could be put right without the owner's playthrough
+
+**Fixed**
+- Who falls on a stair no longer has an arm in the steps; hands rest on them.
+- Paths: no region shows the infected and companions a walking surface that is not finished (KI-101).
+- Lamps that burned by day outside Taipei: the ships, berths, hillside and Miaokou in Keelung, the apron at Songshan. They come on at dusk.
+- Names on road signs and departure boards stay on their boards.
+- Repairs in the roads look like repairs, not black worn paint.
+- Under temple roofs the tiles came through the ceiling and daylight through the tiles: there is a boarded ceiling with red rafters.
+- Taipei 101's upper floors: the big pictures and panels flickered against their frames from across the floor, the carpet of 91F against the lifts' thresholds, the stair's walls against 101F's ceiling.
+- The loose papers in the Nangang lab lay under its floor.
+
+**Changed**
+- Furnished: Victor Tsai's office and the isolation room, the night market's temple, the laundromat, the clinic's corridor, the garage in Zhonghe, the Fude Temple on Honglu Mountain, two shops on Tamsui's wharf, the car park's booth.
+- The convenience stores' walls are painted plaster with a skirting instead of one flat white.
+
 ## Checkpoint 0267 – 2026-12-31 – WP-237: small leftovers of 0266
 
 **Fixed**

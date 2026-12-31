@@ -88,4 +88,3 @@ Status per item: **done** (built and checked), **basic** (built, plain), **gap**
 ## Follow-ups
 - Blood and marks from throwables, the car and the powers.
 - More street detail in the industrial park, Zhonghe South, Keelung and Tamsui's waterfront; hero models for the regions' cars and boats.
-- Street lamps that switch with the light outside Taipei (Taipei's follow sunset; the other regions' are always on).

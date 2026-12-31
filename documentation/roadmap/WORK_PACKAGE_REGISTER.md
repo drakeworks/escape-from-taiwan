@@ -8,7 +8,7 @@ Master list of every work package. **Status values:** NOT STARTED, PLANNED, IN P
 - **Scope:** S = small (under ~300 lines), M = one full session, L = large; split before starting if it will not fit one session.
 - **Completion evidence** is recorded in the detailed file's 'Completion record' and in `progress/DEVELOPMENT_LOG.md`.
 
-Total: 237 work packages (231 detailed, 6 outline).
+Total: 238 work packages (232 detailed, 6 outline).
 
 ## P0: Project audit and management system
 
@@ -360,6 +360,7 @@ Total: 237 work packages (231 detailed, 6 outline).
 | WP-235 | [Cloth and hair that swing](../work_packages/WP-235.md) | P1 | COMPLETE | L | M5 | WP-231 | Hems and hair that lag, swing and settle | Nothing passes through legs or back in the films; at rest nothing trembles; the cost a body is measured; test_eft_swing passes. | test_eft_swing: 17 people have bones for what hangs, it swings, rests, costs little, stays off the legs, lies still on one who has fallen.; Films from the front, the back and the quarter: standing, walking, turning, running, stopping, falling, sitting (swing_film.gd). | Checkpoint 0266; DEVELOPMENT_LOG.md |
 | WP-236 | [Out of reach mid-sweep, and ledges too low to stand on (KI-074, KI-075)](../work_packages/WP-236.md) | P1 | COMPLETE | M | M5 | WP-231 | Both issues RESOLVED, or what is still unknown said plainly | Each has a test that fails before the fix and passes after; the sweeps pass. | test_eft_headroom: fails before (shoved 20 cm, or the head in the ceiling), passes after.; test_eft_interaction_sweep, all five regions: no failures; the Tamsui truck and the scooter again without a retry after the fix. | Checkpoint 0266; DEVELOPMENT_LOG.md |
 | WP-237 | [Small leftovers of 0266: falls among scooters, the null meshes (KI-099)](../work_packages/WP-237.md) | P2 | COMPLETE | S | M5 | WP-231, WP-235 | Bodies beside scooters, not in them; a quiet log | test_eft_body_motion fails before and passes after; no null-mesh line at a load of Taipei; the dress looked at frame by frame. | test_eft_body_motion: sixteen fall beside a row of scooters.; street_films.gd fall_scooters, before and after. | Checkpoint 0267; DEVELOPMENT_LOG.md |
+| WP-238 | [Everything that can be put right without the owner's playthrough](../work_packages/WP-238.md) | P1 | COMPLETE | M | M5 | WP-237 | No arm in a step, no unfinished walking surface, no lamp burning at noon, no bare story room, nothing that flickers | What was found is corrected and seen again; each kind of fault has a check that fails on the old state. | test_eft_body_motion (24 falls on a stair), test_eft_nav_joins (no unfinished surface), test_eft_region_looks (lamps dark at noon), test_eft_route_departure (names stay on their boards), test_eft_street_kit (the temple roof's ceiling), test_eft_nangang_lab (rooms furnished), test_t101_upper (pictures clear of their frames).; The tests of every place touched. | Checkpoint 0268; DEVELOPMENT_LOG.md |
 
 ## P26: Optimisation and performance
 

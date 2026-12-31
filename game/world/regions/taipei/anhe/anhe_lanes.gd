@@ -331,7 +331,7 @@ func _paint() -> void:
 		var on_lane := k < 16
 		var al : Rect2 = LANE if on_lane else ALLEYS[k % 2]
 		var at := Vector3(lerpf(al.position.x + 2.0, al.end.x - 2.0, _rand(Vector3(k, 0, 1), 3)), y - 0.004, lerpf(al.position.y + 1.2, al.end.y - 1.2, _rand(Vector3(k, 1, 0), 4)))
-		street.mark("", at, 0.0, Color(0.055, 0.055, 0.058) if k % 3 else Color(0.17, 0.165, 0.155), Vector2(lerpf(0.8, 5.0, _rand(at, 5)), lerpf(0.7, 1.6, _rand(at, 6))) if on_lane else Vector2(lerpf(0.7, 1.8, _rand(at, 5)), lerpf(0.9, 5.0, _rand(at, 6))), 0.95)
+		street.mark("", at, 0.0, StreetKit.MENDED if k % 3 else StreetKit.MENDED_OLD, Vector2(lerpf(0.8, 5.0, _rand(at, 5)), lerpf(0.7, 1.6, _rand(at, 6))) if on_lane else Vector2(lerpf(0.7, 1.8, _rand(at, 5)), lerpf(0.9, 5.0, _rand(at, 6))), 0.1)
 	var gx := LANE.position.x + 6.0
 	while gx < LANE.end.x - 4.0:
 		if !(ALLEYS[0] as Rect2).grow(1.0).has_point(Vector2(gx, 150.0)) and !(ALLEYS[1] as Rect2).grow(1.0).has_point(Vector2(gx, 150.0)):
@@ -816,15 +816,20 @@ func _booth() -> void:
 	var b := BOOTH
 	var y0 := G - 0.05
 	var y1 := G + 2.4
-	shell.box("white_paint", Vector3(b.position.x + 0.05, (y0 + y1) * 0.5, b.get_center().y), Vector3(0.1, y1 - y0, b.size.y))   # west
-	shell.box("white_paint", Vector3(b.end.x - 0.05, (y0 + G + 1.0) * 0.5, b.get_center().y), Vector3(0.1, G + 1.0 - y0, b.size.y))   # east, low
+	shell.set_material("booth_wall", StreetKit.wall_material("paint_white", y1, 3.0, G))
+	shell.box("booth_wall", Vector3(b.position.x + 0.05, (y0 + y1) * 0.5, b.get_center().y), Vector3(0.1, y1 - y0, b.size.y))   # west
+	shell.box("booth_wall", Vector3(b.end.x - 0.05, (y0 + G + 1.0) * 0.5, b.get_center().y), Vector3(0.1, G + 1.0 - y0, b.size.y))   # east, low
 	shell.box("glass_clear", Vector3(b.end.x - 0.05, G + 1.7, b.get_center().y), Vector3(0.06, 1.4, b.size.y))
-	shell.box("white_paint", Vector3(b.get_center().x, (y0 + y1) * 0.5, b.position.y + 0.05), Vector3(b.size.x - 0.2, y1 - y0, 0.1))   # north
-	shell.box("white_paint", Vector3(b.position.x + 0.6, (y0 + y1) * 0.5, b.end.y - 0.05), Vector3(1.0, y1 - y0, 0.1))   # south, the door beside it
-	shell.box("white_paint", Vector3(b.end.x - 0.6, (y0 + y1) * 0.5, b.end.y - 0.05), Vector3(1.0, y1 - y0, 0.1))
-	shell.box("white_paint", Vector3(b.get_center().x, y1 + 0.05, b.get_center().y), Vector3(b.size.x + 0.2, 0.1, b.size.y + 0.2))
+	shell.box("booth_wall", Vector3(b.get_center().x, (y0 + y1) * 0.5, b.position.y + 0.05), Vector3(b.size.x - 0.2, y1 - y0, 0.1))   # north
+	shell.box("booth_wall", Vector3(b.position.x + 0.6, (y0 + y1) * 0.5, b.end.y - 0.05), Vector3(1.0, y1 - y0, 0.1))   # south, the door beside it
+	shell.box("booth_wall", Vector3(b.end.x - 0.6, (y0 + y1) * 0.5, b.end.y - 0.05), Vector3(1.0, y1 - y0, 0.1))
+	shell.box("booth_wall", Vector3(b.get_center().x, y1 + 0.05, b.get_center().y), Vector3(b.size.x + 0.2, 0.1, b.size.y + 0.2))
 	deco.box("terrazzo", Vector3(b.get_center().x, G + 0.02, b.get_center().y), Vector3(b.size.x - 0.2, 0.012, b.size.y - 0.2))
 	furn.solid_box("wood_light", Vector3(b.end.x - 0.45, G + 0.8, b.get_center().y), Vector3(0.6, 0.05, b.size.y - 0.4))
+	street.part("office_chair", Transform3D(Basis(Vector3.UP, PI * 0.5 + 0.4), Vector3(b.end.x - 1.25, G + 0.026, b.get_center().y - 0.1)), Color.WHITE, -0.5)
+	street.part("calendar", Transform3D(Basis.IDENTITY, Vector3(b.get_center().x - 0.4, G + 1.55, b.position.y + 0.115)), Color.WHITE, -0.4)
+	street.part("noticeboard", Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(b.position.x + 0.115, G + 1.5, b.get_center().y - 0.2)), Color.WHITE, -0.4)
+	street.part("litter_paper", Transform3D(Basis(Vector3.UP, 1.1), Vector3(b.get_center().x, G + 0.032, b.get_center().y + 0.4)), Color.WHITE, -0.4)
 	street.part("terminal_kvm", Transform3D(Basis(Vector3.UP, -PI * 0.5), Vector3(b.end.x - 0.42, G + 0.01, b.get_center().y)), Color.WHITE, -0.5)
 
 

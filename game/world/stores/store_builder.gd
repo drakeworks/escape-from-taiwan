@@ -172,7 +172,7 @@ func _flat(c: Color, rough := 0.7, metal := 0.0) -> StandardMaterial3D:
 
 func _materials() -> void:
 	for k in [shell, loose]:
-		k.set_material("wall", brand.wall_material)
+		k.set_material("wall", StreetKit.wall_material("indoor_store"))
 		k.set_material("floor", brand.floor_material)
 		k.set_material("ceiling", StreetKit.room_tiles(Color(0.80, 0.80, 0.77), 0.6, Color(0.88, 0.88, 0.86), 0.2 if !outbreak else 0.5, 0.0))
 		k.set_material("metal", _flat(Color(0.8, 0.81, 0.82), 0.45, 0.3))

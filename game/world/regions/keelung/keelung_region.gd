@@ -417,7 +417,12 @@ func _freeway() -> void:
 			street.mark("", Vector3(f.position.x + 2.5 + k * 5.0, G + 0.018, z), 0.0, white if absf(z) > 2.0 else Color(0.86, 0.64, 0.14), Vector2(5.0, 0.15), 0.82)
 	for k in 26:   # tyre marks, patches
 		var at := Vector3(f.position.x + 6.0 + _rand(Vector3(k, 1, 0), 81) * (f.size.x - 12.0), G + 0.016, (_rand(Vector3(k, 2, 0), 81) - 0.5) * 20.0)
-		street.mark("", at, 0.0 if k % 2 else 0.12 * sin(k * 3.0), Color(0.045, 0.045, 0.048) if k % 3 else Color(0.15, 0.145, 0.135), Vector2(3.0 + 9.0 * _rand(at, 82), 0.24 if k % 2 else 2.0), 0.9)
+		if k % 2:          # somebody braked: two wheels' worth
+			var long := 3.0 + 9.0 * _rand(at, 82)
+			for side : float in [-0.75, 0.75]:
+				street.mark("", at + Vector3(0, 0, side), 0.0, Color(0.045, 0.045, 0.048), Vector2(long, 0.2), 0.9)
+		else:              # the road mended: a shade darker or lighter, not black (WP-238: they looked like soot)
+			street.mark("", at, 0.12 * sin(k * 3.0), StreetKit.MENDED if k % 3 else StreetKit.MENDED_OLD, Vector2(3.0 + 9.0 * _rand(at, 82), 2.0), 0.1)
 	furn.solid_box("concrete", Vector3(f.get_center().x, 0.45, 0.0), Vector3(f.size.x, 0.9, 0.6))   # the median barrier
 	for k in int(f.size.x / 4.0):
 		street.part("guard_rail", Transform3D(Basis.IDENTITY, Vector3(f.position.x + 2.0 + k * 4.0, G, 0.0)), Color.WHITE, 0.5)
@@ -656,7 +661,7 @@ func _harbour_head() -> void:
 	for k in 8:   # deck lights along both ships
 		far.box("glare", Vector3(-54.2, 6.9, -352.0 + k * 11.0), Vector3(0.3, 0.3, 0.6))
 		far.box("emissive_amber", Vector3(56.4, 6.6, -296.0 + k * 15.0), Vector3(0.3, 0.3, 0.6))
-	_light(Vector3(-48.0, 14.0, -300.0), Color(1.0, 0.97, 0.9), 2.0, 40.0)
+	_light(Vector3(-48.0, 14.0, -300.0), Color(1.0, 0.97, 0.9), 2.0, 40.0, true)
 	for z in [-352.0, -330.0, -262.0, -244.0]:   # mooring lines to the quay's bollards
 		street.cable(Vector3(-57.0, 5.6, z), Vector3(-61.0, 0.4, z + (9.0 if z < -300.0 else -9.0)), 0.5, 0.045)
 	for z in [-316.0, -300.0, -204.0, -186.0]:
@@ -665,8 +670,8 @@ func _harbour_head() -> void:
 		street.part("mast_light", Transform3D(Basis(Vector3.UP, PI * 0.5) * Basis.from_scale(Vector3(0.6, 0.5, 0.6)), Vector3(-88.0, G, z)), Color.WHITE, 0.4)
 		furn.solid_box("black_metal", Vector3(-88.0, 2.0, z), Vector3(0.4, 4.0, 0.4))
 		deco.box("glare", Vector3(-87.5, G + 9.2, z), Vector3(0.10, 0.6, 1.7))
-		_light(Vector3(-84.0, G + 8.5, z), Color(1.0, 0.95, 0.85), 2.2, 30.0)
-	_light(Vector3(48.0, 10.0, -250.0), Color(1.0, 0.8, 0.5), 1.6, 34.0)
+		_light(Vector3(-84.0, G + 8.5, z), Color(1.0, 0.95, 0.85), 2.2, 30.0, true)
+	_light(Vector3(48.0, 10.0, -250.0), Color(1.0, 0.8, 0.5), 1.6, 34.0, true)
 	for side in [-1.0, 1.0]:   # the gangways, raised against the hulls: treads, rails, wheels
 		var foot := Vector3(side * 61.2, 1.2, (-300.0 if side < 0.0 else -260.0) + 5.0)
 		var head := Vector3(side * 57.6, 5.9, (-300.0 if side < 0.0 else -260.0) - 4.6)
@@ -767,9 +772,10 @@ func _perimeters() -> void:
 		l.spot_angle = 52.0
 		l.shadow_enabled = false
 		add_child(l)
+		StreetLights.at_dusk(l)
 		floodlights += 1
 	for m in 4:   # the wash of light over the wall and the terminal behind it
-		_light(Vector3(AUTHORITY_X.x + 20.0 + m * 32.0, 10.0, AUTHORITY_Z - 14.0), Color(1.0, 0.95, 0.85), 2.5, 40.0)
+		_light(Vector3(AUTHORITY_X.x + 20.0 + m * 32.0, 10.0, AUTHORITY_Z - 14.0), Color(1.0, 0.95, 0.85), 2.5, 40.0, true)
 	for b in AUTHORITY_BLOCKS:   # the terminal and its buildings behind (not reached yet)
 		var r : Rect2 = b[0]
 		shell.box("terminal_wall", Vector3(r.get_center().x, b[1] * 0.5, r.get_center().y), Vector3(r.size.x, b[1], r.size.y))
@@ -1362,7 +1368,7 @@ func _market() -> void:
 		if g < 3:   # canvas over the crossings, from stall to stall
 			street.part("tarp", Transform3D(Basis.from_scale(Vector3(1.0, 0.5, 0.26)), Vector3(mid, 3.15, STALL_Z.x + 13.0 + g * 14.0)), [Color(0.80, 0.36, 0.08), Color(0.10, 0.30, 0.56), Color(0.10, 0.38, 0.26)][g], 0.5)
 	for z in [26.0, 40.0, 54.0, 68.0]:
-		_light(Vector3(mid, 3.4, z), Color(1.0, 0.8, 0.48), 1.5, 15.0)
+		_light(Vector3(mid, 3.4, z), Color(1.0, 0.8, 0.48), 1.5, 15.0, true)
 	# The lane west to the alley: crates, a string of lanterns, a lamp.
 	var l := LANE_W
 	deco.box("paving_dark", Vector3(l.get_center().x, G + 0.01, l.get_center().y), Vector3(l.size.x, 0.02, l.size.y))
@@ -1478,7 +1484,7 @@ func _aisi() -> void:
 		feet.append(Vector3(x, G, a.position.y + 0.55))
 	street.side_line(feet, Vector3(0, 0, 1))
 	for x in [6.0, 28.0, 102.0, 122.0]:
-		_light(Vector3(x, 5.2, a.position.y + 2.0), Color(1.0, 0.86, 0.62), 1.2, 16.0)
+		_light(Vector3(x, 5.2, a.position.y + 2.0), Color(1.0, 0.86, 0.62), 1.2, 16.0, true)
 	var parked := 0
 	for run : Array in [[-18.0, -6.0, 1], [10.0, 24.0, -1], [84.0, 98.0, 1], [120.0, 134.0, -1]]:
 		var x : float = run[0]
@@ -1646,7 +1652,7 @@ func _hillside() -> void:
 	for p in [Vector3(48.0, 4.0, 129.0), Vector3(104.0, 4.0, 129.0), Vector3(30.0, 8.0, 145.0), Vector3(140.0, 8.0, 145.0), Vector3(120.0, 12.0, 161.0)]:
 		furn.cylinder("steel_brushed", p, 0.09, 0.06, 4.4, 8)
 		street.part("lamp", Transform3D(Basis.IDENTITY, p + Vector3(0, 4.2, 0.06)), Color.WHITE, 0.3)
-		_light(p + Vector3(0, 3.9, 1.0), Color(1.0, 0.84, 0.58), 1.0, 13.0)
+		_light(p + Vector3(0, 3.9, 1.0), Color(1.0, 0.84, 0.58), 1.0, 13.0, true)
 	# T3: the lookout's pavilion (涼亭), its benches and coin telescope; trees.
 	var lk := LOOKOUT
 	for c in [Vector2(lk.position.x + 0.4, lk.position.y + 0.9), Vector2(lk.end.x - 0.4, lk.position.y + 0.9), Vector2(lk.position.x + 0.4, lk.end.y - 0.4), Vector2(lk.end.x - 0.4, lk.end.y - 0.4)]:
@@ -1661,7 +1667,7 @@ func _hillside() -> void:
 	deco.box("fabric_red", Vector3(lk.get_center().x, 13.18, lk.position.y + 1.4), Vector3(0.16, 0.12, 0.2))   # a coin telescope
 	deco.tube("steel_brushed", Vector3(lk.get_center().x, 13.36, lk.position.y + 1.66), Vector3(lk.get_center().x, 13.30, lk.position.y + 1.0), 0.075, 12, true)
 	deco.tube("black_metal", Vector3(lk.get_center().x, 13.366, lk.position.y + 1.74), Vector3(lk.get_center().x, 13.36, lk.position.y + 1.66), 0.05, 10, true)
-	_light(Vector3(lk.get_center().x, 14.6, lk.get_center().y), Color(1.0, 0.86, 0.6), 1.0, 12.0)
+	_light(Vector3(lk.get_center().x, 14.6, lk.get_center().y), Color(1.0, 0.86, 0.6), 1.0, 12.0, true)
 	for x in [28.0, 58.0, 108.0, 142.0]:
 		_tree(Vector3(x, 12.0, 171.0), 0.95, "banyan" if x in [58.0, 142.0] else "tree_camphor")
 
@@ -1795,7 +1801,7 @@ func _tree(p: Vector3, scale: float, what := "tree_camphor") -> void:
 	furn.solid_box("bark", p + Vector3(0, 1.6, 0), Vector3(0.8 if what == "banyan" else 0.42, 3.2, 0.8 if what == "banyan" else 0.42))
 
 
-func _light(p: Vector3, col: Color, energy: float, rng: float) -> void:
+func _light(p: Vector3, col: Color, energy: float, rng: float, dusk := false) -> void:
 	var l := OmniLight3D.new()
 	l.position = p
 	l.light_color = col
@@ -1803,4 +1809,6 @@ func _light(p: Vector3, col: Color, energy: float, rng: float) -> void:
 	l.omni_range = rng
 	l.shadow_enabled = false
 	add_child(l)
+	if dusk:
+		StreetLights.at_dusk(l)
 #endregion

@@ -854,6 +854,18 @@ func _summit() -> void:
 	street.part("altar", Transform3D(Basis.from_scale(Vector3(1.35, 1.25, 1.3)), Vector3(f.get_center().x - 4.0, y, f.position.y + 1.05)), Color.WHITE, -0.15)
 	furn.solid_box("wood_dark", Vector3(f.get_center().x - 4.0, y + 0.45, f.position.y + 2.6), Vector3(2.0, 0.9, 0.8))
 	street.part("offering_table", Transform3D(Basis.IDENTITY, Vector3(f.get_center().x - 4.0, y, f.position.y + 2.6)), Color.WHITE, 0.15)
+	# The god's own altar in the middle, its offerings, cushions, lanterns; incense for sale by the drawer.
+	var mx := f.get_center().x
+	furn.solid_box("temple_red", Vector3(mx, y + 0.6, f.position.y + 1.2), Vector3(3.3, 1.2, 1.0))
+	street.part("altar", Transform3D(Basis.from_scale(Vector3(1.5, 1.45, 1.3)), Vector3(mx, y, f.position.y + 1.05)), Color.WHITE, -0.15)
+	furn.solid_box("wood_dark", Vector3(mx, y + 0.45, f.position.y + 3.0), Vector3(2.4, 0.9, 0.8))
+	street.part("offering_table", Transform3D(Basis.from_scale(Vector3(1.2, 1.0, 1.0)), Vector3(mx, y, f.position.y + 3.0)), Color.WHITE, -0.15)
+	for k in 3:
+		street.walls.box(street._m("paint_temple"), Vector3(mx - 1.0 + k, y + 0.09, f.position.y + 4.3), Vector3(0.60, 0.17, 0.44))
+	for q : Vector2 in [Vector2(-4.0, 3.4), Vector2(4.0, 3.4), Vector2(-4.0, 7.0), Vector2(4.0, 7.0)]:
+		street.part("lantern", Transform3D(Basis.from_scale(Vector3.ONE * 1.5), Vector3(mx + q.x, y + 3.3, f.position.y + q.y)), Color.WHITE, 2.2)   # glows; no light of its own, and no die thrown
+	street.part("shelf_incense", Transform3D(Basis.IDENTITY, Vector3(mx + 5.9, y, f.position.y + 0.62)), Color.WHITE, -0.2)
+	furn.solid_box("wood_dark", Vector3(mx + 5.9, y + 0.9, f.position.y + 0.62), Vector3(1.22, 1.8, 0.4))
 	_light(Vector3(f.get_center().x, y + 3.2, f.get_center().y), Color(1.0, 0.6, 0.4), 0.9, 10.0)
 	# The giant Earth God: seated, in a red robe, gold face, white beard, a black official's hat with its
 	# wings, a gold ingot held at his chest.

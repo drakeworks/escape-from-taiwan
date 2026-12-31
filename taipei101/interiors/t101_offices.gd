@@ -494,7 +494,7 @@ static func build_sky_lobby(ctx: Dictionary) -> void:
 	# Cafe counter on the south arm.
 	var cafe := Vector3(-8.0, y, C + CORRIDOR + 3.0)
 	for i in 2:
-		T101Props.stand(kit, root, "cafe_front", cafe + Vector3(-1.5 + i * 3.0, 0, 0), 0.0, Vector3(3.0, 1.1, 0.78))
+		T101Props.stand(kit, root, "cafe_front", cafe + Vector3(-1.5 + i * 3.03, 0, 0), 0.0, Vector3(3.0, 1.1, 0.78))
 		T101Props.stand(kit, root, "bar_back", cafe + Vector3(-1.2 + i * 2.4, 0, -2.0), 0.0, Vector3(2.4, 2.3, 0.7))
 	T101Fit.label(root, "雲頂咖啡  Sky Cafe", cafe + Vector3(0, 2.05, -1.62), T101Fit.facing(Vector3.BACK), 48, Color(1.0, 0.9, 0.7))
 	for i in 4:

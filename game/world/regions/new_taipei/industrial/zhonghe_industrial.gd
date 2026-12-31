@@ -503,6 +503,14 @@ func _garage() -> void:
 			street.part("shelf_tools", Transform3D(Basis(Vector3.UP, PI), Vector3(g.position.x + 1.5 + k * 3.0, G, g.end.y - 0.45)), Color.WHITE, -0.5)
 	furn.solid_box("wood_dark", Vector3(g.end.x - 0.8, 0.38, 30.0), Vector3(1.0, 0.76, 2.0))
 	street.part("desk", Transform3D(Basis(Vector3.UP, -PI * 0.5) * Basis.from_scale(Vector3(1.2, 1, 1)), Vector3(g.end.x - 0.8, G + 0.01, 30.0)), Color.WHITE, -0.6)
+	# Round the walls what a workshop gathers; the bays, the car on its lift, the engine and what one searches stay free.
+	var keep := [Vector3(c1.x, c1.z, 3.2), Vector3(c2.x, c2.z, 3.0), Vector3(g.end.x - 0.8, 30.0, 2.0)]
+	for c : Array in CONTAINERS:
+		var p : Vector3 = c[2]
+		if g.has_point(Vector2(p.x, p.z)):
+			var q : Vector3 = p + (c[3] as Vector3) * 0.8
+			keep.append_array([Vector3(p.x, p.z, 0.65), Vector3(q.x, q.z, 0.6)])
+	RoomKit.new(street, furn, deco).fill_room(g.grow(-0.22), G, "garage", keep, "", "n", 0.9)
 	# Tyres stacked out front.
 	for k in 3:
 		street.part("tyres", Transform3D(Basis(Vector3.UP, k * 1.7), Vector3(g.end.x + 1.5, G, g.position.y + 2.0 + k * 0.9)), Color.WHITE, 0.5)

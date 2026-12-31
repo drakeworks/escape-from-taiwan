@@ -448,6 +448,25 @@ func _temple() -> void:
 	street.part("censer", Transform3D(Basis.IDENTITY, Vector3(hall.get_center().x, G, hall.end.y + 4.5)), Color.WHITE, 0.2)
 	furn.solid_box("ornament_bronze", Vector3(t.position.x + 1.6, G + 1.4, hall.end.y + 2.0), Vector3(1.4, 2.8, 1.4))
 	street.part("furnace", Transform3D(Basis(Vector3.UP, 0.4), Vector3(t.position.x + 1.6, G, hall.end.y + 2.0)), Color.WHITE, 0.3)
+	# The offerings before the altar, a smaller shrine to each side, cushions, the donors' names, lanterns under the roof; what the camp keeps here.
+	var mx := hall.get_center().x
+	street.part("offering_table", Transform3D(Basis.from_scale(Vector3(1.25, 1.0, 1.0)), Vector3(mx, G + 0.012, hall.position.y + 2.7)), Color.WHITE, -0.15)
+	furn.solid_box("wood_dark", Vector3(mx, G + 0.45, hall.position.y + 2.7), Vector3(2.5, 0.9, 0.8))
+	for sx : float in [-1.0, 1.0]:
+		street.part("altar", Transform3D(Basis.IDENTITY, Vector3(mx + sx * 4.4, G + 0.012, hall.position.y + 0.55)), Color.WHITE, -0.2)
+		furn.solid_box("wood_dark", Vector3(mx + sx * 4.4, G + 0.5, hall.position.y + 0.55), Vector3(2.2, 1.0, 0.75))
+		for z : float in [-32.4, -28.4]:
+			street.part("donor_wall", Transform3D(Basis(Vector3.UP, -PI * 0.5 * sx), Vector3(mx + sx * (hall.size.x * 0.5 - 0.02), G + 1.0, z)), Color.WHITE, -0.2)
+		for z : float in [-33.0, -29.0]:
+			street.part("lantern", Transform3D(Basis.from_scale(Vector3.ONE * 1.5), Vector3(mx + sx * 3.4, 4.5, z)), Color.WHITE, 2.2)   # glows; no light of its own, and no die thrown
+	for k in 3:
+		street.walls.box(street._m("paint_temple"), Vector3(mx - 1.0 + k, G + 0.10, hall.position.y + 4.0), Vector3(0.60, 0.17, 0.44))
+	street.part("boxes_home", Transform3D(Basis(Vector3.UP, -PI * 0.5), Vector3(hall.end.x - 0.6, G + 0.012, -30.6)), Color.WHITE, -0.3)
+	furn.solid_box("wood_dark", Vector3(hall.end.x - 0.6, G + 0.3, -30.6), Vector3(0.8, 0.6, 2.0))
+	street.part("water_jugs", Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(hall.position.x + 0.5, G + 0.012, -30.6)), Color.WHITE, -0.3)
+	furn.solid_box("wood_dark", Vector3(hall.position.x + 0.5, G + 0.25, -30.6), Vector3(0.5, 0.5, 1.1))
+	for k in 2:
+		street.part("lantern_camp", Transform3D(Basis.IDENTITY, Vector3(hall.position.x + 4.7 + k * 3.5, G + 0.012, hall.get_center().y + 1.0)), Color.WHITE, -0.2)
 	for k in 3:
 		street.part("bed_floor", Transform3D(Basis(Vector3.UP, 0.1 * (k - 1)) * Basis.from_scale(Vector3(0.62, 0.8, 1.0)), Vector3(hall.position.x + 3.0 + k * 3.5, G + 0.012, hall.get_center().y + 1.5)), [Color(0.30, 0.36, 0.42), Color(0.44, 0.30, 0.24), Color(0.36, 0.38, 0.28)][k], -0.5)
 

@@ -425,7 +425,7 @@ func _road_paint() -> void:
 		var along := k < 22
 		var at := Vector3(lerpf(-290.0, -164.0, _rand(Vector3(k, 0, 1), 3)), y - 0.004, lerpf(-6.5, 6.5, _rand(Vector3(k, 1, 0), 4))) if along else Vector3(lerpf(-156.5, -147.5, _rand(Vector3(k, 0, 1), 3)), y - 0.004, lerpf(-64.0, 64.0, _rand(Vector3(k, 1, 0), 4)))
 		var size := Vector2(lerpf(1.0, 7.0, _rand(at, 5)), lerpf(0.8, 2.0, _rand(at, 6)))
-		street.mark("", at, 0.0, Color(0.055, 0.055, 0.058) if k % 3 else Color(0.16, 0.155, 0.145), size if along else Vector2(size.y, size.x), 0.95)
+		street.mark("", at, 0.0, StreetKit.MENDED if k % 3 else StreetKit.MENDED_OLD, size if along else Vector2(size.y, size.x), 0.1)
 	for k in 12:
 		for side : float in [-1.0, 1.0]:
 			street.part("drain", Transform3D(Basis.IDENTITY, Vector3(-288.0 + k * 11.0, G + 0.012, side * 7.4)), Color.WHITE, 0.6)

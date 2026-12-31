@@ -14,6 +14,12 @@ func run() -> void:
 		var n := T101TowerFloor.build(f)
 		check(n.get_child_count() > 3, "%s builds" % T101Spec.floor_label(f))
 		HeadlessMeshKeeper.free_offtree(n)
+	# WP-238: a big picture stands clear of its frame (at 1.5 mm the two flickered from across the floor).
+	for f in [35, 88, 89]:
+		var n := T101TowerFloor.build(f)
+		var prints := n.find_child("Prints", true, false) as MeshInstance3D
+		check(prints != null and T101Prints.PROUD >= 0.006, "%s: its pictures stand %.0f mm out from their frames" % [T101Spec.floor_label(f), T101Prints.PROUD * 1000.0])
+		HeadlessMeshKeeper.free_offtree(n)
 	var sky := T101TowerFloor.build(T101Spec.SKYLINE_FLOOR)
 	check(sky.name == "T_101RF", "101RF (Skyline 460) builds")
 	HeadlessMeshKeeper.free_offtree(sky)

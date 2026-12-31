@@ -158,8 +158,8 @@ static func _carpet(ctx: Dictionary, wide: float) -> void:
 	var kit : MeshKit = ctx.kit
 	var hw : float = ctx.hw
 	kit.collide = false
-	kit.ring_cap("carpet_grey", T101Plan.outline(hw, T101TowerFloor.FACADE_INSET + 0.02), T101Plan.outline(hw, wide), float(ctx.y) + 0.010, Vector3.UP)
-	kit.ring_cap("ornament_bronze", T101Plan.outline(hw, wide), T101Plan.outline(hw, wide + 0.05), float(ctx.y) + 0.012, Vector3.UP)
+	kit.ring_cap("carpet_grey", T101Plan.outline(hw, T101TowerFloor.FACADE_INSET + 0.02), T101Plan.outline(hw, wide), float(ctx.y) + 0.006, Vector3.UP)   # 4 mm under the lifts' thresholds (91F: they lay in one plane, WP-238)
+	kit.ring_cap("ornament_bronze", T101Plan.outline(hw, wide), T101Plan.outline(hw, wide + 0.05), float(ctx.y) + 0.008, Vector3.UP)
 	kit.collide = true
 
 
@@ -225,7 +225,7 @@ static func _level_89(ctx: Dictionary) -> void:
 	var cafe := Vector3(C + 5.0, y, 6.0)
 	kit.box("wood_dark", Vector3(cafe.x + 2.35, y + 1.4, cafe.z), Vector3(0.18, 2.8, 7.0))
 	for i in 2:
-		T101Props.stand(kit, root, "cafe_front", cafe + Vector3(0, 0, -1.5 + i * 3.0), -PI * 0.5, Vector3(3.0, 1.1, 0.78))
+		T101Props.stand(kit, root, "cafe_front", cafe + Vector3(0, 0, -1.5 + i * 3.03), -PI * 0.5, Vector3(3.0, 1.1, 0.78))
 		T101Props.stand(kit, root, "bar_back", cafe + Vector3(2.25, 0, -1.25 + i * 2.5), -PI * 0.5, Vector3(2.4, 2.3, 0.4))
 	T101Fit.label(root, "Cafe 382", Vector3(cafe.x + 2.25, y + 2.56, cafe.z), T101Fit.facing(Vector3.LEFT), 54, Color(1, 0.88, 0.6))
 	for i in 3:
@@ -331,7 +331,7 @@ static func _stairs_101(ctx: Dictionary) -> void:
 	var yc : float = y0 + ctx.ceil_h
 	for e in [[Vector2(r.position.x, r.position.y), Vector2(r.end.x, r.position.y)], [Vector2(r.end.x, r.position.y), Vector2(r.end.x, r.end.y)],
 			[Vector2(r.end.x, r.end.y), Vector2(r.position.x, r.end.y)], [Vector2(r.position.x, r.end.y), Vector2(r.position.x, r.position.y)]]:
-		kit.wall("wall_plaster", e[0], e[1], yc, y1 - T101Spec.STOREY_TOP_GAP, 0.15)   # ends inside the roof slab (WP-140)
+		kit.wall("wall_plaster", e[0], e[1], yc + 0.012, y1 - T101Spec.STOREY_TOP_GAP, 0.15)   # ends inside the roof slab (WP-140); its foot clear of the ceiling's plane (WP-238)
 	kit.wall("glass_clear", Vector2(r.position.x, r.position.y), Vector2(r.position.x, r.end.y - 2.2), y0, yc, 0.04)
 	for p in [Vector3(r.get_center().x, top1.y + 2.5, r.position.y + 1.0), Vector3(r.get_center().x, top2.y + 2.5, r.end.y - 1.0)]:
 		T101Fit.window_light(ctx.root, p, 0.8, 8.0)

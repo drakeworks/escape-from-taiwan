@@ -3155,6 +3155,14 @@ The user's M1 manual checklist; then M2 planning.
 - **Tests:** test_eft_accessibility 5/5. Full QA (D-096): import 0 errors, project check OK (664 scripts, 314 scenes, 377 resources), 17 scenes clean, 167/167 tests on the first run; the load test 18/18.
 - **D-096:** the next full QA is due with 0156.
 
+## 0268 – 2026-12-31 – WP-238
+
+- **What:** the owner asked for everything that can be done without his playthrough. The leftovers of 0267, then every place of the five regions in pictures, then Taipei 101's upper floors.
+- **Found and corrected:** see the CHANGELOG. Causes worth knowing: the roll of a body on a slope had the wrong sign (arms up to 60 cm in the steps; now 68 of 72 falls within 1.4 cm, the rest within 7.6 cm: a finger over a step's edge); the baker filled the region's own mesh on a worker, and the navigation server could read it before `tidy()` (KI-101); the pictures on 35F, 88F and 89F stood 1.5 mm before their frames.
+- **Learned:** `StreetKit.mark`'s `keeps` works the other way round from its name (higher: more worn off). fill_room leaves a room out unless it is in its caller's list: Tsai's office and the isolation room had been forgotten. A rug laid at the floor finish's own height was caught by test_eft_graphics_audit, handrails in a doorway by test_eft_interior_layout.
+- **temple_roof:** Blender's Python module is not on the owner's Mac. The ceiling is in modules.py and was added to the built parts directly, as the same triangles, with an even shade instead of the baked one.
+- **Tests:** the tests of every place touched, 46 files, pass.
+
 ## 0267 – 2026-12-31 – WP-237 (D-307); no ZIP and no app made
 
 - **What:** the leftovers of 0266 (falls beside parked scooters; KI-099; the bride's shin, which turned out to be nothing) and the flashing the owner saw while films were made (KI-100). The owner decided that the full QA, the ZIP and the app are made only when he asks (D-307).

@@ -11,6 +11,14 @@ var _factor := -1.0
 var _t := 0.0
 
 
+## A lamp or floodlight of the region's own that is to burn from dusk to dawn only, with these (WP-238: a mast's light lay white on the wet quay at noon).
+static func at_dusk(l: Light3D) -> void:
+	l.set_meta(&"dusk_energy", l.light_energy)
+	l.add_to_group(&"dusk_light")
+	l.light_energy = 0.0
+	l.visible = false
+
+
 func build(lights: Array, tubes: Array) -> void:
 	for l : Array in lights:
 		var o := OmniLight3D.new()
@@ -71,6 +79,9 @@ func set_factor(f: float) -> void:
 	for i in lamps.size():
 		lamps[i].light_energy = _energy[i] * f
 		lamps[i].visible = f > 0.01
+	for l : Light3D in get_tree().get_nodes_in_group(&"dusk_light"):
+		l.light_energy = float(l.get_meta(&"dusk_energy")) * f
+		l.visible = f > 0.01
 	_tube.emission_energy_multiplier = 2.6 * f
 	for m in signs:
 		m.set_shader_parameter("power", lerpf(1.0, 2.4, f))

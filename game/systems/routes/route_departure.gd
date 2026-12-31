@@ -79,7 +79,7 @@ func _board(title: String) -> void:
 		mi.position = part[0]
 		board.add_child(mi)
 	for side in [1.0, -1.0]:
-		for line in [[String(SIGN_ZH.get(route, "")), 1.545, 56, 0.003, Color(0.96, 0.95, 0.9)], [title, 1.215, 40 if title.length() < 26 else 28, 0.0036, Color(0.13, 0.13, 0.14)]]:   # (a long name smaller: it ran up over the band)
+		for line in [[String(SIGN_ZH.get(route, "")), 1.545, 56, 0.003, Color(0.96, 0.95, 0.9)], [title, 1.205, _largest(title), 0.0036, Color(0.13, 0.13, 0.14)]]:
 			var l := Label3D.new()
 			l.text = line[0]
 			l.font = FONT
@@ -89,12 +89,24 @@ func _board(title: String) -> void:
 			l.outline_size = 0
 			l.shaded = true
 			l.double_sided = false
-			l.width = 255.0
+			l.width = 0.86 / float(line[3])
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			l.position = Vector3(0, line[1], side * 0.0185)
 			l.rotation.y = 0.0 if side > 0.0 else PI
 			board.add_child(l)
 	_face_player(board)
+
+
+## The largest letters in which [param title] stays on the pale part of the board, 0.84 by 0.36 m (WP-238: two of the names ran up over the band).
+func _largest(title: String) -> int:
+	for px in range(40, 14, -2):
+		var room := FONT.get_multiline_string_size(title, HORIZONTAL_ALIGNMENT_CENTER, 0.84 / 0.0036, px, -1, TextServer.BREAK_WORD_BOUND | TextServer.BREAK_MANDATORY)
+		var widest := 0.0
+		for word in title.split(" "):
+			widest = maxf(widest, FONT.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
+		if room.y * 0.0036 < 0.36 and widest * 0.0036 < 0.84:
+			return px
+	return 14
 
 
 ## Turned once to the side the player comes from, while still too far off to see it done.

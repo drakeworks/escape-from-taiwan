@@ -116,6 +116,7 @@ func _finish() -> void:
 	if !is_inside_tree():
 		return
 	bake_ms = (Time.get_ticks_usec() - _t0) / 1000.0
+	NavigationAutoBaker.tidy(_nm, global_transform, get_world_3d().navigation_map)
 	navigation_mesh = _nm
 	# The map takes the new mesh on its next synchronisation (a physics frame): queries before that miss it.
 	for i in 2:
