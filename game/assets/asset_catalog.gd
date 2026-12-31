@@ -81,7 +81,8 @@ static func instantiate(id: StringName, fallback_kind := "prop") -> Node3D:
 ## Gives [param node] an AnimationPlayer with the clips of the scene at [param path] (loaded once, shared).
 static func _add_clips(node: Node3D, path: String) -> void:
 	if !_clip_libs.has(path):
-		var src := (load(path) as PackedScene).instantiate()
+		var scene := load(path) as PackedScene          # (kept until its copy is gone: KI-099)
+		var src := scene.instantiate()
 		var from := src.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 		_clip_libs[path] = from.get_animation_library(&"")
 		src.free()

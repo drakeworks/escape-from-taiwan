@@ -13,7 +13,7 @@
 | Visual checks | `taipei101/tools/shoot.tscn` (camera positions → PNG, with draw-call stats) | When visuals change; needs a renderer |
 | Manual play | A person playing the build | Milestones; feel and balance |
 
-The schedule is three tiers, `tools/qa/qa.sh quick|periodic|release` (WP-199; FULL_GAME_TEST_PLAN.md section 5n). Run every test with `tools/qa/run_checks.sh /path/to/godot`. It ends with `ALL CHECKS PASSED` or `SOME CHECKS FAILED`, and logs go to `.qa_logs/`. Expect about 100 minutes for the whole suite on two cores (two lanes); the quick tier takes 15 to 30.
+The schedule is three tiers, `tools/qa/qa.sh quick|periodic|release` (WP-199; FULL_GAME_TEST_PLAN.md section 5n). After a package: the quick tier with the tests of what changed and of what uses it. Everything only when the owner asks (D-307), with `tools/qa/run_checks.sh /path/to/godot`. It ends with `ALL CHECKS PASSED` or `SOME CHECKS FAILED`, and logs go to `.qa_logs/`. Expect about 100 minutes for the whole suite on two cores (two lanes); the quick tier takes 15 to 30.
 
 ## 2. Writing tests
 

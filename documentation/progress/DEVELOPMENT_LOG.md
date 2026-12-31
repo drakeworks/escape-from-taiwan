@@ -3155,6 +3155,13 @@ The user's M1 manual checklist; then M2 planning.
 - **Tests:** test_eft_accessibility 5/5. Full QA (D-096): import 0 errors, project check OK (664 scripts, 314 scenes, 377 resources), 17 scenes clean, 167/167 tests on the first run; the load test 18/18.
 - **D-096:** the next full QA is due with 0156.
 
+## 0267 – 2026-12-31 – WP-237 (D-307); no ZIP and no app made
+
+- **What:** the leftovers of 0266 (falls beside parked scooters; KI-099; the bride's shin, which turned out to be nothing) and the flashing the owner saw while films were made (KI-100). The owner decided that the full QA, the ZIP and the app are made only when he asks (D-307).
+- **Learned:** a window that films from two places flashes at whoever sits before it: what is filmed is drawn out of sight now. Three drawn games beside four test lanes fill 16 GB, and the swap fills the disk. A note about a flaw should name the film it was seen in: the bride's shin came from an earlier state of the work.
+- **QA:** The whole suite ran once more, begun before the owner's decision (301 tests): 297 passed, five of them alone the second time. test_eft_side_cat and test_eft_side_lu failed both times: they asked for a new story once, while somebody else was speaking; the game rightly waits; put right, three passes of three each. test_eft_records ran while the records were being written; it passes. test_eft_interaction_sweep ran out of its 50 minutes on the busy machine; run again, region by region, it found no failure in any of the five (672 objects: Taipei 436, New Taipei 92, Keelung 85, Tamsui 45, Songshan 14; 26 of them set aside by its own rules). Taipei was swept on the code before the ward's lamps and the two tests were changed. After the lamps of the ward were changed: test_eft_hospital, _hospital_dangers (the old lamps fail it), _act2_hospital, _act2_hospital_late and _body_motion pass. The walking surface's message still comes about once in ten loads (KI-101).
+- **Next:** the owner's playthrough and his frame rates.
+
 ## Checkpoint 0266 – 2026-12-31 – WP-234 to WP-236 (D-303 to D-306)
 
 - **What:** the walkers' walk (KI-087, approved), the owner's list of 13 visual problems (1 to 12 done; 13, frame rates on his Mac, waits for his numbers), lips (WP-234), cloth and hair (WP-235), KI-074, KI-075 and KI-055 (WP-236), work on a Mac (D-305).

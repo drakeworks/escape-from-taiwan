@@ -228,6 +228,9 @@ OUTLINE = [
 
 STATUS_ORDER = ["NOT STARTED", "PLANNED", "IN PROGRESS", "IMPLEMENTED", "TESTED", "COMPLETE", "BLOCKED", "NEEDS REWORK", "CANCELLED"]
 
+LAST_CHECK_OLD = 'Full suite: `tools/qa/run_checks.sh <godot>` must end with ALL CHECKS PASSED (or failures recorded as pre-existing known issues).'
+LAST_CHECK = 'When done: `tools/qa/qa.sh quick` with these tests and those round them; the full QA only when the owner asks (D-307).'
+
 def bullets(items):
     return "\n".join(f"- {x}" for x in items) if items else "- None."
 
@@ -280,7 +283,7 @@ def wp_file(w):
 {bullets(w['acceptance'])}
 
 ## 11. Testing procedure
-{bullets(w['testing'] + ['Full suite: `tools/qa/run_checks.sh <godot>` must end with ALL CHECKS PASSED (or failures recorded as pre-existing known issues).'])}
+{bullets(w['testing'] + [LAST_CHECK_OLD if w['id'] < 'WP-237' else LAST_CHECK])}
 
 ## 12. Potential risks
 {bullets(w['risks'])}

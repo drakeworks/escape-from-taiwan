@@ -64,7 +64,7 @@ Every test the suite runs (`tools/qa/tests/test_*.gd`) belongs to exactly one gr
 - `tools/qa/run_plan.sh all` runs every group in the order above (the release regression run, about two hours on 2 cores).
 - `--list <group>` prints a group's tests; `--groups` prints the group names.
 - Results go to `/tmp/some.log` and `/tmp/t_<test>.log`, as `run_some.sh` writes them.
-- The full QA (`tools/qa/qa_full.sh`, D-096, every fifth package since D-198) runs the import, the project check, the scene runs and every test.
+- The full QA (`tools/qa/qa_full.sh`, D-096; only when the owner asks since D-307) runs the import, the project check, the scene runs and every test.
 
 **Adding a test:** put it in the group of the area it covers, in `tools/qa/test_plan.json`. Then regenerate the matrix: `godot --headless --path . res://tools/qa/plan/write_test_matrix.tscn`.
 
@@ -229,8 +229,8 @@ Tools in `tools/qa/visual/` (how to run each: `scene_audit.md`, `image_checks.md
 
 | Tier | When | What | Time here |
 |---|---|---|---|
-| `quick [test...]` | Every checkpoint | The import, every script and scene, the listed scenes, the loudness check, the rules that hold whatever changed (records, plan, story graph, wording, licences, assets, first launch, look rules, people, story flags, frozen saves, the prologue) and the tests named: those of what changed | 15 to 30 minutes |
-| `periodic <cp> <test>` | Every fifth package, or after a wide change | The full QA (`qa_full.sh`): every test, one under load, the look sweep, Taipei's performance, the scene audit, the coverage map, the sweeps' self-checks | About 2.5 hours |
+| `quick [test...]` | Every package | The import, every script and scene, the listed scenes, the loudness check, the rules that hold whatever changed (records, plan, story graph, wording, licences, assets, first launch, look rules, people, story flags, frozen saves, the prologue) and the tests named: those of what changed | 15 to 30 minutes |
+| `periodic <cp> <test>` | When the owner asks (D-307) | The full QA (`qa_full.sh`): every test, one under load, the look sweep, Taipei's performance, the scene audit, the coverage map, the sweeps' self-checks | About 2.5 hours |
 | `release <cp> <test>` | Before a release (section 6) | Periodic, then the mission bots by all five ways out, every place pictured with the picture checks, and every region's performance | About 7 hours |
 
 - `run_checks.sh` runs tests in lanes, each with its own data folder (`LANES`, two by default; `TESTS="a b"` picks some). A test that fails beside another is run again alone, and only that second result counts; the first failure is printed, for section 7.

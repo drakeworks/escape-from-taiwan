@@ -1,9 +1,9 @@
 #!/bin/bash
 # The check schedule (WP-199): three tiers, cheap checks in every one, pictures and bots only in the later ones.
-#   tools/qa/qa.sh quick [test...]                     every checkpoint, about 15 to 30 minutes: the import, every script
+#   tools/qa/qa.sh quick [test...]                     every package, about 15 to 30 minutes: the import, every script
 #                                                      and scene, the listed scenes, the rules (ALWAYS below) and the tests named:
 #                                                      those of what changed.
-#   tools/qa/qa.sh periodic <checkpoint> <test>        every fifth package or after a wide change, about 2.5 hours: the
+#   tools/qa/qa.sh periodic <checkpoint> <test>        only when the owner asks (D-307), about 2.5 hours: the
 #                                                      full QA (qa_full.sh): every test, one of them under load, the
 #                                                      look sweep, Taipei's performance, the scene audit, the coverage
 #                                                      map and the sweeps' self-checks.

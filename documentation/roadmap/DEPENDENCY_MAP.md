@@ -324,12 +324,13 @@ graph LR
 | WP-228 Cars one sees into, with straight seams, and real box bodies | WP-224 | - |
 | WP-229 Rooms, plazas and quays with something in them; roads with worn paint | WP-224 | - |
 | WP-230 The interface as a lit exit sign | WP-224 | - |
-| WP-231 How things move | WP-224 | WP-234, WP-235, WP-236 |
+| WP-231 How things move | WP-224 | WP-234, WP-235, WP-236, WP-237 |
 | WP-232 Taipei 101's upper floors, and the city as its top sees it | WP-224 | - |
 | WP-233 The test menu | WP-003 | - |
 | WP-234 Lips that move with the words | WP-231 | - |
-| WP-235 Cloth and hair that swing | WP-231 | - |
+| WP-235 Cloth and hair that swing | WP-231 | WP-237 |
 | WP-236 Out of reach mid-sweep, and ledges too low to stand on (KI-074, KI-075) | WP-231 | - |
+| WP-237 Small leftovers of 0266: falls among scooters, the null meshes (KI-099) | WP-231, WP-235 | - |
 
 ## Parallel work
 

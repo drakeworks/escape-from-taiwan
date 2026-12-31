@@ -1,7 +1,7 @@
 extends "res://tools/qa/test_case.gd"
 ## WP-074 stage 2: the hospital's dangers and Jun's hooks.
 ## - Inside, the sky's light dims (T101Lighting.indoor_dim): more on the trial ward than on 1F, none outside.
-## - The trial ward's emergency lights flicker; its blinds are down.
+## - The trial ward's emergency lights waver, and never flash; its blinds are down.
 ## - The trial patients: the ward's zones are theirs. They see as well in the dark. Left alone, PB-7 regrows
 ##   them; while being hit, it does not.
 ## - The ambushes: walking past a shut door bursts it open and its infected are inside, roused towards the
@@ -42,12 +42,22 @@ func run() -> void:
 	await frames(10)
 	var ward := T101Lighting.indoor_dim
 	check(outside == 0.0 and lobby > 0.3 and ward > lobby, "dark inside: none outside, %.2f on 1F, %.2f on the trial ward" % [lobby, ward])
-	var energies := {}
-	for i in 30:
-		await frames(2)
+	# (KI-100: they went out and came back up to twenty times a second)
+	var low := INF
+	var high := 0.0
+	var fastest := 0.0
+	var was := {}
+	var t0 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < 5000:
+		await get_tree().process_frame
+		var dt := get_process_delta_time()
 		for l in h.flicker:
-			energies[snappedf(l.light_energy, 0.05)] = true
-	check(h.flicker.size() >= 5 and energies.has(0.0) and energies.size() >= 3, "the trial ward's emergency lights flicker (%d lights, %d levels seen)" % [h.flicker.size(), energies.size()])
+			if was.has(l) and dt > 0.0:
+				fastest = maxf(fastest, absf(l.light_energy - was[l]) / dt)
+			was[l] = l.light_energy
+			low = minf(low, l.light_energy)
+			high = maxf(high, l.light_energy)
+	check(h.flicker.size() >= 5 and high - low > 0.15 and low > 0.2 and fastest < 1.2, "the trial ward's %d emergency lights waver between %.2f and %.2f, never out, by %.2f a second at most" % [h.flicker.size(), low, high, fastest])
 
 	# The trial patients.
 	var pz := []

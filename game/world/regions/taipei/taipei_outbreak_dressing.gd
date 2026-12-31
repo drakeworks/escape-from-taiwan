@@ -175,7 +175,8 @@ static func scooter_far() -> ArrayMesh:
 static func _scooter(tint: Color, model: String) -> ArrayMesh:
 	var key := model + " " + tint.to_html()
 	if !_scooter_mats.has(key):
-		var n := (load("res://assets/vehicles/%s.gltf" % model) as PackedScene).instantiate()
+		var scene := load("res://assets/vehicles/%s.gltf" % model) as PackedScene          # (kept until its copy is gone: KI-099)
+		var n := scene.instantiate()
 		var mesh : ArrayMesh = null
 		for mi : MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
 			mesh = (mi.mesh as ArrayMesh).duplicate() as ArrayMesh

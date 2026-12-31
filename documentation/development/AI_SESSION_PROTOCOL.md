@@ -2,7 +2,7 @@
 
 **This document controls every development session** – any AI model, any tool (Cursor, Claude, other agents), any conversation. A new session has no memory of previous conversations; everything it needs is in this repository.
 
-**One session = one work package.** The session ends with updated documentation and a new ZIP checkpoint, even if the package is not finished.
+**One session = one work package.** The session ends with updated documentation, a commit and a push, even if the package is not finished. A ZIP checkpoint and an app are built only when the owner asks (2026-12-31).
 
 ---
 
@@ -85,12 +85,12 @@ Avoid unrelated improvements and scope creep. Note ideas in KNOWN_ISSUES.md or a
 Run, as applicable:
 
 1. The new tests for this package: `godot --headless --path . res://tools/qa/test_runner.tscn -- res://tools/qa/tests/test_eft_<x>.gd`
-2. The quick tier with the tests of what you changed: `tools/qa/qa.sh quick test_eft_<x> ...` (every fifth package or after a wide change: `qa.sh periodic`; FULL_GAME_TEST_PLAN.md section 5n). It must end with `ALL CHECKS PASSED`, or each failure must be explained as pre-existing (listed in KNOWN_ISSUES.md) and shown to fail without your change as well.
-3. Script errors and resource loading: these are part of the full suite (import log, `check_project.tscn`).
+2. The quick tier with the tests of what you changed: `tools/qa/qa.sh quick test_eft_<x> ...` (name its own tests, those of its group and those of whatever uses what you changed; after a wide change, more of them). The full QA (`qa.sh periodic`, or `run_checks.sh` without names) runs **only when the owner asks** (D-307); say in the report when it last ran and suggest it before a build that goes to players (FULL_GAME_TEST_PLAN.md section 5n). It must end with `ALL CHECKS PASSED`, or each failure must be explained as pre-existing (listed in KNOWN_ISSUES.md) and shown to fail without your change as well.
+3. Script errors and resource loading: these are part of the quick tier (import log, `check_project.tscn`).
 4. Scene references: if scenes were generated, run the generators and `tools/demo/clean_instance_overrides.py`.
 5. Save/load compatibility, when the package touches saved data: load a save made before your change if the format changed, and add a migration.
 6. Performance, when relevant: draw calls, primitives and frame time from the debug overlay (WP-003) or `taipei101/tools/shoot.tscn`.
-7. Visual checks, when a renderer is available: screenshots with the shoot tool, using xvfb plus the Vulkan software driver (lavapipe) if there is no GPU. Screenshots kept as evidence are JPEG (WP-183, D-250): `python3 tools/checkpoint/evidence_jpeg.py` converts PNGs over 200 KB and updates references; a checkpoint's own evidence stays under 1 MB (make_checkpoint.py warns). At each full QA the look sweep (WP-182, D-253, FULL_GAME_TEST_PLAN section 5f) writes a contact sheet; the independent checker compares it with the last sheet and logs what changed or looks wrong in DEVELOPMENT_LOG.md.
+7. Visual checks, when a renderer is available: screenshots with the shoot tool, using xvfb plus the Vulkan software driver (lavapipe) if there is no GPU. Screenshots kept as evidence are JPEG (WP-183, D-250): `python3 tools/checkpoint/evidence_jpeg.py` converts PNGs over 200 KB and updates references; a checkpoint's own evidence stays under 1 MB (make_checkpoint.py warns). At a full QA the look sweep (WP-182, D-253, FULL_GAME_TEST_PLAN section 5f) writes a contact sheet; the independent checker compares it with the last sheet and logs what changed or looks wrong in DEVELOPMENT_LOG.md.
 
 8. **Independent check (WP-176, D-237).** Before a **P0** package, or one that changes a player journey (story flags, region travel, saves, items, death), is marked COMPLETE: a separate agent that did not write the work checks it. Start a fresh subagent where the session can (no access to this session's reasoning), and give it only the package file, the commit's diff and the test logs. It (a) checks each acceptance criterion against evidence it can see, marking each proven, unproven or contradicted; (b) walks one player journey the change touches, by reading the code path end to end or running a test that plays it; (c) lists what is untested. Anything it finds is fixed, or recorded as a KI, before the package is completed. Its report goes into the package's DEVELOPMENT_LOG entry under "Independent check". Where no subagent can be started, the session re-reads the work as an outsider, from the package file and the diff only, and says that it did so. Why: KI-051 and KI-034 passed tests written alongside the code for many checkpoints (studio review 1, RF-19).
 
@@ -128,14 +128,14 @@ Mark a package **COMPLETE** only if every acceptance criterion is met with evide
    - a short copyable prompt for a new AI chat.
 2. Update `CHECKPOINT_MANIFEST.md` at the project root (next number, package, phase, changes, limitations, next package).
 3. Commit to git: `git add -A && git commit -m "WP-xxx: <title> (checkpoint NNNN)"`.
-4. Build the checkpoint: `python3 tools/checkpoint/make_checkpoint.py --number NNNN --godot <godot>`.
+4. **Only when the owner asks (2026-12-31; otherwise push the commit and skip 4 and 5):** build the checkpoint: `python3 tools/checkpoint/make_checkpoint.py --number NNNN --godot <godot>`.
    - The tool refuses to overwrite an existing archive.
    - It lists, tests and extracts the ZIP, then imports and checks the extracted project.
 5. If checkpoint creation or verification fails, report the failure clearly. Do not claim a downloadable package exists.
 6. Give the user:
    - a short report: what changed, the tests and results, the package status, the next package;
-   - the **direct download link to the ZIP** (send the file).
+   - the ZIP or the app, if one was asked for.
 
 ## Copyable start prompt (for the user)
 
-> You are continuing development of **Escape from Taiwan** (Godot 4.2.2, Cogito-derived framework). The attached ZIP is the latest checkpoint. Extract it, then follow `documentation/development/AI_SESSION_PROTOCOL.md` exactly: load the context documents (steps A-B), confirm the next work package from `documentation/progress/NEXT_SESSION_HANDOVER.md` with me (step C), implement only that package (D), test it (E), update the documentation (F), and finish with a new ZIP checkpoint and a download link (G). Do not claim anything is tested or complete without evidence.
+> You are continuing development of **Escape from Taiwan** (Godot 4.2.2, Cogito-derived framework). The attached ZIP is the latest checkpoint. Extract it, then follow `documentation/development/AI_SESSION_PROTOCOL.md` exactly: load the context documents (steps A-B), confirm the next work package from `documentation/progress/NEXT_SESSION_HANDOVER.md` with me (step C), implement only that package (D), test it (E), update the documentation (F), and finish with a commit and a push (G; a ZIP only if I ask). Do not claim anything is tested or complete without evidence.

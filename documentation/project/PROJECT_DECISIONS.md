@@ -170,6 +170,7 @@
 | D-304 | What hangs (skirts, gowns, coats, aprons, long hair, tails) has bones of its own and is moved by a spring after the animation, lifted by the limbs beneath; no cloth simulation. Within 14 m of the camera only. | 0266 |
 | D-305 | The project is developed on the owner's Mac as well as on Linux: every tool that starts Godot has a data folder of its own there, and what must draw does so in a small window that takes no keys (drawn.sh). | 0266 |
 | D-306 | The player stands only where his whole body fits: what is overhead is asked with the shape of his upper half, not one line above his middle. | 0266 |
+| D-307 | The full QA, the checkpoint ZIP and the Mac app are made only when the owner asks. Each package runs the quick tier with its own tests and those round it, then is committed and pushed. | 0267 |
 | D-173 | WP-097 stages 3b/3c: the soak driver's regions mode (a road tour of all five regions with saves and loads); test_eft_route_chains (from the Act 4 save fixture to both endings of every route through the posts and the end card); KI-042's causes found and fixed in the test (overlapping spawns: a pinned chaser, two walkers thrown into the sky; scream bound counted per window); KI-047: the population manager keeps spawns 0.9 m clear of live infected. WP-097 complete | ACCEPTED |
 | D-172 | WP-097 stage 3a, save compatibility: fixture saves frozen per checkpoint (set 0159: one per act, built with the real systems and saved by the game) under tools/qa/fixtures/saves/ with the state the game held (expect.json); test_eft_save_fixtures loads every set from the main menu in every later build and compares it; a set is never rewritten, a break needs a migration; stage 3 split into 3a and 3b/3c | ACCEPTED |
 | D-171 | WP-097 stage 2, route tests per region: every region loaded in story mode with its meshes baked and doors open; every arrival, road exit, departure post, store, outpost and load-time marker walked to on its site's mesh from the site's start (or beside it), or on solid ground outside every mesh (Taipei's streets); one exception (the safehouse flat, off the infected mesh on purpose); director-placed markers stay with the act tests; Taipei's streets unmeshed (KI-045) | ACCEPTED |
@@ -4206,6 +4207,11 @@
 - **Why:** R2-M3: Taipei's lane cars stood across their lanes for 177 checkpoints and only a render showed it.
 - **Not chosen:** pixel diffs, which every intended change would fail.
 - **Rollback:** remove the step from qa_full.sh.
+
+### D-307 Full QA and packages only on request (WP-237)
+- **Decision (the owner, 2026-12-31):** since the work moved from the chat to Claude Code on his Mac, a session ends with a commit and a push. The checkpoint ZIP and the Mac app are built, and the full QA runs, only when he asks. Replaces the rhythm of D-096 and D-198.
+- **What every package still runs:** `qa.sh quick` with its own tests, its group's and those of what uses the changed code.
+- **The price:** a fault far from the change is found later (KI-097 and KI-098 were found by a full QA). So the report says when the last one ran, and one is suggested before a build that goes to players.
 
 ### D-306 Room to stand (WP-236, KI-075)
 - **Status:** ACCEPTED (checkpoint 0266) · **Date:** 2026-12-31

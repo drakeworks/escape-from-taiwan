@@ -2,7 +2,7 @@ extends "res://tools/qa/test_case.gd"
 ## QA_ARGS: --fixed-fps 60
 ## QA_TIMEOUT: 3000
 ## Bodies falling and people walking where the game has them, each from two sides at once (the owner's list of 2026-12-30, 11 and 12). Fifteen pictures a second a side.
-##   FILM=<folder> FILM_ONLY=fall_street,fall_wall,fall_stairs,follow,crowd FILM_REGION=taipei quietly.sh godot --fixed-fps 60 --resolution 640x360 --path . res://tools/qa/test_runner.tscn -- res://tools/qa/visual/street_films.gd
+##   FILM=<folder> FILM_ONLY=fall_street,fall_wall,fall_stairs,fall_scooters,climb,ward,follow,crowd FILM_REGION=taipei quietly.sh godot --fixed-fps 60 --resolution 640x360 --path . res://tools/qa/test_runner.tscn -- res://tools/qa/visual/street_films.gd
 const EVERY := 4
 const KINDS := ["", "runner", "", "brute", "crawler", "", "runner", ""]
 const CROWD_AT := {"keelung": [Vector3(0, 1, -20), Vector3(-64, 1, 6)], "tamsui": [Vector3(-20, 1, 0), Vector3(-60, 1, 0)], "songshan": [Vector3(-65, 1, 44), Vector3(-100, 1, 44)],
@@ -17,18 +17,40 @@ var shots := {}
 
 ## [param each](t, side) puts the camera for side 0 or 1; [param act](t) is what happens.
 func _shoot(name_: String, secs: float, act: Callable, sides: Array) -> void:
+	# Both sides at the same moment, each in a view of its own that no window shows: one window that went to and fro between them flashed on the owner's screen (WP-237).
+	var eyes : Array[Camera3D] = []
+	for side in 2:
+		var view := SubViewport.new()
+		view.size = Vector2i(640, 360)
+		view.world_3d = cam.get_world_3d()
+		view.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
+		view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		add_child(view)
+		var eye := Camera3D.new()
+		eye.fov = cam.fov
+		eye.far = cam.far
+		view.add_child(eye)
+		eye.make_current()
+		eyes.append(eye)
+	cam.make_current()
+	get_viewport().disable_3d = true
 	for i in int(secs * 60.0):
 		await get_tree().physics_frame
 		act.call(i / 60.0)
-		var side := i % EVERY
-		if side < 2:
+		for side in 2:
 			var v : Array = sides[side].call()
-			cam.make_current()
-			cam.global_position = v[0]
-			cam.look_at(v[1])
-			await get_tree().process_frame
-			RenderingServer.force_draw(false, 1.0 / 60.0)
-			get_viewport().get_texture().get_image().save_jpg("%s/%s_%s_%04d.jpg" % [out, name_, "ab"[side], i / EVERY], 0.85)
+			eyes[side].global_position = v[0]
+			eyes[side].look_at(v[1])
+		cam.global_transform = eyes[0].global_transform          # (what is done only near the camera asks this one)
+		if i % EVERY == 0:
+			for e in eyes:
+				(e.get_viewport() as SubViewport).render_target_update_mode = SubViewport.UPDATE_ONCE
+			await RenderingServer.frame_post_draw
+			for side in 2:
+				eyes[side].get_viewport().get_texture().get_image().save_jpg("%s/%s_%s_%04d.jpg" % [out, name_, "ab"[side], i / EVERY], 0.85)
+	get_viewport().disable_3d = false
+	for e in eyes:
+		e.get_viewport().queue_free()
 
 
 func _put(at: Vector3) -> void:
@@ -86,7 +108,7 @@ func run() -> void:
 	pop = PopulationManager.find(get_tree())
 	var nop := func(_t: float) -> void: pass
 
-	for name_ : String in ["fall_street", "fall_wall", "fall_stairs"]:
+	for name_ : String in ["fall_street", "fall_wall", "fall_stairs", "fall_scooters"]:
 		if !want.call(name_):
 			continue
 		var at := Vector3(-60.0, 0.2, 80.0)          # the middle of the road
@@ -100,6 +122,10 @@ func run() -> void:
 			along = wall[1].cross(Vector3.UP) * 2.4
 			along *= 0.6
 			eyes = [wall[1] * 1.3 + along.normalized() * 5.6 + Vector3(0, 1.5, 0), wall[1] * 1.3 - along.normalized() * 5.6 + Vector3(0, 1.4, 0)]      # (within the arcade: its pillars hide what one films from the road)
+		elif name_ == "fall_scooters":            # Xinyi South's row by the kerb, half of them thrown at it and half with it behind them (WP-237)
+			at = Vector3(-75.0, 0.2, 95.75)
+			along = Vector3(1.5, 0, 0)
+			eyes = [Vector3(1.0, 2.6, -4.6), Vector3(-4.6, 2.2, -2.2)]
 		elif name_ == "fall_stairs":
 			var s := MrtStation.STAIR
 			var down := -1.0      # from the concourse in the east to the platform
@@ -155,6 +181,43 @@ func run() -> void:
 					high = o.y - g
 					which[1] = sk.get_bone_name(b)
 			print("FILM %s body %d: lowest %.2f (%s), highest %.2f (%s) over what lies under it; turned %s, moved %s" % [name_, k, low, which[0], high, which[1], pack[k].humanoid.visual.rotation_degrees.round(), (pack[k].global_position - zs[k]).snapped(Vector3.ONE * 0.01)])
+		pop.kill_all()
+		for inf in pack:
+			inf.visible = false
+
+	# A pack that walks up the station's stairs, and one down the ward's corridor (the owner saw flashing indoors: KI-100).
+	for name_ : String in ["climb", "ward"]:
+		if !want.call(name_) or region != "taipei":
+			continue
+		var s := MrtStation.STAIR
+		var from := Vector3(s.position.x - 1.5, MrtStation.PLAT_FLOOR + 0.2, s.get_center().y) if name_ == "climb" else Vector3(-160.0, 25.4, 229.0)
+		var to := Vector3(s.end.x + 2.0, MrtStation.CON_FLOOR + 0.2, s.get_center().y) if name_ == "climb" else Vector3(-128.0, 25.4, 229.0)
+		_put(to + Vector3(1.5, 1.0, 0))
+		await seconds(1.5)
+		var pack : Array[Infected] = []
+		for k in 6:
+			var inf := _one(from + Vector3(-1.1 * (k / 2), 0.05, 0.9 * (k % 2) - 0.45), KINDS[k] if KINDS[k] != "crawler" else "", to)
+			if inf:
+				inf.perception.set_active(false)
+				pack.append(inf)
+		await seconds(0.4)
+		var ahead := (to - from) * Vector3(1, 0, 1)
+		ahead = ahead.normalized()
+		var wild := [0.0]
+		await _shoot(name_, 7.0, func(t: float) -> void:
+			for inf in pack:
+				if int(t * 60) % 20 == 0:
+					inf.move_to(to)
+				var sk : Skeleton3D = inf.humanoid.visual.skeleton()
+				for b in (sk.get_bone_count() if sk else 0):
+					wild[0] = maxf(wild[0], sk.get_bone_global_pose(b).origin.length() * sk.global_transform.basis.get_scale().y),
+			[func() -> Array:
+				var m := pack[0].global_position
+				return [m + ahead * 3.4 + Vector3(0, 2.6 if name_ == "climb" else 1.7, 0.5), m + Vector3(0, 0.9, 0)],
+			func() -> Array:
+				var m := pack[pack.size() - 1].global_position
+				return [m - ahead * 2.6 + Vector3(0, 1.7, -0.5), m + ahead * 3.0 + Vector3(0, 1.6 if name_ == "climb" else 0.8, 0)]])
+		print("FILM %s: %d of them went %.1f m and %.1f m up; no bone further than %.2f m from its body" % [name_, pack.size(), pack[0].global_position.distance_to(from), pack[0].global_position.y - from.y, wild[0]])
 		pop.kill_all()
 		for inf in pack:
 			inf.visible = false

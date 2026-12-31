@@ -2,6 +2,13 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Checkpoint 0267 – 2026-12-31 – WP-237: small leftovers of 0266
+
+**Fixed**
+- Who is killed beside parked scooters falls beside them, no longer with a leg in one or tilted on its seat; a body with a wall or a scooter right behind its feet slides forward a little.
+- The red lamps in the hospital's trial ward no longer flash: they dim and recover slowly (KI-100).
+- The engine's messages about missing meshes at every headless load are gone (KI-099); nothing of them was ever seen in the game.
+
 ## Checkpoint 0266 – 2026-12-31 – WP-234 to WP-236 and the owner's list: lips, cloth and hair, Taipei 101 and the city from its top
 
 **New**

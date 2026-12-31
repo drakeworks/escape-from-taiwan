@@ -887,6 +887,21 @@ func _ambush_doors() -> void:
 
 var dark := false        # WP-213: the generator has run dry
 
+const WAVER_LOW := 0.28       ## the trial ward's lamps never go out ...
+const WAVER_RATE := 0.9       ## ... and change by so much a second at most: they cut out up to twenty times a second and lit the whole corridor red and black (KI-100)
+var _to := {}                 # lamp -> [the brightness it goes to, seconds until the next]
+
+
+## The failing lamps of the trial ward, each at its own pace.
+func _waver(delta: float) -> void:
+	for l in flicker:
+		var w : Array = _to.get(l, [l.light_energy, 0.0])
+		w[1] -= delta
+		if w[1] <= 0.0:
+			w = [WAVER_LOW if randf() < 0.3 else randf_range(0.5, 0.8), randf_range(0.5, 1.6)]
+		_to[l] = w
+		l.light_energy = move_toward(l.light_energy, w[0], delta * WAVER_RATE)
+
 
 ## Darkness inside, the trial ward's flicker, the ambushes.
 func _process(delta: float) -> void:
@@ -901,11 +916,7 @@ func _process(delta: float) -> void:
 		var lighting := get_tree().get_first_node_in_group(&"environment_controller")
 		if lighting and lighting.has_method("refresh_atmosphere"):
 			lighting.refresh_atmosphere()
-	_flick -= delta
-	if _flick <= 0.0:
-		_flick = randf_range(0.05, 0.25)
-		for l in flicker:
-			l.light_energy = 0.0 if randf() < 0.18 else randf_range(0.45, 0.8)
+	_waver(delta)
 	_poll -= delta
 	if _poll > 0.0:
 		return
@@ -992,6 +1003,7 @@ func place_jun(alive: bool) -> void:
 func power_out() -> void:
 	dark = true
 	flicker.clear()
+	_to.clear()
 	for l in lights:
 		l.visible = false
 

@@ -39,6 +39,6 @@
 
 1. Every acceptance criterion in the work package file is met.
 2. New automated tests cover the criteria and pass.
-3. The full QA suite passes, with no new errors in the import log.
+3. The quick tier with the tests of what changed and of what uses it passes, with no new errors in the import log (the full QA only when the owner asks, D-307).
 4. Documentation is updated, including the completion record in the work package file.
-5. A committed git state and a verified checkpoint ZIP exist.
+5. The work is committed and pushed (a verified checkpoint ZIP only when the owner asks, D-307).

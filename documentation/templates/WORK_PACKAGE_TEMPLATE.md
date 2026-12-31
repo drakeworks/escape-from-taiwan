@@ -48,7 +48,7 @@ n. Update documentation and produce a checkpoint as required by `documentation/d
 
 ## 11. Testing procedure
 - New test file(s) `tools/qa/tests/test_eft_<area>.gd` and what they check.
-- Full suite: `tools/qa/run_checks.sh <godot>`.
+- When done: `tools/qa/qa.sh quick` with these tests and those round them (the full QA only when the owner asks, D-307).
 - Manual/visual checks, if any (and what to record if they cannot be performed).
 
 ## 12. Potential risks

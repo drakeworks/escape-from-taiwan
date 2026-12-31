@@ -39,7 +39,7 @@ Steps 1 to 5 are for Linux: up to checkpoint 0265 the project was built in a Lin
 - **Work in a copy.** Run Godot in a copy of the project (`rsync -rc --exclude .git --exclude deliveries`) and with `HOME` set to a throwaway folder, so that neither the owner's saves nor the project's files are touched.
 - **Import with a window:** `tools/build/import_project.sh <godot>`. `--headless --import` loses the levels of detail (KI-083).
 - **Pictures and films** need no Xvfb: `tools/qa/visual/drawn.sh <WxH> <godot> <arguments>` opens a window that takes neither the keyboard nor the front (`quietly.sh`, `hands_off.gd`), for the owner may be using the machine.
-- **Tests:** `LANES=4 tools/qa/run_checks.sh <godot>` on 8 cores.
+- **Tests:** `LANES=4 GODOT=<godot> tools/qa/qa.sh quick test_eft_<x> ...` on 8 cores. Nothing else heavy beside it: with four lanes, three films filled the memory and the disk with swap (16 GB).
 - **Commits:** the repository refuses messages with a "Co-authored-by" line; leave it out.
 - **Case matters on Linux, not on a Mac:** `assets/Textures`, not `assets/textures`.
 - **Mac app:** (Python with Pillow) `python3 tools/build/fetch_templates.py --only macos.zip version.txt`, then `python3 tools/build/build.py --godot <godot> --platform macos`.
@@ -52,7 +52,7 @@ Steps 1 to 5 are for Linux: up to checkpoint 0265 the project was built in a Lin
 | Builds (WP-099, WP-151) | Install Godot's 4.2.2 export templates with `python3 tools/build/fetch_templates.py` (about 360 MB of the 895 MB `.tpz`, by HTTP ranges, CRC checked: `linux_release.x86_64`, `windows_release_x86_64.exe`, the debug pair and `macos.zip` into `~/.local/share/godot/export_templates/4.2.2.stable/`; `--release` skips the debug pair). The Windows exe's icon needs `pip install pefile pillow --break-system-packages` (D-214); redrawing the icon and splash (`tools/branding/make_branding.py`) needs `cairocffi`. Then `python3 tools/build/build.py --godot godot --platform all`: it must end with `BUILD: OK` (the Linux build's smoke run included). |
 | A group of tests (WP-097) | `tools/qa/run_plan.sh act4` (`--groups` lists them, `all` runs every group). A new test goes into a group in `tools/qa/test_plan.json`; then `godot --headless --path . res://tools/qa/plan/write_test_matrix.tscn`. |
 | Load test | `tools/qa/stress_test.sh godot <test> 6 3`: 18 runs, 3 at a time, each lane with its own `user://` (since 0115). Logs in `.qa_logs/stress_<test>/`. |
-| The check schedule (WP-199) | `tools/qa/qa.sh quick [tests of what changed]` at every checkpoint, `periodic` every fifth package, `release` before a release. |
+| The check schedule (WP-199) | `tools/qa/qa.sh quick [tests of what changed]` after every package, `periodic` (the full QA) only when the owner asks (D-307), `release` before a release. |
 | Full QA (D-096) | `tools/qa/qa_full.sh <checkpoint> <the package's test>`. It runs in the background (about 125 minutes) and writes `/tmp/qa_<n>.log` and `/tmp/stress_<n>.log`, which ends with FINISHED. If a session is cut off mid-run, run the tests the log has not reached with `run_some.sh`. |
 | Pictures | A script in `tools/qa/shots/` (one per site or stage), rendered as in section 2.4. Look at every picture: the user wants a picture check each package. |
 | Work package files | Edit or add `wp(...)` in `tools/wpgen/wp_data_c.py`, then `rm documentation/work_packages/*.md && python3 tools/wpgen/render.py documentation`. It prints "ok <count>" and also writes the register and the dependency map. |
@@ -68,9 +68,8 @@ Steps 1 to 5 are for Linux: up to checkpoint 0265 the project was built in a Lin
   2. Implement, then test.
   3. Do a picture check.
   4. Update the docs and the generator entry.
-  5. Commit.
-  6. Build and verify a checkpoint ZIP.
-  7. Send the ZIP with pictures and a short report.
+  5. Commit and push.
+  6. Send the pictures and a short report. A checkpoint ZIP, the Mac app and the full QA only when he asks (D-307).
 - **The docs each package touches:**
   - `documentation/project/PROJECT_DECISIONS.md`: a D-number and an ACCEPTED row.
   - `documentation/progress/CHANGELOG.md` and `DEVELOPMENT_LOG.md`.
@@ -79,7 +78,7 @@ Steps 1 to 5 are for Linux: up to checkpoint 0265 the project was built in a Lin
   - `documentation/project/TECHNICAL_ARCHITECTURE.md` (a row per system).
   - `documentation/roadmap/MASTER_ROADMAP.md` (the counts and the next step) and `DEVELOPMENT_PHASES.md`.
   - `CHECKPOINT_MANIFEST.md`.
-- **Testing rhythm (D-096):** each package runs its own tests and the related ones. A full QA runs every third package, or when the user asks.
+- **Testing rhythm (D-307):** each package runs its own tests and the related ones. A full QA runs only when the user asks.
 - **Never invent results:** report what ran, what failed and what was fixed. Say plainly what was not run.
 - **Don't** overwrite existing work, reorganise without a compelling reason, or edit `modules/cogito_kit`.
 - **Commit messages** end with the attribution lines the session gives.

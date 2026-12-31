@@ -4,7 +4,11 @@
 
 **In a new conversation, read [../development/NEW_SESSION_SETUP.md](../development/NEW_SESSION_SETUP.md) first:** what the ZIP holds, the setup, the commands and the way of working.
 
-## Stopping point (checkpoint 0266)
+## Stopping point (0267, no ZIP and no app made: D-307)
+
+WP-237 is done: falls beside parked scooters, the null meshes at every load (KI-099), and flashing the owner saw (KI-100: the filming tool's two cameras in one window, and the red lamps of the hospital's trial ward). The last ZIP and Mac app are 0266's. **Since 2026-12-31 the full QA, the ZIP and the app are made only when the owner asks (D-307).**
+
+## Before it (checkpoint 0266)
 
 Lips, cloth and hair, KI-074, KI-075 and the owner's list of visual problems (1 to 12) are done (WP-234 to WP-236; D-303 to D-306). Nothing is half done. The project is now worked on on the owner's Mac: read "On a Mac" in NEW_SESSION_SETUP first.
 
@@ -17,7 +21,7 @@ Lips, cloth and hair, KI-074, KI-075 and the owner's list of visual problems (1 
   **When the owner says "go": begin here.** In this order:
   a. If he sent EFT-report-….zip files: open each (tools/qa/open_report.sh), put them right first.
   b. If he sent frame rates (item 13 of his list: near fires, crowds, trees, at the top of the tower; and which Mac): put right what is slow (KI-062, KI-004). From the top the nearest blocks cost up to about 170 more draw calls since KI-095: look there first.
-  c. Otherwise no package is entered. Small leftovers: a bride's shin shows for a few frames at a full run (WP-235); bodies that fall among parked scooters were not judged. Next free: WP-237, D-307, KI-100, checkpoint 0267.
+  c. Otherwise no package is entered. Left: on stairs a body that falls aslant dips its fingertips into a step. KI-101: the walking surface's message, about once in ten loads. Next free: WP-238, D-308, KI-102, version 0268.
   1. The owner's playthrough on his Mac, with the test menu (the key left of 1, or Cmd+T). A build went out with 0266.
   2. The owner's word on the city from the tower and the menus (cp0264, cp0265), the faces and the powers (cp0263), the Golden Harvest's singing, the night of the fireworks, the night and menu music (WP-206) and the voices (WP-171); the names in the credits; commercial or not (RF-28).
   3. Polish before new features; no more download requests; no extra agents if they slow the work down (the owner).
@@ -315,8 +319,8 @@ Lips, cloth and hair, KI-074, KI-075 and the owner's list of visual problems (1 
 
 ## Tests
 - **The suite:** 301 tests in 17 groups (`tools/qa/test_plan.json`; `tools/qa/run_plan.sh <group>|all`). The plan: `documentation/development/FULL_GAME_TEST_PLAN.md`; coverage: `TEST_MATRIX.md`.
-- **Full QA:** the import, the project check, 17 scene runs and every test; `tools/qa/qa_full.sh`, about two hours on 2 cores. The last was at 0205 (see the stopping point above). The next is due with 0210 (D-198).
-- **Rhythm (D-096, amended by D-198):** a full QA every fifth checkpoint; each package runs its own tests, the related ones (its group and the groups that use it) and a load test (18 runs, 3 at a time) of its new tests.
+- **Full QA:** the import, the project check, 17 scene runs and every test; `tools/qa/qa_full.sh`, about two hours on 2 cores. The last was at 0205 (see the stopping point above).
+- **Rhythm (D-307):** the full QA only when the owner asks; each package runs its own tests, the related ones (its group and the groups that use it) and a load test (18 runs, 3 at a time) of its new tests.
 - **Known intermittent failures (KI-042):** test_eft_groups (about 1 run in 10), test_ai and test_eft_population (once each). The plan's flaky-test rule applies (section 7).
 
 ## Known issues that matter now
@@ -345,7 +349,7 @@ Full list: `documentation/progress/KNOWN_ISSUES.md`.
 3. Start a git repository (`git init && git add -A && git commit -m "Checkpoint NNNN"`): the history is not in the ZIP.
 4. Read this file, `documentation/project/CURRENT_PROJECT_STATE.md` and the next package's file in `documentation/work_packages/`. Then build it, following the way of working in NEW_SESSION_SETUP section 4.
 5. **Free roam:** every new system that spawns enemies or applies pressure must check `GameMode.is_free_roam()` and needs a test for it.
-6. Finish with the next free checkpoint number (`python3 tools/checkpoint/make_checkpoint.py --number N --godot $GODOT`). Update `CHECKPOINT_MANIFEST.md` first.
+6. Finish with a commit and a push. Only when the owner asks: a checkpoint (the next free number, `python3 tools/checkpoint/make_checkpoint.py --number N --godot $GODOT`; `CHECKPOINT_MANIFEST.md` first), the Mac app, the full QA (D-307).
 
 ## Warnings and constraints
 - Do not reorganise `framework/` or `modules/`; do not edit `modules/cogito_kit`.
@@ -365,9 +369,8 @@ Full list: `documentation/progress/KNOWN_ISSUES.md`.
 >    - implement and test;
 >    - do a picture check;
 >    - update the documentation and the work package generator (`tools/wpgen/`);
->    - commit;
->    - build and verify the next checkpoint with `tools/checkpoint/make_checkpoint.py`;
->    - send me the ZIP, the pictures and a short report.
+>    - commit and push;
+>    - send me the pictures and a short report. A checkpoint ZIP, the app and the full QA only when I ask.
 > 5. Never claim something is tested or complete without evidence. Don't overwrite existing work; don't reorganise without a compelling reason; never invent test results.
-> 6. Follow the testing rhythm (D-096): each package runs its own and related tests plus a load test; a full QA every fifth checkpoint (D-198; next with 0210).
+> 6. Each package runs its own and related tests; the full QA only when I ask (D-307).
 > 7. Open questions for me are listed under "Stopping point" in the handover: remind me of them in your reports.

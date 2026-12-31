@@ -15,7 +15,7 @@
 9. Record technical decisions.
 10. Test changes before marking them complete.
 11. Preserve previous working functionality.
-12. Produce a complete ZIP checkpoint after every run.
+12. Commit and push after every package. A ZIP checkpoint, an app and the full QA only when the owner asks (D-307).
 13. Prepare the next-session handover.
 14. Clearly report incomplete work.
 15. Never invent test results or claim unverified completion.
@@ -25,7 +25,7 @@
 - Record the partial implementation: what works and what does not.
 - Write the remaining steps into the work package file.
 - Mark it IN PROGRESS (or BLOCKED, naming the blocker).
-- Produce a checkpoint of the partial state. The project must still import, and the existing tests must pass. If a new feature is half-built, keep it disabled or unreachable rather than broken.
+- Commit and push the partial state. The project must still import, and the existing tests must pass. If a new feature is half-built, keep it disabled or unreachable rather than broken.
 - Update the handover so another session can continue safely.
 
 ## Project-specific rules

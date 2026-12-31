@@ -51,6 +51,8 @@ const STATE_DEAD := "dead"
 ## KI-087: how somebody goes from standing over walking to running.
 const LONG_WALK := 1.35          ## a walk is a walk up to so many times its clip's speed, by quicker steps; from there on the run comes in
 const FULL_RUN := 0.85           ## ... all of it at this part of the run clip's speed
+const WIDE := 0.30               ## metres to each side that somebody who falls needs (WP-237)
+const BEHIND := [0.30, 0.62]     ## ... and behind his feet: on his back, on his face
 const EASE := 12.0               ## how quickly the legs take up a new speed (a second)
 static var _runs := {}           # run clip -> the same in step with the walk
 
@@ -423,16 +425,13 @@ func _lie_down(forward: bool, tries := 0) -> void:
 	var tall := 1.65 * visual.model.scale.y / 0.95 if visual.model else 1.65
 	var facing := global_transform.basis.orthonormalized()
 	var turn_ := 0.0
+	var most := -1.0
 	for a : float in [0.0, 0.4, -0.4, 0.85, -0.85, 1.3, -1.3, 1.8, -1.8, 2.4, -2.4, PI]:
-		var way := (facing * Basis(Vector3.UP, a)).z * (-1.0 if forward else 1.0)
-		var free := true
-		for h : float in [0.3, 0.9]:
-			var q := PhysicsRayQueryParameters3D.create(up + Vector3(0, h, 0), up + Vector3(0, h, 0) + way * (tall + 0.15), 1)
-			q.exclude = out
-			if !space.intersect_ray(q).is_empty():
-				free = false
-		if free:
+		var room := _room(up, (facing * Basis(Vector3.UP, a)).z * (-1.0 if forward else 1.0), tall + 0.15, out)
+		if room > most + 0.05:                  # (nowhere enough: where there is most)
+			most = room
 			turn_ = a
+		if room >= tall + 0.15:
 			break
 	var way := (facing * Basis(Vector3.UP, turn_)).z * (-1.0 if forward else 1.0)
 	var at := []
@@ -458,13 +457,35 @@ func _lie_down(forward: bool, tries := 0) -> void:
 		pitch = clampf(atan2(at[1] - at[0], tall * 0.7), -0.7, 0.7)
 	if !is_nan(at[2]) and !is_nan(at[3]):
 		roll = clampf(atan2(at[2] - at[3], 0.6), -0.6, 0.6)
-	if absf(turn_) + absf(pitch) + absf(roll) < 0.02:
+	# What lies behind his feet: there he needs room too, his knees on his face; he slides on as far as that takes, and as there is room ahead.
+	var behind : float = BEHIND[1 if forward else 0] * tall / 1.65
+	var slide := minf(behind - _room(up, -way, behind, out), maxf(_room(up, way, tall + 0.15 + behind, out) - tall - 0.15, 0.0))
+	if absf(turn_) + absf(pitch) + absf(roll) + slide < 0.02:
 		return
 	var along := (facing.inverse() * way).normalized()          # in this node's own space
+	var there := (along + Vector3.UP * tan(pitch)) * slide
 	var from := visual.quaternion
 	var to := Quaternion(along.cross(Vector3.UP).normalized(), pitch) * Quaternion(along, roll) * Quaternion(Vector3.UP, turn_) * from
 	var tw := create_tween()
-	tw.tween_method(func(k: float) -> void: visual.quaternion = from.slerp(to, k), 0.0, 1.0, 0.55).set_trans(Tween.TRANS_SINE)
+	tw.tween_method(func(k: float) -> void:
+		visual.quaternion = from.slerp(to, k)
+		visual.position = there * k, 0.0, 1.0, 0.55).set_trans(Tween.TRANS_SINE)
+
+
+## How far somebody [param tall] metres long finds room from [param from] along [param way], at most: as wide as he is, not a line that slips between two parked scooters (WP-237).
+func _room(from: Vector3, way: Vector3, tall: float, out: Array) -> float:
+	var side := way.cross(Vector3.UP) * WIDE
+	var room := tall
+	for s : float in [0.0, -1.0, 1.0]:
+		for h : float in [0.3, 0.9]:
+			var a := from + side * s + Vector3(0, h, 0)
+			var q := PhysicsRayQueryParameters3D.create(a, a + way * tall, 1)
+			q.exclude = out
+			q.hit_from_inside = s != 0.0
+			var hit := get_world_3d().direct_space_state.intersect_ray(q)
+			if !hit.is_empty():
+				room = minf(room, a.distance_to(hit.position))
+	return room
 
 
 ## Blood gathers under the body once it lies (WP-206).
@@ -480,6 +501,7 @@ func revive() -> void:
 	is_dead = false
 	if visual:
 		visual.quaternion = Quaternion.IDENTITY
+		visual.position = Vector3.ZERO
 	if tree:
 		tree.set(PARAM_STATE, STATE_ALIVE)
 

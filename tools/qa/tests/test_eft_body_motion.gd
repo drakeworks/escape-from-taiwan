@@ -215,6 +215,33 @@ func _falling() -> void:
 	check(worst < 90.62 and _bone(h, "Head").y < 0.45, "he falls where there is room: nothing of him beyond the wall (%.2f, the wall at 90.60), his head at %.2f m" % [worst, _bone(h, "Head").y])
 	h.get_parent().queue_free()
 	wall.queue_free()
+	# Beside a row of parked scooters, however he stands: he lies along it, not in it, nor tilted on one (WP-237: a thin line found the gaps between them).
+	var row := []
+	for i in 6:
+		row.append(_block(Vector3(0.5, 0.95, 1.7), Vector3((i - 2.5) * 0.9, 0.62, 100.0)))
+	var fallen := []
+	for v : int in [0, 2]:
+		for k in 8:
+			var f := _somebody("character.infected_base", Vector3(0.45, 0, 101.1))
+			f.get_parent().collision_layer = 0
+			f.get_parent().rotation.y = TAU * k / 8.0
+			fallen.append([f, v])
+	await frames(5)
+	for f : Array in fallen:
+		f[0].die(f[1])
+	await frames(150)
+	var deep := 0.0
+	var tilt := 0.0
+	for f : Array in fallen:
+		tilt = maxf(tilt, (f[0] as HumanoidCharacter).visual.basis.y.angle_to(Vector3.UP))
+		for n : String in ["Head", "Chest", "Body", "LowerLeg.L", "LowerLeg.R", "Foot.L", "Foot.R"]:
+			for r : StaticBody3D in row:
+				var d := Vector3(0.25, 0.475, 0.85) - (_bone(f[0], n) - r.position).abs()
+				deep = maxf(deep, minf(d.x, minf(d.y + 0.15, d.z)))
+		f[0].get_parent().queue_free()
+	check(deep < 0.13 and tilt < 0.05, "sixteen who fall beside parked scooters lie beside them: %.2f m in one at most, tilted by %.2f" % [deep, tilt])
+	for r : StaticBody3D in row:
+		r.queue_free()
 	# On a slope of 20 degrees that rises behind him.
 	var up := deg_to_rad(20.0)
 	var slope := _block(Vector3(6, 0.2, 8), Vector3(0, 0, 120), -up)

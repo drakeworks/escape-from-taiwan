@@ -2952,7 +2952,7 @@ wp(id="WP-235", title="Cloth and hair that swing", phase="P25", priority="P1", s
    acceptance=["Nothing passes through legs or back in the films; at rest nothing trembles; the cost a body is measured; test_eft_swing passes."],
    testing=["test_eft_swing: 17 people have bones for what hangs, it swings, rests, costs little, stays off the legs, lies still on one who has fallen.", "Films from the front, the back and the quarter: standing, walking, turning, running, stopping, falling, sitting (swing_film.gd)."],
    risks=["The skeleton's bones are shared with the clips: added ones have no tracks."],
-   evidence="D-304. documentation/progress/evidence/cp0266. 0.13 to 0.9 ms a body, only within 14 m of the camera. Not perfect: at a full run a bride's shin still shows through the front of her long gown for a few frames; in the story she stands and walks.", followups=[])
+   evidence="D-304. documentation/progress/evidence/cp0266. 0.13 to 0.9 ms a body, only within 14 m of the camera. (At 0266 this said that a bride's shin shows at a full run: that was a film of an earlier state; WP-237 found none in 426 frames of the finished one.)", followups=[])
 
 wp(id="WP-236", title="Out of reach mid-sweep, and ledges too low to stand on (KI-074, KI-075)", phase="P25", priority="P1", status="COMPLETE", completed_in="0266", size="M", milestone="M5",
    deps=["WP-231"],
@@ -2969,6 +2969,22 @@ wp(id="WP-236", title="Out of reach mid-sweep, and ledges too low to stand on (K
    testing=["test_eft_headroom: fails before (shoved 20 cm, or the head in the ceiling), passes after.", "test_eft_interaction_sweep, all five regions: no failures; the Tamsui truck and the scooter again without a retry after the fix.", "test_eft_nav_joins: four checks fail before, all pass after."],
    risks=["Changes to crouching touch every movement test."],
    evidence="D-306. KI-074 was the test robot, which never got out of a car. KI-075 was the player standing up where there is no room. Taken along because it kept run_checks.sh red on a Mac: KI-055, slivers in the walking surface and a stair in New Taipei whose upper flight was joined to the lower.", followups=[])
+
+wp(id="WP-237", title="Small leftovers of 0266: falls among scooters, the null meshes (KI-099)", phase="P25", priority="P2", status="COMPLETE", completed_in="0267", size="S", milestone="M5",
+   deps=["WP-231", "WP-235"],
+   objective="What 0266 left open on purpose is judged and put right.",
+   context="The handover of 0266 named three things: a bride's shin at a full run, bodies that fall among parked scooters (never judged), and about eight engine messages at every headless load of Taipei (KI-099).",
+   files=["game/characters/humanoid/humanoid_character.gd", "game/assets/asset_catalog.gd", "game/world/regions/taipei/taipei_outbreak_dressing.gd", "tools/qa/tests/test_eft_body_motion.gd", "tools/qa/visual/street_films.gd"],
+   prereqs=["None"],
+   scope=["Each looked at, measured, and put right where something is wrong."],
+   excluded=["New features."],
+   steps=["Measure.", "Fix.", "A test that fails before.", "Films."],
+   expected=["Bodies beside scooters, not in them; a quiet log"],
+   tech=["A falling body looks for room as wide as it is (_room), ahead and behind."],
+   acceptance=["test_eft_body_motion fails before and passes after; no null-mesh line at a load of Taipei; the dress looked at frame by frame."],
+   testing=["test_eft_body_motion: sixteen fall beside a row of scooters.", "street_films.gd fall_scooters, before and after.", "The whole suite."],
+   risks=["Every death goes through _lie_down: walls, stairs and platforms are tested again."],
+   evidence="Before: a leg up to 20 cm in a scooter, or tilted 34 degrees on one with a hand in the ground; after: beside them. KI-099 gone: two places threw a model away before the copy of its mesh was free. The bride's shin: nothing to put right.", followups=[])
 
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
