@@ -122,7 +122,7 @@ func _on_external_ui_toggle(is_showing:bool):
 func _on_set_hint_prompt(passed_int_icon, passed_hint_text):
 	var instanced_hint = hint_component.instantiate()
 	hint_area.add_child(instanced_hint)
-	if bool(get("is_inventory_open")):
+	if get("is_inventory_open") == true:
 		instanced_hint.widest = 0.3
 	instanced_hint.set_hint(passed_int_icon,passed_hint_text)
 
@@ -170,7 +170,7 @@ func _set_hints_aside(screen: bool) -> void:
 		for h in hint_area.get_children():
 			if h.has_method("hold"):
 				h.hold(screen)
-	var corner := screen and bool(get("is_inventory_open"))
+	var corner : bool = screen and get("is_inventory_open") == true
 	if corner:
 		var vis := hint_area.get_viewport_rect().size
 		hint_area.position = Vector2(vis.x * 0.6, vis.y - hint_area.get_combined_minimum_size().y - 16.0)

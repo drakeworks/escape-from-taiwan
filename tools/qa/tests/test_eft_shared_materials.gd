@@ -27,3 +27,5 @@ func _make() -> void:
 	for i in 1500:
 		StreetKit.boards(Color8(0, 0, i % 256, i / 256))
 		_made += 2          # (the boards and the pavement they are made from)
+		if i % 10 == 0:
+			OS.delay_usec(300)      # (lets the other one in on a busy machine too: 15 rounds of the 20 beside three other tests)
