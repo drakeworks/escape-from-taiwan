@@ -3155,6 +3155,12 @@ The user's M1 manual checklist; then M2 planning.
 - **Tests:** test_eft_accessibility 5/5. Full QA (D-096): import 0 errors, project check OK (664 scripts, 314 scenes, 377 resources), 17 scenes clean, 167/167 tests on the first run; the load test 18/18.
 - **D-096:** the next full QA is due with 0156.
 
+## Plan – 2027-01-01 – open questions answered, voice tools on the Mac (D-331)
+
+- **What:** WP-279 and WP-280 added, WP-277 removed, WP-265's line changed, as the owner decided. tools/voice/setup_voice_tools.sh now handles a Mac; the tools stand in ~/tts on his. No line of the game changed.
+- **Checked:** in a throwaway copy, four changed lines (Zhen, Amy, Lulu, Ko) were generated, understood by the recogniser (0.80 to 1.00), level (-18.3 to -19.8 LUFS, peaks below -1.8 dB) and given lips; both tools' --check pass on the project's 1,070 lines. test_eft_records passes, run as in the entry below.
+- **Not checked:** nobody has listened to them. The script's own ffmpeg build step was not run from the script: the same commands were run by hand before.
+
 ## Plan – 2027-01-01 – the critical review's fixes, WP-256 to WP-278 (D-330)
 
 - **What:** the owner approved all 20 fixes of the critical review. They are 23 packages now, with order and open questions in design/REVIEW_FIX_PLAN.md. Nothing in the game changed. Made while another session worked on WP-243; the numbers are divided (WP-243 to WP-255 and D-311 to D-329 are its).

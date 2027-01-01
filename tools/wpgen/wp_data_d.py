@@ -1,9 +1,10 @@
-"""Work packages from the critical review (D-330): WP-256 to WP-278. The owner approved all 20 fixes on 2027-01-01.
+"""Work packages from the critical review (D-330): WP-256 to WP-276 and WP-278 to WP-280. The owner approved them on
+2027-01-01; WP-277 (voices by people) was taken out the same day, D-331.
 The plan, the order and which fix each package answers: documentation/design/REVIEW_FIX_PLAN.md.
 WP-243 to WP-255 are kept for documentation/design/FIRST_PLAYTHROUGH_PLAN.md (in wp_data_c.py)."""
 from wp_data_a import wp
 
-VOICE = ("The voice tools: `tools/voice/setup_voice_tools.sh` (once per machine, about 870 MB to download; not installed on the owner's Mac on 2027-01-01). "
+VOICE = ("The voice tools: on the owner's Mac since 2027-01-01, `. ~/tts/env.sh` in the terminal first. On another machine `tools/voice/setup_voice_tools.sh` (about 870 MB). "
          "Without them no line can change: its recording would no longer match its text.")
 LINES = ("Lines: change `game/audio/voice/voice_lines.csv`, then run `tools/voice/generate_voice.py --verify`, `--check`, and `--script-md documentation/design/VOICE_SCRIPT.md`; "
          "lips with `tools/voice/make_lips.py`. Leave `documentation/design/story_pack/` as the owner wrote it; note the difference in D-330.")
@@ -37,8 +38,8 @@ pack(id="WP-256", title="The cure, the 340 and the ten-day rule: lines put right
           "`a3_fei.zhen_2`: \"The last man who wore this one was a friend's son. He got to ten.\"",
           "`a4_ko.zhen_2`: \"The band. This one was a boy called A-Ming. He was laughing. Ask Mr. Tsai what day that was.\"",
           "`Ending._compose()` and `Ending._bands()`: no \"three hundred and forty\" aboard one ship."],
-   excluded=["Every other line in the review's list: the owner has not approved those yet (REVIEW_FIX_PLAN.md, \"Not approved yet\").",
-             "Victor's lines (WP-265) and the gate to Keelung (WP-264).", "New recordings by people (WP-277)."],
+   excluded=["Every other line in the review's list (WP-279).",
+             "Victor's lines (WP-265) and the gate to Keelung (WP-264)."],
    steps=["Set up the voice tools and check that they run on this machine.", "Write a test that fails on today's lines: the two cure lines, and \"three hundred and forty\" outside the places where it means the batch.", "Change the lines and the ending texts; make the voices and lips.",
           "Read the scenes in playing order, once for each choice at the Blue Line."],
    expected=["game/audio/voice/voice_lines.csv, its recordings, manifest and lips", "game/systems/endings/ending.gd", "documentation/design/VOICE_SCRIPT.md"],
@@ -191,7 +192,7 @@ pack(id="WP-265", title="Why Victor waits", phase="P17", priority="P1", size="S"
    context="Fix 17, a story change the owner approved. On the quay Victor asks for \"a little of your blood\" (`a3_keelung.06`), stands a few steps away with three riflemen, and walks up the gangway. He believes that his own band has cured him.",
    files=["game/audio/voice/voice_lines.csv", "game/story/act3_keelung.gd", "game/story/last_night.gd"],
    prereqs=[VOICE],
-   scope=["`a3_victor.01`: \"You're looking at my wrist. Six days ago, on this quay. Bitten to the bone. I took my own medicine. How do I look?\"",
+   scope=["`a3_victor.01`: \"You're looking at my wrist. This week, on this quay. Bitten to the bone. I took my own medicine. How do I look?\"",
           "New `a3_victor.02`, his last word before he turns away: \"I don't need you any more, Mr. Su. Nobody does.\"",
           "`a3_keelung.06` rewritten so that he offers and does not beg: the blood is for the next batch, not for him.",
           "The last night: one line before his count that says he has learned that the band cured nobody, and that only now does he need Zhen."],
@@ -199,9 +200,9 @@ pack(id="WP-265", title="Why Victor waits", phase="P17", priority="P1", size="S"
    steps=["Read every Victor line in playing order.", "Write the four lines and show them to the owner.", "Voice them and play both scenes."],
    expected=["Voice lines", "game/story/act3_keelung.gd (`meet_victor()`)", "game/story/last_night.gd (`offer()`)"],
    tech=[LINES, NEWTEXT],
-   acceptance=["Asked after the quay, a reader who knows only the lines can say why he leaves.", "Six days on the quay and ten on the last night do not contradict what the player has just lived through."],
+   acceptance=["Asked after the quay, a reader who knows only the lines can say why he leaves.", "No line gives Victor a number of days before the last night."],
    testing=["test_eft_act3_crew, test_eft_last_night, test_eft_voice_lines."],
-   risks=["Six days leaves four until the last night, however long the player takes: if that shows, offer the owner \"This week\" instead.", "`a4_victor.lin_phone_2` counts from a Tuesday to a Friday: it must still come to ten."],
+   risks=["`a4_victor.lin_phone_2` counts from a Tuesday to a Friday: it must still come to ten."],
    followups=["WP-268"])
 
 pack(id="WP-266", title="One place too few, and it costs something", phase="P23", priority="P0", size="M", deps=["D-330"],
@@ -212,7 +213,7 @@ pack(id="WP-266", title="One place too few, and it costs something", phase="P23"
    scope=["Uncle Kao is one of those leaving only if he crossed the river (`a2_kao_left`).", "Whoever is part of the choice stands there, at every way out.",
           "Whoever stays gets a short farewell: they walk away from the ship, boat or plane, and the player can look after them.", "The last picture shows their empty place.",
           "An offer accepted is no longer worth a point.", "`Ending._kao()` has a card for a Kao who crossed the river, and one for a Kao who stayed behind for the others.", "\"We all go\" says what it risks before it is chosen."],
-   excluded=["How endings are decided (WP-270).", "Seats in the plane against the number of people: the owner's call (REVIEW_FIX_PLAN.md, \"Open\")."],
+   excluded=["How endings are decided (WP-270).", "Seats in the plane against the number of people: Amy's line answers it (WP-279)."],
    steps=["Write the tests: Kao along, Kao at home, nobody who offers.", "Place the people at the five ways out.", "Write, voice and stage the farewells.", "Add the empty place to each end film."],
    expected=["game/story/final_choice.gd", "game/ui/end_film.gd", "voice lines"],
    tech=[LINES, NEWTEXT, "`FinalChoice.needed()` asks for two or more people: with Kao at home some games now have fewer. Check each way out with the fewest.", "`a4_stays_kao` and `a4_final_volunteer` stay readable for old saves."],
@@ -262,7 +263,7 @@ pack(id="WP-269", title="Choices that are remembered", phase="P23", priority="P1
    files=["game/story/night_duty.gd", "game/story/temple_night.gd", "game/story/truck_run.gd", "game/systems/endings/ending.gd", "game/story/last_night.gd", "game/story/small_scenes.gd"],
    prereqs=[VOICE],
    scope=["Bed nine: Maya speaks of it once before they leave, differently if Zhen walked out; the Keelung card follows.", "The temple: the Yonghe card differs when Zhen told them himself.", "The truck: one line from Commander Ko on the last night. He has not forgotten it.", ],
-   excluded=["New scenes.", "Dr. Lin (WP-268) and Uncle Kao (WP-266).", "The mission text that Commander Ko is dead (REVIEW_FIX_PLAN.md, \"Not approved yet\")."],
+   excluded=["New scenes.", "Dr. Lin (WP-268) and Uncle Kao (WP-266).", "The mission text that Commander Ko is dead (WP-279)."],
    steps=["List each flag and its new reader.", "Write lines and cards and show them to the owner.", "Build, voice, play."],
    expected=["game/systems/endings/ending.gd", "game/story/last_night.gd", "voice lines"],
    tech=[LINES, NEWTEXT, "Ko's line may only come while he still talks: not in the fight."],
@@ -381,26 +382,10 @@ pack(id="WP-276", title="Staying for the cure: a night at the lab", phase="P23",
    testing=["test_eft_act4_boat_stay, test_eft_act2_lab, test_eft_endings, test_eft_route_chains."],
    risks=["Patients regrow: on easy a player with few weapons needs a door to shut."])
 
-pack(id="WP-277", title="Real voices for six scenes", phase="P25", priority="P1", size="L", status="BLOCKED",
-   deps=["D-330", "WP-256", "WP-265", "WP-267", "WP-268"],
-   objective="The six strongest scenes are spoken by people.",
-   context="Fix 20. 1,064 of 1,070 recordings on 2026-12-30 were generated placeholders. The files are clean, so no test shows what is missing. Lines marked `recorded` are never overwritten by the generator.",
-   files=["game/audio/voice/voice_lines.csv", "tools/voice/generate_voice.py", "documentation/design/VOICE_SCRIPT.md", "documentation/development/AUDIO_CHECKLIST.md"],
-   prereqs=["BLOCKED on the owner: who speaks, on what terms, and whether the game will be sold (RF-28).", "Somebody who speaks Taiwanese Hokkien for `a1_fever.11`, `.13`, `.14` and `.16`."],
-   scope=["A recording script of about 80 lines: the hold, A-Ming's death, the burial, bed nine, the call to Los Angeles, Ah-Hui sees the bite.", "For each line: who speaks, to whom, what has just happened, how names are said.", "Adopt the recordings (`--adopt`), match their loudness (median today -18.2 LUFS), make the lips.", "Hear each scene once in the game."],
-   excluded=["The other lines.", "Songs."],
-   steps=["Write the script once the lines no longer change.", "The owner finds the speakers and records, or has it recorded.", "Adopt, balance, check."],
-   expected=["documentation/design/RECORDING_SCRIPT.md (new)", "recordings under game/audio/voice/lines/"],
-   tech=["A scene with one real voice and one generated one sounds worse than either: record whole scenes.", "Write down the speakers' consent and credit in assets/licenses.json."],
-   acceptance=["The owner has heard the six scenes in the game and says yes.", "No true peak above -1 dB; loudness within 2 dB of the other lines."],
-   testing=["test_eft_voice_lines, test_eft_licensing; the owner's ears."],
-   risks=["Lines that change afterwards must be recorded again: do this last."],
-   followups=[])
-
 pack(id="WP-278", title="The story played through again after the review's fixes", phase="P27", priority="P0", size="M",
-   deps=["D-330"] + ["WP-%d" % n for n in range(256, 277)],
+   deps=["D-330"] + ["WP-%d" % n for n in range(256, 277)] + ["WP-279", "WP-280"],
    objective="The changed story can be played from the first shift to every ending, and its chapters, walking and timing are known again.",
-   context="WP-256 to WP-276 change missions, flags and lines in all four acts. `game/debug/chapters.zip` holds a save for each mission as it was.",
+   context="WP-256 to WP-276, WP-279 and WP-280 change missions, flags and lines in all four acts. `game/debug/chapters.zip` holds a save for each mission as it was.",
    files=["tools/qa/bots/campaign.sh", "tools/qa/bots/make_chapters.sh", "game/debug/chapters.zip", "documentation/design/STORYLINE.md", "documentation/design/STORY_REVIEW.md"],
    prereqs=["The owner's word if the full QA is to run as well (D-307)."],
    scope=["The bots play all ways out, good and bitter.", "New chapters for the test menu.", "Walking, fights and talk measured for each act beside the review's estimates.", "Every line read once in playing order for each big choice: contradictions, early reveals, repeats.", "STORYLINE.md and STORY_REVIEW.md describe the game as it is."],
@@ -411,4 +396,46 @@ pack(id="WP-278", title="The story played through again after the review's fixes
    acceptance=["Every way out is reached, good and bitter.", "No contradiction from the review's list is left.", "Each old chapter id in the test menu opens or is gone from the menu."],
    testing=["tools/qa/bots/campaign.sh, test_eft_chapters, test_eft_save_fixtures, test_eft_story_graph."],
    risks=["About an hour of machine time for the bots: not while another session measures frames."],
-   followups=["WP-165 (the owner's playthrough)", "WP-277"])
+   followups=["WP-165 (the owner's playthrough)"])
+
+pack(id="WP-279", title="The review's other lines", phase="P17", priority="P1", size="M", deps=["D-331"],
+   objective="Lines that contradict the story, or are said once too often, are put right.",
+   context="The review proposed more rewrites than its 20 fixes contain. The owner approved these on 2027-01-01, and Amy's answer about the seats: up to eight people can come along in a plane with four.",
+   files=["game/audio/voice/voice_lines.csv", "game/systems/discovery/radio_schedule.gd", "game/missions/act3/a4_last_night.tres", "game/story/act1_director.gd"],
+   prereqs=[VOICE],
+   scope=["`a2_victor_call.02` (Zhen knows Penglai): \"Penglai. Tell him the shop is closed.\"",
+          "`a2_lin_list.01` (not every day): \"She left me a list. Every dose, every date, up to New Year. Keep them cold, she says.\"",
+          "`a1_radio89.03`: \"My name's Zhen. There are three of us in Xinyi South. About three. Is anyone else out there?\"",
+          "`a1_raid.04` (Ah-Hui stays): \"Not happening. Auntie, lock the door behind us. Uncle, the back stairs.\"",
+          "`a1_prologue.21` (nobody has said Ting's name): \"Back room! Mr. Wu, take the kid out the back door. Auntie, go!\"",
+          "`a2_studio.05`: \"And here's one for you. There are ships at Keelung. The port's taking people. Nobody knows how many.\" `a2_bridges.02`: \"And the port says the last ships leave Keelung in about two weeks. Two weeks, Taipei. Start walking.\"",
+          "The radio item `r_em_3`: \"The Port of Keelung is under the Port Authority. Expect to be examined at the gate.\" instead of private security.",
+          "`a4_ko.02`: \"A dead boy's bracelet. All that proves is that he's dead. Go on.\"",
+          "`a4_last_night.06` (the other person never comes up again): \"Enough. Mr. Su, one last offer. Your blood for a guaranteed cabin.\"",
+          "The end of the last night's mission: \"The strike is over. The way out is open.\"",
+          "`side_lu.07` (the tower is from 2004): \"Twenty years of this book. Nothing to report. Nothing to report. And then four days of everything.\"",
+          "\"I take something for it\" stays with Ah-Hui. `a3_ting.zhen_2`: \"There's medicine. I'm careful.\" `a3_hold.zhen_2`: \"Since the first night. A doctor found me in time.\" `phone_la.zhen_tell`: \"I was bitten, Mom. The first night. I'm still me.\"",
+          "\"I work in a shop\" stays in Class 3-2. `phone_la.zhen_2`: \"Noodles, Mom. Mostly noodles.\" `side_agei.12`: \"I'm not your son, sir. I'm from the FamiWay.\"",
+          "Uncle Kao's \"Thirty years\" stays in the lobby and the Raid; his repeating bark becomes \"Shoes. Wipe your shoes.\" `a3_tamsui.02` (Captain Chen): \"The Golden Harvest. Half my life at sea, never sank once. Now she sits on the sand like a fat cat.\"",
+          "`a3_temple.10` (Amy, after \"Only four seats?\"): \"Four seats, and a floor. I never said it was a good plan.\""],
+   excluded=["The lines of WP-256 and WP-265.", "How many may board the plane: nobody is counted."],
+   steps=["Write down who else answers or quotes each line.", "Change lines and texts; make voices and lips.", "Hear each scene once in the game."],
+   expected=["game/audio/voice/voice_lines.csv, its recordings, manifest and lips", "documentation/design/VOICE_SCRIPT.md"],
+   tech=[LINES, "Find the bark by its text before adding a line: it may be one of the story's own lines played again.", "These wordings are approved. A change to one goes back to the owner."],
+   acceptance=["Every wording above is in the game, heard and as subtitle.", "`generate_voice.py --check` and `make_lips.py --check` pass.", "No line before the Keelung gate names the coast guard as the one who takes people aboard, except Dr. Lin's witness story."],
+   testing=["test_eft_voice_lines, test_eft_wording, test_eft_act3_fireworks, test_eft_last_night, test_eft_last_call, test_eft_act1_end."],
+   risks=["WP-258, WP-262 and WP-271 change the same scenes: whoever comes second reads the other first."])
+
+pack(id="WP-280", title="Other infected beyond Taipei", phase="P6", priority="P1", size="S", deps=["D-331", "WP-261"],
+   objective="The enemies get more varied as the story goes on, not less.",
+   context="Tamsui and Songshan have only walkers. Keelung has walkers and one tunnel with five crawlers. Each region's `SPAWN_ZONES` already has a place for the kind.",
+   files=["game/world/regions/tamsui/tamsui_region.gd", "game/world/regions/keelung/keelung_region.gd", "game/world/regions/songshan/songshan_region.gd"],
+   prereqs=["None"],
+   scope=["Tamsui: runners on the promenade, patients by the fort.", "Keelung: runners in the jam, a brute on the harbour road.", "Songshan: crawlers in the terminal, a brute by the hangars.", "The number in each zone stays as it is."],
+   excluded=["More infected.", "Story fights (WP-261, WP-274)."],
+   steps=["Set the kinds.", "Walk each region with `tools/qa/probes/meet_probe.gd`.", "Look at one picture per new group."],
+   expected=["Three region files; no new system"],
+   tech=["Keep brutes away from places where the player must stand and talk.", "FIRST_PLAYTHROUGH_PLAN.md package 8 changes the rhythm of the streets: whoever comes second keeps the other's numbers."],
+   acceptance=["Each of the three regions has at least two kinds besides the walker.", "No story step needs a brute killed."],
+   testing=["test_eft_keelung, test_eft_keelung_town, test_eft_songshan, test_eft_act3_tamsui, test_eft_region_routes."],
+   risks=["Patients see in the dark and heal: by the fort they may be too hard for a first visit at night."])

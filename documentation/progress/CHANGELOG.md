@@ -10,6 +10,15 @@
 **For the tests**
 - Runs faster than the clock meet infected as sharp as in play. Before, they needed 4.4 s instead of 1 s to notice him at 8 m.
 
+## Plan – 2027-01-01 – the open questions answered, voice tools on the Mac (D-331)
+
+**Added**
+- WP-279 (the review's other lines) and WP-280 (other infected beyond Taipei).
+- tools/voice/setup_voice_tools.sh works on a Mac: everything in ~/tts, nothing of the system's replaced.
+
+**Removed**
+- WP-277 (voices by people): it cannot be done.
+
 ## Plan – 2027-01-01 – the critical review's fixes (D-330)
 
 **Added**

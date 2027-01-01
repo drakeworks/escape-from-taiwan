@@ -10,7 +10,7 @@ WP-243 is done (CHANGELOG 0273): the first package of the plan below. The last M
 
 **Next:** the owner has accepted [../design/FIRST_PLAYTHROUGH_PLAN.md](../design/FIRST_PLAYTHROUGH_PLAN.md) and asked to go through its stage 1 (packages 1 to 7, WP-243 to WP-249) without stopping. The next one is package 2, fighting. Measure with tools/qa/probes before and after each. Next free: WP-244, D-311, KI-125, version 0274.
 
-**After it:** the critical review's 20 fixes, all approved by the owner on 2027-01-01: [../design/REVIEW_FIX_PLAN.md](../design/REVIEW_FIX_PLAN.md), WP-256 to WP-278 (D-330), in that document's order. Nothing of them is built. WP-243 to WP-255, D-311 to D-329 and KI-125 to KI-139 are kept for the first playthrough plan. Ask the owner before downloading the voice tools (about 870 MB): 12 of the packages change spoken lines. Still to ask him: the last section of that plan.
+**After it:** the critical review's 20 fixes, all approved by the owner on 2027-01-01: [../design/REVIEW_FIX_PLAN.md](../design/REVIEW_FIX_PLAN.md), WP-256 to WP-280 without WP-277 (D-330, D-331), in that document's order. Nothing of them is built. WP-243 to WP-255, D-311 to D-329 and KI-125 to KI-139 are kept for the first playthrough plan. 13 of the packages change spoken lines; the voice tools are on the owner's Mac (`. ~/tts/env.sh` first). His answers to the open questions: the last section of that plan.
 
 ## Before it (0272)
 
