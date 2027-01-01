@@ -33,7 +33,7 @@
 | `interact2` | Pick up / carry; on a door: barricade (planks) or force open (crowbar), WP-010; on the safehouse bed: sleep, WP-044 | E | Y (3), shared | Yes |
 | `power_use` | Cast the serum power (left hand) | Q | LB (9), tap | WP-105 |
 | `power_cycle` | Next power / power wheel | Z | LB (9), hold | WP-105 |
-| `flashlight` | Flashlight on/off | T | Y (3), shared | **Nothing yet**: no torch in the game (KI-118) |
+| `flashlight` | Torch on/off: the one worn in the bag's Light place (on the wall by the flat's front door, another in Songshou station); no batteries; in the dark the infected see it from much further off (WP-246, D-313) | T | Y (3), shared | Yes |
 | `inventory` | Inventory | Tab | Back (4), tap | Yes |
 | `map` | Map | M | Back (4), hold | The map (WP-064): the region from above with Zhen, the roads out, the safehouse, outposts and the objective; Greater Taipei with each region's danger. M, Back or Escape closes it |
 | `journal` | Journal / quests | J | Pause menu > Journal (each press turns the page, as J does; WP-157) | The journal's pages in turn: Standing (WP-055), Routes (WP-088), the Journal of notes, phones, voice messages, evidence and the radio (WP-070; the mouse is freed there), closed. Escape closes any page |
@@ -46,7 +46,7 @@
 | Button | Rule | Implemented by |
 |---|---|---|
 | X | `interact` when something is targeted, otherwise `reload` | COGITO default (already) |
-| Y | `interact2` when something is targeted, otherwise `flashlight` | the second half not yet (KI-118) |
+| Y | `interact2` when something is targeted, otherwise `flashlight` | `Torch._press` (WP-246) |
 | LB | tap = `power_use`, hold = `power_cycle` (power wheel) | WP-105 |
 | Back | tap = `inventory`, hold = `map` | the map (WP-064) |
 

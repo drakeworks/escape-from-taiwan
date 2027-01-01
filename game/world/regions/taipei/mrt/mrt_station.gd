@@ -361,6 +361,7 @@ func _concourse() -> void:
 	_hung(Rect2(c.position.x, c.position.y, c.size.x, c.size.y), CON_HUNG, Vector2i(30, 9), Rect2())
 	_fare_line()
 	_hall()
+	TorchHook.put(self, "mrt", Vector3(-189.0, CON_FLOOR + 1.5, 83.42), 0.0).near = 6.0      # on the pillar one sees from the stair, for who has come without (WP-246)
 
 
 ## The hung ceiling over [param r], its underside at [param y], in n.x by n.y panels, but for those over [param open]; here and there a panel has

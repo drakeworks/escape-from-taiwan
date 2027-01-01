@@ -276,6 +276,13 @@ func _wield_when_ready(item: InventoryItemPD) -> void:
 #endregion
 
 
+## A game saved before there was a torch (WP-246), past the morning it is found on: he took it. (The chapters to begin from are such saves.)
+func _torch_for_old_save() -> void:
+	var mm := get_node_or_null(^"/root/MissionManager")
+	if is_instance_valid(player) and mm and mm.get_flag("a1_fever_done", false) and Torch.give(player):
+		mm.set_flag("torch_flat", true)
+
+
 #region Save provider
 func get_save_key() -> String:
 	return "equipment"
@@ -297,12 +304,17 @@ func get_save_data() -> Variant:
 			charges[String(n)] = float(item.charge_current)
 		if item and "secondary_charge" in item:
 			charges[String(n) + ":secondary"] = int(item.secondary_charge)
-	return {"data": data, "charges": charges}
+	var torch := Torch.of(player)
+	return {"data": data, "charges": charges, "torch_on": torch != null and torch.on}
 
 
 func apply_save_data(d: Variant) -> void:
 	var charges := {}
+	var lit := false
 	if d is Dictionary:
+		lit = bool(d.get("torch_on", false))
+		if !d.has("torch_on"):
+			_torch_for_old_save.call_deferred()
 		charges = d.get("charges", {})
 		d = d.get("data")
 	if d is EquipmentPD:
@@ -323,4 +335,6 @@ func apply_save_data(d: Variant) -> void:
 		for n in EquipmentPD.slot_names():
 			equipment_changed.emit(n, data.get_item(n))
 		quick_slots_changed.emit()
+		if Torch.of(player):
+			Torch.of(player).set_quietly(lit and data.get_item(Torch.SLOT) != null)
 #endregion

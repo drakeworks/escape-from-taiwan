@@ -176,6 +176,7 @@
 | D-310 | Outside Taipei a death ends where the player came into the region; the story's things are never left in the bag; the game waits while another program is in front. | 0272 |
 | D-311 | Blows by hand: clicks wait their turn, six styles, aimed heads, tired blows | 0274 |
 | D-312 | The shove is a way out, not a way to fight; fists are weaker than any weapon | 0275 |
+| D-313 | The torch needs no batteries; its price is being seen | 0276 |
 | D-330 | The critical review's 20 fixes are approved and become WP-256 to WP-278. Four change the owner's story: who offers to stay, the gangway, Dr. Lin in the car, why Victor waits. Plan: design/REVIEW_FIX_PLAN.md. D-311 to D-329 are kept for the first playthrough plan. | plan, 2027-01-01 |
 | D-331 | The review's other line rewrites (WP-279) and more kinds of infected outside Taipei (WP-280) are approved; voices by people are taken out (WP-277); the plane's seats are a line of Amy's, not a count; Keelung's pause waits for the playtest. The voice tools run on the owner's Mac. | plan, 2027-01-01 |
 | D-173 | WP-097 stages 3b/3c: the soak driver's regions mode (a road tour of all five regions with saves and loads); test_eft_route_chains (from the Act 4 save fixture to both endings of every route through the posts and the end card); KI-042's causes found and fixed in the test (overlapping spawns: a pinned chaser, two walkers thrown into the sky; scream bound counted per window); KI-047: the population manager keeps spawns 0.9 m clear of live infected. WP-097 complete | ACCEPTED |
@@ -4243,6 +4244,15 @@ What Zhen can do with nothing but his hands (package 3 of the first playthrough 
 - **Not a way to fight.** For 3.5 s after it has its footing back a shove only moves it a little and does not stop its attack. Without breath every shove is like that. A brute always keeps its footing. A guard takes a shove as an attack.
 - **Fists.** With nothing in hand the attack button strikes left and right; held, a wide blow. They are weaker than anything he can pick up.
 - **With a weapon in hand** the left hand shoves and the weapon stays in the right. A shove breaks off reloading. What he carries or pushes is set down first.
+
+### D-313 A torch (WP-246)
+
+Light in the dark (package 4 of the first playthrough plan; no batteries is the owner's choice):
+
+- **Where:** it hangs by the flat's front door, and a second one in Songshou station for who left without it. He is told when he comes near without one. Taken, it goes straight to the bag's Light place; both hands stay free. Saves made before this version get it on loading if they are past the first morning.
+- **The key:** T, or Y on a gamepad when nothing in front wants that button. It is off while he drives.
+- **The price:** in the dark his light counts as daylight on him, infected and guards see it from 1.6 times as far, and from twice as far when they look into the beam. One it falls on from behind within 12 m turns round to look. By day it changes nothing.
+- **Below the street it is always night:** in the station's tunnels the hour outside no longer matters for how well he is seen.
 
 ### D-330 The critical review's 20 fixes (WP-256 to WP-278)
 

@@ -15,6 +15,9 @@ const PLACES := {
 	"market_night": [Vector3(-660.0, 1.0, -10.0), Vector3(-700.0, 1.5, -10.0), 21.5, ""],
 	"rain_night": [Vector3(-40.0, 1.2, 150.0), Vector3(-40.0, 1.5, 100.0), 21.5, "rain"],
 	"tower_top": [Vector3(0.0, 393.2, -30.0), Vector3(0.0, 385.0, -60.0), 14.0, ""],
+	"street_torch": [Vector3(-40.0, 1.2, 150.0), Vector3(-40.0, 1.5, 100.0), 21.5, "torch"],
+	"station": [Vector3(-160.0, -4.1, 76.0), Vector3(-220.0, -3.6, 78.0), 21.5, ""],
+	"station_torch": [Vector3(-160.0, -4.1, 76.0), Vector3(-220.0, -3.6, 78.0), 21.5, "torch"],
 	"hospital": [Vector3(-149.0, 1.0, 218.0), Vector3(-166.0, 1.5, 223.0), 14.0, ""],
 }
 
@@ -112,6 +115,8 @@ func run() -> void:
 			head.rotation.x = clampf(atan2(v[1].y - cam.global_position.y, Vector2(v[1].x - cam.global_position.x, v[1].z - cam.global_position.z).length()), -0.6, 0.6)
 		await seconds(5.0)
 		var fires := []
+		Torch.give(p)
+		Torch.of(p).switch(v[3] == "torch")      # (WP-246)
 		if v[3] == "rain":
 			Weather.find(get_tree()).set_state(Weather.State.RAIN, true, 1.0, 48.0)
 			await seconds(2.0)

@@ -28,6 +28,7 @@ func setup(p: PlayerController) -> void:
 		cc.enabled_modes = [PlayerCameraController.CameraMode.FIRST_PERSON,
 			PlayerCameraController.CameraMode.THIRD_PERSON, PlayerCameraController.CameraMode.ORBIT]
 	set_invulnerable(true)
+	Torch.give.call_deferred(p)      # (WP-246)
 	_build_ui()
 
 

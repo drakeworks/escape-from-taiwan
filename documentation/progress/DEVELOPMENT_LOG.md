@@ -3167,6 +3167,15 @@ The user's M1 manual checklist; then M2 planning.
 - **Checked:** every file, test, line, function and flag the packages name exists or is marked new; no package waits for itself; each fix compared with its approved wording.
 - **Tests:** test_eft_records passes, run with the documents in a small project of its own, because this folder's import cache was missing. Nothing else ran: no game file changed.
 
+## 0276 – 2027-01-01 – WP-246 (D-313)
+
+- **What:** package 4 of the first playthrough plan (D-313, KI-118).
+- **Seen, a walker at night, seconds until it knows him (without the torch, with it, with it looking into the beam):** 10 m: 2.5, 0.9, 0.7. 15 m: 3.3, 0.9, 0.9. 22 m: never, 1.2, 1.1. 27 m: never, 1.4, 1.1. 33 m: never, never, 1.3. By day the same with and without.
+- **Rooms:** 28 views of Taipei's rooms and 19 of the other regions' at night, without and with the torch. First beam, share of nearly black picture: car park 69 to 27 %, trial lab 61 to 35 %, train 48 to 23 %, lab office 34 to 17 %. The halls' floors were still dark then, so the beam was made stronger and wider; looked at again, every room can be read (KI-064 stays resolved).
+- **Speed (M1, 1280x800, full sharpness, medium):** street at night 58 to 52 frames a second, station 63 and 64. High: 46 to 42, 54 to 50. On Low the beam casts no shadows.
+- **Found on the way (KI-126):** the one sheet with every printed label of the items was plain white, in the first commit on this Mac (0266) already. build_items.py with an item's name drew only that item's labels and wrote the sheet anew. The builder draws all of them now, and test_eft_item_models looks at each of the 120. There is no Blender on this Mac, so tools/assets/items/plain.py draws the sheet and builds simple items without it; the new icons agree with the old ones.
+- **Tests:** all passing: torch (new), item_models, items, perception, infected_attack, infected_base, infected_fsm, penglai_infected, bare_hands, melee_feel, equipment, inventory_ui, input, rebinding, fp_weapon, safehouse, small_scenes, mrt_station, act1_prologue, act1_day1, act1_end, act2_market, free_roam, test_menu, chapters, save_roundtrip, save_fixtures, save_moments, save_version, mishaps, test_plan, records. The full QA was not run: the last is 0270's.
+
 ## 0275 – 2027-01-01 – WP-245 (D-312)
 
 - **What:** package 3 of the first playthrough plan (D-312, KI-117). BareHands (game/player/bare_hands.gd) stands on the melee script, so his fists have its clicks, aim and tired blows; the hands are those of the powers.

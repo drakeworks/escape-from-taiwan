@@ -5,7 +5,7 @@ extends SceneTree
 
 const SAMPLES := 3   # drawn so many times larger, then made smaller
 ## Better seen another way than lying (held things) or from a little above: turns about x, y, z in degrees.
-const VIEW := {"guard_cap": Vector3(0, -28, 0), "fire_extinguisher": Vector3(-78, 0, 200), "slingshot": Vector3(8, -24, 0), "wok": Vector3(52, -62, 0), "golf_umbrella": Vector3(0, -90, 38)}
+const VIEW := {"torch": Vector3(14, -40, 18), "guard_cap": Vector3(0, -28, 0), "fire_extinguisher": Vector3(-78, 0, 200), "slingshot": Vector3(8, -24, 0), "wok": Vector3(52, -62, 0), "golf_umbrella": Vector3(0, -90, 38)}
 ## Long thin things, drawn so many times thicker than they are.
 const THICKER := {"bamboo_spear": 2.0, "speargun_spear": 2.0, "rebar": 1.4, "incense_sticks": 1.4, "metal_pipe": 1.25, "electrified_pipe": 1.25}
 

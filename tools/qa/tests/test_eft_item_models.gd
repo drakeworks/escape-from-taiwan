@@ -32,6 +32,22 @@ func run() -> void:
 	check(ids.size() >= 120 and no_model.is_empty() and odd.is_empty() and heavy.is_empty(), "%d items, each with its model, the shared material and a sane size (without %s, odd %s, heavy %s)" % [ids.size(), no_model, odd, heavy])
 	check(no_icon.is_empty(), "each item has its own icon, 128 dots wide, taken from its model (without %s)" % [no_icon])
 
+	# WP-246: the sheet of printed labels had gone white (built again for one item), and with it every can, box and battery in the game.
+	var sheet := Image.load_from_file(ProjectSettings.globalize_path("res://assets/items/labels.png"))
+	var layout : Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tools/assets/items/labels_layout.json"))
+	var blank := []
+	for key : String in layout:
+		var r : Array = layout[key]
+		var first := sheet.get_pixel(int(r[0]) + 2, int(r[1]) + 2)
+		var same := true
+		for k in 400:
+			if !sheet.get_pixel(int(r[0]) + 2 + (k * 37) % maxi(int(r[2]) - 4, 1), int(r[1]) + 2 + (k * 11) % maxi(int(r[3]) - 4, 1)).is_equal_approx(first):
+				same = false
+				break
+		if same:
+			blank.append(key)
+	check(layout.size() >= 120 and blank.is_empty(), "all %d printed labels are on their sheet (blank: %s)" % [layout.size(), blank])
+
 	# Weapons in the hand
 	var bad := []
 	for id : StringName in ItemDatabase.ids():

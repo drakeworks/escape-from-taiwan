@@ -78,6 +78,12 @@ extends AIBehaviourSettings
 @export var crouch_visibility := 0.5
 @export var sprint_visibility := 1.3
 @export var dark_visibility := 0.35
+## His torch in the dark (WP-246): the sight range grows by this for who sees its light, and by this for who looks into the beam.
+@export var torch_sight := 1.6
+@export var torch_dazzle := 2.0
+## A beam on the back is noticed this near (m), awareness per second.
+@export var torch_behind := 12.0
+@export var torch_behind_gain := 0.35
 ## Hearing radius multiplier (NoiseListener.hearing) and the most awareness one noise can add.
 @export var hearing := 1.0
 @export var hearing_awareness := 0.6

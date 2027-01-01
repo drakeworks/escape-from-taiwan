@@ -3114,6 +3114,22 @@ wp(id="WP-245", title="A shove, and bare hands", phase="P25", priority="P1", sta
    risks=["A new scene that fills his hands must join the group hands_full, or he can strike meanwhile."],
    evidence="DEVELOPMENT_LOG 0275.", followups=["WP-247"])
 
+wp(id="WP-246", title="A torch", phase="P25", priority="P1", status="COMPLETE", completed_in="0276", size="M", milestone="M5",
+   deps=["WP-245"],
+   objective="Zhen can light his way, and using the light is a choice.",
+   context="Package 4 of FIRST_PLAYTHROUGH_PLAN.md. The key T did nothing and the bag's Light place was always empty, while rooms and streets away from the lamps are close to black at night (KI-118).",
+   files=["game/player/torch.gd", "game/world/objects/torch_hook.gd", "game/characters/infected/perception.gd", "game/systems/inventory/equipment.gd", "game/items/definitions/tool/torch.tres", "tools/assets/items/plain.py", "tools/qa/tests/test_eft_torch.gd"],
+   prereqs=["None"],
+   scope=["A torch by the flat's front door, worn in the bag's Light place, on T and Y, without batteries.", "In the dark the infected see its light from further off.", "The darkest rooms looked at again with it."],
+   excluded=["Batteries for it (the owner's choice).", "Teaching the key in the opening (package 5)."],
+   steps=["Photograph every room at night without and with it.", "Measure from how far and how fast he is noticed.", "Measure what it costs in speed."],
+   expected=["Every story room can be played with it; without it he is safer and sees less"],
+   tech=["Torch is a child of the player; the light follows his eyes a breath behind. Whether it burns is saved with the equipment.", "Arms and what they hold are on render layer 13, out of the beam.", "Perception.torch_of(): sight range x1.6, x2 for who looks into the beam, full visibility; a beam on the back within 12 m makes suspicious.", "shot_grid.gd --torch photographs night and night with the torch."],
+   acceptance=["test_eft_torch passes."],
+   testing=["test_eft_torch, the perception, infected, guard, equipment, bag, item, input, save, chapter, safehouse, station and act 1 tests."],
+   risks=["A new thing in his hands that is not under Neck would be burnt white by the beam."],
+   evidence="DEVELOPMENT_LOG 0276.", followups=["WP-247"])
+
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
    objective="Free open-licence assets that beat what AI can make (characters, animations, materials, sounds) arrive in the project with their licences recorded, ready for the style sheet and the presentation packages.",

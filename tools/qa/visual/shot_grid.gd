@@ -18,6 +18,7 @@ extends Node
 ##   place_list.py) and every mission's places: two views each from where a person can stand, at the thing and at the
 ##   room. --only-places leaves out the rest. --part i/n takes every n-th place (an hour's chunk at a time);
 ##   --named a,b only those whose names begin so; --noon without the rain.
+## --torch (WP-246): night, and night again with Zhen's torch (Torch.make_beam), instead of noon and rain.
 ## --quick doubles the spacing (about a quarter of the grid) and keeps one view per interior.
 
 const REGIONS := [
@@ -36,7 +37,7 @@ const EYE_H := 1.65
 const RAISED_H := 8.0
 const HEADINGS := [["n", Vector3(0, 0, -1)], ["e", Vector3(1, 0, 0)], ["s", Vector3(0, 0, 1)], ["w", Vector3(-1, 0, 0)]]
 ## condition -> [hour, Weather.State, wetness]
-const CONDITIONS := {"noon": [12.0, 0, 0.0], "night": [21.0, 0, 0.0], "rain": [12.0, 2, 1.0]}
+const CONDITIONS := {"noon": [12.0, 0, 0.0], "night": [21.0, 0, 0.0], "rain": [12.0, 2, 1.0], "torch": [21.0, 0, 0.0]}
 const WORLD_MASK := 1
 ## Frames drawn after a change of hour or weather for the sky's light map to follow.
 const SKY_FRAMES := 20
@@ -101,6 +102,8 @@ var max_views := -1
 var do_places := false
 var named : PackedStringArray = []
 var noon_only := false
+var torch := false
+var beam : Node3D
 var part := Vector2i(0, 1)
 var cam : Camera3D
 var player : Node3D
@@ -143,6 +146,8 @@ func _parse_args() -> void:
 			i += 1
 		elif a == "--noon":
 			noon_only = true
+		elif a == "--torch":
+			torch = true
 		elif a == "--no-interiors":
 			do_interiors = false
 		elif a == "--max" and i + 1 < args.size():
@@ -242,6 +247,13 @@ func _region(reg: Array) -> void:
 	# Each point: noon headings, then (subset) night and rain, back to noon. Points are in serpentine order, so
 	# streaming moves little between them.
 	var cur := "noon"
+	var base := "night" if torch else "noon"
+	if torch:
+		if !named.is_empty() and !do_places:      # only these rooms
+			views = views.filter(func(v): return Array(named).any(func(n): return String(v.name).contains(n)))
+		for v in views:
+			v.conds = ["night", "torch"]
+			v.sub_looks = v.looks.size()
 	for v in views:
 		if max_views >= 0 and frame_ms.size() >= max_views:
 			break
@@ -256,9 +268,9 @@ func _region(reg: Array) -> void:
 					break
 				var l : Array = v.looks[k]
 				await _capture(rid, cond, "%s_%s" % [v.name, l[0]], l[1], l[2], v.kind, k == 0)
-		if cur != "noon":
-			await _condition("noon")
-			cur = "noon"
+		if cur != base:
+			await _condition(base)
+			cur = base
 	await _probes(rid)
 	remove_child(cam)
 	cam.queue_free()
@@ -599,6 +611,12 @@ func _condition(cond: String) -> void:
 	var w := Weather.find(get_tree())
 	if w:
 		w.set_state(c[1], true, c[2])
+	if cond == "torch" and !is_instance_valid(beam):
+		beam = Torch.make_lights()
+		beam.position = Torch.AT
+		cam.add_child(beam)
+	if is_instance_valid(beam):
+		beam.visible = cond == "torch"
 	var env := get_tree().get_first_node_in_group(&"environment_controller")
 	if env:
 		env.call("set_time_of_day", c[0])

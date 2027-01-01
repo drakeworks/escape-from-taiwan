@@ -337,6 +337,8 @@ func _flat() -> void:
 		l.position = flat_point(p.x, p.y, p.z + 0.5)
 		add_child(l)
 		lanterns.append(l)
+	# The emergency torch, over the shoe cabinet by the front door (WP-246); he is told of it from the first morning on.
+	TorchHook.put(self, "flat", flat_point(0.0, 2.05, 1.48), PI * 0.5, "a1_fever_done")
 	# Workbench (WP-045): crafting with the flat's storage.
 	workbench = Workbench.new()
 	workbench.name = "Workbench"

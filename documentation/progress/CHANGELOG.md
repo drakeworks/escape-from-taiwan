@@ -2,6 +2,16 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0276 – 2027-01-01 – WP-246: a torch on T; the printed labels are back
+
+**New**
+- A torch hangs on the wall by your front door. T (Y on a gamepad) switches it on and off. It needs no batteries and leaves both hands free. In the dark, the infected see it from much further away. There is another one in the metro station, in case you left without it.
+- In the metro tunnels you are as hard to see by day as by night.
+
+**Fixed**
+- The print on cans, boxes, bottles, medicine, batteries and cards was missing: they were plain white. It is back.
+- Mr. Wu's receipt shows its print in the bag too.
+
 ## Version 0275 – 2027-01-01 – WP-245: V shoves, bare hands strike
 
 **New**

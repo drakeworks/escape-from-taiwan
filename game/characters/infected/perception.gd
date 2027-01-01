@@ -104,11 +104,18 @@ func forward() -> Vector3:
 	return f.normalized() if f.length() > 0.001 else Vector3.FORWARD
 
 
+## 1 by day .. 0 at night, and 0 at any hour deep below the street (WP-246: the tunnels are as black at noon as at midnight).
 func light_level() -> float:
 	if light_override >= 0.0:
 		return clampf(light_override, 0.0, 1.0)
 	var env := get_tree().get_first_node_in_group(&"environment_controller")
-	return env.daylight() if env and env.has_method("daylight") else 1.0
+	return (env.daylight() if env and env.has_method("daylight") else 1.0) * (1.0 - T101Lighting.underground)
+
+
+## How much [param t]'s torch gives him away (WP-246): 0 without one or by day .. 1 in the dark.
+func torch_of(t: Node3D) -> float:
+	var torch := Torch.of(t)
+	return torch.shine(1.0 - light_level()) if torch and torch.on else 0.0
 
 
 ## The human to track (WP-052): the nearest visible one among the player and survivors; with none in
@@ -154,10 +161,26 @@ func _check() -> void:
 		awareness = minf(awareness + last_visibility * settings.awareness_gain * dt, 1.0)
 		last_known_position = target.global_position
 		has_last_known = true
-	else:
+	elif !_lit_from_behind(dt):
 		awareness = maxf(awareness - settings.awareness_decay * dt, 0.0)
 	_update_state()
 	_update_debug()
+
+
+## The beam falls on his back in the dark (WP-246): he sees his own shadow jump ahead of him, and turns to look. Never more than suspicious by that alone.
+func _lit_from_behind(dt: float) -> bool:
+	if target == null or blind or state == Alert.ALERTED:
+		return false
+	var shine := torch_of(target)
+	if shine < 0.5 or target.global_position.distance_to(agent.global_position) > settings.torch_behind or !Torch.of(target).lights_up(eye_position()) or !_line_of_sight(eye_position(), target):
+		return false
+	var was := awareness
+	awareness = clampf(awareness + settings.torch_behind_gain * dt, awareness, maxf(awareness, settings.suspicious_threshold + 0.05))
+	if awareness >= settings.suspicious_threshold and (was < settings.suspicious_threshold or !has_investigate):
+		investigate_target = target.global_position
+		investigate_confidence = 0.8
+		has_investigate = true
+	return true
 
 
 ## 0 when [param t] cannot be seen, else how visible it is (0..~1.3).
@@ -171,6 +194,9 @@ func visibility_of(t: Node3D) -> float:
 	to.y = 0.0
 	var d := to.length()
 	var sight := settings.sight_range * Weather.sight_factor(get_tree())   # rain shortens sight (WP-131)
+	var torch := torch_of(t)   # a light in the dark is seen from further off, furthest by who looks into it (WP-246)
+	if torch > 0.0:
+		sight *= lerpf(1.0, settings.torch_dazzle if Torch.of(t).lights_up(eye) else settings.torch_sight, torch)
 	if d > sight:
 		return 0.0
 	var angle_f := 1.0
@@ -187,7 +213,7 @@ func visibility_of(t: Node3D) -> float:
 		stance = settings.crouch_visibility
 	elif t.get("is_sprinting"):
 		stance = settings.sprint_visibility
-	var light := lerpf(settings.dark_visibility, 1.0, light_level())
+	var light := maxf(lerpf(settings.dark_visibility, 1.0, light_level()), torch)
 	return dist_f * angle_f * stance * light
 
 

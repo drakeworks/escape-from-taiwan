@@ -4,13 +4,17 @@
 
 **In a new conversation, read [../development/NEW_SESSION_SETUP.md](../development/NEW_SESSION_SETUP.md) first:** what the ZIP holds, the setup, the commands and the way of working.
 
-## Stopping point (0275)
+## Stopping point (0276)
 
-WP-245 is done (CHANGELOG 0275, D-312): the shove and bare hands. The last Mac app and the last full QA are 0270's: both only when the owner asks.
+WP-246 is done (CHANGELOG 0276, D-313): the torch, and the items' printed labels are back. The last Mac app and the last full QA are 0270's: both only when the owner asks.
 
-**Next:** the owner has accepted [../design/FIRST_PLAYTHROUGH_PLAN.md](../design/FIRST_PLAYTHROUGH_PLAN.md) and asked to go through its stage 1 (packages 1 to 7, WP-243 to WP-249) without stopping. The next one is package 4, a torch. Measure with tools/qa/probes before and after each. Next free: WP-246, D-313, KI-126, version 0276.
+**Next:** the owner has accepted [../design/FIRST_PLAYTHROUGH_PLAN.md](../design/FIRST_PLAYTHROUGH_PLAN.md) and asked to go through its stage 1 (packages 1 to 7, WP-243 to WP-249) without stopping. The next one is package 5, the first ten minutes. Measure with tools/qa/probes before and after each. Next free: WP-247, D-314, KI-127, version 0277.
 
 **After it:** the critical review's 20 fixes, all approved by the owner on 2027-01-01: [../design/REVIEW_FIX_PLAN.md](../design/REVIEW_FIX_PLAN.md), WP-256 to WP-280 without WP-277 (D-330, D-331), in that document's order. Nothing of them is built. WP-243 to WP-255, D-311 to D-329 and KI-125 to KI-139 are kept for the first playthrough plan. 13 of the packages change spoken lines; the voice tools are on the owner's Mac (`. ~/tts/env.sh` first). His answers to the open questions: the last section of that plan.
+
+## Before it (0275)
+
+WP-245 is done (CHANGELOG 0275, D-312): the shove and bare hands. The last Mac app and the last full QA are 0270's: both only when the owner asks.
 
 ## Before it (0274)
 
@@ -57,7 +61,7 @@ Lips, cloth and hair, KI-074, KI-075 and the owner's list of visual problems (1 
   **When the owner says "go": begin here.** In this order:
   a. If he sent EFT-report-….zip files: open each (tools/qa/open_report.sh), put them right first.
   b. If he sent frame rates (item 13 of his list: near fires, crowds, trees, at the top of the tower; and which Mac): put right what is slow (KI-062, KI-004). From the top the nearest blocks cost up to about 170 more draw calls since KI-095: look there first.
-  c. Otherwise no package is entered. Next free: WP-246, D-313, KI-126, version 0276. Slowest place: a crowd in central Taipei, about 40 frames a second on an M1.
+  c. Otherwise no package is entered. Next free: WP-247, D-314, KI-127, version 0277. Slowest place: a crowd in central Taipei, about 40 frames a second on an M1.
   1. The owner's playthrough on his Mac, with the test menu (the key left of 1, or Cmd+T). A build went out with 0266.
   2. The owner's word on the city from the tower and the menus (cp0264, cp0265), the faces and the powers (cp0263), the Golden Harvest's singing, the night of the fireworks, the night and menu music (WP-206) and the voices (WP-171); the names in the credits; commercial or not (RF-28).
   3. Polish before new features; no more download requests; no extra agents if they slow the work down (the owner).

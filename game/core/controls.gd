@@ -30,7 +30,7 @@ const DEV : Array[StringName] = [
 ## which one fires; the package that implements the later action must implement that rule.
 const GAMEPAD_SHARED := [
 	[&"interact", &"reload", "X: interact when something is targeted, otherwise reload (COGITO default)"],
-	[&"interact2", &"flashlight", "Y: pick up/carry when something is targeted, otherwise flashlight (flashlight WP)"],
+	[&"interact2", &"flashlight", "Y: pick up/carry when something is targeted, otherwise the torch (Torch, WP-246)"],
 	[&"power_use", &"power_cycle", "LB: tap casts the power, hold opens the power wheel (WP-105)"],
 	[&"inventory", &"map", "Back: tap opens the inventory, hold opens the map"],
 ]

@@ -16,6 +16,7 @@ def main():
     for f in items.ITEMS.values(): f(item_lib.Item(L))      # first round: which labels there are
     where = os.path.join(HERE, "labels_layout.json"); L.lay(json.load(open(where)) if os.path.exists(where) else None)      # labels keep their places (see item_lib)
     json.dump({k: [*L.place[k], *L.asked[k]] for k in sorted(L.place)}, open(where, "w"), indent=0)
+    [L.cell(k, w, h, L.how[k]) for k, (w, h) in list(L.asked.items())]      # every label, also when only some items are built: the sheet is written whole (WP-246: it had gone white)
     for n, f in items.ITEMS.items():
         if want and fname(n) not in want: continue
         t = time.time()

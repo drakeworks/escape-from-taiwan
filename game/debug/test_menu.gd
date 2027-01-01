@@ -14,7 +14,7 @@ const KINDS := [["Walker", "res://game/characters/infected/walker.tres"], ["Runn
 	["Crawler", "res://game/characters/infected/variants/crawler.tres"], ["Patient", "res://game/characters/infected/variants/patient.tres"]]
 ## Bundles of things to carry: [name, [[item, how many], ...]].
 const KITS := [["Medicine", [["bandage", 4], ["first_aid_kit", 2], ["painkillers", 2], ["suppressant", 3]]], ["Food and water", [["bottled_water", 3], ["instant_noodles", 2], ["bento", 2]]],
-	["Weapons", [["baseball_bat", 1], ["police_pistol", 1], ["ammo_9mm", 45], ["police_shotgun", 1], ["ammo_12gauge", 12]]], ["Batteries and keys", [["batteries", 4], ["keycard_skylobby", 1], ["keycard_observatory", 1], ["crowbar", 1]]],
+	["Weapons", [["baseball_bat", 1], ["police_pistol", 1], ["ammo_9mm", 45], ["police_shotgun", 1], ["ammo_12gauge", 12]]], ["Torch and keys", [["torch", 1], ["batteries", 4], ["keycard_skylobby", 1], ["keycard_observatory", 1], ["crowbar", 1]]],
 	["Fuel and parts", [["fuel_can", 2], ["diesel_can", 1]]]]
 const WIDE := 1040.0
 const HIGH := 470.0
