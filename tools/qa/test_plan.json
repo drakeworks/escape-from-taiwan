@@ -399,6 +399,7 @@
       "purpose": "Full game-system saves, the save version and its migration hook, every region's state in every save (writers before readers), and the frozen save fixtures from earlier checkpoints; the round trip: every region and every act fixture saved, loaded and saved again, the two saves compared field by field.",
       "tests": [
         "test_eft_save_version",
+        "test_eft_mishaps",
         "test_eft_save_moments",
         "test_eft_save_full_1_write",
         "test_eft_save_full_2_read",

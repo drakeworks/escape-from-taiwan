@@ -359,6 +359,18 @@ func _despawn(inf: Infected) -> void:
 	ObjectPool.release_node(inf)
 
 
+## Takes the infected of the zones away within [param radius] of [param at] (WP-242: where the player wakes after a death). What the story
+## has placed itself (no zone) stays: it may be counting them.
+func clear_round(at: Vector3, radius: float) -> int:
+	var n := 0
+	for inf in managed.duplicate():
+		if is_instance_valid(inf) and inf.is_inside_tree() and !inf.is_dead and StringName(inf.get_meta(&"spawn_zone", &"")) != &"" and inf.global_position.distance_to(at) < radius:
+			managed.erase(inf)
+			_despawn(inf)
+			n += 1
+	return n
+
+
 func _forget_alive(inf: Infected) -> void:
 	alive_total = maxi(alive_total - 1, 0)
 	var z := zone(inf.get_meta(&"spawn_zone", &""))

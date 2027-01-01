@@ -96,6 +96,12 @@
 
 ## Resolved
 
+- **KI-111** outside Taipei "Return to safehouse" left the player where he had been killed – version 0272 (WP-242). He wakes at the region's way in. test_eft_mishaps.
+- **KI-112** things lost for good: what was handed over or made with a full bag, and the first bag's story things at a second death – version 0272 (WP-242). StoryKit.put_down(); PlayerDeath.stays_with_him(). test_eft_mishaps.
+- **KI-113** the menu key while a region loaded stopped the loading – version 0272 (WP-242). The loading screen runs by itself and holds the old world still. test_eft_mishaps.
+- **KI-114** things put down went through the wall the player faced, or over the railing – version 0272 (WP-242). get_drop_point(). test_eft_mishaps.
+- **KI-115** a damaged options file could make the game unplayable – version 0272 (WP-242). OptionsConstants.drop_nonsense(). test_eft_mishaps.
+- **KI-116** the game went on while another program was in front – version 0272 (WP-242). AwayPause. test_eft_mishaps, and tried in a window on a Mac.
 - **KI-107** a game saved at the wheel put the player under the ground or on the car's roof after loading – version 0271 (WP-241). Vehicles saves who sits in which car and seats him again. test_eft_save_moments.
 - **KI-108** a game saved in a moving lift of Taipei 101 dropped the player down the shaft after loading – version 0271 (WP-241). He is put into the cab at the floor it was going to. test_eft_save_moments.
 - **KI-109** the first footstep near the player after every load held the picture for 60 ms, and the next one after any piece of the city or storey had come or gone – version 0271 (WP-241). FootstepSurfaces listed every ground overlay of the region anew (49 to 76 ms); it lists them behind the loading screen now and enters only what changes. test_eft_footsteps.

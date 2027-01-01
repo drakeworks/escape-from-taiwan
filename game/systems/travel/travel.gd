@@ -146,6 +146,8 @@ func _journey(by_car: bool) -> void:
 		"detour":
 			text = "A pile-up blocks the way. The detour costs you an hour."
 	var cover := StoryKit.overlay(tree, Color(0, 0, 0, 0), "TravelOverlay")
+	if p:
+		p.set_meta(Damageable.TRAVELLING, true)
 	await StoryKit.fade(cover, Color(0, 0, 0, 1), 1.0)
 	TimeSkip.skip(tree, hours)
 	var def_to := RegionManager.get_definition(exit.destination)

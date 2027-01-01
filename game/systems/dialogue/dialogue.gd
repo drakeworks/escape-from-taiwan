@@ -110,8 +110,8 @@ func _run(a: DialogueAction) -> void:
 				mm.start(StringName(a.key))
 		DialogueAction.Kind.GIVE_ITEM:
 			var inv = player.get("inventory_data") if player else null
-			if inv:
-				inv.pick_up_slot_data(ItemDatabase.make_slot(StringName(a.key), maxi(int(a.value), 1)))
+			if inv and !inv.pick_up_slot_data(ItemDatabase.make_slot(StringName(a.key), maxi(int(a.value), 1))):
+				StoryKit.put_down(Engine.get_main_loop() as SceneTree, StringName(a.key), maxi(int(a.value), 1))
 		DialogueAction.Kind.TAKE_ITEM:
 			_take(StringName(a.key), maxi(int(a.value), 1))
 		DialogueAction.Kind.CALL_SPEAKER:

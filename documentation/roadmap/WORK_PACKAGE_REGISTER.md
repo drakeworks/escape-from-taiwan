@@ -8,7 +8,7 @@ Master list of every work package. **Status values:** NOT STARTED, PLANNED, IN P
 - **Scope:** S = small (under ~300 lines), M = one full session, L = large; split before starting if it will not fit one session.
 - **Completion evidence** is recorded in the detailed file's 'Completion record' and in `progress/DEVELOPMENT_LOG.md`.
 
-Total: 241 work packages (235 detailed, 6 outline).
+Total: 242 work packages (236 detailed, 6 outline).
 
 ## P0: Project audit and management system
 
@@ -364,6 +364,7 @@ Total: 241 work packages (235 detailed, 6 outline).
 | WP-239 | [Speed on a real Mac: measured, four graphics levels; real fire; rain near the eye](../work_packages/WP-239.md) | P1 | COMPLETE | M | M5 | WP-238, WP-161 | About 50 to 60 frames a second in central Taipei, more elsewhere | Measured before and after at the same places; the pictures of the old and the new Medium hardly differ. | test_eft_time_of_day (what each level has), test_eft_macos (old options files), test_eft_throwables (the fire's look, a light that does not jump, the scorched patch).; tools/qa/perf/frame_times.gd. | Checkpoint 0269; DEVELOPMENT_LOG.md |
 | WP-240 | [Everything that moves filmed, halts while playing, every menu at the owner's screen size](../work_packages/WP-240.md) | P1 | COMPLETE | L | M5 | WP-238, WP-239 | No halt above 120 ms in play; nothing on a screen cut off or covered | Pictures before and after; frame times before and after in perf_0270_stutter.md; ui_sizes without an issue. | test_eft_near_links, test_eft_throwables, test_eft_ranged, test_eft_smoothness, test_t101_elevators, test_t101_floor_materials; tools/qa/bots/acts_1_2, act_3, act_4. | Checkpoint 0270; DEVELOPMENT_LOG.md |
 | WP-241 | [A long session, and saving at awkward moments](../work_packages/WP-241.md) | P1 | COMPLETE | M | M5 | WP-240 | Nothing grows after the first rounds; every saved moment loads where it was | perf_0271_long_session.md; test_eft_save_moments and test_eft_footsteps pass. | test_eft_save_moments, test_eft_footsteps, test_eft_save_roundtrip, test_eft_save_full, test_eft_save_fixtures, test_t101_elevators; tools/qa/perf/long_session.gd. | Checkpoint 0271; DEVELOPMENT_LOG.md |
+| WP-242 | [Mishaps: what goes wrong for a player, not for a tester](../work_packages/WP-242.md) | P1 | COMPLETE | M | M5 | WP-241 | Nothing is lost for good; he is never stuck | test_eft_mishaps passes. | test_eft_mishaps and the tests of death, crafting, dialogue, missions, doors, stores, travel, menus, saving. | Checkpoint 0272; DEVELOPMENT_LOG.md |
 
 ## P26: Optimisation and performance
 

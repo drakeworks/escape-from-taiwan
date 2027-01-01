@@ -86,6 +86,7 @@ func _ready() -> void:
 	remarks.name = "Remarks"
 	add_child(remarks)
 	add_child(KaoAlong.new())   # WP-213: Uncle Kao, once he can leave his building
+	add_child(AwayPause.new())   # WP-242: the game waits while another program is in front
 	# After the movement preset: the carry system scales these values.
 	if carry:
 		carry.setup.call_deferred(self)

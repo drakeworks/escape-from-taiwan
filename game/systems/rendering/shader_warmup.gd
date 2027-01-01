@@ -39,7 +39,13 @@ static func begin(region: Node, more: Array[Material] = []) -> ShaderWarmup:
 	return w
 
 
+## True while the cover is up (the region is still being prepared).
+static func covered(tree: SceneTree) -> bool:
+	return tree.get_first_node_in_group(&"shader_warmup") != null
+
+
 func _ready() -> void:
+	add_to_group(&"shader_warmup")
 	_cover = CanvasLayer.new()
 	_cover.layer = 120
 	var bg := ColorRect.new()

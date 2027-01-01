@@ -12,10 +12,15 @@ var passed_slot : String
 var load_mode : int = CogitoSceneManager.CogitoSceneLoadMode.TEMP
 
 func _ready():
+	# The world that is left stands still meanwhile, and this goes on by itself: it ran on unseen, he could be killed in it, and the menu key
+	# opened the pause menu underneath, which stopped the loading for good.
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().paused = true
 	var err := ResourceLoader.load_threaded_request(next_scene_path) # Start loading the next scene
 	if err != OK:
 		push_error("Loading screen: cannot load %s (%s)" % [next_scene_path, error_string(err)])
 		CogitoSceneManager.is_loading = false
+		get_tree().paused = false
 		queue_free()
 
 
@@ -24,6 +29,7 @@ func _process(_delta):
 	if status == ResourceLoader.THREAD_LOAD_FAILED or status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 		push_error("Loading screen: failed to load " + next_scene_path)
 		CogitoSceneManager.is_loading = false
+		get_tree().paused = false
 		set_process(false)
 		queue_free()
 		return
@@ -48,6 +54,7 @@ func _process(_delta):
 			# tracker reached for /root from outside the tree; found by test_eft_leak_watch_taipei).
 			current_scene.free()
 			current_scene = null
+		tree.paused = false
 		tree.root.add_child(new_scene_node) # Adds the instatiated new scene as a node.
 		tree.current_scene = new_scene_node
 

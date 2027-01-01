@@ -69,7 +69,7 @@ static func craft(r: RecipeDefinition, player_inv: InventoryPD, storages: Array)
 		for st in storages:
 			if st and (st as InventoryPD).pick_up_slot_data(ItemDatabase.make_slot(r.output, r.output_count)):
 				return true
-		return false
+		StoryKit.put_down(Engine.get_main_loop() as SceneTree, r.output, r.output_count)   # what it is made of is used up by now
 	return true
 
 

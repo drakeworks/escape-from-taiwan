@@ -173,6 +173,7 @@
 | D-307 | The full QA, the checkpoint ZIP and the Mac app are made only when the owner asks. Each package runs the quick tier with its own tests and those round it, then is committed and pushed. | 0267 |
 | D-308 | Four graphics levels: Low, Medium, High, Ultra. Medium, the default, holds what shows; indirect light, screen reflections and light through the skin begin at High, SDFGI at Ultra. | 0269 |
 | D-309 | Only the navigation links near the player are on the map; every region ends its loading with the same shader warm-up. | 0270 |
+| D-310 | Outside Taipei a death ends where the player came into the region; the story's things are never left in the bag; the game waits while another program is in front. | 0272 |
 | D-173 | WP-097 stages 3b/3c: the soak driver's regions mode (a road tour of all five regions with saves and loads); test_eft_route_chains (from the Act 4 save fixture to both endings of every route through the posts and the end card); KI-042's causes found and fixed in the test (overlapping spawns: a pinned chaser, two walkers thrown into the sky; scream bound counted per window); KI-047: the population manager keeps spawns 0.9 m clear of live infected. WP-097 complete | ACCEPTED |
 | D-172 | WP-097 stage 3a, save compatibility: fixture saves frozen per checkpoint (set 0159: one per act, built with the real systems and saved by the game) under tools/qa/fixtures/saves/ with the state the game held (expect.json); test_eft_save_fixtures loads every set from the main menu in every later build and compares it; a set is never rewritten, a break needs a migration; stage 3 split into 3a and 3b/3c | ACCEPTED |
 | D-171 | WP-097 stage 2, route tests per region: every region loaded in story mode with its meshes baked and doors open; every arrival, road exit, departure post, store, outpost and load-time marker walked to on its site's mesh from the site's start (or beside it), or on solid ground outside every mesh (Taipei's streets); one exception (the safehouse flat, off the infected mesh on purpose); director-placed markers stay with the act tests; Taipei's streets unmeshed (KI-045) | ACCEPTED |
@@ -4214,6 +4215,14 @@
 - **Decision:** Medium keeps soft shading in corners and haze, and gives up indirect light (SSIL), screen reflections and light through the skin. The old Medium is High, the old High is Ultra. Options files from before options version 2 lose a render scale of 100 % where the screen's default is lower.
 - **Why:** on the owner's M1 the old Medium made about 40 frames a second in Taipei, with his saved options 15 to 20. The three effects cost about 5 ms a frame, and the pictures side by side hardly differ.
 - **Instead of:** fewer things in the streets (seen at once), a lower render scale (text and edges suffer), choosing by the graphics card (nothing to measure it with but the Mac).
+
+### D-310 Mishaps (WP-242)
+
+**Decision:** in a region without a safehouse he wakes at the nearest way in that is at least 25 m from where he fell (the same one if there is no other), the zones' infected within 25 m taken away. Items of the category "quest", cash excepted, stay with him. AwayPause opens the pause menu when another program comes to the front, or holds the world if a page is open.
+
+**Why:** a journey back to Taipei's safehouse could break what the story is doing in the region. A bag replaced by the next one must not hold a key. Adds to D-056, whose penalty stays as it is.
+
+**Consequence:** infected placed by the story itself are left alone where he wakes: a hold may be counting them.
 
 ### D-309 Links near the player, one warm-up for every region (WP-240)
 

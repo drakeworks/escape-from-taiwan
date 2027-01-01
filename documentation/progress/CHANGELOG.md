@@ -2,6 +2,19 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0272 – 2027-01-01 – WP-242: mishaps
+
+**Fixed**
+- Dying anywhere but in Taipei: "Return to safehouse" left Zhen on the spot where he had been killed, with what killed him, and said he was home. He wakes where he came into the region now, nothing of the streets' infected near, and the button says so.
+- Dying twice before fetching the bag took the first bag away for good, keys and other story things in it too. Story things stay with him at a death now.
+- With a full bag these were lost for good: a thing made at the workbench (its materials used up), a gift in a talk, a plank pulled off a door, hot noodles from the store's machine, what Ah-Bing gives for a favour. They lie at his feet now, and he is told.
+- Something put down while facing a wall went through it, into the street or out of reach; over a railing or a quay's edge it was gone as well. It stays on his side now.
+- The menu key during a journey or a load stopped the loading for good. The world that is left stands still while the next one loads, and nobody can kill him behind the black screen.
+- A damaged options file could leave a tiny picture, no sound, or a mouse that did not turn him. What cannot be a setting is dropped.
+
+**Added**
+- The game waits at the pause menu when another program comes to the front, and after a load that ends meanwhile.
+
 ## Version 0271 – 2027-01-01 – WP-241: a long session, and saving at awkward moments
 
 **Fixed**

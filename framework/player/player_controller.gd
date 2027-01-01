@@ -302,6 +302,7 @@ func _on_resume_movement():
 func _reload_options():
 	var err = config.load(OptionsConstants.config_file_name)
 	if err == 0:
+		OptionsConstants.drop_nonsense(config)
 		print("Player: Options reloaded.")
 		INVERT_Y_AXIS = config.get_value(OptionsConstants.section_name, OptionsConstants.invert_vertical_axis_key, INVERT_Y_AXIS)
 		MOUSE_SENS = config.get_value(OptionsConstants.section_name, OptionsConstants.mouse_sensitivity_key, MOUSE_SENS)

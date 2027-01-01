@@ -171,6 +171,36 @@ func get_interaction_raycast_tip(distance_offset : float) -> Vector3:
 	return interaction_raycast.global_position + (interaction_raycast.target_position.z - distance_offset) * forward
 
 
+## Room kept between something put down and the wall it would have gone through.
+const DROP_ROOM := 0.35
+## How far under it there must be something to lie on.
+const DROP_FLOOR := 3.2
+
+
+## Where something put down is let go of: an arm's length ahead, or this side of whatever is in the way (facing a wall it went through it, and fell
+## into the street or out of the world for good).
+func get_drop_point(distance_offset : float) -> Vector3:
+	var from := interaction_raycast.global_position
+	var to := get_interaction_raycast_tip(distance_offset)
+	var way := to - from
+	if way.length() < 0.01:
+		return to
+	var q := PhysicsRayQueryParameters3D.create(from, to + way.normalized() * DROP_ROOM, 1)
+	var body := get_parent() as CollisionObject3D
+	if body:
+		q.exclude = [body.get_rid()]
+	var space := interaction_raycast.get_world_3d().direct_space_state
+	var hit := space.intersect_ray(q)
+	if !hit.is_empty():
+		to = from + way.normalized() * maxf(0.0, from.distance_to(hit.position) - DROP_ROOM)
+	# Over a railing or a quay's edge: at his own feet rather than down there.
+	q.from = to
+	q.to = to + Vector3.DOWN * DROP_FLOOR
+	if space.intersect_ray(q).is_empty():
+		return from + Vector3(way.x, 0, way.z).normalized() * 0.05
+	return to
+
+
 ### Carryable Management
 func start_carrying(_carried_object):
 	is_carrying = true

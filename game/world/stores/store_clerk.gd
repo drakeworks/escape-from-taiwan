@@ -149,8 +149,7 @@ func meet_request(inv: InventoryPD) -> bool:
 		Crafting._take(inv, item, int(r[0][item]))
 	for item in r[1]:
 		if !inv.pick_up_slot_data(ItemDatabase.make_slot(item, int(r[1][item]))):
-			var it := ItemDatabase.get_item(item)
-			StoryKit.hint(get_tree(), "No room for the %s: Ah-Bing keeps them for you under the counter." % (it.name if it else String(item)))
+			StoryKit.put_down(get_tree(), item, int(r[1][item]))   # (he said he kept them under the counter, and nobody ever saw them again)
 	var st := state()
 	st.request = int(st.request) + 1
 	st.request_day = day()

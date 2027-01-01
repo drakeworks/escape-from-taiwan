@@ -3050,6 +3050,22 @@ wp(id="WP-241", title="A long session, and saving at awkward moments", phase="P2
    risks=["Anything new that puts the player into something that moves must say so in the save."],
    evidence="documentation/progress/perf/perf_0271_long_session.md.", followups=[])
 
+wp(id="WP-242", title="Mishaps: what goes wrong for a player, not for a tester", phase="P25", priority="P1", status="COMPLETE", completed_in="0272", size="M", milestone="M5",
+   deps=["WP-241"],
+   objective="Dying, a full bag, impatience, a damaged file or another program in front never cost a player his game.",
+   context="The owner asked to keep checking for issues in new ways. The tests died only in Taipei, carried little, and waited for every load.",
+   files=["game/systems/respawn/player_death.gd", "game/ui/death_screen/death_screen.gd", "game/player/away_pause.gd", "game/story/story_kit.gd", "framework/scene_management/loading_screen.gd", "framework/interaction/player_interaction_component.gd", "framework/ui/menus/Scripts/options_constants.gd", "tools/qa/tests/test_eft_mishaps.gd"],
+   prereqs=["None"],
+   scope=["Death in every region, and twice.", "Everything that hands over an item, with no room for it.", "Things put down by a wall and a railing, saved and travelled away from.", "Damaged options files.", "Another program in front, and keys pressed while a region loads."],
+   excluded=["The full QA and a new app (only on request)."],
+   steps=["Write the test and see it fail on 0271.", "Put right.", "Run it and the tests round it."],
+   expected=["Nothing is lost for good; he is never stuck"],
+   tech=["Use StoryKit.give() or put_down(), never pick_up_slot_data without looking at what it returns.", "The loading screen pauses the world that is left; its own process mode is ALWAYS."],
+   acceptance=["test_eft_mishaps passes."],
+   testing=["test_eft_mishaps and the tests of death, crafting, dialogue, missions, doors, stores, travel, menus, saving."],
+   risks=["Anything that must run while a region loads has to be PROCESS_MODE_ALWAYS."],
+   evidence="D-310. DEVELOPMENT_LOG 0272.", followups=[])
+
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
    objective="Free open-licence assets that beat what AI can make (characters, animations, materials, sounds) arrive in the project with their licences recorded, ready for the style sheet and the presentation packages.",

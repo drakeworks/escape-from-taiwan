@@ -4,7 +4,11 @@
 
 **In a new conversation, read [../development/NEW_SESSION_SETUP.md](../development/NEW_SESSION_SETUP.md) first:** what the ZIP holds, the setup, the commands and the way of working.
 
-## Stopping point (0271)
+## Stopping point (0272)
+
+WP-242 is done (CHANGELOG 0272): mishaps of a real player, six faults put right (KI-111 to KI-116). Nothing is half done. Next is the owner's own playthrough. The last Mac app is 0270's, which lacks everything since: a new one only when he asks. The last full QA is 0270's too.
+
+## Before it (0271)
 
 WP-241 is done (CHANGELOG 0271): a two-hour session and saving at awkward moments, the last two of the seven checks proposed to the owner. Nothing is half done; one rare halt is open without a known cause (KI-110). Next is his own playthrough. The last Mac app is 0270's, which still has KI-107 to KI-109: a new one only when he asks.
 
@@ -37,7 +41,7 @@ Lips, cloth and hair, KI-074, KI-075 and the owner's list of visual problems (1 
   **When the owner says "go": begin here.** In this order:
   a. If he sent EFT-report-….zip files: open each (tools/qa/open_report.sh), put them right first.
   b. If he sent frame rates (item 13 of his list: near fires, crowds, trees, at the top of the tower; and which Mac): put right what is slow (KI-062, KI-004). From the top the nearest blocks cost up to about 170 more draw calls since KI-095: look there first.
-  c. Otherwise no package is entered. Next free: WP-242, D-310, KI-111, version 0272. Slowest place: a crowd in central Taipei, about 40 frames a second on an M1.
+  c. Otherwise no package is entered. Next free: WP-243, D-311, KI-117, version 0273. Slowest place: a crowd in central Taipei, about 40 frames a second on an M1.
   1. The owner's playthrough on his Mac, with the test menu (the key left of 1, or Cmd+T). A build went out with 0266.
   2. The owner's word on the city from the tower and the menus (cp0264, cp0265), the faces and the powers (cp0263), the Golden Harvest's singing, the night of the fireworks, the night and menu music (WP-206) and the voices (WP-171); the names in the credits; commercial or not (RF-28).
   3. Polish before new features; no more download requests; no extra agents if they slow the work down (the owner).
@@ -68,7 +72,7 @@ Lips, cloth and hair, KI-074, KI-075 and the owner's list of visual problems (1 
 - **Scope:** Greater Taipei: Taipei, New Taipei, Keelung (D-104). Hualien and Kaohsiung were cancelled.
 
 ## Status
-- **Work packages:** 236, of which 221 are complete, 4 tested, 5 cancelled, 5 blocked (on the owner's playthrough) and 0 not started, 1 an outline (WP-101). Counts and the full list: `documentation/roadmap/MASTER_ROADMAP.md`.
+- **Work packages:** 242, of which 228 are complete, 4 tested, 5 cancelled, 5 blocked (on the owner's playthrough) and 0 not started, 1 an outline (WP-101). Counts and the full list: `documentation/roadmap/MASTER_ROADMAP.md`.
 - **In progress:** none. TESTED: WP-146 (the Mac run), WP-043 (the playthrough), WP-099 (the Windows run, deferred). **Next:** the issue fixes (D-221); WP-101 after the user's Mac run; the next full QA with 0210.
 - **Completed at 0224:** WP-169 stage 1 (D-245): route dressing in four regions; stage 2 BLOCKED.
 - **Completed at 0223:** WP-174 stage 1 (D-244): the horde profile; BLOCKED on the owner's number.

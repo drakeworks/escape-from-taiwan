@@ -36,12 +36,21 @@ static func give(tree: SceneTree, item_id: StringName, n := 1) -> bool:
 		return false
 	if p and "inventory_data" in p and p.inventory_data and p.inventory_data.pick_up_slot_data(slot):
 		return true
-	if p:
-		ItemDatabase.spawn_pickup(item_id, n, p.get_parent(), p.global_position + Vector3(0, 0.3, 0))
-		# Said after whatever the giver says (the mission bot's plane never left: the drums lay at its feet, and nobody told it).
-		var what := slot.inventory_item.name
-		tree.create_timer(2.6).timeout.connect(func(): hint(tree, "No room in your bag: the %s is on the ground at your feet." % what.to_lower()))
+	put_down(tree, item_id, n)
 	return true
+
+
+## What does not fit in the bag goes to the player's feet, and he is told (WP-242: a gift in a talk, a thing made at the bench, a plank pulled off a door,
+## hot noodles and a mission's reward were gone for good when the bag was full).
+static func put_down(tree: SceneTree, item_id: StringName, n := 1) -> void:
+	var p := player(tree)
+	var item := ItemDatabase.get_item(item_id)
+	if p == null or item == null or n <= 0:
+		return
+	ItemDatabase.spawn_pickup(item_id, n, p.get_parent(), p.global_position + Vector3(0, 0.3, 0))
+	# Said after whatever the giver says (the mission bot's plane never left: the drums lay at its feet, and nobody told it).
+	var what : String = item.name
+	tree.create_timer(2.6).timeout.connect(func(): hint(tree, "No room in your bag: the %s is on the ground at your feet." % what.to_lower()))
 
 
 ## [param at], or a hand's breadth over whatever is there now: something put down a little inside a table's top fell through it,

@@ -232,7 +232,7 @@ func _use_coffee(pic) -> void:
 		return
 	var inv := _inv(pic)
 	if inv and _take(inv, NOODLES):
-		inv.pick_up_slot_data(ItemDatabase.make_slot(HOT_NOODLES, 1))
+		StoryKit.give(get_tree(), HOT_NOODLES, 1)
 		_hint(pic, "You filled the noodles with hot water.")
 		return
 	if coffee_cups <= 0:

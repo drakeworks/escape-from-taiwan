@@ -3155,6 +3155,13 @@ The user's M1 manual checklist; then M2 planning.
 - **Tests:** test_eft_accessibility 5/5. Full QA (D-096): import 0 errors, project check OK (664 scripts, 314 scenes, 377 resources), 17 scenes clean, 167/167 tests on the first run; the load test 18/18.
 - **D-096:** the next full QA is due with 0156.
 
+## 0272 – 2027-01-01 – WP-242 (D-310)
+
+- **What:** the owner asked to keep checking in new ways: what goes wrong for a player and not for a tester. test_eft_mishaps plays it: dying far from home and dying twice, a full bag when something is handed over, a story thing put down, damaged settings, another program in front, keys pressed while a region loads.
+- **Found and corrected:** KI-111 to KI-116; each failed in the test on 0271 first.
+- **Learned:** the tests had always died in Taipei, carried little, and waited politely for every load. A giver must look at what pick_up_slot_data returns: use StoryKit.give() or put_down(). Import a new clone to its end before running anything in it.
+- **Tests:** all passing: mishaps (each part), death, crafting, dialogue, missions, doors, store_power, store_clerk, travel, outpost_travel, vehicle_travel, menus_deep, first_launch, load_from_play, inventory_ui, interaction, population, act1_prologue, weight, free_roam, leak_watch, region_routes, damage, money, end_film, audio_ambience, scene_transition, save_load, menus_settings, save_full, regions_save and save_restart (both halves), save_roundtrip, save_moments, scooter, macos, rebinding, vehicles_left, small_fixes, route_chains, screen_sweep, act4_keelung, act3_industrial, m2_playthrough, hands, parcels, infected_attack, smoothness, lips, test_plan, records, wording. The pause was also tried in a window on the Mac by going to the Finder. The full QA was not run: the last is 0270's.
+
 ## 0271 – 2027-01-01 – WP-241
 
 - **What:** the last two of the seven checks proposed to the owner: two hours of play without a restart (perf/perf_0271_long_session.md) and saving at awkward moments (test_eft_save_moments).

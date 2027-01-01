@@ -150,8 +150,8 @@ func remove_plank(interactor = null) -> bool:
 	health.value_max = max_door_health + barricade_level * plank_health
 	health.set_attribute(health.value_current - maxf(over, 0.0), health.value_max)
 	var inv := _inventory_of(interactor)
-	if inv:
-		inv.pick_up_slot_data(ItemDatabase.make_slot(PLANK_ID, 1))
+	if inv and !inv.pick_up_slot_data(ItemDatabase.make_slot(PLANK_ID, 1)):
+		StoryKit.put_down(get_tree(), PLANK_ID, 1)
 	_noise(plank_noise_radius * 0.6, 0.4)
 	barricade_changed.emit(barricade_level)
 	if interactor:

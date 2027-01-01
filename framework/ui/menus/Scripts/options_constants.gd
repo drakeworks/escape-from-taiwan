@@ -132,10 +132,39 @@ static func apply_aa_3d(vp: Viewport, index: int) -> void:
 	vp.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_DISABLED, Viewport.MSAA_4X, Viewport.MSAA_8X][clampi(index, 0, 3)]
 
 
-## Puts right an options file from before VERSION. True if it changed anything.
+## What each setting may be: [smallest, largest], or a switch. A value of another kind or outside it is dropped, so that the default holds
+## (WP-242: a damaged file could leave the picture at no size, the mouse turning nothing, or stop the reading half-way).
+const RANGES := {
+	sfx_volume_key_name: [0.0, 1.0], music_volume_key_name: [0.0, 1.0], "voice_volume": [0.0, 1.0], "ambience_volume": [0.0, 1.0],
+	windowmode_key_name: [0, 3], resolution_index_key_name: [0, 7], render_scale_key: [0.25, 2.0], gui_scale_key: [0.5, 2.0],
+	msaa_2d_key: [0, 3], msaa_3d_key: [0, 3], mouse_sensitivity_key: [0.001, 10.0], version_key: [0, 1000],
+	vsync_key: true, invert_vertical_axis_key: true,
+}
+
+
+## Drops what cannot be a setting. True if there was any.
+static func drop_nonsense(cfg: ConfigFile) -> bool:
+	var found := false
+	for key in RANGES:
+		if !cfg.has_section_key(section_name, key):
+			continue
+		var v = cfg.get_value(section_name, key)
+		var good : bool
+		if RANGES[key] is bool:
+			good = v is bool or ((v is int or v is float) and (v == 0 or v == 1))
+		else:
+			good = (v is int or v is float) and v >= RANGES[key][0] and v <= RANGES[key][1]   # (not a number is neither)
+		if !good:
+			cfg.erase_section_key(section_name, key)
+			found = true
+	return found
+
+
+## Puts right an options file from before VERSION, or a damaged one. True if it changed anything.
 static func repair(cfg: ConfigFile, screen_scale := -1.0) -> bool:
+	var nonsense := drop_nonsense(cfg)
 	if int(cfg.get_value(section_name, version_key, 1)) >= VERSION:
-		return false
+		return nonsense
 	if float(cfg.get_value(section_name, EXTRA_VOLUMES["Ambience"], 1.0)) == 0.0:
 		cfg.set_value(section_name, EXTRA_VOLUMES["Ambience"], 1.0)
 	if int(cfg.get_value(section_name, msaa_3d_key, 0)) == 0:

@@ -13,6 +13,8 @@ signal died(info: DamageInfo)
 
 ## Developer god mode (dev key, debug builds): the player's Damageables ignore all damage.
 static var god_mode := false
+## Set on the player from the moment a journey fades out (WP-242): nobody can kill him behind a black screen.
+const TRAVELLING := &"eft_travelling"
 
 ## Empty: the first CogitoHealthAttribute among the parent's children.
 @export var health_path : NodePath
@@ -83,7 +85,7 @@ static func deal(collider: Node, info: DamageInfo) -> float:
 func is_invulnerable() -> bool:
 	if health == null or health.locked:
 		return true
-	return god_mode and get_parent().is_in_group(&"Player")
+	return (god_mode and get_parent().is_in_group(&"Player")) or get_parent().has_meta(TRAVELLING)
 
 
 ## Health this hit would remove before invulnerability (zone, type and armour applied).

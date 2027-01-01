@@ -5,7 +5,10 @@ class_name PlayerDeath
 ## - Load last save: the newest of the active slot and the autosave slot;
 ## - Return to safehouse: the backpack's contents (not the equipped gear or its quick slots) go into a
 ##   bag at the death spot (one bag at a time, saved), and the player wakes up in the safehouse with
-##   reduced health, hunger and thirst at a minimum, and no status effects (values PROPOSED);
+##   reduced health, hunger and thirst at a minimum, and no status effects (values PROPOSED). Outside Taipei
+##   there is no safehouse: he wakes where he came into the region (WP-242, D-310; he used to get up on the
+##   spot where he was killed). The story's things (category "quest", but not cash) stay with him: a second
+##   death used to take the first bag away with them in it;
 ## - Main menu.
 
 signal player_died(info: DamageInfo)
@@ -18,6 +21,8 @@ const BAG_ID := "death_bag"
 ## PROPOSED design values (WP-042).
 const RESPAWN_HEALTH_FRACTION := 0.5
 const RESPAWN_NEED_FLOOR := 30.0
+## No infected this close to where he wakes outside Taipei.
+const CLEAR_ROUND := 25.0
 
 var player : Node
 var damageable : Damageable
@@ -55,7 +60,7 @@ func _on_died(info: DamageInfo) -> void:
 		screen.load_pressed.connect(load_last_save)
 		screen.safehouse_pressed.connect(return_to_safehouse)
 		screen.menu_pressed.connect(main_menu)
-	screen.open(last_save_slot() != "")
+	screen.open(last_save_slot() != "", _safehouse() != null)
 	get_tree().paused = true
 
 
@@ -109,17 +114,26 @@ func return_to_safehouse() -> int:
 	if "is_dead" in player:
 		player.is_dead = false
 	var sh := _safehouse()
+	var fell := (player as Node3D).global_position
+	var way_in : Node3D = null if sh else _way_in(fell)
+	var wake : Vector3 = sh.START if sh else (way_in.global_position if way_in else fell)
 	var car = player.get_meta(&"in_vehicle") if player.has_meta(&"in_vehicle") else null
 	if car is DrivableCar:
-		(car as DrivableCar).let_out(sh.START if sh else (player as Node3D).global_position)
-	if sh and player is Node3D:
-		(player as Node3D).global_position = sh.START
+		(car as DrivableCar).let_out(wake)
+	if sh or way_in:
+		(player as Node3D).global_position = wake
+		if way_in:
+			(player as Node3D).global_rotation.y = way_in.global_rotation.y
+			var pop := PopulationManager.find(get_tree())
+			if pop:
+				pop.clear_round(wake, CLEAR_ROUND)
 		if "velocity" in player:
 			player.velocity = Vector3.ZERO
 	_close_screen()
 	if player.has_method("_on_resume_movement"):
 		player._on_resume_movement()
-	_hint("You made it back to the safehouse. Your bag is where you fell." if dropped > 0 else "You made it back to the safehouse.")
+	var where := "You made it back to the safehouse." if sh else "You made it back to where you came in."
+	_hint(where + (" Your bag is where you fell." if dropped > 0 else ""))
 	respawned.emit(dropped)
 	return dropped
 
@@ -134,6 +148,29 @@ func _close_screen() -> void:
 func _safehouse() -> SafehouseInterior:
 	var xs := get_tree().current_scene.find_child("XinyiSouth", true, false) if get_tree().current_scene else null
 	return xs.safehouse if xs and "safehouse" in xs else null
+
+
+## Where he wakes in a region without a safehouse: the nearest place one comes in by that is not where he fell; the farthest if all are near.
+func _way_in(fell: Vector3) -> Node3D:
+	var all = get_tree().current_scene.get("connectors") if get_tree().current_scene else null
+	var best : Node3D = null
+	var best_d := INF
+	for c in all if all is Array else []:
+		if !is_instance_valid(c):
+			continue
+		var d := (c as Node3D).global_position.distance_to(fell)
+		if d < CLEAR_ROUND:
+			d = 100000.0 - d
+		if d < best_d:
+			best_d = d
+			best = c
+	return best
+
+
+## The story's things: never left behind in a bag.
+static func stays_with_him(id: StringName) -> bool:
+	var d := EFTItemData.of(ItemDatabase.get_item(id))
+	return d != null and d.category == &"quest" and !d.tags.has(&"cash")
 
 
 func _hint(text: String) -> void:
@@ -153,9 +190,18 @@ func _drop_bag() -> int:
 		var s : InventorySlotPD = inv.inventory_slots[i]
 		if s == null or EFTItemData.of(s.inventory_item) == null:
 			continue
+		if stays_with_him(EFTItemData.of(s.inventory_item).id):
+			continue
 		var charge = s.inventory_item.charge_current if "charge_current" in s.inventory_item else null
 		items.append([String(EFTItemData.of(s.inventory_item).id), s.quantity, charge])
 		inv.inventory_slots[i] = null
+	# The story's things in an older bag (a save from before WP-242), which this one replaces.
+	if !items.is_empty():
+		for it in bag_data.get("items", []):
+			if stays_with_him(StringName(it[0])):
+				var slot := ItemDatabase.make_slot(StringName(it[0]), int(it[1]))
+				if slot and !(inv as EFTInventoryPD).force_pick_up_slot_data(slot):
+					items.append(it)
 	inv.inventory_updated.emit(inv)
 	if items.is_empty():
 		return 0

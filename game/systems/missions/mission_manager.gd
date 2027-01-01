@@ -503,7 +503,7 @@ func _grant_rewards(def: MissionDefinition) -> void:
 		if p and "inventory_data" in p and p.inventory_data and p.inventory_data.pick_up_slot_data(slot):
 			continue
 		if p is Node3D:
-			ItemDatabase.spawn_pickup(StringName(item_id), n, p.get_parent(), (p as Node3D).global_position + Vector3(0, 0.3, 0))
+			StoryKit.put_down(get_tree(), StringName(item_id), n)
 #endregion
 
 

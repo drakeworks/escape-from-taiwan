@@ -40,7 +40,6 @@ func _init() -> void:
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.theme_type_variation = &"Muted"
 	note.add_theme_font_size_override("font_size", 18)
-	note.text = "Returning to the safehouse leaves what is in your backpack in a bag where you fell. Equipped gear stays with you."
 	v.add_child(note)
 	load_button = _button(v, "Load last save", load_pressed)
 	safehouse_button = _button(v, "Return to safehouse", safehouse_pressed)
@@ -56,7 +55,10 @@ func _button(parent: Control, text: String, sig: Signal) -> Button:
 	return b
 
 
-func open(can_load: bool) -> void:
+## [param has_home]: there is a safehouse in this region (WP-242: only Taipei has one).
+func open(can_load: bool, has_home := true) -> void:
+	safehouse_button.text = "Return to safehouse" if has_home else "Return to where you came in"
+	note.text = ("Returning to the safehouse" if has_home else "Returning") + " leaves what is in your backpack in a bag where you fell. Equipped gear and what the story needs stay with you."
 	load_button.disabled = !can_load
 	visible = true
 	(load_button if can_load else safehouse_button).grab_focus()
