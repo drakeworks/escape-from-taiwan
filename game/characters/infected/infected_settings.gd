@@ -23,9 +23,13 @@ extends AIBehaviourSettings
 @export var limb_multiplier := 0.6
 ## Health removed by one hit that makes it stagger instead of flinch.
 @export var stagger_damage := 25.0
+## The same for quick blows by hand, which come one after the other and would hold it for good (WP-244); 0 = as above.
+@export var stagger_quick_damage := 0.0
 ## A hit flagged to stagger (heavy melee) only staggers if it removed at least this much; brutes shrug
 ## off light staggering hits (WP-026). 0 = every flagged hit staggers.
 @export var stagger_min_damage := 0.0
+## After a stagger no other for so many seconds (WP-244: heavy blows one after the other held a brute for good).
+@export var stagger_rest := 0.0
 
 @export_group("Regrowth (WP-074, D-115)")
 ## PB-7's regrowth: health back per second once nothing has hurt it for [member regen_delay] s

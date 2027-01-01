@@ -7,6 +7,8 @@ class_name CombatFeedback
 ## - hits taken: the player's Damageable `damaged` signal becomes a direction indicator pointing at the
 ##   attacker, a short camera shake (accessibility setting escape_from_taiwan/accessibility/camera_shake)
 ##   and the hurt sound. Damage over time (bleeding, hunger) and falls get no indicator or shake.
+## - the view goes with his own blows (WP-244): a little with the swing, a short kick when it meets somebody; not with
+##   reduced motion or without camera shake;
 ## - blood at the edges of the view (WP-206): with each wound, and steadily while Zhen has little health left.
 ## The infected's stagger on heavy hits is theirs (Infected._on_damaged -> Stunned, WP-023/024).
 
@@ -35,6 +37,10 @@ var _hp : CogitoAttribute
 var _look_in := 0.0
 var _shake := 0.0
 var _shake_left := 0.0
+## The kick now and how fast it changes (radians: pitch, yaw, roll); what of it is in the camera's rotation already.
+var _kick := Vector3.ZERO
+var _kick_v := Vector3.ZERO
+var _kicked := Vector3.ZERO
 
 
 func _ready() -> void:
@@ -54,6 +60,10 @@ func _bind() -> void:
 		for n in w.get_children():
 			if n.has_signal(&"swing_hit"):
 				n.swing_hit.connect(func(target, info): report_hit(target, info))
+			if n is MeleeWieldable:
+				var m := n as MeleeWieldable
+				m.swing_started.connect(func(_heavy): kick(MeleeMoves.move(m.move_name).lean * 0.45))
+				m.swing_hit.connect(func(_target, _info): kick(MeleeMoves.move(m.move_name).lean * (1.0 + (1.8 * m.def.light_time if m.def else 1.0)) * (1.7 if m.heavy else 0.8)))
 			if n.has_signal(&"impact"):
 				n.impact.connect(func(_pos, collider, info): report_hit(collider, info))
 
@@ -112,6 +122,34 @@ func _on_hurt(info: DamageInfo) -> void:
 	hurt.emit(info, angle)
 
 
+const KICK_PULL := 260.0      ## the spring that brings the view back (1/s2), and how soon it is still
+const KICK_REST := 27.0
+
+
+## Turns the view for a moment: [param degrees] (pitch, yaw, roll) at the furthest.
+func kick(degrees: Vector3) -> void:
+	var acc := get_node_or_null(^"/root/Accessibility")
+	if !shake_enabled() or (acc and float(acc.motion()) <= 0.0):
+		return
+	_kick_v += degrees * (PI / 180.0) * sqrt(KICK_PULL) * 2.3
+
+
+func _spring(delta: float) -> void:
+	if _kick == Vector3.ZERO and _kick_v == Vector3.ZERO:
+		return
+	var left := minf(delta, 0.1)
+	while left > 0.0:
+		var dt := minf(left, 1.0 / 120.0)
+		_kick_v += (-_kick * KICK_PULL - _kick_v * KICK_REST) * dt
+		_kick += _kick_v * dt
+		left -= dt
+	if _kick.length() < 0.0002 and _kick_v.length() < 0.003:
+		_kick = Vector3.ZERO
+		_kick_v = Vector3.ZERO
+	camera.rotation += _kick - _kicked      # (added and taken away again: where he looks stays his own)
+	_kicked = _kick
+
+
 static func shake_enabled() -> bool:
 	return bool(ProjectSettings.get_setting(SHAKE_SETTING, true))
 
@@ -139,6 +177,7 @@ func _process(delta: float) -> void:
 		hud.health = clampf(_hp.value_current / maxf(_hp.value_max, 1.0), 0.0, 1.0) if is_instance_valid(_hp) else 1.0
 	if camera == null:
 		return
+	_spring(delta)
 	if _shake_left <= 0.0:
 		if camera.h_offset != 0.0 or camera.v_offset != 0.0:
 			camera.h_offset = 0.0

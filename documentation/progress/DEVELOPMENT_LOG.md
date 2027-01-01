@@ -3167,6 +3167,16 @@ The user's M1 manual checklist; then M2 planning.
 - **Checked:** every file, test, line, function and flag the packages name exists or is marked new; no package waits for itself; each fix compared with its approved wording.
 - **Tests:** test_eft_records passes, run with the documents in a small project of its own, because this folder's import cache was missing. Nothing else ran: no game file changed.
 
+## 0274 – 2027-01-01 – WP-244 (D-311)
+
+- **What:** package 2 of the first playthrough plan (D-311, KI-119). melee_wieldable.gd is rewritten; the strokes are in melee_moves.gd; BodyJolt bends the back and head of whoever is hit.
+- **Clicks:** in 6 seconds, one every 0.2 / 0.3 / 0.4 / 0.5 / 0.67 s gave 8 / 7 / 8 / 6 / 5 blows; now 12 / 12 / 12 / 11 / 9.
+- **Killing a walker, light and heavy (s):** bat 3.3 and 2.5 (before 3.3 and 3.9), knife 2.0 and 1.9, cleaver 2.1 and 2.1, pipe 3.0 and 2.4, crowbar 2.7 and 2.5, spear 2.7 and 2.4, wok 3.6 and 2.3, hammer 3.7 and 2.9, umbrella 6.2 and 3.9, extinguisher 3.3 and 1.4. Single runs; where the blows land changes them by a blow or two.
+- **Danger (a robot with a bat, 6 to 8 rounds each, health left of 100):** three walkers 63 to 68 with light blows (67 before the package) and 58 with heavy ones; two walkers 79 (80 before); two runners 84 (88 before); a brute 33 with heavy blows, won 6 of 6 (1 of 5 before). With light blows alone the brute still wins.
+- **Found on the way:** the search for whoever a blow meets began at 0.45 of the weapon's reach. A spear could not hit anybody nearer than about 0.9 m. It begins at 0.55 m now. The blood was drawn at the middle of that search and not on the body.
+- **Learned:** a walker that every quick blow stops is no danger in a group; that had to be set right after the clicks were. The first try raised the limit for every kind of hit, and two tests showed that shots no longer stopped a walker either; now it holds for quick blows only.
+- **Tests:** all passing: melee_feel (new), melee, melee_arsenal, combat_feedback, impact_fx, infected_attack, infected_base, infected_fsm, variants, body_motion, swing, hands, humanoid, population, penglai_guard, penglai_infected, damage, audio_feedback, item_instances, shared_state, mvp_playthrough, act2_market, hospital_dangers, mishaps, accessibility, play_clock, vehicle_damage, power_puppet, power_shove, power_vortex, power_slipper, power_regen, throwables, fp_weapon, ranged, survivor, death, test_plan, records. The full QA was not run: the last is 0270's. Nobody but a robot has fought with it yet: how it feels is for the owner to say.
+
 ## 0273 – 2027-01-01 – WP-243
 
 - **What:** package 1 of the first playthrough plan. PlayClock (game/core/play_clock.gd) counts the steps played; nine scripts that timed a fight by the computer's clock use it.

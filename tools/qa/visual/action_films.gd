@@ -147,12 +147,32 @@ func run() -> void:
 		var w := await _wield(id)
 		await _stand()
 		await _row("m_%s_a" % id, [0])
-		if w == null or !(w.spray() > 0 if id == &"fire_extinguisher" else w.start_swing(false)):
-			print("NOT SWUNG ", id, " ", w)
-		await _row("m_%s_b" % id, [4, 9, 14, 20, 30, 60])
-		if w and id != &"fire_extinguisher":
-			w.start_swing(true)
-			await _row("m_%s_c" % id, [6, 14, 24])
+		if w == null:
+			print("NONE IN HAND ", id)
+			continue
+		if id == &"fire_extinguisher" and w.spray() <= 0:
+			print("NOT SPRAYED")
+		await _row("m_%s_s" % id, [4, 14, 30] if id == &"fire_extinguisher" else [0])
+		# Two clicks one after the other (WP-244: the second follows from the other side), then the button held.
+		w.action_primary(null, false)
+		await _row("m_%s_b" % id, [1])
+		w.action_primary(null, true)
+		await _row("m_%s_c" % id, [4, 8, 11, 14, 18])
+		w.action_primary(null, false)
+		await get_tree().process_frame
+		w.action_primary(null, true)
+		while w.state == 2 and w._queued:
+			await get_tree().process_frame
+		await _row("m_%s_d" % id, [3, 7, 10, 13, 17, 23])
+		await frames(40)
+		for c in get_tree().get_nodes_in_group(&"infected"):
+			if c is Infected and !c.is_dead:
+				c.health.set_attribute(200.0, 200.0)
+				c.global_position = NavigationServer3D.map_get_closest_point(p.get_world_3d().navigation_map, SPOT + Vector3(0, 0, -1.7))
+		w.action_primary(null, false)
+		await _row("m_%s_e" % id, [8, 24])
+		w.action_primary(null, true)
+		await _row("m_%s_f" % id, [3, 6, 9, 13, 18, 26, 40])
 		await frames(40)
 		await _unwield(id)
 	var th := p.get_node("Throwing")

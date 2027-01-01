@@ -336,7 +336,8 @@ graph LR
 | WP-240 Everything that moves filmed, halts while playing, every menu at the owner's screen size | WP-238, WP-239 | WP-241 |
 | WP-241 A long session, and saving at awkward moments | WP-240 | WP-242 |
 | WP-242 Mishaps: what goes wrong for a player, not for a tester | WP-241 | WP-243 |
-| WP-243 Measuring honestly: the game's own clock | WP-242 | WP-261, WP-262 |
+| WP-243 Measuring honestly: the game's own clock | WP-242 | WP-244, WP-261, WP-262 |
+| WP-244 Fighting hand to hand feels right | WP-243 | - |
 | WP-256 The cure, the 340 and the ten-day rule: lines put right | D-330 | WP-264, WP-265, WP-276, WP-278 |
 | WP-257 Act 1: one trip to the shops instead of three | D-330 | WP-262, WP-278 |
 | WP-258 The last shift: work to do while they talk | D-330, FIRST_PLAYTHROUGH_PLAN.md package 5 | WP-278 |

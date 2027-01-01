@@ -115,6 +115,7 @@ func apply_settings() -> void:
 	health.set_attribute(s.max_health, s.max_health)
 	humanoid.stagger_damage = s.stagger_damage
 	humanoid.stagger_min_damage = s.stagger_min_damage
+	humanoid.stagger_quick_damage = s.stagger_quick_damage
 	humanoid.model_scale = s.model_scale
 	humanoid.tint = s.tint
 	_apply_collider(s)
@@ -380,7 +381,55 @@ func stun(seconds: float, point: Vector3) -> void:
 	_go(&"Stunned", {"point": point, "time": seconds})
 
 
+## Driven back by a blow or a shove (WP-244): [param metres] along [param way] for one of 100 health; who is heavier goes less far. It does not
+## fall off anything by it, and dying it goes the same way.
+func knock(way: Vector3, metres: float, after := 0.0) -> void:
+	way.y = 0.0
+	if way.length() < 0.01 or metres <= 0.0 or flying:
+		return
+	var m := metres * clampf(100.0 / maxf(infected_settings().max_health, 1.0), 0.3, 1.3)
+	_knock = way.normalized() * m * 2.0 / KNOCK_TIME
+	_knock_left = KNOCK_TIME
+	_knock_wait = after
+	_rest_frames = REST_CHECK_FRAMES      # (a body at rest would not look)
+
+
+const KNOCK_TIME := 0.24
+var _knock := Vector3.ZERO
+var _knock_left := 0.0
+var _knock_wait := 0.0
+
+
+func _knocked(delta: float) -> void:
+	if _knock_wait > 0.0:
+		_knock_wait -= delta
+		velocity.x = 0.0
+		velocity.z = 0.0
+	else:
+		var v := _knock * (_knock_left / KNOCK_TIME)
+		_knock_left -= delta
+		var ahead := global_position + _knock.normalized() * 0.45 + Vector3(0, 0.4, 0)
+		if get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(ahead, ahead + Vector3(0, -1.3, 0), 1, [get_rid()])).is_empty():
+			_knock_left = 0.0      # nothing to stand on there
+			v = Vector3.ZERO
+		velocity.x = v.x
+		velocity.z = v.z
+	velocity.y = 0.0 if is_on_floor() else velocity.y - _gravity * delta
+	move_and_slide()
+
+
+## Away from whoever struck, and along with the blow.
+func _way_of(info: DamageInfo) -> Vector3:
+	var away := Vector3.ZERO
+	if info.source is Node3D and (info.source as Node3D).is_inside_tree():
+		away = global_position - (info.source as Node3D).global_position
+		away.y = 0.0
+	return away.normalized() * 0.8 + Vector3(info.direction.x, 0.0, info.direction.z) * 0.5
+
+
 func _on_damaged(info: DamageInfo) -> void:
+	if info.applied > 0.0 and info.push > 0.0:
+		knock(_way_of(info), info.push, info.hold)
 	if is_dead or info.applied <= 0.0:
 		return
 	_last_hurt_ms = PlayClock.msec()
@@ -391,7 +440,9 @@ func _on_damaged(info: DamageInfo) -> void:
 		point = info.hit_position - info.direction * 5.0
 	perception.notice_hit(point)
 	var s := infected_settings()
-	if (info.stagger and info.applied >= s.stagger_min_damage) or info.applied >= s.stagger_damage:
+	if humanoid.staggers(info):      # (the body has already played it: it hears of a hit first)
+		if s.stagger_rest > 0.0:
+			humanoid.steady_until = PlayClock.seconds() + s.stun_time + s.stagger_rest
 		_go(&"Stunned", {"point": point})
 	elif current_state() in CALM_STATES:
 		_go(&"Investigate", {"point": point})
@@ -535,6 +586,9 @@ func _physics_process(delta: float) -> void:
 		if _external_frames == 0 and humanoid:
 			humanoid.rotation = Vector3.ZERO
 		return
+	if _knock_left > 0.0:
+		_knocked(delta)
+		return
 	if is_dead:
 		# A corpse only falls; no steering. One lying on the floor checks it only now and then (WP-174).
 		velocity.x = 0.0
@@ -556,7 +610,9 @@ func _physics_process(delta: float) -> void:
 func _on_pool_acquire() -> void:
 	_life += 1
 	flying = false
+	_knock_left = 0.0
 	if humanoid:
+		humanoid.steady_until = 0.0
 		humanoid.rotation = Vector3.ZERO
 	lod = Lod.FULL
 	perception.interval_scale = 1.0

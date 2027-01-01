@@ -137,6 +137,7 @@ func _clicks() -> void:
 
 func _ttk() -> void:
 	for id in [&"kitchen_knife", &"chef_cleaver", &"baseball_bat", &"nailed_bat", &"metal_pipe", &"crowbar", &"steering_wheel_lock", &"wok", &"mrt_hammer", &"golf_umbrella", &"bamboo_spear", &"fire_extinguisher", &"electrified_pipe"]:
+		if OS.get_environment("ONLY") != "" and !(String(id) in OS.get_environment("ONLY").split(",")): continue
 		var line := ""
 		for heavy in [false, true]:
 			await _clear(); await _stand()
@@ -146,7 +147,8 @@ func _ttk() -> void:
 			var inf := await _spawn(Vector3(0, 0, -1.15))
 			var land := [-1.0]
 			var hitc := [0]
-			w.swing_hit.connect(func(_t, _i): hitc[0] += 1; if land[0] < 0.0: land[0] = clock)
+			var zones := []
+			w.swing_hit.connect(func(_t, i): hitc[0] += 1; zones.append("%s %.0f" % [i.hit_zone, i.applied]); if land[0] < 0.0: land[0] = clock)
 			var used := 0.0
 			var t0 := clock
 			var swings := 0
@@ -159,9 +161,12 @@ func _ttk() -> void:
 				release("action_primary")
 				used += w.def.heavy_stamina if heavy else w.def.light_stamina
 				swings += 1
+				var had : int = hitc[0]
+				var far := Vector2(inf.global_position.x - p.global_position.x, inf.global_position.z - p.global_position.z).length()
 				while w.state != 0: await get_tree().physics_frame
+				if hitc[0] == had and OS.get_environment("ONLY") != "": zones.append("missed at %.2f m, %s" % [far, inf.hit_zones.map(func(z): return "%s %.2f" % [HitZone.of(z).zone, w._beside(z)]).slice(0, 3)])
 				inf.global_position = SPOT + Vector3(0, -1.0, -1.15)
-			line += "  %s: %d swings, %.1f s, %.0f stamina of 30, first hit %.2f s after the button" % ["heavy" if heavy else "light", swings, clock - t0, used, land[0] - t0]
+			line += "  %s: %d swings, %.1f s, %.0f stamina of 30, first hit %.2f s after the button %s" % ["heavy" if heavy else "light", swings, clock - t0, used, land[0] - t0, zones if OS.get_environment("ONLY") != "" else ""]
 			await _unwield(id)
 		print("PROBE ttk walker %s%s" % [id, line])
 	for kind in ["runner", "brute", "crawler"]:

@@ -2,7 +2,7 @@ extends "res://tools/qa/test_case.gd"
 ## WP-018: weapon definitions and improvised melee. Equip a bat from the inventory into the melee slot
 ## (generic melee wieldable, catalog model, two-handed arms); a light swing hits an infected once per
 ## swing and makes an impact noise; a heavy swing (hold) staggers; stamina is spent and an exhausted
-## player cannot swing; a miss costs no durability; hits wear the weapon and it breaks at 0 (removed);
+## player's blows are slow and weak (WP-244); a miss costs no durability; hits wear the weapon and it breaks at 0 (removed);
 ## blocking with the steel pipe reduces blunt damage from the front only and costs stamina and
 ## durability; the cleaver cannot block; all four MVP weapons are valid.
 
@@ -125,12 +125,16 @@ func run() -> void:
 	var n_miss := await _swing(false)
 	check(n_miss == 0 and is_equal_approx(bat.charge_current, dur1), "a swing at nothing costs no durability")
 
-	# Exhausted: no swing.
+	# Exhausted: a slow, weak blow, and no heavy one.
+	await _face_infected()
+	inf.health.set_attribute(100, 100)
 	st.set_attribute(0, st.value_max)
 	var started := []
-	melee.swing_started.connect(func(h): started.append(h))
-	await _swing(false)
-	check(started.is_empty(), "with no stamina the player cannot swing")
+	melee.swing_started.connect(func(h): started.append([h, melee.tired, melee._duration]))
+	var n_tired := await _swing(true)
+	var weak := hits_on_inf[-1] as DamageInfo
+	check(n_tired == 1 and started.size() == 1 and !started[0][0] and started[0][1] and started[0][2] > bat.weapon.light_time * 1.3 and weak.amount < bat.weapon.light_damage * 0.7 and !weak.stagger,
+		"out of breath he swings slowly and weakly, and not heavily (%.0f instead of %.0f, %.2f s instead of %.2f)" % [weak.amount, bat.weapon.light_damage, started[0][2], bat.weapon.light_time])
 	st.set_attribute(st.value_max, st.value_max)
 
 	# Breaking.

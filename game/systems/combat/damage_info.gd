@@ -17,6 +17,11 @@ var direction := Vector3.ZERO
 var hit_zone : StringName = &""
 ## Forces a stagger reaction regardless of the amount (heavy melee, WP-018).
 var stagger := false
+## A quick blow by hand (WP-244): some need more of these to be thrown out of their stride ([member InfectedSettings.stagger_quick_damage]).
+var quick := false
+## A blow's weight (WP-244): the moment both stop dead on contact (s), and how far it drives whoever it meets (m; one of 100 health).
+var hold := 0.0
+var push := 0.0
 var zone_multiplier := 1.0
 ## Set by [Damageable.apply_damage]: the health actually removed (0 when ignored).
 var applied := 0.0

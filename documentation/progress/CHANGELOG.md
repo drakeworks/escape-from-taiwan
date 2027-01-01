@@ -2,6 +2,20 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0274 – 2027-01-01 – WP-244: no click lost, blows with weight, six ways to swing
+
+**Changed**
+- Clicks are no longer lost in a fight: one made during a blow follows at once.
+- Blows have weight. Weapon and victim stop for a moment on contact, the view kicks a little (not with reduced motion), and the victim is thrown back the way it was hit.
+- Weapons are swung in six different ways. A bat goes across and back, a cleaver chops, a knife stabs and cuts, a spear thrusts, an umbrella pokes, a fire extinguisher rams.
+- Heavy blows are worth it: fewer of them, less breath, and they drive an infected back.
+- You hit what you aim at. The head counts only if you aim at it.
+- Out of breath you still strike, but weakly.
+
+**Fixed**
+- Somebody right before your face could not be hit, above all with the spear.
+- Blood appears on the body, not in the air beside it.
+
 ## Version 0273 – 2027-01-01 – WP-243: infected notice by the game's clock
 
 **Fixed**

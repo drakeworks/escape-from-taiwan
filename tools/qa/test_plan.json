@@ -104,6 +104,7 @@
         "test_eft_fp_weapon",
         "test_eft_melee",
         "test_eft_melee_arsenal",
+        "test_eft_melee_feel",
         "test_eft_ranged",
         "test_eft_ranged_improvised",
         "test_eft_firearms_rare",

@@ -46,6 +46,13 @@ const STATE_DEAD := "dead"
 @export var stagger_damage := 25.0
 ## A hit flagged to stagger plays "stagger" only if it did at least this much (tough variants).
 @export var stagger_min_damage := 0.0
+## For quick blows by hand instead of [member stagger_damage]; 0 = the same (WP-244).
+var stagger_quick_damage := 0.0
+## Until then ([PlayClock]) no hit throws it out of its stride.
+var steady_until := 0.0
+var jolt : BodyJolt
+var _hold := 0.0
+var _action_speed := 1.0
 @export var max_speed_scale := 1.85   # WP-168: the runner's 5.4 m/s on a 3 m/s run
 
 ## KI-087: how somebody goes from standing over walking to running.
@@ -357,6 +364,11 @@ func _physics_process(delta: float) -> void:
 				scale_v = -scale_v
 	elif ground:
 		ground.way = 0.0
+	if _hold > 0.0:
+		_hold -= delta
+		scale_v = 0.0
+		if _hold <= 0.0:
+			tree.set(PARAM_ACTION_SPEED, _action_speed)
 	tree.set(PARAM_SPEED_SCALE, scale_v)
 	if ground:
 		ground.on = !is_dead and tree.active
@@ -376,11 +388,20 @@ func play_action(logical: StringName, lands_in := 0.0) -> bool:
 	((tree.tree_root as AnimationNodeBlendTree).get_node(&"action") as AnimationNodeOneShot).fadein_time = 0.02 if stance == &"aim" and logical == &"attack_1" else 0.1   # a shot kicks at once
 	((tree.tree_root as AnimationNodeBlendTree).get_node(&"action") as AnimationNodeOneShot).filter_enabled = body != null and Vector2(body.velocity.x, body.velocity.z).length() > 0.4
 	var strike := float(visual.entry().get("strikes", {}).get(String(logical), 0.0))
-	tree.set(PARAM_ACTION_SPEED, clampf(strike / lands_in, 0.5, 2.2) if strike > 0.0 and lands_in > 0.0 else 1.0)
+	_action_speed = clampf(strike / lands_in, 0.5, 2.2) if strike > 0.0 and lands_in > 0.0 else 1.0
+	tree.set(PARAM_ACTION_SPEED, _action_speed if _hold <= 0.0 else 0.0)
 	tree.set(PARAM_ACTION_REQUEST, AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	current_action = logical
 	action_started.emit(logical)
 	return true
+
+
+## Stands stock-still for [param seconds], in the middle of whatever he is doing (WP-244: the moment a blow lands).
+func hold(seconds: float) -> void:
+	_hold = maxf(_hold, seconds)
+	if tree and _hold > 0.0:
+		tree.set(PARAM_ACTION_SPEED, 0.0)
+		tree.set(PARAM_SPEED_SCALE, 0.0)
 
 
 func is_action_playing() -> bool:
@@ -571,10 +592,33 @@ func state() -> String:
 
 
 func _on_damaged(info: DamageInfo) -> void:
+	if info.applied > 0.0 and info.hold > 0.0:
+		hold(info.hold)
+		_jolt(info)
 	if is_dead or info.applied <= 0.0:
 		return
-	var flagged := info.stagger and info.applied >= stagger_min_damage
-	play_action(&"stagger" if flagged or info.applied >= stagger_damage else &"hit")
+	play_action(&"stagger" if staggers(info) else &"hit")
+
+
+## Whether this hit throws it out of its stride (what it does then is its owner's business).
+func staggers(info: DamageInfo) -> bool:
+	if PlayClock.seconds() < steady_until:
+		return false
+	var need := stagger_quick_damage if info.quick and stagger_quick_damage > 0.0 else stagger_damage
+	return (info.stagger and info.applied >= stagger_min_damage) or info.applied >= need
+
+
+## A blow goes through the body: the back and the head are driven the way it went, and come back (WP-244).
+func _jolt(info: DamageInfo) -> void:
+	var sk := visual.skeleton() if visual else null
+	if sk == null or info.direction == Vector3.ZERO:
+		return
+	if jolt == null or !is_instance_valid(jolt) or jolt.skeleton != sk:
+		if jolt and is_instance_valid(jolt):
+			jolt.queue_free()
+		jolt = BodyJolt.attach(self, sk)
+	if jolt:
+		jolt.strike(info.direction, clampf(info.applied / 50.0, 0.3, 1.25), info.hit_zone == HitZone.HEAD, info.hold)
 
 
 func _apply_variant() -> void:

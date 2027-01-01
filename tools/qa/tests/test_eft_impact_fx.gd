@@ -145,7 +145,7 @@ func run() -> void:
 	var blow := ImpactFx.impact(get_tree(), door, door.global_position + Vector3(0, 0, 0.05), Vector3.FORWARD, false)
 	var after := ImpactFx.decals.filter(func(d): return is_instance_valid(d)).size()
 	check(ImpactFx.counts.get(&"blood", 0) == 1 and wood_marks == marks_before + 1 and blow == &"splinters" and after == marks_mid
-		and melee.has_method("_try_hit"),
+		and melee.has_method("_hit"),
 		"a blow on flesh bleeds (a splat), a blow on a wooden door splinters and leaves no hole")
 	door.queue_free()
 

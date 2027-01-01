@@ -5,9 +5,13 @@ extends Node3D
 ## in a ViewmodelSpace and opts into the FPWeaponRig (fp_grip, fp_two_handed; no ADS).
 ## Input (from the interaction component): tap primary = light attack, hold >= heavy_hold and
 ## release = heavy attack; hold secondary = block (if the weapon can).
-## Swing: code-driven arc; during the active window a sweep of spheres in front of the camera hits
-## infected hit zones (areas, layer 4) and damageable world bodies (layer 1), one hit per target per
-## swing, through Damageable.deal. Costs stamina, wears the weapon (breaks at 0), makes an impact noise.
+## Swing: code-driven, each sort of weapon in its own way (MeleeMoves); during the active window a sweep of
+## spheres in front of the camera hits infected hit zones (areas, layer 4) and damageable world bodies (layer 1),
+## one hit per target per swing, through Damageable.deal. Costs stamina, wears the weapon (breaks at 0), makes an
+## impact noise.
+## WP-244 (D-311): pressing draws the weapon back at once; a press during a swing is kept and follows it (held on, it
+## becomes a heavy blow); light blows come from one side and then the other. On contact weapon and victim stop for a
+## moment (DamageInfo.hold). The part of the body under the crosshair is hit. Out of breath he still swings, slowly and weakly.
 
 signal swing_started(heavy: bool)
 signal swing_hit(target: Node, info: DamageInfo)
@@ -21,6 +25,15 @@ enum Mode { IDLE, CHARGING, SWINGING, BLOCKING }
 
 const REST_POS := Vector3(0.32, -0.3, -0.45)
 const REST_ROT := Vector3(deg_to_rad(65.0), deg_to_rad(10.0), 0.0)
+## From this part of a swing on the next one may begin.
+const CHAIN := 0.88
+## The other side is next if he strikes again within so many seconds.
+const COMBO := 0.9
+## Out of breath: how much longer a swing takes, and what is left of its damage.
+const TIRED_TIME := 1.45
+const TIRED_DAMAGE := 0.6
+## How near the crosshair must pass a head's middle to hit it (m, of a body 1.75 m tall).
+const HEAD_AIM := 0.19
 
 @export var item_reference : WieldableItemPD
 var wieldable_mesh : Node3D
@@ -36,6 +49,22 @@ var _duration := 0.5
 var _charge := 0.0
 var _hit_targets := {}
 var _hits := 0
+var move_name : StringName = &"across"
+## The swing he is in was made out of breath.
+var tired := false
+var _move := {}
+var _from := Transform3D()
+var _step := 0                 # which of the light blows is next
+var _since := 10.0             # seconds since the last swing ended
+var _t0 := 0.0                 # where in the swing it began
+var _stop := 0.0               # the weapon stands still in what it met for so long
+var _queued := false
+var _queued_down := false      # that press is still held
+var _queued_for := 0.0
+var _block_down := false
+var _pressed_at := -1
+var _released_at := -1
+var _told := -100.0
 ## Bumped by every equip: a late unequip must not undo a newer equip of this same node (WP-019 fix).
 var _equip_serial := 0
 
@@ -87,6 +116,7 @@ func equip(pic: Node) -> void:
 	_equip_serial += 1
 	player_interaction_component = pic
 	state = Mode.IDLE
+	_forget()
 	wieldable_mesh.show()
 	animation_player.play("equip")
 	set_physics_process(true)
@@ -95,6 +125,7 @@ func equip(pic: Node) -> void:
 func unequip() -> void:
 	var serial := _equip_serial
 	state = Mode.IDLE
+	_forget()
 	_set_open(false)
 	animation_player.play("unequip")
 	await animation_player.animation_finished
@@ -104,15 +135,38 @@ func unequip() -> void:
 	set_physics_process(false)
 
 
+func _forget() -> void:
+	_queued = false
+	_block_down = false
+	_stop = 0.0
+	_step = 0
+	_since = 10.0
+
+
+## (The interaction component may say the same press several times in one frame: once for each event in it.)
 func action_primary(_it, is_released: bool) -> void:
 	if def == null:
 		return
+	var now := Engine.get_process_frames()
 	if !is_released:
-		if state == Mode.IDLE:
-			state = Mode.CHARGING
-			_charge = 0.0
-	elif state == Mode.CHARGING:
-		start_swing(_charge >= def.heavy_hold)
+		if now == _pressed_at:
+			return
+		_pressed_at = now
+		if state == Mode.IDLE or state == Mode.BLOCKING:
+			_set_open(false)
+			_draw_back(0.0)
+		elif state == Mode.SWINGING:
+			_queued = true
+			_queued_down = true
+			_queued_for = 0.0
+	else:
+		if now == _released_at:
+			return
+		_released_at = now
+		if state == Mode.CHARGING:
+			start_swing(_charge >= def.heavy_hold)
+		else:
+			_queued_down = false
 
 
 func action_secondary(is_released: bool) -> void:
@@ -124,12 +178,26 @@ func action_secondary(is_released: bool) -> void:
 		return
 	if !def.can_block:
 		return
-	if !is_released and state == Mode.IDLE:
+	_block_down = !is_released
+	if !is_released and (state == Mode.IDLE or state == Mode.CHARGING):
 		state = Mode.BLOCKING
 		_set_open(true)
 	elif is_released and state == Mode.BLOCKING:
 		state = Mode.IDLE
 		_set_open(false)
+
+
+## The button is down: the weapon goes back for a light blow, and on for a heavy one while it is held. [param already]: how long it has been held.
+func _draw_back(already: float) -> void:
+	state = Mode.CHARGING
+	_charge = already
+	_from = transform
+	_move = MeleeMoves.move(_next_light())
+
+
+func _next_light() -> StringName:
+	var l : Array = MeleeMoves.style(def.style).light
+	return l[(_step if _since < COMBO else 0) % l.size()]
 
 
 ## A model with "Open" / "Closed" children (the golf umbrella) shows Open while blocking (WP-110).
@@ -211,69 +279,124 @@ func _hint(t: String) -> void:
 		player_interaction_component.send_hint(null, t)
 
 
-## Starts a swing now (input calls this; tests may too). Returns false without stamina.
+## Starts a swing now (input calls this; tests may too). Out of breath it is a weak, slow one. Returns whether it began.
 func start_swing(is_heavy: bool) -> bool:
+	if def == null:
+		return false
 	var p := _player()
 	var cost := def.heavy_stamina if is_heavy else def.light_stamina
 	var st := p.get_attribute("stamina") if p else null
-	if st and st.value_current < cost:
-		state = Mode.IDLE
-		_hint("Too exhausted to swing.")
-		return false
+	tired = st != null and st.value_current < cost
+	if tired:
+		is_heavy = false
+		if PlayClock.seconds() - _told > 12.0:
+			_told = PlayClock.seconds()
+			_hint("Out of breath: your blows are weak.")
 	if st:
-		st.subtract(cost)
+		cost = minf(cost, st.value_current)
+		if cost > 0.0:
+			st.subtract(cost)
+	var drawn := _charge if state == Mode.CHARGING else 0.0
+	if state != Mode.CHARGING:
+		_from = transform
 	heavy = is_heavy
+	move_name = MeleeMoves.style(def.style).heavy if heavy else _next_light()
+	_move = MeleeMoves.move(move_name)
+	_step = 0 if heavy else (_step + 1 if _since < COMBO else 1)
 	state = Mode.SWINGING
-	_t = 0.0
-	_duration = def.heavy_time if heavy else def.light_time
+	_duration = (def.heavy_time if heavy else def.light_time) * (TIRED_TIME if tired else 1.0)
+	# What he drew back already counts: the blow lands as long after the press as it takes, however short the click.
+	_t = 0.0 if heavy or tired else minf(drawn, _begins() * _duration * 0.85)
+	_t0 = _t
+	if _t > 0.0:
+		_from = transform
 	_hit_targets.clear()
 	_hits = 0
+	_stop = 0.0
 	if p:
 		NoiseSystem.emit_noise(p.global_position, 2.5, 0.1, NoiseEvent.Type.OTHER, p)
 	swing_started.emit(heavy)
 	return true
 
 
+func _begins() -> float:
+	return def.heavy_active_start if heavy else def.active_start
+
+
+func _ends() -> float:
+	return def.heavy_active_end if heavy else def.active_end
+
+
+static func _rest() -> Transform3D:
+	return Transform3D(Basis.from_euler(REST_ROT), REST_POS)
+
+
 func _physics_process(delta: float) -> void:
+	_since += delta
 	match state:
 		Mode.CHARGING:
 			_charge += delta
-			var k := clampf(_charge / maxf(def.heavy_hold, 0.01), 0.0, 1.0)
-			position = REST_POS + Vector3(0.08, 0.06, 0.08) * k
-			rotation = REST_ROT + Vector3(deg_to_rad(15.0), deg_to_rad(25.0), 0) * k
+			# First back for a light blow, then on for the heavy one.
+			var light := MeleeMoves.pose(_move, "from")
+			var full := MeleeMoves.pose(MeleeMoves.move(MeleeMoves.style(def.style).heavy), "from")
+			var k := clampf(_charge / maxf(def.light_time * def.active_start, 0.05), 0.0, 1.0)
+			var h := clampf((_charge - 0.14) / maxf(def.heavy_hold - 0.14, 0.05), 0.0, 1.0)
+			var at := MeleeMoves.between(MeleeMoves.between(_from, light, smoothstep(0.0, 1.0, k)), full, smoothstep(0.0, 1.0, h))
+			if _charge > def.heavy_hold:      # ready: it trembles a little with his strength
+				at.origin += Vector3(sin(_charge * 47.0), cos(_charge * 39.0), 0.0) * 0.0022
+			transform = at
 		Mode.BLOCKING:
 			position = position.lerp(Vector3(0.05, -0.2, -0.45), clampf(delta * 14.0, 0.0, 1.0))
 			rotation = rotation.lerp(Vector3(0, 0, deg_to_rad(80.0)), clampf(delta * 14.0, 0.0, 1.0))
 		Mode.SWINGING:
+			if _queued and _queued_down:
+				_queued_for += delta
+			if _stop > 0.0:
+				_stop -= delta
+				return
 			_t += delta
 			var f := clampf(_t / _duration, 0.0, 1.0)
-			# Arc from upper right to lower left.
-			var s := smoothstep(0.0, 1.0, f)
-			position = REST_POS.lerp(Vector3(-0.3, -0.35, -0.55), s) + Vector3(0, sin(f * PI) * 0.08, 0)
-			rotation = REST_ROT + Vector3(deg_to_rad(-70.0) * s, deg_to_rad(70.0) * s, deg_to_rad(-30.0) * s)
-			if f >= def.active_start and f <= def.active_end:
-				_sweep((f - def.active_start) / maxf(def.active_end - def.active_start, 0.01))
-			if f >= 1.0:
+			var a := _begins()
+			var b := _ends()
+			if f < a:
+				transform = MeleeMoves.between(_from, MeleeMoves.pose(_move, "from"), smoothstep(0.0, 1.0, (_t - _t0) / maxf(a * _duration - _t0, 0.001)))
+			elif f <= b:
+				var k := (f - a) / maxf(b - a, 0.01)
+				transform = MeleeMoves.along(_move, k)
+				_sweep(k)
+			else:      # it comes to rest, and back
+				var g := (f - b) / maxf(1.0 - b, 0.01)
+				transform = MeleeMoves.between(MeleeMoves.pose(_move, "to"), _rest(), smoothstep(0.25, 1.0, g) * 0.9)
+			if f >= 1.0 or (_queued and f >= CHAIN):
 				_end_swing()
 		_:
-			position = position.lerp(REST_POS, clampf(delta * 10.0, 0.0, 1.0))
-			rotation = rotation.lerp(REST_ROT, clampf(delta * 10.0, 0.0, 1.0))
+			var rest := _rest()
+			transform = MeleeMoves.between(transform, rest, clampf(delta * 10.0, 0.0, 1.0))
 
 
-## One step of the hit sweep: spheres along the camera's forward axis at a lateral offset that moves
-## from right to left across the active window.
+## Whoever stands closer than this (m) is met as well: the sweep begins here.
+const NEAREST := 0.55
+
+
+## One step of the hit sweep: spheres along the camera's forward axis, going over the view as the weapon does.
 func _sweep(progress: float) -> void:
 	var cam := _camera()
 	var p := _player()
-	if cam == null:
+	if cam == null or _hit_targets.size() >= int(_move.most) or progress < float(_move.get("touch", MeleeMoves.TOUCH[0])) or progress > MeleeMoves.TOUCH[1]:
 		return
 	var b := cam.global_transform.basis
 	var space := cam.get_world_3d().direct_space_state
 	var sphere := SphereShape3D.new()
 	sphere.radius = def.sweep_radius
-	var lateral := lerpf(0.45, -0.45, progress)
-	for dist in [def.reach * 0.45, def.reach * 0.75, def.reach]:
-		var center : Vector3 = cam.global_position + (-b.z) * dist + b.x * lateral * (dist / def.reach) + (-b.y) * 0.1
+	var off : Vector2 = (_move.a as Vector2).lerp(_move.b, progress)
+	var out := def.reach
+	var found := {}      # Damageable -> [collider, where]
+	# From right before his face to the end of it, without a gap: with a long spear whoever had come close could not be hit.
+	var steps := maxi(ceili((out - NEAREST) / (def.sweep_radius * 1.7)), 2)
+	for i in steps + 1:
+		var dist := lerpf(minf(NEAREST, out), out, float(i) / steps)
+		var part := dist / out
+		var center : Vector3 = cam.global_position + (-b.z) * dist + (b.x * off.x + b.y * (off.y - 0.08)) * part
 		for pass_areas in [true, false]:
 			var q := PhysicsShapeQueryParameters3D.new()
 			q.shape = sphere
@@ -284,31 +407,112 @@ func _sweep(progress: float) -> void:
 			if p:
 				q.exclude = [p.get_rid()]
 			for r in space.intersect_shape(q, 8):
-				_try_hit(r.collider, center, -b.z)
+				var hz := HitZone.of(r.collider)
+				var d : Damageable = hz.damageable() if hz else Damageable.on(r.collider)
+				if d and !found.has(d) and !_hit_targets.has(d) and !d.is_dead:
+					found[d] = [r.collider, center]
+	# Whoever is nearest to where he looks first.
+	var who := found.keys()
+	if who.size() > 1:
+		who.sort_custom(func(x, y): return _beside(found[x][0]) < _beside(found[y][0]))
+	for d in who:
+		if _hit_targets.size() >= int(_move.most):
+			break
+		_hit(d, found[d][0], found[d][1])
 
 
-func _try_hit(collider: Node, at: Vector3, dir: Vector3) -> void:
-	var hz := HitZone.of(collider)
-	var d : Damageable = hz.damageable() if hz else Damageable.on(collider)
-	if d == null or _hit_targets.has(d) or d.is_dead:
-		return
+## How far [param n] is from the line he looks along (m).
+func _beside(n: Node3D) -> float:
+	var cam := _camera()
+	var to := n.global_position - cam.global_position
+	var fwd := -cam.global_transform.basis.z
+	return (to - fwd * maxf(to.dot(fwd), 0.0)).length()
+
+
+## The part of [param d]'s body under the crosshair: the head only if he aims at it, else what is nearest. [param met]: what the weapon touched.
+func aimed_zone(d: Damageable, met: Node3D) -> Node3D:
+	var inf := d.get_parent() as Infected
+	var zones : Array = inf.hit_zones if inf else []
+	if zones.is_empty():
+		return met
+	var best : Node3D = met
+	var best_d := INF
+	for z in zones:
+		if !is_instance_valid(z) or !z.is_inside_tree():
+			continue
+		var zone := HitZone.of(z).zone
+		var size : float = inf.infected_settings().model_scale
+		var off := _beside(z)
+		if zone == HitZone.HEAD:
+			if off <= HEAD_AIM * size:
+				return z
+			continue
+		var score := off - (((z as Area3D).get_child(0) as CollisionShape3D).shape as SphereShape3D).radius * size + (0.10 if zone == HitZone.LIMB and inf.to_local((z as Node3D).global_position).y > 0.75 * size else 0.0)      # (an arm before the chest is not what he aims at)
+		if score < best_d:
+			best_d = score
+			best = z
+	return best
+
+
+## Where on [param part] of [param d]'s body the weapon meets it, on the side it came from ([param near]: about where it was), not in the air beside it.
+func _touches(d: Damageable, part: Node3D, near: Vector3) -> Vector3:
+	var from := near.lerp(_camera().global_position, 0.35)
+	var cs := part.get_child(0) as CollisionShape3D if part is Area3D and part.get_child_count() else null
+	if cs and cs.shape is SphereShape3D:
+		return cs.global_position + (from - cs.global_position).limit_length((cs.shape as SphereShape3D).radius * cs.global_transform.basis.get_scale().x * 0.85)
+	var body := d.get_parent() as CharacterBody3D
+	if body:      # no zones: about the middle of it, at that height
+		var axis := Vector3(body.global_position.x, near.y, body.global_position.z)
+		return axis + Vector3(from.x - axis.x, 0.0, from.z - axis.z).limit_length(0.2)
+	return near
+
+
+func _hit(d: Damageable, met: Node3D, at: Vector3) -> void:
 	_hit_targets[d] = true
-	var info := DamageInfo.new((def.heavy_damage if heavy else def.light_damage) * Skills.bonus(&"melee") * Clothing.melee_factor(_player()), def.damage_type, _player()).at(at, dir)   # WP-090; WP-091 gloves
-	info.stagger = def.heavy_stagger if heavy else def.light_stagger
+	var collider := aimed_zone(d, met)
+	at = _touches(d, collider, at)
+	var b := _camera().global_transform.basis
+	var way := (b * (_move.way as Vector3)).normalized()
+	var amount := (def.heavy_damage if heavy else def.light_damage) * (TIRED_DAMAGE if tired else 1.0)
+	var info := DamageInfo.new(amount * Skills.bonus(&"melee") * Clothing.melee_factor(_player()), def.damage_type, _player()).at(at, way)   # WP-090; WP-091 gloves
+	info.stagger = !tired and (def.heavy_stagger if heavy else def.light_stagger)
+	info.quick = !heavy
+	info.hold = stop_time()
+	info.push = (0.6 if heavy else 0.14) * clampf(def.light_time / 0.6, 0.6, 1.2) * (0.5 if tired else 1.0) * (0.35 if _move.get("thrust", false) else 1.0)      # (a point goes in; it does not push)
 	Damageable.deal(collider, info)
 	_hits += 1
+	_stop = maxf(_stop, info.hold * (1.3 if d.is_dead else 1.0) if _hits == 1 else 0.02)
 	Skills.gain(&"melee", Skills.XP.melee_hit)   # WP-090
 	NoiseSystem.emit_noise(at, def.noise_radius, 0.35, NoiseEvent.Type.IMPACT, _player())
-	ImpactFx.impact(get_tree(), collider, at, dir, false)   # WP-093: blood, splinters, sparks; a blow leaves no hole
+	ImpactFx.impact(get_tree(), collider, at, way, false)   # WP-093: blood, splinters, sparks; a blow leaves no hole
 	swing_hit.emit(collider, info)
 
 
+## How long weapon and victim stand still when they meet (s): the heavier the weapon the longer.
+func stop_time() -> float:
+	return clampf(def.light_time * 0.09, 0.03, 0.07) * (1.9 if heavy else 1.0)
+
+
 func _end_swing() -> void:
-	state = Mode.IDLE
 	var hits := _hits
+	var serial := _equip_serial
+	state = Mode.IDLE
+	_since = 0.0
 	if hits > 0:
 		_wear(def.durability_per_hit * (1.5 if heavy else 1.0))
 	swing_finished.emit(hits)
+	if serial != _equip_serial or state != Mode.IDLE or (item and item.charge_current <= 0.0):
+		_queued = false
+		return   # it broke, or something else came into his hand
+	if _queued:
+		_queued = false
+		if _queued_down:
+			_draw_back(_queued_for)
+		else:
+			start_swing(false)
+	elif _block_down and def.can_block:
+		state = Mode.BLOCKING
+		_set_open(true)
 
 
 ## Called by the player's damage filter when a hit is blocked.

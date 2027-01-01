@@ -174,6 +174,7 @@
 | D-308 | Four graphics levels: Low, Medium, High, Ultra. Medium, the default, holds what shows; indirect light, screen reflections and light through the skin begin at High, SDFGI at Ultra. | 0269 |
 | D-309 | Only the navigation links near the player are on the map; every region ends its loading with the same shader warm-up. | 0270 |
 | D-310 | Outside Taipei a death ends where the player came into the region; the story's things are never left in the bag; the game waits while another program is in front. | 0272 |
+| D-311 | Blows by hand: clicks wait their turn, six styles, aimed heads, tired blows | 0274 |
 | D-330 | The critical review's 20 fixes are approved and become WP-256 to WP-278. Four change the owner's story: who offers to stay, the gangway, Dr. Lin in the car, why Victor waits. Plan: design/REVIEW_FIX_PLAN.md. D-311 to D-329 are kept for the first playthrough plan. | plan, 2027-01-01 |
 | D-331 | The review's other line rewrites (WP-279) and more kinds of infected outside Taipei (WP-280) are approved; voices by people are taken out (WP-277); the plane's seats are a line of Amy's, not a count; Keelung's pause waits for the playtest. The voice tools run on the owner's Mac. | plan, 2027-01-01 |
 | D-173 | WP-097 stages 3b/3c: the soak driver's regions mode (a road tour of all five regions with saves and loads); test_eft_route_chains (from the Act 4 save fixture to both endings of every route through the posts and the end card); KI-042's causes found and fixed in the test (overlapping spawns: a pinned chaser, two walkers thrown into the sky; scream bound counted per window); KI-047: the population manager keeps spawns 0.9 m clear of live infected. WP-097 complete | ACCEPTED |
@@ -4221,6 +4222,17 @@
 ### D-331 The review's open questions answered (WP-279, WP-280)
 
 **Decision (the owner, 2027-01-01):** the recommendations on all five open questions; REVIEW_FIX_PLAN.md, last section. No voices by people: WP-277 is removed and its number is not used again. The voice tools are set up on his Mac, in `~/tts`.
+
+### D-311 Fighting hand to hand feels right (WP-244)
+
+How fighting by hand works from 0274 on (package 2 of the first playthrough plan):
+
+- **Clicks.** One click during a blow is remembered and follows it at once; held down it becomes a heavy blow. A guard that was up comes up again after the blow.
+- **Breath.** Without breath he still strikes, slower and weaker (0.6 of the damage), and is told so. Before, the click did nothing.
+- **Heavy blows** do about 2.5 times the damage of a light one for twice the breath, and drive a walker back about half a metre. With every weapon they kill at least as soon as light ones.
+- **Aim.** The part of the body under the crosshair is hit. A head counts only if he aims at it.
+- **Styles.** Swing, chop, knife, spear, poke and ram; light blows go from one side and then the other.
+- **Danger.** Quick blows no longer hold a whole group: walkers, patients and runners need a quick blow of 34 (a good hit on the head) to be stopped by it. Shots, thrown things and cars stop them as before. Walkers and patients rest 1.3 s between attacks. A brute is thrown out of its stride once, then not for 3 s.
 
 ### D-330 The critical review's 20 fixes (WP-256 to WP-278)
 

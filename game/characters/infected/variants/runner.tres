@@ -11,6 +11,7 @@ catalog_id = &"character.infected_runner"
 model_scale = 1.0
 max_health = 70.0
 stagger_damage = 20.0
+stagger_quick_damage = 34.0
 walk_speed = 1.3
 run_speed = 5.4
 acceleration = 10.0

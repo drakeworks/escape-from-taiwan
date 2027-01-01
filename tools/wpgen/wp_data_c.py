@@ -3082,6 +3082,22 @@ wp(id="WP-243", title="Measuring honestly: the game's own clock", phase="P25", p
    risks=["A new timer in a fight that asks the computer's clock: the test looks for it."],
    evidence="DEVELOPMENT_LOG 0273.", followups=[])
 
+wp(id="WP-244", title="Fighting hand to hand feels right", phase="P25", priority="P1", status="COMPLETE", completed_in="0274", size="L", milestone="M5",
+   deps=["WP-243"],
+   objective="Every click counts, every blow has weight, and a heavy blow is worth its breath.",
+   context="Package 2 of FIRST_PLAYTHROUGH_PLAN.md. 20 clicks 0.3 s apart gave 7 blows (KI-119); all melee weapons shared one path; heavy blows were slower and cost more than light ones; nearly every blow counted as a hit on the head.",
+   files=["game/items/weapons/melee_wieldable.gd", "game/items/weapons/melee_moves.gd", "game/items/weapons/definitions/", "game/systems/combat/weapon_definition.gd", "game/systems/combat/damage_info.gd", "game/systems/combat/combat_feedback.gd", "game/characters/humanoid/body_jolt.gd", "game/characters/humanoid/humanoid_character.gd", "game/characters/infected/infected.gd", "tools/qa/tests/test_eft_melee_feel.gd"],
+   prereqs=["None"],
+   scope=["A click during a blow follows it; held, it becomes a heavy one.", "Weapon and victim stop at contact, the view kicks, the victim is driven back.", "Six ways to swing for 14 weapons.", "The head has to be aimed at.", "Heavy blows kill as soon as light ones, for less breath."],
+   excluded=["Shoving and bare hands (WP-245).", "How many infected there are and when they come (package 8)."],
+   steps=["Measure clicks, kills and fights.", "Write the test.", "Build, film every sort of weapon, look.", "Measure the fights again and set the walkers right."],
+   expected=["Fights that answer to the hand and stay as dangerous as before"],
+   tech=["MeleeMoves holds the strokes: from, through, to, and the path of the sweep.", "DamageInfo.quick marks light blows; InfectedSettings.stagger_quick_damage says what such a blow needs to throw somebody out of his stride.", "Infected.knock drives one back and never off an edge."],
+   acceptance=["test_eft_melee_feel passes.", "A heavy attack kills a walker at least as soon as light ones with every weapon.", "Films of six weapons look different."],
+   testing=["test_eft_melee_feel, the other melee tests and those of infected, guards, powers, throwing, damage and the story fights."],
+   risks=["A new weapon without a style swings like a bat: the test names it."],
+   evidence="DEVELOPMENT_LOG 0274.", followups=["WP-245"])
+
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
    objective="Free open-licence assets that beat what AI can make (characters, animations, materials, sounds) arrive in the project with their licences recorded, ready for the style sheet and the presentation packages.",

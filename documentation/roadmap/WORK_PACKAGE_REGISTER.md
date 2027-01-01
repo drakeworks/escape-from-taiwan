@@ -8,7 +8,7 @@ Master list of every work package. **Status values:** NOT STARTED, PLANNED, IN P
 - **Scope:** S = small (under ~300 lines), M = one full session, L = large; split before starting if it will not fit one session.
 - **Completion evidence** is recorded in the detailed file's 'Completion record' and in `progress/DEVELOPMENT_LOG.md`.
 
-Total: 267 work packages (261 detailed, 6 outline).
+Total: 268 work packages (262 detailed, 6 outline).
 
 ## P0: Project audit and management system
 
@@ -389,6 +389,7 @@ Total: 267 work packages (261 detailed, 6 outline).
 | WP-241 | [A long session, and saving at awkward moments](../work_packages/WP-241.md) | P1 | COMPLETE | M | M5 | WP-240 | Nothing grows after the first rounds; every saved moment loads where it was | perf_0271_long_session.md; test_eft_save_moments and test_eft_footsteps pass. | test_eft_save_moments, test_eft_footsteps, test_eft_save_roundtrip, test_eft_save_full, test_eft_save_fixtures, test_t101_elevators; tools/qa/perf/long_session.gd. | Checkpoint 0271; DEVELOPMENT_LOG.md |
 | WP-242 | [Mishaps: what goes wrong for a player, not for a tester](../work_packages/WP-242.md) | P1 | COMPLETE | M | M5 | WP-241 | Nothing is lost for good; he is never stuck | test_eft_mishaps passes. | test_eft_mishaps and the tests of death, crafting, dialogue, missions, doors, stores, travel, menus, saving. | Checkpoint 0272; DEVELOPMENT_LOG.md |
 | WP-243 | [Measuring honestly: the game's own clock](../work_packages/WP-243.md) | P1 | COMPLETE | S | M5 | WP-242 | The same fight in a fast run and at true speed | test_eft_play_clock passes. Three walkers against a robot with a bat end the same at both speeds. | test_eft_play_clock and the tests of infected, guards, damage, melee, population, vehicles, powers and the story scenes with timers. | Checkpoint 0273; DEVELOPMENT_LOG.md |
+| WP-244 | [Fighting hand to hand feels right](../work_packages/WP-244.md) | P1 | COMPLETE | L | M5 | WP-243 | Fights that answer to the hand and stay as dangerous as before | test_eft_melee_feel passes. A heavy attack kills a walker at least as soon as light ones with every weapon. | test_eft_melee_feel, the other melee tests and those of infected, guards, powers, throwing, damage and the story fights. | Checkpoint 0274; DEVELOPMENT_LOG.md |
 
 ## P26: Optimisation and performance
 

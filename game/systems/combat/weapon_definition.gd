@@ -11,6 +11,9 @@ enum Kind { MELEE, RANGED, THROWABLE }
 @export var two_handed := false
 @export var damage_type : DamageInfo.Type = DamageInfo.Type.BLUNT
 
+## How it is swung (MeleeMoves.STYLES, WP-244): swing, chop, knife, spear, poke, ram.
+@export var style : StringName = &"swing"
+
 ## Stamina costs are against the player's 30-point stamina pool.
 @export_group("Light attack")
 @export var light_damage := 18.0
@@ -31,6 +34,9 @@ enum Kind { MELEE, RANGED, THROWABLE }
 ## Fraction of the swing during which hits count.
 @export var active_start := 0.3
 @export var active_end := 0.65
+## The same for a heavy blow: it is drawn back already while the button is held.
+@export var heavy_active_start := 0.12
+@export var heavy_active_end := 0.45
 @export var reach := 1.6
 @export var sweep_radius := 0.25
 
