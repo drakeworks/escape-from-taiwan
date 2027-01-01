@@ -42,7 +42,8 @@ func run() -> void:
 		await get_tree().process_frame
 	var stood := PlayClock.msec() - t0
 	get_tree().paused = false
-	check(absi(ran - 2000) < 60 and stood == 0, "120 steps are 2 s on the game's clock (%d ms), and a pause is none (%d ms)" % [ran, stood])
+	var clock := get_node_or_null(^"/root/Clock") as PlayClock
+	check(clock != null and clock.process_mode == Node.PROCESS_MODE_PAUSABLE and absi(ran - 2000) < 60 and stood == 0, "120 steps are 2 s on the game's clock (%d ms), and a pause is none (%d ms)" % [ran, stood])
 
 	var p := find_player() as EFTPlayer
 	var inf := (load("res://game/characters/infected/infected.tscn") as PackedScene).instantiate() as Infected
