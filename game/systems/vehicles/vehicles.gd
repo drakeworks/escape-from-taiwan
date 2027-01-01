@@ -29,7 +29,7 @@ signal synced(region_id: StringName)
 func _ready() -> void:
 	CogitoSceneManager.register_save_provider(self)
 	CogitoSceneManager.scene_changed.connect(func(_s): _sync_later())
-	CogitoSceneManager.game_loaded.connect(func(_slot): _sync_later())
+	CogitoSceneManager.game_loaded.connect(_on_game_loaded)
 	CogitoSceneManager.new_game_started.connect(func(): records.clear())
 
 
@@ -122,6 +122,74 @@ func _sync_later() -> void:
 		await get_tree().physics_frame
 	_syncing = false
 	sync()
+	_seat()
+
+
+#region Saved at the wheel (WP-241)
+## Who drives when the game is saved: {"id": the car's, "beside": [x, y, z] where he would get out, if anywhere}; {} on foot. A save made at the wheel set him down in
+## the middle of the car: pushed out of it, he came to stand on its roof or fell through the ground.
+var _driving := {}
+## The player held still since the load, till the cars stand: [player, layer, mask]; [] nobody.
+var _held := []
+
+
+func _driver_now() -> Dictionary:
+	for c in in_scene():
+		if c.is_driving():
+			var out := {"id": String(_implicit_id(c)), "beside": []}
+			var spot := c.free_exit()
+			if spot != Vector3.INF:
+				out.beside = [spot.x, spot.y, spot.z]
+			return out
+	return {}
+
+
+func _on_game_loaded(_slot: String) -> void:
+	_held = []
+	var p := get_tree().get_first_node_in_group(&"Player") as CharacterBody3D
+	if p and !p.has_meta(&"in_vehicle") and (!_driving.is_empty() or _car_round(p) != null):
+		_held = [p, p.collision_layer, p.collision_mask]
+		p.collision_layer = 0
+		p.collision_mask = 0
+		p.set_physics_process(false)
+	_sync_later()
+
+
+## The car whose body [param p] is in the middle of (a save made at the wheel before WP-241).
+func _car_round(p: Node3D) -> DrivableCar:
+	for c in in_scene():
+		if c.stowed:
+			continue
+		var size : Vector3 = DrivableCar.BODIES.get(c.body_kind, DrivableCar.BODIES[&"sedan"])["size"]
+		var at := c.global_transform.affine_inverse() * p.global_position
+		if absf(at.x) < size.x * 0.5 and absf(at.z) < size.z * 0.5 and at.y > -0.8 and at.y < size.y:
+			return c
+	return null
+
+
+## Back to the wheel, or beside the car when that cannot be.
+func _seat() -> void:
+	if _held.is_empty():
+		return
+	var p = _held[0]
+	var layers := [_held[1], _held[2]]
+	_held = []
+	var was := _driving
+	_driving = {}
+	if !is_instance_valid(p):
+		return
+	p.collision_layer = layers[0]
+	p.collision_mask = layers[1]
+	p.set_physics_process(true)
+	var car := find(StringName(was.id)) if !was.is_empty() else null
+	if car == null or car.stowed:
+		car = _car_round(p)
+	if car and car.enter(p):
+		return
+	if (was.get("beside", []) as Array).size() == 3:
+		p.global_position = Vector3(was.beside[0], was.beside[1], was.beside[2])
+		p.velocity = Vector3.ZERO
+#endregion
 
 
 ## Places the current region's vehicles from the records (see the class description).
@@ -271,13 +339,20 @@ func get_save_data() -> Variant:
 				records[id].engine = c.engine
 				records[id].flats = c.flats.duplicate()
 				records[id].boot = boot_data(c)
-	return records.duplicate(true)
+	var out := records.duplicate(true)
+	var driving := _driver_now()
+	if !driving.is_empty():
+		out["_driving"] = driving
+	return out
 
 
 func apply_save_data(data: Variant) -> void:
 	records = (data as Dictionary).duplicate(true) if typeof(data) == TYPE_DICTIONARY else {}
+	_driving = records.get("_driving", {})
+	records.erase("_driving")
 
 
 func reset_save_data() -> void:
 	records.clear()
+	_driving = {}
 #endregion

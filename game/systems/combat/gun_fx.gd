@@ -46,7 +46,9 @@ static func of(who: Node, kind_: StringName) -> GunFx:
 	fx.name = "GunFx"
 	who.get_tree().current_scene.add_child(fx, true)
 	who.set_meta(key, fx)
-	who.tree_exiting.connect(func(): if is_instance_valid(fx): fx.queue_free(), CONNECT_ONE_SHOT)
+	who.tree_exiting.connect(func():   # (asks who holds it now: at a load the scene may have taken it away before him)
+		if is_instance_valid(who.get_meta(key)):
+			who.get_meta(key).queue_free(), CONNECT_ONE_SHOT)
 	return fx
 
 

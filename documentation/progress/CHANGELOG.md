@@ -2,6 +2,18 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0271 – 2027-01-01 – WP-241: a long session, and saving at awkward moments
+
+**Fixed**
+- A game saved while sitting in a car: after loading, Zhen fell through the ground or stood on the car's roof. He is back in the driver's seat now, also with saves made before this version.
+- A game saved in a moving lift of Taipei 101: after loading, he fell down the shaft. He is in the cab now, at the floor it was going to.
+- "Return to safehouse" after dying at the wheel lets him out of the car first.
+- A hitch of 60 ms at the first footstep near him after every load (an infected beginning to chase, most often), and again whenever a piece of the city or a storey of Taipei 101 came or went.
+- An error in the log at a load after a gun had been fired, and a wrong warning about the paint of the metro train.
+
+**Added**
+- tools/qa/perf/long_session.gd plays round after round for two hours and writes down speed and memory; halt_hunt.gd says what changed in a frame that took too long.
+
 ## Version 0270 – 2026-12-31 – WP-240: what moves, what halts, what covers what
 
 **Added**

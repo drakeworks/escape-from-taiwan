@@ -109,6 +109,9 @@ func return_to_safehouse() -> int:
 	if "is_dead" in player:
 		player.is_dead = false
 	var sh := _safehouse()
+	var car = player.get_meta(&"in_vehicle") if player.has_meta(&"in_vehicle") else null
+	if car is DrivableCar:
+		(car as DrivableCar).let_out(sh.START if sh else (player as Node3D).global_position)
 	if sh and player is Node3D:
 		(player as Node3D).global_position = sh.START
 		if "velocity" in player:

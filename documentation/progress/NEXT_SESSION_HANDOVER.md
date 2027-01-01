@@ -4,9 +4,13 @@
 
 **In a new conversation, read [../development/NEW_SESSION_SETUP.md](../development/NEW_SESSION_SETUP.md) first:** what the ZIP holds, the setup, the commands and the way of working.
 
-## Stopping point (0270)
+## Stopping point (0271)
 
-WP-240 is done (CHANGELOG 0270). The owner asked for it, and for this next: **the bots play the whole story to all five ways out** (`tools/qa/bots/campaign.sh`), and what gets stuck is put right; then he plays it through himself. No app was built from 0270; the last is 0269's.
+WP-241 is done (CHANGELOG 0271): a two-hour session and saving at awkward moments, the last two of the seven checks proposed to the owner. Nothing is half done; one rare halt is open without a known cause (KI-110). Next is his own playthrough. The last Mac app is 0270's, which still has KI-107 to KI-109: a new one only when he asks.
+
+## Before it (0270)
+
+WP-240 is done (CHANGELOG 0270). The story robot played all three acts and the five ways out without a problem; the full QA ran on 0270 (two faults put right afterwards), and a Mac app was built from it.
 
 ## Before it (0269)
 
@@ -33,7 +37,7 @@ Lips, cloth and hair, KI-074, KI-075 and the owner's list of visual problems (1 
   **When the owner says "go": begin here.** In this order:
   a. If he sent EFT-report-….zip files: open each (tools/qa/open_report.sh), put them right first.
   b. If he sent frame rates (item 13 of his list: near fires, crowds, trees, at the top of the tower; and which Mac): put right what is slow (KI-062, KI-004). From the top the nearest blocks cost up to about 170 more draw calls since KI-095: look there first.
-  c. Otherwise no package is entered. Next free: WP-241, D-310, KI-107, version 0271. Slowest place: a crowd in central Taipei, about 40 frames a second on an M1.
+  c. Otherwise no package is entered. Next free: WP-242, D-310, KI-111, version 0272. Slowest place: a crowd in central Taipei, about 40 frames a second on an M1.
   1. The owner's playthrough on his Mac, with the test menu (the key left of 1, or Cmd+T). A build went out with 0266.
   2. The owner's word on the city from the tower and the menus (cp0264, cp0265), the faces and the powers (cp0263), the Golden Harvest's singing, the night of the fireworks, the night and menu music (WP-206) and the voices (WP-171); the names in the credits; commercial or not (RF-28).
   3. Polish before new features; no more download requests; no extra agents if they slow the work down (the owner).

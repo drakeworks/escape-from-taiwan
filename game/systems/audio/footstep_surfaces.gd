@@ -33,9 +33,10 @@ const KEY_RULES := [
 
 static var _steps := {}       # surface -> AudioStreamRandomizer
 static var _lands := {}       # surface -> AudioStream
-static var _index := {}       # cell Vector2i -> [[Rect2, y, key]] (world space)
-static var _index_scene : Node = null
-static var _index_count := -1
+static var _index := {}       # cell Vector2i -> [[Rect2, y, key, its node's id]] (world space)
+static var _index_scene := 0  # the scene it is of (its id)
+static var _index_nodes := 0  # which nodes are in it (a hash)
+static var _known := {}       # node id -> the cells it is in
 
 
 ## A material key's surface ("" when no rule knows it).
@@ -115,36 +116,77 @@ static func overlay_at(tree: SceneTree, pos: Vector3) -> String:
 	return best
 
 
+## Lists the ground overlays of the whole scene, behind the cover of a region's loading: 50 to 75 ms, which the first footstep after a load had to wait for
+## (WP-241, KI-109).
+static func prepare(tree: SceneTree) -> void:
+	_reindex(tree)
+	for surface : StringName in SURFACES:   # and the first step on each kind of ground read its eight sounds from the disk
+		steps(surface)
+
+
+## Brings the list up to date: only what has come is entered and what has gone taken out. (Until 0271 all of it was made anew whenever a piece of the city or a
+## storey of Taipei 101 came or went.)
 static func _reindex(tree: SceneTree) -> void:
 	var nodes := tree.get_nodes_in_group(&"surface_overlays")
-	if tree.current_scene == _index_scene and nodes.size() == _index_count:
-		return
-	_index_scene = tree.current_scene
-	_index_count = nodes.size()
-	_index.clear()
+	var scene := tree.current_scene.get_instance_id() if tree.current_scene else 0
+	var ids := PackedInt64Array()   # (the nodes themselves will not do: a hash of them goes by their address, which the next one may get)
 	for n in nodes:
-		if !(n is Node3D) or !n.is_inside_tree():
-			continue
-		var xf : Transform3D = (n as Node3D).global_transform
-		for o in n.get_meta(&"surface_overlays", []):
-			var r : Rect2 = o[0]
-			var y : float = o[1]
-			var wr := Rect2()
-			var first := true
-			for c in [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]:
-				var w := xf * Vector3(c.x, y, c.y)
-				if first:
-					wr = Rect2(Vector2(w.x, w.z), Vector2.ZERO)
-					first = false
-				else:
-					wr = wr.expand(Vector2(w.x, w.z))
-			var wy := (xf * Vector3(r.get_center().x, y, r.get_center().y)).y
-			for cx in range(floori(wr.position.x / CELL), floori(wr.end.x / CELL) + 1):
-				for cz in range(floori(wr.position.y / CELL), floori(wr.end.y / CELL) + 1):
-					var k := Vector2i(cx, cz)
-					if !_index.has(k):
-						_index[k] = []
-					_index[k].append([wr, wy, o[2]])
+		ids.append(n.get_instance_id())
+	var which := hash(ids)
+	if scene == _index_scene and which == _index_nodes:
+		return
+	if scene != _index_scene:
+		_index.clear()
+		_known.clear()
+	_index_scene = scene
+	_index_nodes = which
+	var here := {}
+	for n in nodes:
+		if n is Node3D and n.is_inside_tree():
+			here[n.get_instance_id()] = n
+	for id : int in _known.keys():
+		if !here.has(id):
+			_take_out(id)
+	for id : int in here:
+		if !_known.has(id):
+			_enter(here[id], id)
+
+
+static func _take_out(id: int) -> void:
+	for k : Vector2i in _known[id]:
+		var left : Array = (_index[k] as Array).filter(func(o): return o[3] != id)
+		if left.is_empty():
+			_index.erase(k)
+		else:
+			_index[k] = left
+	_known.erase(id)
+
+
+static func _enter(n: Node3D, id: int) -> void:
+	var cells := {}
+	var xf := n.global_transform
+	for o in n.get_meta(&"surface_overlays", []):
+		var r : Rect2 = o[0]
+		var y : float = o[1]
+		var wr := Rect2()
+		var first := true
+		for c in [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]:
+			var w := xf * Vector3(c.x, y, c.y)
+			if first:
+				wr = Rect2(Vector2(w.x, w.z), Vector2.ZERO)
+				first = false
+			else:
+				wr = wr.expand(Vector2(w.x, w.z))
+		var wy := (xf * Vector3(r.get_center().x, y, r.get_center().y)).y
+		var entry := [wr, wy, o[2], id]
+		for cx in range(floori(wr.position.x / CELL), floori(wr.end.x / CELL) + 1):
+			for cz in range(floori(wr.position.y / CELL), floori(wr.end.y / CELL) + 1):
+				var k := Vector2i(cx, cz)
+				if !_index.has(k):
+					_index[k] = []
+				_index[k].append(entry)
+				cells[k] = true
+	_known[id] = cells.keys()
 
 
 ## A resolver for FootstepSurfaceDetector.surface_resolver.

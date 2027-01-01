@@ -423,7 +423,15 @@ func exit() -> bool:
 		if pic and pic.has_method("send_hint"):
 			pic.send_hint(null, "No room to get out here.")
 		return false
+	let_out(spot)
+	return true
+
+
+## The driver is out, and at [param spot], whatever stands round the car (WP-241: who died at the wheel and woke at home was still sitting in it).
+func let_out(spot: Vector3) -> void:
 	var p := driver
+	if p == null:
+		return
 	if _cockpit:
 		_cockpit.visible = false
 	driver = null
@@ -444,7 +452,6 @@ func exit() -> bool:
 		wieldables.visible = true
 	_sync_text()
 	exited.emit(p)
-	return true
 
 
 func _restore_driver(p: CharacterBody3D, layer: int, mask: int) -> void:

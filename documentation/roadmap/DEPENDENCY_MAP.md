@@ -333,7 +333,8 @@ graph LR
 | WP-237 Small leftovers of 0266: falls among scooters, the null meshes (KI-099) | WP-231, WP-235 | WP-238 |
 | WP-238 Everything that can be put right without the owner's playthrough | WP-237 | WP-239, WP-240 |
 | WP-239 Speed on a real Mac: measured, four graphics levels; real fire; rain near the eye | WP-238, WP-161 | WP-240 |
-| WP-240 Everything that moves filmed, halts while playing, every menu at the owner's screen size | WP-238, WP-239 | - |
+| WP-240 Everything that moves filmed, halts while playing, every menu at the owner's screen size | WP-238, WP-239 | WP-241 |
+| WP-241 A long session, and saving at awkward moments | WP-240 | - |
 
 ## Parallel work
 

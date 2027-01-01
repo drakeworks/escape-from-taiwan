@@ -153,7 +153,7 @@ func _ready() -> void:
 	shell.hides = true
 	for k in [shell, furn]:
 		T101Materials.apply(k, ["concrete", "concrete_dark", "terrazzo", "white_paint", "steel_brushed", "black_metal",
-			"glass_clear", "granite_dark", "yellow_paint", "rubber", "wall_plaster", "ceiling", "car_white", "car_glass", "frame_metal",
+			"glass_clear", "granite_dark", "yellow_paint", "rubber", "wall_plaster", "ceiling", "car_glass", "frame_metal",
 			"car_paint_blue"])
 	deco.collide = false
 	T101Materials.apply(deco, ["steel_brushed", "black_metal", "yellow_paint", "emissive_sign_red", "emissive_sign_green",

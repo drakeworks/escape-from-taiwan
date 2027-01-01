@@ -125,6 +125,7 @@ func _run() -> void:
 	for f in hold_frames:
 		await get_tree().process_frame
 	holder.queue_free()
+	FootstepSurfaces.prepare(get_tree())   # (WP-241) the first footstep must not wait for it
 	await get_tree().process_frame
 	_cover.queue_free()
 	finished.emit(count)

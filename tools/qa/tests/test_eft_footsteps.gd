@@ -11,6 +11,8 @@ extends "res://tools/qa/test_case.gd"
 ##   roof is metal; a rain puddle splashes while the ground is wet and not once it dries; with nothing to say, a
 ##   street is concrete and a room is tile.
 ## - A drop of 4 m onto Lane A lands with the asphalt's landing; a small hop makes no landing sound.
+## - The list of ground overlays (WP-241, KI-109) is there when the loading ends; what comes and goes is entered and taken out by itself, and the
+##   list is then the same as one made anew.
 ## - Keelung's road (another region's overlays) is asphalt.
 
 var p : EFTPlayer
@@ -24,6 +26,16 @@ func _step_at(at: Vector3) -> Array:
 	var res : Dictionary = d.last_result if d.last_result is Dictionary else {}
 	var s : Array = FootstepSurfaces.surface_of(get_tree(), res)
 	return [s[0], s[1], d.last_profile == FootstepSurfaces.steps(s[0])]
+
+
+## The list as text, cell by cell, whatever its order.
+func _list() -> Dictionary:
+	var out := {}
+	for k in FootstepSurfaces._index:
+		var l : Array = FootstepSurfaces._index[k].map(func(o): return "%s %s %s %s" % [o[0], o[1], o[2], o[3]])
+		l.sort()
+		out[k] = l
+	return out
 
 
 func _region(id: StringName) -> Node:
@@ -75,6 +87,8 @@ func run() -> void:
 	# Taipei.
 	GameMode.set_mode(GameMode.Mode.STORY)
 	var tp := await _region(&"taipei")
+	await wait_until(func(): return tp.find_child("ShaderWarmup", true, false) == null, 30.0)
+	check(FootstepSurfaces._index_scene == tp.get_instance_id() and FootstepSurfaces._known.size() > 20, "the ground is listed when the loading ends (%d pieces)" % FootstepSurfaces._known.size())
 	var lane := await _step_at(Vector3(-40.0, 1.2, 150.0))
 	var store : StoreInstance = tp.find_children("*", "StoreInstance", true, false)[0]
 	var floor := await _step_at(store.to_world_floor(Vector2(0.0, -store.layout.depth * 0.5), 1.0))
@@ -120,6 +134,33 @@ func run() -> void:
 	await seconds(1.0)
 	check(landed == &"asphalt" and land_stream == FootstepSurfaces.land_stream(&"asphalt") and p.last_land_surface == &"",
 		"a 4 m drop onto Lane A lands on asphalt (%s); a hop makes no landing sound" % [landed])
+
+	# A piece that comes and goes, and another in its place at once (the number of pieces is the same then).
+	FootstepSurfaces.prepare(get_tree())
+	var at := Vector3(-40.0, 30.0, 150.0)
+	var before := _list()
+	var made := []
+	var found := []
+	for key in ["grass", "carpet_red"]:
+		if !made.is_empty():
+			made[0].free()
+			made.clear()
+		var r := Node3D.new()
+		tp.add_child(r)
+		r.global_position = at
+		var mk := MeshKit.new()
+		mk.collide = false
+		mk.box(key, Vector3(0, 0.006, 0), Vector3(20, 0.012, 20))
+		mk.build_into(r, "Come", false)
+		made.append(r)
+		found.append(FootstepSurfaces.overlay_at(get_tree(), at))
+	var with := _list()
+	FootstepSurfaces._index_scene = 0
+	FootstepSurfaces.prepare(get_tree())
+	var anew := _list()
+	made[0].free()
+	check(found == ["grass", "carpet_red"] and with == anew and with != before, "what comes is entered, what goes is taken out (%s); the list is the same as one made anew" % [found])
+	check(FootstepSurfaces.overlay_at(get_tree(), at) == "" and _list() == before, "and when it is gone the list is as it was")
 
 	# Another region.
 	await _region(&"keelung")

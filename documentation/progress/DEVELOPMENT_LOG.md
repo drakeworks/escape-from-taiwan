@@ -3155,6 +3155,13 @@ The user's M1 manual checklist; then M2 planning.
 - **Tests:** test_eft_accessibility 5/5. Full QA (D-096): import 0 errors, project check OK (664 scripts, 314 scenes, 377 resources), 17 scenes clean, 167/167 tests on the first run; the load test 18/18.
 - **D-096:** the next full QA is due with 0156.
 
+## 0271 – 2027-01-01 – WP-241
+
+- **What:** the last two of the seven checks proposed to the owner: two hours of play without a restart (perf/perf_0271_long_session.md) and saving at awkward moments (test_eft_save_moments).
+- **Found and corrected:** KI-107 (saved at the wheel), KI-108 (saved in a moving lift), KI-109 (the first footstep after a load). KI-110 stays open.
+- **Learned:** Godot's times for scripts and physics are refreshed once a second and do not belong to one frame. Four likely causes of a halt (rain, pipeline cache, music, subtitles) were each tested and were not it: reproduce the smallest case first, then read the code that runs in it. A function that calls itself must be counted once per stack in a sample. The hash of an array of nodes goes by address.
+- **Tests, all passing:** save_moments, footsteps, save_roundtrip, save_full (both), regions_save (both), save_fixtures, save_version, load_from_play, t101_state_save, t101_elevators, death, travel, outpost_travel, scooter, car, the vehicle tests (boot, damage, ram, travel, vehicles_left), ranged, firearms_rare, mrt_station, audio_ambience, audio_feedback, test_plan, records, wording. The full QA was not run: the last is 0270's.
+
 ## 0270 – 2026-12-31 – WP-240 (D-309)
 
 - **What:** three of the seven checks proposed to the owner: films of everything that moves (tools/qa/visual/action_films.gd), halts while playing (tools/qa/perf/stutter.gd, perf/perf_0270_stutter.md), thirty screens at eight sizes (ui_sizes.gd, 2560x1600 added).

@@ -3034,6 +3034,22 @@ wp(id="WP-240", title="Everything that moves filmed, halts while playing, every 
    risks=["A test that asks for a path at once, or from far away, must wait for the links (NearLinks.all_back)."],
    evidence="D-309. documentation/progress/perf/perf_0270_stutter.md; documentation/progress/evidence/cp0270.", followups=[])
 
+wp(id="WP-241", title="A long session, and saving at awkward moments", phase="P25", priority="P1", status="COMPLETE", completed_in="0271", size="M", milestone="M5",
+   deps=["WP-240"],
+   objective="An evening's play stays quick and does not fill the memory, and a game saved at any moment loads where it was saved.",
+   context="The last two of seven checks proposed to the owner before his playthrough.",
+   files=["tools/qa/perf/long_session.gd", "tools/qa/perf/halt_hunt.gd", "tools/qa/tests/test_eft_save_moments.gd", "game/systems/vehicles/vehicles.gd", "game/vehicles/drivable_car.gd", "game/systems/respawn/player_death.gd", "taipei101/elevators/t101_elevators.gd", "game/systems/audio/footstep_surfaces.gd", "game/systems/rendering/shader_warmup.gd"],
+   prereqs=["A computer with a graphics chip and a screen that stays on"],
+   scope=["Two hours without a restart: running, driving, fights, powers, pages, saves loaded, journeys to other regions.", "Saving through the pause menu while falling, climbing, crouched, reloading, aiming, throwing, using a power, under attack, at the wheel and in a lift."],
+   excluded=["The full QA and a new app (only on request)."],
+   steps=["Play and measure.", "Put right what grows, halts or loads wrongly.", "Measure again."],
+   expected=["Nothing grows after the first rounds; every saved moment loads where it was"],
+   tech=["A screen saver over the window makes macOS hand out one picture a second: run drawn measurements under caffeinate -di and look at the median.", "Godot refreshes its times for scripts and physics once a second: they do not belong to one frame.", "The hash of an array of nodes goes by their addresses, which a new node may get again: use their instance ids."],
+   acceptance=["perf_0271_long_session.md; test_eft_save_moments and test_eft_footsteps pass."],
+   testing=["test_eft_save_moments, test_eft_footsteps, test_eft_save_roundtrip, test_eft_save_full, test_eft_save_fixtures, test_t101_elevators; tools/qa/perf/long_session.gd."],
+   risks=["Anything new that puts the player into something that moves must say so in the save."],
+   evidence="documentation/progress/perf/perf_0271_long_session.md.", followups=[])
+
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
    objective="Free open-licence assets that beat what AI can make (characters, animations, materials, sounds) arrive in the project with their licences recorded, ready for the style sheet and the presentation packages.",
