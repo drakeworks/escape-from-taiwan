@@ -336,6 +336,29 @@ graph LR
 | WP-240 Everything that moves filmed, halts while playing, every menu at the owner's screen size | WP-238, WP-239 | WP-241 |
 | WP-241 A long session, and saving at awkward moments | WP-240 | WP-242 |
 | WP-242 Mishaps: what goes wrong for a player, not for a tester | WP-241 | - |
+| WP-256 The cure, the 340 and the ten-day rule: lines put right | D-330 | WP-264, WP-265, WP-276, WP-277, WP-278 |
+| WP-257 Act 1: one trip to the shops instead of three | D-330 | WP-262, WP-278 |
+| WP-258 The last shift: work to do while they talk | D-330, FIRST_PLAYTHROUGH_PLAN.md package 5 | WP-278 |
+| WP-259 Serum that comes back | D-330 | WP-260, WP-263, WP-278 |
+| WP-260 The infection can hurt: a dose falls due | WP-259, D-330 | WP-263, WP-267, WP-273, WP-276, WP-278 |
+| WP-261 The market and the temple: two fights that are not the same | D-330, WP-243, FIRST_PLAYTHROUGH_PLAN.md packages 2 and 8 | WP-263, WP-272, WP-273, WP-274, WP-276, WP-278 |
+| WP-262 The Raid with Penglai in it | WP-257, D-330, WP-243 | WP-278 |
+| WP-263 Meals worth eating, and a difficulty one can feel | WP-259, WP-260, WP-261, D-330, FIRST_PLAYTHROUGH_PLAN.md package 9 | WP-278 |
+| WP-264 Ten days that count | WP-256, D-330 | WP-270, WP-278 |
+| WP-265 Why Victor waits | WP-256, D-330 | WP-268, WP-277, WP-278 |
+| WP-266 One place too few, and it costs something | D-330 | WP-267, WP-268, WP-269, WP-270, WP-278 |
+| WP-267 The gangway: should Zhen board? | WP-260, WP-266, D-330 | WP-270, WP-277, WP-278 |
+| WP-268 Dr. Lin in the car | WP-265, WP-266, D-330 | WP-270, WP-277, WP-278 |
+| WP-269 Choices that are remembered | WP-266, D-330 | WP-270, WP-278 |
+| WP-270 Endings decided by what the player chose | WP-264, WP-266, WP-267, WP-268, WP-269, D-330 | WP-278 |
+| WP-271 Act 2: Commander Ko calls on the way home | D-330 | WP-278 |
+| WP-272 One truck, and two friends of A-Ming's | WP-261, D-330 | WP-278 |
+| WP-273 The boat: one dawn on the beach | WP-260, WP-261, D-330 | WP-278 |
+| WP-274 The plane: one night at Songshan | WP-261, D-330 | WP-278 |
+| WP-275 The freighter's light and Lulu's papers | D-330 | WP-278 |
+| WP-276 Staying for the cure: a night at the lab | WP-256, WP-260, WP-261, D-330 | WP-278 |
+| WP-277 Real voices for six scenes | WP-256, WP-265, WP-267, WP-268, D-330 | - |
+| WP-278 The story played through again after the review's fixes | WP-256, WP-257, WP-258, WP-259, WP-260, WP-261, WP-262, WP-263, WP-264, WP-265, WP-266, WP-267, WP-268, WP-269, WP-270, WP-271, WP-272, WP-273, WP-274, WP-275, WP-276, D-330 | - |
 
 ## Parallel work
 

@@ -1,7 +1,7 @@
 """Work package generator (WP-000 onwards): renders documentation/work_packages/WP-*.md, the register
 (documentation/roadmap/WORK_PACKAGE_REGISTER.md) and the dependency map from the data in this folder.
-- wp_data_a/b/c.py: detailed packages, one wp(...) call each (add or edit entries there; wp_data_c.py has the
-  recent ones). overrides.py: plan revisions. OUTLINE (below): outline-only packages for the register.
+- wp_data_a/b/c/d.py: detailed packages, one wp(...) call each (add or edit entries there; wp_data_c.py has the
+  recent ones, wp_data_d.py the critical review's, WP-256 to WP-278). overrides.py: plan revisions. OUTLINE (below): outline-only packages for the register.
 - Usage, from the project root:
     rm documentation/work_packages/*.md && python3 tools/wpgen/render.py documentation
   It prints "ok <count>" and the packages that have no detailed entry yet.
@@ -12,6 +12,7 @@ import wp_data_a
 import wp_data_b  # noqa: F401  (registers WP-021..043)
 import overrides  # noqa: F401  (plan revision 1, WP-103)
 import wp_data_c  # noqa: F401  (plan revision 2, M2 planning)
+import wp_data_d  # noqa: F401  (the critical review's fixes, D-330)
 from wp_data_a import WPS
 
 OUT = sys.argv[1]

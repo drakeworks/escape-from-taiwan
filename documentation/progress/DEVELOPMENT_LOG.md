@@ -3155,6 +3155,12 @@ The user's M1 manual checklist; then M2 planning.
 - **Tests:** test_eft_accessibility 5/5. Full QA (D-096): import 0 errors, project check OK (664 scripts, 314 scenes, 377 resources), 17 scenes clean, 167/167 tests on the first run; the load test 18/18.
 - **D-096:** the next full QA is due with 0156.
 
+## Plan – 2027-01-01 – the critical review's fixes, WP-256 to WP-278 (D-330)
+
+- **What:** the owner approved all 20 fixes of the critical review. They are 23 packages now, with order and open questions in design/REVIEW_FIX_PLAN.md. Nothing in the game changed. Made while another session worked on WP-243; the numbers are divided (WP-243 to WP-255 and D-311 to D-329 are its).
+- **Checked:** every file, test, line, function and flag the packages name exists or is marked new; no package waits for itself; each fix compared with its approved wording.
+- **Tests:** test_eft_records passes, run with the documents in a small project of its own, because this folder's import cache was missing. Nothing else ran: no game file changed.
+
 ## 0272 – 2027-01-01 – WP-242 (D-310)
 
 - **What:** the owner asked to keep checking in new ways: what goes wrong for a player and not for a tester. test_eft_mishaps plays it: dying far from home and dying twice, a full bag when something is handed over, a story thing put down, damaged settings, another program in front, keys pressed while a region loads.

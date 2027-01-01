@@ -10,6 +10,8 @@ WP-242 is done (CHANGELOG 0272): mishaps of a real player, six faults put right 
 
 **Next:** before the first playthrough the owner asked for more exploring and a detailed plan: [../design/FIRST_PLAYTHROUGH_PLAN.md](../design/FIRST_PLAYTHROUGH_PLAN.md) (13 packages in three stages; KI-117 to KI-124). PROPOSED: wait for the owner's word on it, then begin with package 1. Next free: WP-243, D-311, KI-125, version 0273.
 
+**After it:** the critical review's 20 fixes, all approved by the owner on 2027-01-01: [../design/REVIEW_FIX_PLAN.md](../design/REVIEW_FIX_PLAN.md), WP-256 to WP-278 (D-330), in that document's order. Nothing of them is built. WP-243 to WP-255, D-311 to D-329 and KI-125 to KI-139 are kept for the first playthrough plan. Ask the owner before downloading the voice tools (about 870 MB): 12 of the packages change spoken lines. Still to ask him: the last section of that plan.
+
 ## Before it (0271)
 
 WP-241 is done (CHANGELOG 0271): a two-hour session and saving at awkward moments, the last two of the seven checks proposed to the owner. Nothing is half done; one rare halt is open without a known cause (KI-110). Next is his own playthrough. The last Mac app is 0270's, which still has KI-107 to KI-109: a new one only when he asks.

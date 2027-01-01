@@ -2,6 +2,11 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Plan – 2027-01-01 – the critical review's fixes (D-330)
+
+**Added**
+- documentation/design/REVIEW_FIX_PLAN.md and the packages WP-256 to WP-278: the 20 fixes the owner approved, their order, and what is still open. No change to the game.
+
 ## Version 0272 – 2027-01-01 – WP-242: mishaps
 
 **Fixed**
