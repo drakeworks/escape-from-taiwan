@@ -330,8 +330,8 @@ func _remember() -> void:
 
 
 func _arrive(n: Survivor, at: Vector3, limit: float) -> void:
-	var since := Time.get_ticks_msec()
-	while is_inside_tree() and n.global_position.distance_to(at) > 1.0 and Time.get_ticks_msec() - since < int(limit * 1000.0):
+	var since := PlayClock.msec()
+	while is_inside_tree() and n.global_position.distance_to(at) > 1.0 and PlayClock.msec() - since < int(limit * 1000.0):
 		await get_tree().create_timer(0.15).timeout
 	if is_inside_tree() and n.global_position.distance_to(at) > 3.0:
 		n.stop()

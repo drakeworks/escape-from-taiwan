@@ -105,7 +105,7 @@ func apply_damage(info: DamageInfo) -> float:
 	if is_dead or health == null or is_invulnerable():
 		return 0.0
 	var continuous := DamageInfo.is_continuous(info.type)
-	var now := Time.get_ticks_msec()
+	var now := PlayClock.msec()
 	if !continuous and now < _window_until_ms:
 		return 0.0
 	var a := minf(compute(info) * _difficulty_factor(), health.value_current)

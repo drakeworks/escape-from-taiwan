@@ -430,9 +430,9 @@ func _standing(what: StringName) -> void:
 
 ## Below half health: back off 6 m from [param from], holding fire on the way.
 func _fall_back(from: Node3D) -> void:
-	if health.value_current > health.value_max * 0.5 or Time.get_ticks_msec() < _fallback_ready_ms or from == null:
+	if health.value_current > health.value_max * 0.5 or PlayClock.msec() < _fallback_ready_ms or from == null:
 		return
-	_fallback_ready_ms = Time.get_ticks_msec() + 8000
+	_fallback_ready_ms = PlayClock.msec() + 8000
 	_fallback_left = 4.0
 	var away := global_position - from.global_position
 	away.y = 0.0
@@ -450,13 +450,13 @@ func _roofed(n: Node3D) -> bool:
 
 
 func _bark(id: String) -> void:
-	if Time.get_ticks_msec() < _bark_ready_ms:
+	if PlayClock.msec() < _bark_ready_ms:
 		return
 	var s := VoiceLibrary.stream(id)
 	if s:
 		_voice.stream = s
 		_voice.play()
-	_bark_ready_ms = Time.get_ticks_msec() + 8000
+	_bark_ready_ms = PlayClock.msec() + 8000
 #endregion
 
 

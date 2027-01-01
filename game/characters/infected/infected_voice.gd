@@ -113,7 +113,7 @@ func say(kind: StringName, urgent := false) -> bool:
 
 
 func _on_hurt(info: DamageInfo) -> void:
-	var now := Time.get_ticks_msec() / 1000.0
+	var now := PlayClock.seconds()
 	if inf.is_dead or now - _hurt_at < HURT_GAP:
 		return
 	_hurt_at = now

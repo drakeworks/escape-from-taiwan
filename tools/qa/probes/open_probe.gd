@@ -2,7 +2,7 @@ extends "res://tools/qa/test_case.gd"
 ## QA_TIMEOUT: 6000
 ## Exploration: the opening as somebody new plays it. NEW=hands: only clicks; NEW=umbrella: presses 1 first, then clicks.
 ##   NEW=hands|umbrella <godot> --headless --audio-driver Dummy --path . res://tools/qa/test_runner.tscn -- res://tools/qa/probes/open_probe.gd
-## At true speed (no --fixed-fps): until KI-121 is put right, infected are nearly blind in faster runs. FIRST_PLAYTHROUGH_PLAN.md.
+## Add --fixed-fps 60 to run faster than the clock (since WP-243 infected are as sharp then). FIRST_PLAYTHROUGH_PLAN.md.
 var clock := 0.0
 func _physics_process(d: float) -> void: clock += d
 func run() -> void:

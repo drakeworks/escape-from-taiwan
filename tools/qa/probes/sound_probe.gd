@@ -2,7 +2,7 @@ extends "res://tools/qa/test_case.gd"
 ## QA_TIMEOUT: 6000
 ## Exploration: how loud things are, measured on the mix (rms and peak, dB) while each thing happens.
 ##   [ONLY=voice] <godot> --headless --audio-driver Dummy --path . res://tools/qa/test_runner.tscn -- res://tools/qa/probes/sound_probe.gd
-## At true speed (no --fixed-fps): until KI-121 is put right, infected are nearly blind in faster runs. FIRST_PLAYTHROUGH_PLAN.md.
+## Add --fixed-fps 60 to run faster than the clock (since WP-243 infected are as sharp then). FIRST_PLAYTHROUGH_PLAN.md.
 var cap : AudioEffectCapture
 func _level(name_: String, secs: float, act := Callable()) -> void:
 	cap.clear_buffer()

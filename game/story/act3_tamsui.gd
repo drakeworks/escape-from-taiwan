@@ -496,8 +496,8 @@ func _open_hold() -> bool:
 				return false
 			crew.append(hold.climb(i, region))
 			_say([0.5, CREW[i][1]], false)
-			var since := Time.get_ticks_msec()
-			if !await _until(func(): return !is_instance_valid(crew[i]) or crew[i].is_dead or Time.get_ticks_msec() - since > 9000):   # the next one does not wait for ever
+			var since := PlayClock.msec()
+			if !await _until(func(): return !is_instance_valid(crew[i]) or crew[i].is_dead or PlayClock.msec() - since > 9000):   # the next one does not wait for ever
 				return false
 		if !await _until(func(): return crew.all(func(c): return !is_instance_valid(c) or c.is_dead)):
 			return false
@@ -521,8 +521,8 @@ func _son() -> bool:
 		return false
 	hold.set_lamp(true, Vector3(2.30, 1.80, 0.62))
 	chen.walk_to(deck(1.95, 0.1))
-	var since := Time.get_ticks_msec()
-	await _until(func(): return chen.global_position.distance_to(deck(1.95, 0.1)) < 0.9 or Time.get_ticks_msec() - since > 4500)
+	var since := PlayClock.msec()
+	await _until(func(): return chen.global_position.distance_to(deck(1.95, 0.1)) < 0.9 or PlayClock.msec() - since > 4500)
 	if !is_inside_tree():
 		return false
 	if chen.global_position.distance_to(deck(1.95, 0.1)) < 0.95:
@@ -534,8 +534,8 @@ func _son() -> bool:
 	if !is_inside_tree():
 		return false
 	StoryKit.hint(get_tree(), "Leave him alone with his son. Turn away from the hold.")
-	since = Time.get_ticks_msec()
-	if !await _until(func(): return _looks_away() or Time.get_ticks_msec() - since > (400 if StorySequence.fast else 25000)):
+	since = PlayClock.msec()
+	if !await _until(func(): return _looks_away() or PlayClock.msec() - since > (400 if StorySequence.fast else 25000)):
 		return false
 	# Nothing of it is seen: weight on the ladder, a word, and then only the sea.
 	chen.hide()

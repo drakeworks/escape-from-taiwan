@@ -2,7 +2,7 @@ extends "res://tools/qa/test_case.gd"
 ## QA_TIMEOUT: 6000
 ## Exploration (not a test): how the fighting works in numbers. FEEL=keys,clicks,ttk,trade,bouts
 ##   FEEL=keys,clicks,ttk,trade,bouts [BOUT=walker3 WAY=light|heavy] <godot> --headless --audio-driver Dummy --path . res://tools/qa/test_runner.tscn -- res://tools/qa/probes/feel_probe.gd
-## At true speed (no --fixed-fps): until KI-121 is put right, infected are nearly blind in faster runs. FIRST_PLAYTHROUGH_PLAN.md.
+## Add --fixed-fps 60 to run faster than the clock (since WP-243 infected are as sharp then). FIRST_PLAYTHROUGH_PLAN.md.
 const SPOT := Vector3(-40.0, 1.2, 142.0)
 var p : EFTPlayer
 var pop : PopulationManager
@@ -227,9 +227,12 @@ func _bouts() -> void:
 			var left := 0.0
 			var took := 0.0
 			var tired := 0.0
-			var tries := 4
-			for r in tries:
+			var tries := maxi(OS.get_environment("TRIES").to_int(), 4)
+			for r in range(-1, tries):       # the first one only warms up: the streets are still arriving
+				if r == 0: won = 0; left = 0.0; took = 0.0; tired = 0.0; why.clear()
 				await _clear(); await _stand()
+				# He cannot die of it (a death would spoil the rounds after it): what he loses is added up, 100 is a death.
+				p.get_attribute("health").set_attribute(10000.0, 10000.0)
 				var w : Node = await _wield(&"baseball_bat")
 				var them : Array[Infected] = []
 				for i in cfg[1]:
@@ -239,7 +242,7 @@ func _bouts() -> void:
 				var t := 0
 				var held := 0
 				var no := 0
-				while t < 60 * 25 and !p.damageable.is_dead and p.get_attribute("health").value_current > 0.0:
+				while t < 60 * 25 and p.get_attribute("health").value_current > 9900.0:
 					var near : Infected = null
 					for inf in them:
 						if !inf.is_dead and (near == null or inf.global_position.distance_to(p.global_position) < near.global_position.distance_to(p.global_position)):
@@ -265,7 +268,8 @@ func _bouts() -> void:
 					await get_tree().physics_frame
 					t += 1
 				Input.action_release("back"); release("action_primary")
-				var hp : float = p.get_attribute("health").value_current
+				var hp : float = maxf(p.get_attribute("health").value_current - 9900.0, 0.0)
+				p.get_attribute("health").set_attribute(100.0, 100.0)
 				if them.all(func(x): return x.is_dead) and hp > 0.0:
 					won += 1; left += hp; took += t / 60.0
 				else: why.append("%s, health %.0f, still standing %d, nearest %.1f m" % ["time up" if t >= 1500 else "killed", hp, them.filter(func(x): return !x.is_dead).size(), them.filter(func(x): return !x.is_dead).map(func(x): return x.global_position.distance_to(p.global_position)).min()])

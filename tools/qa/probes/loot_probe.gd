@@ -2,7 +2,7 @@ extends "res://tools/qa/test_case.gd"
 ## QA_TIMEOUT: 6000
 ## Exploration: what one region holds, if everything in it is searched (each container rolled as the game rolls it).
 ##   REGION=taipei <godot> --headless --audio-driver Dummy --path . res://tools/qa/test_runner.tscn -- res://tools/qa/probes/loot_probe.gd
-## At true speed (no --fixed-fps): until KI-121 is put right, infected are nearly blind in faster runs. FIRST_PLAYTHROUGH_PLAN.md.
+## Add --fixed-fps 60 to run faster than the clock (since WP-243 infected are as sharp then). FIRST_PLAYTHROUGH_PLAN.md.
 func run() -> void:
 	GameMode.set_mode(GameMode.Mode.STORY)
 	PopulationManager.default_auto_spawn = false

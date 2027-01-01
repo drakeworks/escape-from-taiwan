@@ -2,7 +2,7 @@ extends "res://tools/qa/test_case.gd"
 ## QA_TIMEOUT: 6000
 ## Exploration: who he meets on a walk. The game's own spawning on; he walks (3.8 m a second) from place to place along the walkable ground.
 ##   REGION=taipei LEG=0 <godot> --headless --audio-driver Dummy --path . res://tools/qa/test_runner.tscn -- res://tools/qa/probes/meet_probe.gd
-## At true speed (no --fixed-fps): until KI-121 is put right, infected are nearly blind in faster runs. FIRST_PLAYTHROUGH_PLAN.md.
+## Add --fixed-fps 60 to run faster than the clock (since WP-243 infected are as sharp then). FIRST_PLAYTHROUGH_PLAN.md.
 const LEGS := {
 	"taipei": [Vector3(-18, 1, 140), Vector3(60, 1, 60), Vector3(160, 1, 10), Vector3(-160, 1, 60), Vector3(-400, 1, 60), Vector3(-640, 1, 0)],
 	"keelung": [Vector3(-540, 1, 0), Vector3(-300, 1, 0), Vector3(-60, 1, 0), Vector3(30, 1, -20), Vector3(100, 1, -200)],

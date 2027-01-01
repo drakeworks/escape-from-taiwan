@@ -141,6 +141,7 @@
         "test_eft_swing",
         "test_eft_infected_base",
         "test_eft_perception",
+        "test_eft_play_clock",
         "test_eft_infected_fsm",
         "test_eft_infected_attack",
         "test_eft_variants",

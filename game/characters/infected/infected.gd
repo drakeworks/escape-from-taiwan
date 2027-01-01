@@ -106,7 +106,7 @@ func _regrow(delta: float) -> void:
 	var s := infected_settings()
 	if s.regen_per_sec <= 0.0 or is_dead or health == null or health.value_current >= health.value_max:
 		return
-	if Time.get_ticks_msec() - _last_hurt_ms > int(s.regen_delay * 1000.0):
+	if PlayClock.msec() - _last_hurt_ms > int(s.regen_delay * 1000.0):
 		health.add(s.regen_per_sec * delta)
 
 
@@ -272,7 +272,7 @@ signal screamed
 ## Screams if it sees the player now, has a voice, is off cooldown and the global bound allows it.
 func try_scream() -> bool:
 	var s := infected_settings()
-	var now := Time.get_ticks_msec()
+	var now := PlayClock.msec()
 	if is_dead or s.scream_radius <= 0.0 or !perception.can_see_target:
 		return false
 	if now - _last_scream_ms < int(s.scream_cooldown * 1000.0):
@@ -383,7 +383,7 @@ func stun(seconds: float, point: Vector3) -> void:
 func _on_damaged(info: DamageInfo) -> void:
 	if is_dead or info.applied <= 0.0:
 		return
-	_last_hurt_ms = Time.get_ticks_msec()
+	_last_hurt_ms = PlayClock.msec()
 	var point := global_position
 	if info.source is Node3D and (info.source as Node3D).is_inside_tree():
 		point = (info.source as Node3D).global_position

@@ -120,7 +120,12 @@ func key_event(physical_keycode: Key, pressed: bool) -> void:
 
 ## Waits for a scene change triggered through the loading screen.
 func wait_for_scene(scene_name: String, timeout: float = 10.0) -> Node:
-	await wait_until(func(): return get_tree().current_scene != null and get_tree().current_scene.name == scene_name, timeout)
+	# By the computer's clock: a region loads on a thread, and a run with --fixed-fps is over before it is there (WP-243).
+	var limit := Time.get_ticks_msec() + int(timeout * 1000.0)
+	while !(get_tree().current_scene != null and get_tree().current_scene.name == scene_name) and Time.get_ticks_msec() < limit:
+		var began := Time.get_ticks_msec()
+		await get_tree().process_frame
+		OS.delay_msec(clampi(16 - (Time.get_ticks_msec() - began), 0, 16))
 	# ... and for its walking surface, by the clock: on a busy machine it came after the first checks (0266).
 	var until := Time.get_ticks_msec() + 30000
 	while get_tree().current_scene and Time.get_ticks_msec() < until and !get_tree().current_scene.find_children("*", "NavigationAutoBaker", true, false).all(func(b): return b.is_baked or !b.bake_on_ready):

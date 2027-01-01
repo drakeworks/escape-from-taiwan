@@ -772,7 +772,7 @@ func _ram_scan() -> void:
 func _ram(body: Infected, speed: float, at: Vector3, vel: Vector3) -> void:
 	if !is_instance_valid(body) or stowed:
 		return
-	var now := Time.get_ticks_msec() / 1000.0
+	var now := PlayClock.seconds()
 	var id := body.get_instance_id()
 	if now - float(_ram_at.get(id, -10.0)) < RAM_GAP:
 		return
@@ -793,7 +793,7 @@ func _ram(body: Infected, speed: float, at: Vector3, vel: Vector3) -> void:
 
 ## WP-061: the horn (sprint while driving): a loud noise that carries far, every HORN_GAP s at most.
 func honk() -> bool:
-	var now := Time.get_ticks_msec() / 1000.0
+	var now := PlayClock.seconds()
 	if now - _horn_at < HORN_GAP or stowed:
 		return false
 	_horn_at = now

@@ -1,7 +1,7 @@
 # Polish plan before the first playthrough
 
 **Purpose:** what to put right before the owner plays the game through for the first time, in which order, and how we will know each part is done. Written 2027-01-01 on version 0272, after a round of exploring.
-**Status:** PROPOSED. Nothing here is built yet. A package gets its WP number when it starts (next free: WP-243).
+**Status:** ACCEPTED 2027-01-01, with the choices named at the end. Stage 1 is being built: packages 1 to 7 are WP-243 to WP-249.
 
 ## In short
 
@@ -94,13 +94,13 @@ Target numbers are starting points. They are tuned again after the owner has pla
 ### Stage 2: what makes it a better game
 
 **8. Danger with a rhythm (large)**
-- **Now:** in two one-minute walks in central Taipei he met one infected each and nobody chased him; over all five walks 16 came near and 3 chased him. Two Act 2 objectives lie 460 and 570 m away over such streets. Three walkers cost a robot with a bat 12 health in 6 seconds, two runners the same in 3. A brute was not beaten in 25 seconds in four tries: he was out of breath for 15 of them.
+- **Now:** in two one-minute walks in central Taipei he met one infected each and nobody chased him; over all five walks 16 came near and 3 chased him. Two Act 2 objectives lie 460 and 570 m away over such streets. Three walkers cost a robot with a bat about 30 health in 9 seconds and kill it in 3 of 48 tries; two walkers cost 20, two runners 12. (The first version of this plan said 12 for three walkers: measured with half-blind infected, before package 1.) A brute was beaten in 25 seconds in only 2 of 10 tries: the robot was out of breath for 12 to 16 of them.
 - **Change:**
   - Something like Left 4 Dead's rhythm, slower: on foot in the city something happens about every 60 to 90 seconds (a group of 2 to 4, somebody in a doorway, a noise round the corner), then at least 30 to 45 seconds of rest. Never during a talk, in a safehouse, or at low health.
   - Groups come from more than one side. The brute gets a weak moment after each blow.
   - Breath returns a little sooner after a fight.
   - The number alive at once stays as it is: crowds in Taipei already run at about 40 frames a second.
-- **Done when:** the same walks meet something at that rhythm, and a robot with a bat loses 20 to 35 health to three walkers and beats a brute in under 30 seconds.
+- **Done when:** the same walks meet something at that rhythm, and a robot with a bat still loses 20 to 35 health to three walkers and beats a brute in under 30 seconds.
 
 **9. Things worth searching for (medium)**
 - **Now:** if everything is searched, there is food for about 98 in-game days (Taipei 41, New Taipei 20, Keelung 18, Tamsui 17, Songshan 1.5). A full stomach lasts two. Hunger never matters and shelves are dull.
@@ -122,7 +122,7 @@ Target numbers are starting points. They are tuned again after the owner has pla
 
 **13. Full test and a new Mac app.** Then the owner plays. What only a person can say: is it fun, is it frightening, is it too long, do the voices and the music fit.
 
-## The owner's choices, with what I would do
+## The owner's choices (the middle column was accepted)
 
 | Question | My choice | The other way |
 |---|---|---|
@@ -136,4 +136,4 @@ Text sizes, the trade screen, the workbench, the map, the main menu's picture, t
 
 ## Measuring again
 
-`tools/qa/probes/`: `feel_probe.gd` (clicks, kills, fights), `open_probe.gd` (the opening), `meet_probe.gd` (walks), `come_probe.gd` (do they arrive), `loot_probe.gd`, `sound_probe.gd`. Until package 1 is done, run everything with infected in it at true speed, without `--fixed-fps`.
+`tools/qa/probes/`: `feel_probe.gd` (clicks, kills, fights), `open_probe.gd` (the opening), `meet_probe.gd` (walks), `come_probe.gd` (do they arrive), `loot_probe.gd`, `sound_probe.gd`. Since package 1 (WP-243) they may run faster than the clock with `--fixed-fps 60`.

@@ -89,7 +89,7 @@ func reset() -> void:
 	has_investigate = false
 	investigate_confidence = 0.0
 	_set_state(Alert.CALM)
-	_last_check_ms = Time.get_ticks_msec()
+	_last_check_ms = PlayClock.msec()
 
 
 func eye_position() -> Vector3:
@@ -144,7 +144,7 @@ func _check() -> void:
 	if !is_equal_approx(_timer.wait_time, settings.perception_interval * interval_scale):
 		_timer.wait_time = settings.perception_interval * interval_scale
 	checks += 1
-	var now := Time.get_ticks_msec()
+	var now := PlayClock.msec()
 	var dt := clampf((now - _last_check_ms) / 1000.0, 0.0, settings.perception_interval * interval_scale * 3.0) if _last_check_ms > 0 else settings.perception_interval
 	_last_check_ms = now
 	target = find_target()

@@ -72,8 +72,8 @@ func begin() -> void:
 		sound(&"hive_fuse", rack.global_position, 0.0, 1.0, 12.0)
 	else:
 		_drop_in()
-	if Time.get_ticks_msec() - _drums_ms > 6000 or _drums_ms == 0:      # one temple is enough, however many racks go off
-		_drums_ms = Time.get_ticks_msec()
+	if PlayClock.msec() - _drums_ms > 6000 or _drums_ms == 0:      # one temple is enough, however many racks go off
+		_drums_ms = PlayClock.msec()
 		sound(&"hive_drums", rack.global_position + forward * 26.0 + Vector3(0, 6, 0), -4.0, 1.0, 26.0)
 	await get_tree().create_timer(ANTICIPATION).timeout
 	if !is_inside_tree():
