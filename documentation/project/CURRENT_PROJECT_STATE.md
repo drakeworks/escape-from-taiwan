@@ -418,7 +418,7 @@
   - Hints read live bindings through `InputLabels` (`framework/input/input_labels.gd`).
   - `test_eft_input.gd` (13 checks) guards the scheme.
 - **Incomplete:**
-  - No behaviour yet behind melee, throw, powers, flashlight, map or journal (later packages; all have it now, the map since WP-064).
+  - No behaviour yet behind melee, throw, powers, flashlight, map or journal (later packages; all have it now but melee and flashlight: KI-117, KI-118).
   - The gamepad tap/hold and context rules are not implemented yet (CONTROLS.md).
   - **Accessibility (WP-098 stage 1, 0153, D-166):** the options menu's Accessibility tab: subtitles on/off and size, HUD colours for three colour-vision deficiencies, camera shake and the infection blur; saved (`Accessibility`).
   - **Reduced motion (WP-150, 0200, D-216):** the Effects section's switch: the menu backdrop still, no head bob, no weapon sway or bob, no camera shake.

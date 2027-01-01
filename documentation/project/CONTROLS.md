@@ -27,13 +27,13 @@
 | `action_primary` | Attack / fire the held weapon | LMB | RT | Yes (COGITO wieldables) |
 | `action_secondary` | Aim down sights / block | RMB | LT | Yes (COGITO wieldables; ADS in WP-007) |
 | `reload` | Reload | R | X (2), shared – see below | Yes (wieldables) |
-| `melee` | Quick melee with any weapon | V | Right stick click (8) | WP-018 |
+| `melee` | Quick melee with any weapon | V | Right stick click (8) | **Nothing yet** (KI-117) |
 | `throw` | Throw the selected throwable | G | RB (10) | WP-111 |
 | `interact` | Use / activate (doors, switches, lift buttons) | F | X (2), shared | Yes |
 | `interact2` | Pick up / carry; on a door: barricade (planks) or force open (crowbar), WP-010; on the safehouse bed: sleep, WP-044 | E | Y (3), shared | Yes |
 | `power_use` | Cast the serum power (left hand) | Q | LB (9), tap | WP-105 |
 | `power_cycle` | Next power / power wheel | Z | LB (9), hold | WP-105 |
-| `flashlight` | Flashlight on/off | T | Y (3), shared | Flashlight package (WP-018/WP-026 area) |
+| `flashlight` | Flashlight on/off | T | Y (3), shared | **Nothing yet**: no torch in the game (KI-118) |
 | `inventory` | Inventory | Tab | Back (4), tap | Yes |
 | `map` | Map | M | Back (4), hold | The map (WP-064): the region from above with Zhen, the roads out, the safehouse, outposts and the objective; Greater Taipei with each region's danger. M, Back or Escape closes it |
 | `journal` | Journal / quests | J | Pause menu > Journal (each press turns the page, as J does; WP-157) | The journal's pages in turn: Standing (WP-055), Routes (WP-088), the Journal of notes, phones, voice messages, evidence and the radio (WP-070; the mouse is freed there), closed. Escape closes any page |
@@ -46,7 +46,7 @@
 | Button | Rule | Implemented by |
 |---|---|---|
 | X | `interact` when something is targeted, otherwise `reload` | COGITO default (already) |
-| Y | `interact2` when something is targeted, otherwise `flashlight` | the flashlight package |
+| Y | `interact2` when something is targeted, otherwise `flashlight` | the second half not yet (KI-118) |
 | LB | tap = `power_use`, hold = `power_cycle` (power wheel) | WP-105 |
 | Back | tap = `inventory`, hold = `map` | the map (WP-064) |
 
