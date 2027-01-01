@@ -86,7 +86,14 @@ func run() -> void:
 	var aimed := th.begin_aim()
 	await frames(2)
 	var dots := th._dots.visible
+	# WP-240: the arc was drawn 20 m from where he aimed, and nothing was in his hand.
+	var last := th._dots.global_transform * th.dots_at[-1]
+	var hands : PowerHands = p.get_node("PowerCaster").hands
+	check(last.distance_to(th.predicted_landing()) < 0.3 and hands.is_up() and hands.held != null,
+		"the arc ends where the bottle will land (%.2f m off), and his hand holds it up" % last.distance_to(th.predicted_landing()))
 	th.cancel()
+	await seconds(0.6)
+	check(!hands.is_up() and !p.has_meta(&"hands_busy"), "the hand goes down again, free for a weapon")
 	check(selected == &"firecracker_string" and _count(&"firecracker_string") == 1 and aimed and dots and !th._dots.visible,
 		"using a throwable selects it (not used up); holding G shows the dotted arc; letting go of the aim hides it")
 

@@ -34,7 +34,8 @@ const INFECTED_SCENE := "res://game/characters/infected/infected.tscn"
 @export var despawn_distance := 100.0
 @export var min_spawn_distance := 14.0
 @export var activation_radius := 90.0
-@export var pool_prewarm := 4
+## Made ready while loading: as many as may live at once and a few bodies lying about. Each one made in play is a hitch of 40 ms (WP-240); it was 4.
+@export var pool_prewarm := 16
 
 var auto_spawn := true
 var hushed := false                # see hush()

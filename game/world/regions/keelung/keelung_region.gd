@@ -398,6 +398,7 @@ func _ready() -> void:
 	weather = RegionWeather.setup(self, [ROAD, FREEWAY, AISI], G)   # WP-093 stage 4: the story clock and the weather here too
 	# WP-196 (D-268): the harbour (quay walls 4 m) and the sea past its mouth.
 	WorldEdge.setup(self, Rect2(-570.0, -480.0, 880.0, 670.0), "nesw", [[BASIN, SEA_Y], [Rect2(-1200.0, QUAY_N - 1200.0, 2400.0, 1200.0), SEA_Y]], -14.0)
+	ShaderWarmup.begin(self)      # (WP-240)
 	_arrive.call_deferred()
 
 

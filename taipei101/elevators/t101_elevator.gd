@@ -281,6 +281,8 @@ func _apply_motion(dy: float) -> void:
 			body.global_position.y = cab_y + _rider_offsets[body]
 			if body is CharacterBody3D:
 				(body as CharacterBody3D).velocity.y = 0.0
+			if body is PlayerController:
+				(body as PlayerController).carried_frame = Engine.get_physics_frames()
 
 
 func _update_cab_transform() -> void:
@@ -378,13 +380,14 @@ func _build_cab() -> void:
 		leaf.position = Vector3(x, dh * 0.5, D * 0.5 + t + 0.03)
 		var lm := MeshInstance3D.new()
 		var bm := BoxMesh.new()
-		bm.size = Vector3(dw * 0.5, dh, 0.04)
+		bm.size = Vector3(dw * 0.5 + 0.03, dh + 0.03, 0.04)      # over the frame at the side and above: one saw daylight past it (WP-240)
 		lm.mesh = bm
+		lm.position = Vector3(-0.015 if i == 0 else 0.015, 0.015, 0)
 		lm.material_override = T101Materials.get_material("steel_brushed")
 		leaf.add_child(lm)
 		var lcs := CollisionShape3D.new()
 		var lbs := BoxShape3D.new()
-		lbs.size = bm.size
+		lbs.size = Vector3(dw * 0.5, dh, 0.04)
 		lcs.shape = lbs
 		leaf.add_child(lcs)
 		cab.add_child(leaf)

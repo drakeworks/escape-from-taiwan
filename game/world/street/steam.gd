@@ -3,6 +3,7 @@ extends RefCounted
 ## Steam from a pot, a steamer, a kitchen's window (WP-215): soft puffs that rise and thin out.
 
 static var _puff : GradientTexture2D
+static var _mat : StandardMaterial3D
 
 
 ## A soft round spot, bright in the middle.
@@ -26,7 +27,7 @@ static func make(box: Vector3, amount := 16, size := 0.5) -> CPUParticles3D:
 	s.name = "Steam"
 	s.amount = amount
 	s.lifetime = 2.8
-	s.preprocess = 2.0
+	s.preprocess = s.lifetime      # (all have risen: one that has not is a black ball, WP-240)
 	s.direction = Vector3.UP
 	s.spread = 12.0
 	s.gravity = Vector3(0.05, 0.14, 0.05)
@@ -47,6 +48,15 @@ static func make(box: Vector3, amount := 16, size := 0.5) -> CPUParticles3D:
 	s.scale_amount_curve = grow
 	var q := QuadMesh.new()
 	q.size = Vector2(size, size)
+	q.material = _material()
+	s.mesh = q
+	return s
+
+
+## One for all (StreetKit.plain says why).
+static func _material() -> StandardMaterial3D:
+	if _mat:
+		return _mat
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -54,6 +64,5 @@ static func make(box: Vector3, amount := 16, size := 0.5) -> CPUParticles3D:
 	m.vertex_color_use_as_albedo = true
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.albedo_texture = puff()
-	q.material = m
-	s.mesh = q
-	return s
+	_mat = m
+	return m

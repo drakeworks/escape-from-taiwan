@@ -36,7 +36,10 @@ static func build(ctx: Dictionary) -> void:
 		T101Props.stand(kit, root, "lobby_sofa", Vector3(hw - 3.4, y, bz), -PI * 0.5, Vector3(2.2, 0.75, 0.86), Color(0.30, 0.15, 0.08))
 		T101Props.stand(kit, root, "mall_planter", Vector3(hw - 3.5, y, bz + 2.6), 0.0, Vector3(0.62, 1.2, 0.62))
 	# South side: restaurant lift and signs.
-	T101Fit.label(root, "RESTAURANTS 85F - 86F   R1", Vector3(5.1, y + 3.3, C + 0.05), T101Fit.facing(Vector3.BACK), 44, Color(0.95, 0.85, 0.6))
+	# WP-240: whoever comes in from the plaza saw a wall and no word of the lifts, which are round its corners.
+	T101Fit.label(root, "LIFTS  L1-L4  S1-S2   >", Vector3(5.1, y + 2.6, C + 0.05), T101Fit.facing(Vector3.BACK), 130, Color(0.95, 0.85, 0.6))
+	T101Fit.label(root, "<   MALL LIFTS  P1-P2", Vector3(-5.1, y + 2.6, C + 0.05), T101Fit.facing(Vector3.BACK), 130, Color(0.95, 0.85, 0.6))
+	T101Fit.label(root, "RESTAURANTS 85F - 86F   R1", Vector3(5.1, y + 3.3, C + 0.05), T101Fit.facing(Vector3.BACK), 90, Color(0.95, 0.85, 0.6))
 	for i in 3:
 		T101Props.stand(kit, root, "lobby_sofa", Vector3(-10.0 + i * 10.0, y, hw - 3.9), PI, Vector3(2.2, 0.75, 0.86), Color(0.30, 0.15, 0.08))
 	# West arm: way to the mall.

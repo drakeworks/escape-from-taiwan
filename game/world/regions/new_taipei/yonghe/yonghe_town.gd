@@ -122,7 +122,7 @@ const POIS := [
 	["yh_temple_gate", "Fu'an Temple – the Temple Watch's gate", Vector3(-176.0, 1.0, 48.0), Vector3(-186.0, 1.0, 48.0)],
 	["yh_temple_plaza", "Fu'an Temple – the plaza", Vector3(-200.0, 1.0, 48.0), Vector3(-230.0, 2.0, 66.0)],
 	["yh_temple_hall", "Fu'an Temple – the main hall", Vector3(-230.0, 1.45, 71.0), Vector3(-230.0, 2.0, 81.0)],
-	["yh_market_lane", "Yonghe Market lane (inside the Watch's walls)", Vector3(-258.0, 1.0, 28.0), Vector3(-258.0, 1.0, 14.0)],
+	["yh_market_lane", "Yonghe Market lane, inside the walls", Vector3(-258.0, 1.0, 28.0), Vector3(-258.0, 1.0, 14.0)],
 	["yh_pharmacy", "Yonghe – Chang-an Pharmacy", Vector3(-220.0, 1.0, 9.0), Vector3(-220.0, 1.0, 16.0)],
 	["yh_hardware", "Yonghe – Yong-xing Hardware", Vector3(-278.0, 1.0, -9.0), Vector3(-278.0, 1.0, -16.0)],
 	["yh_parking", "Yonghe – the parking lot off Zhulin Rd", Vector3(-170.0, 1.0, -54.0), Vector3(-230.0, 1.0, -54.0)],

@@ -118,13 +118,38 @@ func _on_floor_loaded(key: String) -> void:
 		z.store_on_despawn = true
 		root.add_child(z)
 		zones.append(z)
-	_add_links(key, root)
 	floors[key] = {"nav": nav, "zones": zones}
 	nav.baked.connect(func(_n): _on_nav_baked(key))
 
 
 ## Links between levels (WP-125): both ways along every mall escalator, and down each parking ramp. A link
 ## end on a level that is not loaded simply has no navmesh under it.
+## WP-240: only on the player's level and the ones next to it: each link costs a search of the whole map whenever anything on it changes (NearLinks).
+func _process(_delta: float) -> void:
+	if floors.is_empty() or Engine.get_process_frames() % 12 != 0:
+		return
+	var p := get_tree().get_first_node_in_group(&"Player") as Node3D
+	if p == null:
+		return
+	var pf := _level(T101Spec.floor_at_height(p.global_position.y + 0.3))
+	for key : String in floors:
+		var on := absi(_level(int(key.get_slice(":", 1))) - pf) <= 1
+		var f : Dictionary = floors[key]
+		if on and !f.has("links") and is_ready(key):
+			f.links = []
+			_add_links(key, streamer.loaded[key])
+		elif !on and f.has("links"):
+			for l in f.links:
+				if is_instance_valid(l):
+					l.queue_free()
+			f.erase("links")
+
+
+## Levels counted without a gap (there is no floor 0).
+static func _level(f: int) -> int:
+	return f if f < 0 else f - 1
+
+
 func _add_links(key: String, root: Node3D) -> void:
 	var f := int(key.get_slice(":", 1))
 	match key.get_slice(":", 0):
@@ -132,27 +157,28 @@ func _add_links(key: String, root: Node3D) -> void:
 			for e in root.find_children("Escalator_*", "T101Escalator", true, false):
 				var esc := e as T101Escalator
 				var top := esc.bottom + esc.dir * (esc.rise / tan(T101Escalator.ANGLE)) + Vector3(0, esc.rise, 0)
-				_link(root, esc.bottom - esc.dir * (T101Escalator.FLAT + 0.6), top + esc.dir * (T101Escalator.FLAT + 0.6), "EscalatorLink_" + esc.name)
+				_link(key, root, esc.bottom - esc.dir * (T101Escalator.FLAT + 0.6), top + esc.dir * (T101Escalator.FLAT + 0.6), "EscalatorLink_" + esc.name)
 			if f == 1:
 				# Mall 1F to the tower lobby through the east link corridor (WP-141: the floor meshes have no
 				# edge connections any more, so the two levels are joined here).
 				var ey := T101Spec.elevation(1)
 				var ez := T101Mall.EAST_LINK.get_center().y
-				_link(root, Vector3(T101Mall.EAST_LINK.end.x - 2.5, ey, ez), Vector3(T101Mall.EAST_LINK.end.x + 2.0, ey, ez), "LobbyLink")
+				_link(key, root, Vector3(T101Mall.EAST_LINK.end.x - 2.5, ey, ez), Vector3(T101Mall.EAST_LINK.end.x + 2.0, ey, ez), "LobbyLink")
 		"K":
 			if f > T101Parking.lowest_level():
 				var lane := T101Parking.down_lane(f)
 				var cx := lane.get_center().x
-				_link(root, Vector3(cx, T101Spec.elevation(f), lane.position.y - 1.5), Vector3(cx, T101Spec.elevation(f - 1), lane.end.y + 1.5), "RampLink")
+				_link(key, root, Vector3(cx, T101Spec.elevation(f), lane.position.y - 1.5), Vector3(cx, T101Spec.elevation(f - 1), lane.end.y + 1.5), "RampLink")
 
 
-func _link(root: Node3D, a: Vector3, b: Vector3, link_name: String) -> void:
+func _link(key: String, root: Node3D, a: Vector3, b: Vector3, link_name: String) -> void:
 	var l := NavigationLink3D.new()
 	l.name = link_name
 	l.bidirectional = true
 	l.start_position = a
 	l.end_position = b
 	root.add_child(l)
+	floors[key].links.append(l)
 
 
 func _on_nav_baked(key: String) -> void:

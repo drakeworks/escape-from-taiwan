@@ -313,6 +313,7 @@ static func journal_page(layer: CanvasLayer, now: int) -> Array:
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(900, 0)
 	margin.add_child(panel)
+	panel.add_to_group(&"hud_page")      # the prompts and older messages step aside for it (PlayerHudManager, WP-240)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override(&"separation", 14)
 	panel.add_child(v)

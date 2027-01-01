@@ -44,6 +44,7 @@ static func show_for(tree: SceneTree, id: StringName) -> EndCard:
 func _ready() -> void:
 	current = self
 	layer = 30
+	add_to_group(&"covers_hud")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if ending == null:
 		ending = Ending.evaluate(get_tree(), route)
@@ -58,8 +59,11 @@ func _ready() -> void:
 	_box.custom_minimum_size = Vector2(760, 0)
 	_box.add_theme_constant_override("separation", 20)
 	_box.modulate.a = 0.0
-	centre.add_child(_box)
-	UIFit.keep(centre, true, _box)
+	var room := MarginContainer.new()
+	room.add_theme_constant_override("margin_bottom", 88)      # the spoken line stands there (Subtitles, WP-240)
+	room.add_child(_box)
+	centre.add_child(room)
+	UIFit.keep(centre, true, room)
 	_heading = Label.new()
 	_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_heading.theme_type_variation = &"Title"

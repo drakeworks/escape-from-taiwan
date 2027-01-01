@@ -181,32 +181,11 @@ func spray() -> int:
 
 
 func _spray_fx(at: Vector3, dir: Vector3) -> void:
-	var fx := CPUParticles3D.new()
-	fx.one_shot = true
-	fx.amount = 40
-	fx.lifetime = 0.8
-	fx.explosiveness = 0.6
-	fx.direction = Vector3(0, 0, -1)
-	fx.spread = def.spray_angle_deg
-	fx.initial_velocity_min = def.spray_range * 1.2
-	fx.initial_velocity_max = def.spray_range * 1.8
-	fx.gravity = Vector3(0, -1.0, 0)
-	fx.scale_amount_min = 0.3
-	fx.scale_amount_max = 0.6
-	var m := SphereMesh.new()
-	m.radius = 0.12
-	m.height = 0.24
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.95, 0.95, 0.95, 0.5)
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.material = mat
-	fx.mesh = m
-	get_tree().current_scene.add_child(fx)
-	fx.global_position = at
-	fx.look_at(at + dir, Vector3.UP if absf(dir.y) < 0.95 else Vector3.FORWARD)
-	fx.emitting = true
-	get_tree().create_timer(1.2).timeout.connect(fx.queue_free)
+	# WP-240: a cloud of powder from the nozzle, growing as it goes (before: white balls)
+	var side := dir.cross(Vector3.UP).normalized()
+	var fx := ImpactFx.burst(get_tree(), at + side * 0.10 - Vector3(0, 0.08, 0), dir, &"powder")
+	if fx:
+		fx.explosiveness = 0.45
 
 
 func reload() -> void:

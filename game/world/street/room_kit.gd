@@ -16,19 +16,25 @@ var furn : MeshKit      # solid: what the furniture takes
 var deco : MeshKit      # not solid
 var frame_key := "frame_steel"   # what doorways are lined with
 
+## Key, colour, roughness, metal.
+const PLAIN := [["frame_steel", Color(0.46, 0.47, 0.46), 0.45, 0.3], ["rail_wood", Color(0.36, 0.22, 0.13), 0.55, 0.0], ["hole", Color(0.02, 0.02, 0.022), 1.0, 0.0], ["headwall", Color(0.60, 0.61, 0.58), 0.5, 0.0],
+			["paper_sheet", Color(0.72, 0.71, 0.67), 0.9, 0.0]]
+
 
 func _init(street_: StreetKit, furn_: MeshKit, deco_: MeshKit) -> void:
 	street = street_
 	furn = furn_
 	deco = deco_
-	for k : Array in [["frame_steel", Color(0.46, 0.47, 0.46), 0.45, 0.3], ["rail_wood", Color(0.36, 0.22, 0.13), 0.55, 0.0], ["hole", Color(0.02, 0.02, 0.022), 1.0, 0.0], ["headwall", Color(0.60, 0.61, 0.58), 0.5, 0.0],
-			["paper_sheet", Color(0.72, 0.71, 0.67), 0.9, 0.0]]:
-		var m := StandardMaterial3D.new()
-		m.albedo_color = k[1]
-		m.roughness = k[2]
-		m.metallic = k[3]
+	for k : Array in PLAIN:
+		var m := StreetKit.plain("room_" + k[0], k[1], k[2], k[3])
 		deco.set_material(k[0], m)
 		furn.set_material(k[0], m)
+
+
+## Made ready on the main thread, before floors are built on another (StreetKit.plain).
+static func prewarm() -> void:
+	for k : Array in PLAIN:
+		StreetKit.plain("room_" + k[0], k[1], k[2], k[3])
 
 
 ## Puts the part [param what] on the floor at [param at], turned by [param yaw], and what stops the player under it.

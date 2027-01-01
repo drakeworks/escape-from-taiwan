@@ -36,6 +36,17 @@ const LAYERS := {
 	&"splinters": [["sliver", Color(0.55, 0.38, 0.20), 11, 1.2, 4.0, 0.65, 1.0, 0.05, 0.045, 44.0, false], [FX + "smoke_a.png", Color(0.55, 0.44, 0.30, 0.34), 4, 0.2, 0.9, 0.70, 0.0, 0.06, 0.30, 34.0, false]],
 	&"splash": [["drop", Color(0.80, 0.88, 0.92, 0.85), 20, 1.4, 3.6, 0.60, 1.0, 0.022, 0.012, 26.0, false], [FX + "smoke_c.png", Color(0.86, 0.92, 0.95, 0.40), 4, 0.3, 1.0, 0.45, 0.2, 0.10, 0.34, 30.0, false]],
 	&"dirt": [[FX + "clods.png", Color(0.20, 0.15, 0.10), 4, 0.6, 2.0, 0.42, 0.7, 0.12, 0.34, 30.0, false], ["drop", Color(0.24, 0.18, 0.12), 12, 1.0, 3.2, 0.60, 1.0, 0.024, 0.018, 40.0, false], [FX + "smoke_b.png", Color(0.42, 0.34, 0.24, 0.42), 4, 0.2, 0.9, 0.85, 0.0, 0.10, 0.44, 34.0, false]],
+	# WP-240: a gas canister going up: the flash, the ball of fire, sparks and bits thrown out, black smoke that stays
+	&"blast": [[KIT + "circle_05.png", Color(1.0, 0.86, 0.60), 1, 0.0, 0.1, 0.16, 0.0, 3.2, 5.0, 0.0, true], [KIT + "smoke_07.png", Color(1.0, 0.42, 0.12), 12, 1.2, 5.0, 0.55, -0.12, 0.9, 2.5, 180.0, true],
+		["streak", Color(1.0, 0.62, 0.22), 26, 4.0, 13.0, 0.75, 0.8, 0.10, 0.03, 85.0, true], ["sliver", Color(0.10, 0.09, 0.08), 12, 3.0, 9.0, 1.1, 1.0, 0.09, 0.08, 70.0, false],
+		[FX + "smoke_b.png", Color(0.13, 0.12, 0.11, 0.62), 14, 0.8, 3.4, 2.6, -0.10, 0.9, 3.0, 95.0, false]],
+	# one cracker of a string: a small star, a few sparks, shreds of red paper, a wisp
+	&"crackle": [[KIT + "scorch_01.png", Color(1.0, 0.80, 0.45), 1, 0.0, 0.1, 0.07, 0.0, 0.30, 0.42, 0.0, true], ["streak", Color(1.0, 0.74, 0.36), 5, 1.5, 4.5, 0.22, 0.6, 0.05, 0.02, 80.0, true],
+		["sliver", Color(0.62, 0.04, 0.03), 4, 1.0, 2.8, 0.75, 0.8, 0.030, 0.026, 60.0, false], [FX + "smoke_a.png", Color(0.80, 0.79, 0.76, 0.34), 2, 0.2, 0.8, 0.95, -0.05, 0.12, 0.55, 50.0, false]],
+	# what an extinguisher blows out
+	&"powder": [[FX + "smoke_b.png", Color(1.45, 1.48, 1.52, 0.42), 30, 3.0, 9.5, 1.5, 0.02, 0.10, 1.15, 11.0, false]],
+	&"brick": [["sliver", Color(0.40, 0.13, 0.08), 12, 0.9, 3.2, 0.70, 1.0, 0.045, 0.040, 55.0, false], [FX + "smoke_b.png", Color(0.62, 0.40, 0.32, 0.46), 5, 0.2, 1.0, 0.85, -0.02, 0.08, 0.46, 40.0, false]],
+	&"tiles": [["sliver", Color(0.86, 0.84, 0.74), 16, 1.0, 3.4, 0.80, 1.0, 0.050, 0.048, 60.0, false], ["sliver", Color(0.04, 0.30, 0.14), 10, 1.0, 3.2, 0.80, 1.0, 0.046, 0.044, 60.0, false]],
 	&"shards": [["sliver", Color(0.82, 0.90, 0.92, 0.80), 14, 1.0, 3.6, 0.65, 1.0, 0.034, 0.030, 50.0, false], [FX + "smoke_c.png", Color(0.90, 0.94, 0.95, 0.24), 3, 0.2, 0.7, 0.40, 0.0, 0.06, 0.22, 34.0, false]],
 }
 ## Mark -> its pictures.

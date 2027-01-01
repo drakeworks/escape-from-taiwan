@@ -61,8 +61,21 @@ static func attach(floor_root: Node3D, f: int, area := Rect2(-45.0, -45.0, 90.0,
 	# change (n²): with the mall and parking levels loaded that took up to 0.7 s per floor added. Levels are
 	# joined by navigation links (escalators, ramps) and shared edges still merge.
 	nav.use_edge_connections = false
-	floor_root.add_child(nav)
+	if use_cache and cache.has(floor_key) and floor_root.is_inside_tree():
+		_join_later(floor_root, nav)
+	else:
+		floor_root.add_child(nav)
 	return nav
+
+
+## WP-240: the floor itself takes one frame, its routes (the whole map is worked out anew) another one a moment later.
+static func _join_later(floor_root: Node3D, nav: T101FloorNav) -> void:
+	for i in 3:
+		await floor_root.get_tree().physics_frame
+		if !is_instance_valid(floor_root) or !floor_root.is_inside_tree():
+			nav.free()
+			return
+	floor_root.add_child(nav)
 
 
 static func cache_path(floor_key: String) -> String:

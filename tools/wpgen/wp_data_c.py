@@ -3018,6 +3018,22 @@ wp(id="WP-239", title="Speed on a real Mac: measured, four graphics levels; real
    risks=["Who chose High before has less than before: Ultra is the old High."],
    evidence="D-308. documentation/progress/perf/perf_0269_m1.md; documentation/progress/evidence/cp0269.", followups=[])
 
+wp(id="WP-240", title="Everything that moves filmed, halts while playing, every menu at the owner's screen size", phase="P25", priority="P1", status="COMPLETE", completed_in="0270", size="L", milestone="M5",
+   deps=["WP-238", "WP-239"],
+   objective="What a player sees in a fight, feels while moving and reads on the screen is right before the owner plays it through.",
+   context="The owner asked for three of seven proposed checks: film what moves or flashes, measure stutter while moving, look at every menu at his screen size; and to put right what they find.",
+   files=["tools/qa/visual/action_films.gd", "tools/qa/perf/stutter.gd", "tools/qa/visual/ui_sizes.gd", "game/world/navigation/near_links.gd", "game/systems/combat/mark_pictures.gd", "game/systems/rendering/shader_warmup.gd", "game/items/weapons/throwing.gd", "game/player/fp_arms/fp_weapon_rig.gd", "framework/ui/hud/player_hud_manager.gd"],
+   prereqs=["A computer with a graphics chip and a screen"],
+   scope=["Films through the player's eyes: weapons, reloading, throwables, powers, an attack, death, infection, the car.", "Long frames while running, driving, entering places, and doing things for the first time.", "Thirty screens at eight window sizes.", "The story played by the bots to all five ways out."],
+   excluded=["The full QA (only on request).", "The two-hour session and saving at bad moments."],
+   steps=["Film or measure.", "Look at the pictures full size.", "Put right, film or measure again."],
+   expected=["No halt above 120 ms in play; nothing on a screen cut off or covered"],
+   tech=["Each navigation link on the map makes every change of the map slower: only those near the player are on it.", "Godot makes its sheet of decal pictures anew when a picture joins that no decal uses: MarkPictures keeps them.", "A particle that has not been born yet is drawn full size and black by BILLBOARD_PARTICLES without billboard_keep_scale.", "A standard material made or loaded on a thread must not be thrown away there: StreetKit.keep() and plain() (KI-106)."],
+   acceptance=["Pictures before and after; frame times before and after in perf_0270_stutter.md; ui_sizes without an issue."],
+   testing=["test_eft_near_links, test_eft_throwables, test_eft_ranged, test_eft_smoothness, test_t101_elevators, test_t101_floor_materials; tools/qa/bots/acts_1_2, act_3, act_4."],
+   risks=["A test that asks for a path at once, or from far away, must wait for the links (NearLinks.all_back)."],
+   evidence="D-309. documentation/progress/perf/perf_0270_stutter.md; documentation/progress/evidence/cp0270.", followups=[])
+
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
    objective="Free open-licence assets that beat what AI can make (characters, animations, materials, sounds) arrive in the project with their licences recorded, ready for the style sheet and the presentation packages.",

@@ -18,6 +18,25 @@ var extra : Array[Material] = []
 var count := 0
 
 var _cover : CanvasLayer
+## Whole things drawn with them, for what the quad cannot show (a shape's own kind of points makes another compile).
+var things : Array[Node3D] = []
+
+
+## The warm-up every region ends its loading with (WP-240; it was Taipei's alone: whoever loaded a save elsewhere met each halt in play): what is in its tree,
+## and what a fight, a fire, a throw or a power brings later. [param more]: the region's own.
+static func begin(region: Node, more: Array[Material] = []) -> ShaderWarmup:
+	var marks := MarkPictures.new()
+	marks.name = "MarkPictures"
+	region.add_child(marks)
+	var w := ShaderWarmup.new()
+	w.name = "ShaderWarmup"
+	w.extra.append_array(more)
+	w.extra.append_array(ImpactFx.materials())   # the first shot must not stall (WP-206)
+	w.extra.append_array(GunFx.materials())
+	w.extra.append_array(FireArea.materials())
+	w.things.append(BeehiveRack.new())
+	region.add_child(w)
+	return w
 
 
 func _ready() -> void:
@@ -61,6 +80,8 @@ static func collect(root: Node, into: Dictionary = {}) -> Dictionary:
 				if dp:
 					for s in dp.get_surface_count():
 						_add(into, dp.surface_get_material(s))
+		elif g is CPUParticles3D:
+			mesh = (g as CPUParticles3D).mesh
 		if mesh:
 			for i in mesh.get_surface_count():
 				_add(into, mesh.surface_get_material(i))
@@ -75,6 +96,8 @@ static func _add(into: Dictionary, m: Material) -> void:
 
 func _run() -> void:
 	var mats := collect(get_parent())
+	for t in things:
+		collect(t, mats)
 	for m in extra:
 		_add(mats, m)
 	count = mats.size()
@@ -96,6 +119,9 @@ func _run() -> void:
 		mi.position = Vector3((i % cols - cols * 0.5) * 0.006, floorf(float(i) / cols) * 0.006 - 0.05, -0.4)
 		holder.add_child(mi)
 		i += 1
+	for t in things:
+		holder.add_child(t)
+		t.position = Vector3(0, -0.6, -4.0)
 	for f in hold_frames:
 		await get_tree().process_frame
 	holder.queue_free()

@@ -15,6 +15,7 @@ var note : Label
 
 func _init() -> void:
 	layer = 20
+	add_to_group(&"covers_hud")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var bg := ColorRect.new()
 	bg.color = Color(0.05, 0.0, 0.0, 0.90)

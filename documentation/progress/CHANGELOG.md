@@ -2,6 +2,27 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0270 – 2026-12-31 – WP-240: what moves, what halts, what covers what
+
+**Added**
+- Reloading is seen: the gun comes up and the left hand brings the magazine, shells or bolt.
+- What is thrown is in Zhen's hand while he aims, and leaves it. It breaks as what it is: shards, brick, tiles.
+- Blasts with fire, smoke and a scorched patch; firecrackers that lie there as a string and crackle; a powder cloud from the extinguisher.
+- Signs to the lifts in the lobby of Taipei 101.
+
+**Fixed**
+- The dotted line that shows where a throw lands was drawn about 20 m away: nobody can have seen it.
+- During a lift ride the view rose through the cabin's roof; slits of light beside its doors.
+- Messages lay over the open inventory. They wait until it is closed; new ones stand in the free corner.
+- A spoken line covered "Return to the main menu" on the last page of an ending, and the death screen's last button in a small window.
+- "Rest" and "Sleep" shone through behind the journal.
+- A damaged car smoked grey balls.
+- Six place names in the test menu were cut off.
+- The game could freeze for good, by rare chance, while riding a lift or walking into Taipei 101 (old; found by a test that hung).
+
+**Changed**
+- Halts while playing: into the tower lobby 117 to 62 ms, the first thrown bottle 66 to 25, the first fire 82 to 23. What fights and powers need is made ready while every region loads, not only Taipei.
+
 ## Version 0269 – 2026-12-31 – WP-239: speed on a real Mac, real fire
 
 **Changed**

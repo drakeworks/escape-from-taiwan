@@ -90,7 +90,7 @@ const SPAWN_ZONES := [
 
 ## Points of interest (free roam, the world map): [id, label, player position, look at].
 const POIS := [
-	["zh_gate", "Zhonghe industrial park – the gate on Jian 1st Rd", Vector3(-292.0, 1.0, 0.0), Vector3(-330.0, 1.0, 0.0)],
+	["zh_gate", "Zhonghe industrial park – the gate", Vector3(-292.0, 1.0, 0.0), Vector3(-330.0, 1.0, 0.0)],
 	["zh_warehouse", "Zhonghe – Yong-feng warehouse A", Vector3(-382.8, 1.0, 23.0), Vector3(-370.0, 1.0, 40.0)],
 	["zh_forklift", "Zhonghe – the forklift in warehouse A", Vector3(-372.0, 1.0, 40.0), Vector3(-370.0, 1.0, 42.2)],
 	["zh_garage", "Zhonghe – Ta-Fa Auto Repair", Vector3(-321.0, 1.0, 12.0), Vector3(-321.0, 1.0, 30.0)],

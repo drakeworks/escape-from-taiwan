@@ -38,6 +38,8 @@ static func blast(tree: SceneTree, pos: Vector3, radius: float, damage: float, s
 	var flash := OmniLight3D.new()
 	flash.light_color = Color(1.0, 0.7, 0.35)
 	flash.light_energy = 6.0
+	ImpactFx.burst(tree, pos + Vector3(0, 0.35, 0), Vector3.UP, &"blast")      # WP-240: before, a blast was only a light
+	_scorch(tree, pos, radius * 0.75)
 	flash.omni_range = radius * 2.0
 	tree.current_scene.add_child(flash)
 	flash.global_position = pos + Vector3(0, 0.5, 0)
@@ -49,6 +51,22 @@ static func blast(tree: SceneTree, pos: Vector3, radius: float, damage: float, s
 		if c != source and (c as Node3D).global_position.distance_to(pos) < radius:
 			(c as ButaneProp).explode.call_deferred()
 	return hit
+
+
+## The ground a blast has blackened; it fades after a while (WP-240).
+static func _scorch(tree: SceneTree, pos: Vector3, size: float) -> void:
+	var d := Decal.new()
+	d.name = "Scorched"
+	d.size = Vector3(size, 1.0, size)
+	d.texture_albedo = FireArea.round_patch(FireArea.SCORCH)
+	d.modulate.a = 0.85
+	d.cull_mask = 1
+	tree.current_scene.add_child(d)
+	d.global_position = pos
+	var tw := d.create_tween()
+	tw.tween_interval(FireArea.MARK_STAYS)
+	tw.tween_property(d, "modulate:a", 0.0, 6.0)
+	tw.tween_callback(d.queue_free)
 
 
 static func fire(tree: SceneTree, pos: Vector3, radius: float, seconds: float, dps: float, source: Node = null) -> FireArea:

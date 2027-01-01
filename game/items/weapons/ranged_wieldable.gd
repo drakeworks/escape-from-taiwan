@@ -40,6 +40,8 @@ var spread_scale := 1.0
 var projectiles : Array = []
 var _cooldown := 0.0
 var _reload_t := 0.0
+var _reload_whole := 1.0
+var _reload_rounds := 1
 var _fx : Array = []   # [node, time left]
 ## Bumped by every equip: a late unequip (its animation still running) must not undo a newer equip of
 ## this same node (switching between two ranged items).
@@ -341,9 +343,21 @@ func start_reload() -> bool:
 		return false
 	state = Mode.RELOADING
 	_reload_t = def.reload_time * Skills.time_factor(&"weapons")   # WP-090
+	_reload_whole = maxf(_reload_t, 0.05)
+	_reload_rounds = mini(item.magazine() - item.rounds(), carried_ammo())
 	set_physics_process(true)
 	reload_started.emit()
 	return true
+
+
+## WP-240: how far the reload is, 0..1; -1 while it is not being reloaded (the hands show it: FPWeaponRig).
+func reload_progress() -> float:
+	return clampf(1.0 - _reload_t / _reload_whole, 0.0, 1.0) if state == Mode.RELOADING else -1.0
+
+
+## How often the left hand goes to the gun: once for a magazine, a spear or a ball, once a shell for the shotgun.
+func reload_motions() -> int:
+	return clampi(_reload_rounds, 1, 5) if def and def.ammo_item_id == &"ammo_12gauge" else 1
 
 
 func _finish_reload() -> void:

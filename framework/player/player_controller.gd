@@ -126,6 +126,8 @@ var WIGGLE_ON_CROUCHING_SPEED : float = 10.0
 ## STAIR HANDLING STUFF
 @export_group("Stair Handling")
 var is_step : bool = false
+## The last physics frame in which something (a lift) carried the player and set his height itself: no stairs meanwhile.
+var carried_frame := -1000
 var step_check_height : Vector3 = STEP_HEIGHT_DEFAULT / STEP_CHECK_COUNT
 var gravity_vec : Vector3 = Vector3.ZERO
 ## External shove added on top of the player's own movement ([method push]); m/s, decays at PUSH_DECAY.
@@ -791,8 +793,10 @@ func _physics_process(delta):
 
 	# STAIR HANDLING
 	is_step = false
+	# EFT (WP-240): in a moving lift the floor the physics server shows is a step behind; taken for a stair, it drew him down and sent his eyes up through the roof.
+	var carried := Engine.get_physics_frames() - carried_frame <= 2
 
-	if gravity_vec.y >= 0:
+	if gravity_vec.y >= 0 and !carried:
 		for i in range(STEP_CHECK_COUNT):
 			var step_height: Vector3 = STEP_HEIGHT_DEFAULT - i * step_check_height
 			var transform3d: Transform3D = global_transform
@@ -854,7 +858,7 @@ func _physics_process(delta):
 								break
 
 
-	if not is_step and is_on_floor():
+	if not is_step and is_on_floor() and !carried:
 		var step_height: Vector3 = STEP_HEIGHT_DEFAULT
 		var transform3d: Transform3D = global_transform
 		var motion: Vector3 = velocity * delta
@@ -910,7 +914,10 @@ func _physics_process(delta):
 		snap = Vector3.ZERO
 
 	_was_on_floor = is_on_floor()
+	var height := global_position.y
 	move_and_slide()
+	if carried:
+		global_position.y = height      # (the same stale floor would hold him down)
 
 	_process_footsteps()
 	_update_movement_state()

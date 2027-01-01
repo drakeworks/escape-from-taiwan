@@ -73,6 +73,7 @@ static func mesh(type: String, paint := Color(0.8, 0.8, 0.8), burnt := 0.0, by_c
 	var root := (load(DIR + type + ".gltf") as PackedScene).instantiate()
 	var src := (root.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh as ArrayMesh
 	root.free()
+	StreetKit.keep(src)
 	var out := src.duplicate() as ArrayMesh
 	var pictures : String = DIR + String(PICTURES.get(type, type))
 	var m := ShaderMaterial.new()

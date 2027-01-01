@@ -104,7 +104,15 @@ func run() -> void:
 	check(p.equipment.data.get_item(&"sidearm") == pistol and pic.equipped_wieldable_node == rw and rw.has_meta(&"fp_ads_fov") and !empty_shot and dry.size() == 1,
 		"the pistol goes to the sidearm slot and is wielded by the ranged node (can aim); with an empty magazine it only clicks")
 	p.inventory_data.pick_up_slot_data(ItemDatabase.make_slot(&"ammo_9mm", 17))
-	await _reload()
+	# WP-240: reloading is seen: the gun comes up, the left hand brings the magazine.
+	var rig := p.get_node("Neck/Head/FPRig") as FPWeaponRig
+	var seen := [0.0, false, false]
+	rw.start_reload()
+	while rw.state == RangedWieldable.Mode.RELOADING:
+		await get_tree().process_frame
+		seen = [maxf(seen[0], rig.reloading), seen[1] or (rig.arms_model().arms[-1].root as Node3D).visible, seen[2] or (rig._load != null and rig._load.visible)]
+	await frames(2)
+	check(seen[0] > 0.9 and seen[1] and seen[2], "reloading shows: the gun comes up (%.1f), the left hand (%s) brings the magazine (%s)" % seen)
 	var full_again := rw.start_reload()
 	check(pistol.rounds() == 12 and _count(&"ammo_9mm") == 5 and !full_again, "reloading takes 12 of the 17 carried rounds into the magazine; a full magazine does not reload")
 

@@ -19,6 +19,7 @@ const CONFIGS := [
 	["1680x1050", Vector2i(1680, 1050), 1.0, false],
 	["2560x1080", Vector2i(2560, 1080), 1.0, false],
 	["1280x800", Vector2i(1280, 800), 1.0, false],
+	["2560x1600", Vector2i(2560, 1600), 1.0, false],
 	["1280x720_gui1.5", Vector2i(1280, 720), 1.5, true],
 	["1280x800_gui1.5", Vector2i(1280, 800), 1.5, true],
 ]
@@ -185,6 +186,16 @@ func _clipped_by_scroll(c: Node) -> bool:
 	return false
 
 
+## Wholly outside the scrolling list it is in: nobody sees it.
+func _scrolled_out(c: Node, r: Rect2) -> bool:
+	var n := c.get_parent()
+	while n and n is Control:
+		if n is ScrollContainer and !_rect(n).grow(-2.0).intersects(r.grow(-r.size.y * 0.3)):
+			return true
+		n = n.get_parent()
+	return false
+
+
 func _add(cfg: String, c: Control, type: String, detail: String, r: Rect2) -> void:
 	var path := String(c.get_path())
 	issues.append({"screen": _screen, "config": cfg, "path": path, "type": type, "detail": detail,
@@ -218,7 +229,8 @@ func _measure(cfg: String) -> Array:
 				_add(cfg, c, "spills_parent", "out of %s by left %d, top %d, right %d, bottom %d px" % ([par.name] + sp.map(func(v): return maxi(0, int(v)))), r)
 		if !is_text:
 			continue
-		texts.append(c)
+		if !_scrolled_out(c, r):
+			texts.append(c)
 		# Text that does not fit its box.
 		if c is Label:
 			var l := c as Label

@@ -264,6 +264,7 @@ func _ready() -> void:
 	# WP-196 (D-268): the wharf's basin (quay walls 3.5 m), the river along the bank and the sea off the beach.
 	WorldEdge.setup(self, Rect2(-330.0, -112.0, 545.0, 260.0), "nesw", [[BASIN, SEA_Y], [Rect2(-1200.0, BANK_Z, 2400.0, 1200.0), SEA_Y],
 		[Rect2(-1200.0, -600.0, 1200.0 + LAND.position.x, 1200.0), SEA_Y]], -12.0)
+	ShaderWarmup.begin(self)      # (WP-240)
 	_arrive.call_deferred()
 
 

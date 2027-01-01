@@ -28,7 +28,9 @@ func run() -> void:
 	var ok := await wait_until(func(): return fp.is_ready("P:1") and fp.is_ready("T:1"), 10.0)
 	var nav : T101FloorNav = fp.floors["P:1"].nav if fp.floors.has("P:1") else null
 	var map : RID = get_tree().current_scene.get_world_3d().navigation_map
-	await frames(5)
+	(get_tree().current_scene.get_node("NearLinks") as NearLinks).all_back()      # he stands 150 m away: the link is off the map until he is near (WP-240)
+	await wait_until(func(): return fp.floors["P:1"].has("links"), 5.0)
+	await seconds(0.3)
 	var a := NavigationServer3D.map_get_closest_point(map, Vector3(20, 0.5, 20))
 	var b := NavigationServer3D.map_get_closest_point(map, Vector3(-100, 0.5, -20))
 	var path := NavigationServer3D.map_get_path(map, a, b, true)

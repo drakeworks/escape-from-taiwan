@@ -21,6 +21,8 @@ func run() -> void:
 	var region := get_tree().current_scene as TaipeiRegion
 	var warmed := await wait_until(func(): return region.warmed_materials > 0, 20.0)
 	await frames(5)
+	var marks := region.get_node_or_null("MarkPictures") as MarkPictures
+	check(marks != null and marks.count() >= 16, "the pictures of every mark a fight leaves are with the renderer before the first shot (%d)" % (marks.count() if marks else 0))      # WP-240
 	var left := get_tree().root.find_children("WarmupQuads", "", true, false).size() + get_tree().root.find_children("*", "ShaderWarmup", true, false).size()
 	check(warmed and region.warmed_materials >= T101Materials.ALL.size() and left == 0,
 		"shader warm-up drew %d materials at region start (the %d Taipei 101 materials included) and cleaned up" % [region.warmed_materials, T101Materials.ALL.size()])

@@ -105,6 +105,8 @@ static var _wall_mats := {}
 static var _dyes := {}
 static var _raw := {}
 static var _lock := Mutex.new()   # Taipei 101's floors are built on a worker thread (WP-204)
+static var _plain := {}
+static var _kept : Array[Material] = []      # see plain()
 static var _wet := 0.0
 static var _part_mat : ShaderMaterial
 static var _leaf_mat : ShaderMaterial
@@ -514,6 +516,32 @@ static func part_mesh(name: String) -> Mesh:
 	return m
 
 
+## A plain material, made once for all and never let go (WP-240). Godot 4.2 keeps the standard materials that wait for their shader in one list; one that is
+## thrown away while it still waits takes itself out without the list's lock. On the thread that builds Taipei 101's floors that could meet the main
+## thread's turn with the list: an endless loop, the game stood still. So nothing built there makes a standard material only to drop it.
+static func plain(key: String, colour: Color, rough: float, metal := 0.0) -> StandardMaterial3D:
+	_hold()
+	if !_plain.has(key):
+		var m := StandardMaterial3D.new()
+		m.albedo_color = colour
+		m.roughness = rough
+		m.metallic = metal
+		_plain[key] = m
+	var out : StandardMaterial3D = _plain[key]
+	_lock.unlock()
+	return out
+
+
+## The materials a model file brings, when others take their place: kept, for the same reason.
+static func keep(mesh: Mesh) -> void:
+	_hold()
+	for i in mesh.get_surface_count():
+		var m := mesh.surface_get_material(i)
+		if m is BaseMaterial3D and !_kept.has(m):
+			_kept.append(m)
+	_lock.unlock()
+
+
 static func _part_mesh(name: String) -> Mesh:
 	if !_meshes.has(name):
 		if !ResourceLoader.exists(DIR + name + ".gltf"):
@@ -522,6 +550,7 @@ static func _part_mesh(name: String) -> Mesh:
 			return _meshes[name]
 		var n := (load(DIR + name + ".gltf") as PackedScene).instantiate()
 		for mi : MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+			keep(mi.mesh)
 			mi.mesh.surface_set_material(0, leaf_material() if name.trim_suffix("_far") in LEAFY else part_material())
 			_meshes[name] = mi.mesh
 		n.free()
@@ -961,10 +990,7 @@ func pitched_roof(r: Rect2, y: float, rise: float, eave := 0.7, along_x_ := true
 			walls.quad(_m(key), put.call(g * long, s * half, y), put.call(g * long, s * half * 0.5, y + rise * 0.5), put.call(g * long, 0.0, y + rise), put.call(g * long, 0.0, y), out)
 	if !_named.has("ridge"):
 		_named["ridge"] = true
-		var m := StandardMaterial3D.new()
-		m.albedo_color = Color(0.40, 0.17, 0.11)
-		m.roughness = 0.8
-		walls.set_material("ridge", m)
+		walls.set_material("ridge", plain("ridge", Color(0.40, 0.17, 0.11), 0.8))
 	walls.tube("ridge", put.call(-long - 0.5, 0.0, y + rise + 0.22), put.call(long + 0.5, 0.0, y + rise + 0.22), 0.17, 8)
 	if solids:
 		var ang := atan2(rise, half)
@@ -1095,11 +1121,7 @@ func railing(a: Vector3, b: Vector3, high := 1.1, colour := "rail") -> void:
 		return
 	if !_named.has("rail"):
 		for c : Array in [["rail", Color(0.62, 0.64, 0.60)], ["rail_green", Color(0.16, 0.34, 0.26)], ["rail_red", Color(0.52, 0.12, 0.08)]]:
-			var m := StandardMaterial3D.new()
-			m.albedo_color = c[1]
-			m.roughness = 0.55
-			m.metallic = 0.25
-			walls.set_material(c[0], m)
+			walls.set_material(c[0], plain(c[0], c[1], 0.55, 0.25))
 			_named[c[0]] = true
 	var basis := Basis(Vector3.UP, atan2(-d.z, d.x))
 	var c := (a + b) * 0.5

@@ -25,6 +25,10 @@ var _light : OmniLight3D
 var _flames : MultiMeshInstance3D
 var _sparks : CPUParticles3D
 var _smoke : CPUParticles3D
+## Burnt ground, and what glows in it.
+const SCORCH := [Color(0.02, 0.016, 0.012, 1.0), Color(0.03, 0.025, 0.02, 0.92), Color(0.04, 0.035, 0.03, 0.0)]
+const EMBERS := [Color(1.0, 0.34, 0.06, 1.0), Color(0.55, 0.12, 0.01, 1.0), Color(0.0, 0.0, 0.0, 0.0)]
+static var _patches := {}
 var _burnt : Decal
 var _mat : ShaderMaterial
 var _age := 0.0
@@ -102,8 +106,8 @@ func _build(sheets: int, wide: float, tall: float) -> void:
 	_burnt = Decal.new()
 	_burnt.name = "Burnt"
 	_burnt.size = Vector3(maxf(wide, 0.25) * 2.5, 1.0, maxf(wide, 0.25) * 2.5)
-	_burnt.texture_albedo = _round([Color(0.02, 0.016, 0.012, 1.0), Color(0.03, 0.025, 0.02, 0.92), Color(0.04, 0.035, 0.03, 0.0)])
-	_burnt.texture_emission = _round([Color(1.0, 0.34, 0.06, 1.0), Color(0.55, 0.12, 0.01, 1.0), Color(0.0, 0.0, 0.0, 0.0)])
+	_burnt.texture_albedo = round_patch(SCORCH)
+	_burnt.texture_emission = round_patch(EMBERS)
 	_burnt.modulate.a = 0.0
 	_burnt.cull_mask = 1
 	add_child(_burnt)
@@ -111,8 +115,10 @@ func _build(sheets: int, wide: float, tall: float) -> void:
 		n.layers = 1 << 11      # the scorched patch is projected on everything of layer 1 in its box: it blackened the flames too
 
 
-## A round picture: the middle, two thirds of the way out, the rim.
-func _round(colours: Array[Color]) -> GradientTexture2D:
+## A round picture: the middle, two thirds of the way out, the rim. Made once for the same colours (MarkPictures keeps them ready).
+static func round_patch(colours: Array) -> GradientTexture2D:
+	if _patches.has(colours):
+		return _patches[colours]
 	var g := Gradient.new()
 	g.offsets = PackedFloat32Array([0.0, 0.62, 1.0])
 	g.colors = PackedColorArray(colours)
@@ -123,6 +129,7 @@ func _round(colours: Array[Color]) -> GradientTexture2D:
 	t.fill_to = Vector2(1.0, 0.5)
 	t.width = 64
 	t.height = 64
+	_patches[colours] = t
 	return t
 
 
@@ -157,6 +164,13 @@ func _drift(amount: int, life: float, wide: float, size: float, speed: float) ->
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var q := QuadMesh.new()
 	q.size = Vector2.ONE * size
+	q.material = puff_material()
+	p.mesh = q
+	add_child(p)
+	return p
+
+
+static func puff_material() -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -166,10 +180,14 @@ func _drift(amount: int, life: float, wide: float, size: float, speed: float) ->
 	m.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA      # not a sheet of smoke across one's eyes
 	m.distance_fade_min_distance = 0.4
 	m.distance_fade_max_distance = 1.6
-	q.material = m
-	p.mesh = q
-	add_child(p)
-	return p
+	return m
+
+
+## For the shader warm-up: the first fire of a game made the picture stand still (WP-240).
+static func materials() -> Array[Material]:
+	var f := ShaderMaterial.new()
+	f.shader = preload("res://game/systems/combat/flame.gdshader")
+	return [f, puff_material()]
 
 
 ## The look, frame by frame: it catches, wavers and goes out.

@@ -164,13 +164,13 @@ func run() -> void:
 	await wait_until(func(): return rw.projectiles.is_empty(), 3.0)
 	await seconds(0.3)
 	var flares := _fires().filter(func(f): return f.flare)
-	var lure_day := noises.filter(func(e): return e.type == NoiseEvent.Type.ALARM)
+	var lure_day := noises.filter(func(e): return e.type == NoiseEvent.Type.ALARM and flares.any(func(f): return e.position.distance_to(f.global_position) < 1.0))      # (the garbage truck plays in the next street)
 	var env := get_tree().get_first_node_in_group(&"environment_controller")
 	if env and env.has_method("set_time_of_day"):
 		env.set_time_of_day(23.0)
 	noises.clear()
 	await seconds(2.3)
-	var lure_night := noises.filter(func(e): return e.type == NoiseEvent.Type.ALARM)
+	var lure_night := noises.filter(func(e): return e.type == NoiseEvent.Type.ALARM and flares.any(func(f): return e.position.distance_to(f.global_position) < 1.0))
 	var red : bool = flares.size() == 1 and flares[0]._light.light_color.r > 0.9 and flares[0]._light.light_color.g < 0.3
 	check(fg.rounds() == 0 and red and lure_day.size() >= 1 and is_equal_approx(lure_day[0].radius, 10.0) and lure_night.size() >= 1 and is_equal_approx(lure_night[0].radius, 25.0)
 		and flares[0].seconds > 15.0,

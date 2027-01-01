@@ -74,6 +74,9 @@ static func prewarm() -> void:
 	T101LiftPlan.shafts()
 	T101Fit.new_kit()
 	T101Offices.config()
+	RoomKit.prewarm()      # (WP-240: StreetKit.plain says why)
+	for k in T101Fit.LAMPS:
+		T101Fit.lamp(k)
 
 
 func is_building(key := "") -> bool:

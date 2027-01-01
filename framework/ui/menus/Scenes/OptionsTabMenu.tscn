@@ -13,6 +13,7 @@
 custom_minimum_size = Vector2(500, 500)
 offset_right = 500.0
 offset_bottom = 500.0
+theme = ExtResource("1_6plem")
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("5_23wn5")
 current_tab = 1

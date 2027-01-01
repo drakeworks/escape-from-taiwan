@@ -206,6 +206,7 @@ func _ready() -> void:
 	_zones.call_deferred()
 	weather = RegionWeather.setup(self, [APRON, TAXIWAY], G)   # WP-093 stage 4: the story clock and the weather here too
 	WorldEdge.setup(self, Rect2(AREA.position, AREA.size + Vector2(0.0, 5.0)), "nesw", [], -12.0)   # WP-196 (D-268): over the hoardings
+	ShaderWarmup.begin(self)      # (WP-240)
 	_arrive.call_deferred()
 
 

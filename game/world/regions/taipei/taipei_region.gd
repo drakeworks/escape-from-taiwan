@@ -114,6 +114,9 @@ func _set_edge_matching(on: bool) -> void:
 func _ready() -> void:
 	show_controls_card = false   # the tower demo's card (WP-193)
 	_set_edge_matching(false)
+	var near := NearLinks.new()
+	near.name = "NearLinks"
+	add_child(near)
 	_add_exits()
 	if GameMode.is_story():
 		weather = Weather.new()
@@ -221,14 +224,10 @@ func _ready() -> void:
 		route_dressing = RouteDressing.build(self, outer_roads(), outer_exclusions(), 181)
 	# WP-139: compile every shader now, behind a cover, instead of hitching when a street, shop or tower
 	# storey first comes into view. The tower's storeys are built later: their materials are added by hand.
-	var warmup := ShaderWarmup.new()
-	warmup.name = "ShaderWarmup"
+	var tower : Array[Material] = []
 	for k in T101Materials.ALL:
-		warmup.extra.append(T101Materials.get_material(k))
-	warmup.extra.append_array(ImpactFx.materials())   # the first shot must not stall (WP-206)
-	warmup.extra.append_array(GunFx.materials())
-	warmup.finished.connect(func(n: int): warmed_materials = n)
-	add_child(warmup)
+		tower.append(T101Materials.get_material(k))
+	ShaderWarmup.begin(self, tower).finished.connect(func(n: int): warmed_materials = n)
 
 
 ## WP-181 (D-252): the parts of Taipei's roads (T101SiteLayout.ROADS) that lie wholly beyond the tower's

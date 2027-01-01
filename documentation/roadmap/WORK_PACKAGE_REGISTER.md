@@ -8,7 +8,7 @@ Master list of every work package. **Status values:** NOT STARTED, PLANNED, IN P
 - **Scope:** S = small (under ~300 lines), M = one full session, L = large; split before starting if it will not fit one session.
 - **Completion evidence** is recorded in the detailed file's 'Completion record' and in `progress/DEVELOPMENT_LOG.md`.
 
-Total: 239 work packages (233 detailed, 6 outline).
+Total: 240 work packages (234 detailed, 6 outline).
 
 ## P0: Project audit and management system
 
@@ -362,6 +362,7 @@ Total: 239 work packages (233 detailed, 6 outline).
 | WP-237 | [Small leftovers of 0266: falls among scooters, the null meshes (KI-099)](../work_packages/WP-237.md) | P2 | COMPLETE | S | M5 | WP-231, WP-235 | Bodies beside scooters, not in them; a quiet log | test_eft_body_motion fails before and passes after; no null-mesh line at a load of Taipei; the dress looked at frame by frame. | test_eft_body_motion: sixteen fall beside a row of scooters.; street_films.gd fall_scooters, before and after. | Checkpoint 0267; DEVELOPMENT_LOG.md |
 | WP-238 | [Everything that can be put right without the owner's playthrough](../work_packages/WP-238.md) | P1 | COMPLETE | M | M5 | WP-237 | No arm in a step, no unfinished walking surface, no lamp burning at noon, no bare story room, nothing that flickers | What was found is corrected and seen again; each kind of fault has a check that fails on the old state. | test_eft_body_motion (24 falls on a stair), test_eft_nav_joins (no unfinished surface), test_eft_region_looks (lamps dark at noon), test_eft_route_departure (names stay on their boards), test_eft_street_kit (the temple roof's ceiling), test_eft_nangang_lab (rooms furnished), test_t101_upper (pictures clear of their frames).; The tests of every place touched. | Checkpoint 0268; DEVELOPMENT_LOG.md |
 | WP-239 | [Speed on a real Mac: measured, four graphics levels; real fire; rain near the eye](../work_packages/WP-239.md) | P1 | COMPLETE | M | M5 | WP-238, WP-161 | About 50 to 60 frames a second in central Taipei, more elsewhere | Measured before and after at the same places; the pictures of the old and the new Medium hardly differ. | test_eft_time_of_day (what each level has), test_eft_macos (old options files), test_eft_throwables (the fire's look, a light that does not jump, the scorched patch).; tools/qa/perf/frame_times.gd. | Checkpoint 0269; DEVELOPMENT_LOG.md |
+| WP-240 | [Everything that moves filmed, halts while playing, every menu at the owner's screen size](../work_packages/WP-240.md) | P1 | COMPLETE | L | M5 | WP-238, WP-239 | No halt above 120 ms in play; nothing on a screen cut off or covered | Pictures before and after; frame times before and after in perf_0270_stutter.md; ui_sizes without an issue. | test_eft_near_links, test_eft_throwables, test_eft_ranged, test_eft_smoothness, test_t101_elevators, test_t101_floor_materials; tools/qa/bots/acts_1_2, act_3, act_4. | Checkpoint 0270; DEVELOPMENT_LOG.md |
 
 ## P26: Optimisation and performance
 

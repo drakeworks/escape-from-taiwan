@@ -122,6 +122,8 @@ func _on_external_ui_toggle(is_showing:bool):
 func _on_set_hint_prompt(passed_int_icon, passed_hint_text):
 	var instanced_hint = hint_component.instantiate()
 	hint_area.add_child(instanced_hint)
+	if bool(get("is_inventory_open")):
+		instanced_hint.widest = 0.3
 	instanced_hint.set_hint(passed_int_icon,passed_hint_text)
 
 
@@ -152,6 +154,25 @@ func _on_restart_button_pressed():
 # prompts drawn over it; the prompts follow the flag whoever sets it.
 func _process(_delta: float) -> void:
 	if player and prompt_area:
-		var show_prompts := !bool(player.get("is_showing_ui"))
-		if prompt_area.visible != show_prompts:
-			prompt_area.visible = show_prompts
+		var screen := bool(player.get("is_showing_ui")) or get_tree().get_nodes_in_group(&"hud_page").any(func(n): return (n as Control).is_visible_in_tree())
+		if prompt_area.visible == screen:
+			prompt_area.visible = !screen
+		_set_hints_aside(screen)
+
+
+# WP-240: messages lay over the open inventory. Those already up wait, unread time and all, until the screen is closed;
+# one that comes while the inventory is open (it often answers what was done there) stands in the free corner, bottom right.
+var _screen_was := false
+
+func _set_hints_aside(screen: bool) -> void:
+	if screen != _screen_was:
+		_screen_was = screen
+		for h in hint_area.get_children():
+			if h.has_method("hold"):
+				h.hold(screen)
+	var corner := screen and bool(get("is_inventory_open"))
+	if corner:
+		var vis := hint_area.get_viewport_rect().size
+		hint_area.position = Vector2(vis.x * 0.6, vis.y - hint_area.get_combined_minimum_size().y - 16.0)
+	else:
+		hint_area.position = Vector2(0.0, 8.0)

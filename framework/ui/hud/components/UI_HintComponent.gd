@@ -16,6 +16,8 @@ var tween_time: float = 0.5
 var hint_time: float = 4.5
 var fade_in_tween : Tween
 var fade_out_tween : Tween
+## How much of the screen's width the words may take before they wrap.
+var widest := 0.45
 
 
 
@@ -34,7 +36,7 @@ func set_hint(passed_hint_icon:Texture2D, passed_hint_text:String):
 	hint_text.text = passed_hint_text
 	# EFT (WP-193): a long hint wraps at about half the screen instead of running off its right edge (it did at a
 	# large GUI scale).
-	var max_w := get_viewport_rect().size.x * 0.45 if is_inside_tree() else 520.0
+	var max_w := get_viewport_rect().size.x * widest if is_inside_tree() else 520.0
 	var font := hint_text.get_theme_font(&"font")
 	var fs := hint_text.get_theme_font_size(&"font_size")
 	var w := font.get_string_size(passed_hint_text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x if font else 0.0
@@ -51,6 +53,12 @@ func set_hint(passed_hint_icon:Texture2D, passed_hint_text:String):
 
 	# Starts the timer that sets how long the hint is going to be displayed: time enough to read it (WP-196).
 	hint_timer.start(clampf(READ_BASE + passed_hint_text.length() / READ_CHARS, hint_time, READ_MAX))
+
+
+## Out of sight, its time standing still, while a screen is open (WP-240).
+func hold(on: bool) -> void:
+	visible = !on
+	hint_timer.paused = on
 
 
 func on_hint_timeout():

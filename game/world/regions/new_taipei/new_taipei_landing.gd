@@ -162,6 +162,7 @@ func _ready() -> void:
 	weather = RegionWeather.setup(self, [YongheTown.YONGHE_W, YongheTown.ZHULIN], YongheTown.G)   # WP-093 stage 4: the story clock and the weather here too
 	# WP-196 (D-268): the river cannot be climbed out of (its wall is 2.5 m), and its bed and the bridge end at x 112.
 	WorldEdge.setup(self, NAV_BOUNDS, "nesw", [[Rect2(BANK_X, -400.0, 400.0, 800.0), -1.2]], -12.0)
+	ShaderWarmup.begin(self)      # (WP-240)
 	_arrive.call_deferred()
 
 

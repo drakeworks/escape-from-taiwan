@@ -170,6 +170,7 @@ func _her_window(lit: bool) -> void:
 		steam = CPUParticles3D.new()
 		steam.amount = 44
 		steam.lifetime = 3.2
+		steam.preprocess = steam.lifetime      # (all have risen: one that has not is a black ball, WP-240)
 		steam.direction = Vector3(0, 1, -0.35)
 		steam.spread = 14.0
 		steam.gravity = Vector3(0, 0.25, 0)

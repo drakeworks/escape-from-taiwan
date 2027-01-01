@@ -51,6 +51,10 @@ var _acc : Node = null
 var _short := Vector3.ZERO         # how far his body's hand is from where he would see it himself (m, world)
 ## WP-218: 0 the weapon in hand, 1 put down below the view while his hands do something else (a power: meta "hands_busy" on the player).
 var put_down := 0.0
+## WP-240: 0..1, how far the gun is up and tipped over for reloading; and what the left hand brings to it.
+var reloading := 0.0
+var _load : MeshInstance3D = null
+var _load_of : StringName = &""
 
 
 func _ready() -> void:
@@ -159,7 +163,7 @@ func _process(delta: float) -> void:
 		return
 	var ib := get_node_or_null(^"/root/InputBindings")   # WP-121: hold or toggle
 	var pressed : bool = ib.is_held(&"action_secondary") if ib else Input.is_action_pressed("action_secondary")
-	var want : bool = can_ads() and pressed and put_down <= 0.0 and !player.is_movement_paused and !player.get("is_showing_ui")
+	var want : bool = can_ads() and pressed and put_down <= 0.0 and reload_progress(w) < 0.0 and !player.is_movement_paused and !player.get("is_showing_ui")
 	if want != aiming:
 		_set_aiming(want)
 	ads_t = move_toward(ads_t, 1.0 if aiming else 0.0, ads_speed * delta)
@@ -173,6 +177,7 @@ func _process(delta: float) -> void:
 	else:
 		_bob_phase = lerpf(_bob_phase, roundf(_bob_phase / PI) * PI, clampf(delta * 6.0, 0.0, 1.0))
 	put_down = move_toward(put_down, 1.0 if player.has_meta(&"hands_busy") else 0.0, delta * (7.0 if player.has_meta(&"hands_busy") else 3.5))
+	reloading = move_toward(reloading, 1.0 if reload_progress(w) >= 0.0 else 0.0, delta * 5.0)
 	_recoil = lerpf(_recoil, 0.0, clampf(recoil_return * delta, 0.0, 1.0))
 	_apply(speed)
 	_align_hand(w)
@@ -188,7 +193,7 @@ func _from_outside(body: ZhenBodyArms, w: Node3D) -> void:
 		return
 	var two := bool(w.get_meta(&"fp_two_handed", false))
 	(m.arms[1].root as Node3D).visible = body == null
-	(m.arms[-1].root as Node3D).visible = body == null and two
+	(m.arms[-1].root as Node3D).visible = body == null and (two or reload_progress(w) >= 0.0)
 	if body == null or put_down >= 0.25:
 		return
 	for side in ([1, -1] if two else [1]):
@@ -214,6 +219,14 @@ func _apply(speed: float) -> void:
 	var bob := Vector3(cos(_bob_phase) * bob_amount * bob_s, absf(sin(_bob_phase)) * bob_amount * bob_s, 0.0)
 	wieldables.position = _base_pos + ads_offset * ads_t + bob + Vector3(0, -0.75 * put_down * put_down, _recoil + 0.12 * put_down)
 	wieldables.rotation = _base_rot + Vector3(-_sway.y, -_sway.x, -_sway.x * 0.5)
+	if reloading > 0.0 and w:      # turned about the gun's own grip, not about his eyes
+		var k := smoothstep(0.0, 1.0, reloading)
+		var knock := 0.0
+		if reload_progress(w) >= 0.0:
+			knock = maxf(0.0, 1.0 - absf(reload_stroke(w).x - 1.0) * 6.0) * motion()
+		var turn := Basis.from_euler(RELOAD_TURN * k)
+		wieldables.position += w.position - turn * w.position + (RELOAD_SHIFT + Vector3(0, float(RELOAD_LIFT.get(w.def.ammo_item_id, 0.0)) if w.get("def") else 0.0, 0) + Vector3(0, 0.008, 0.012) * knock) * k
+		wieldables.rotation += RELOAD_TURN * k
 	var fov := lerpf(base_fov, float(w.get_meta(&"fp_ads_fov", base_fov)) if w else base_fov, ads_t)
 	if cam_ctrl and cam_ctrl.get("target_fov") != null:
 		cam_ctrl.set("target_fov", fov)
@@ -254,7 +267,8 @@ func _align_hand(w: Node3D) -> void:
 	if m == null or !m.is_inside_tree():
 		return
 	var two := bool(w.get_meta(&"fp_two_handed", false))
-	(m.arms[-1].root as Node3D).visible = two
+	var going := reload_progress(w)
+	(m.arms[-1].root as Node3D).visible = two or going >= 0.0
 	var grip := w.to_global(w.get_meta(&"fp_grip", Vector3.ZERO) as Vector3)
 	arms.position = (arms.get_parent() as Node3D).to_local(grip) - HAND_R
 	var left : Variant = left_grip_point(w) if two else null
@@ -264,6 +278,96 @@ func _align_hand(w: Node3D) -> void:
 	m.hold(1, HAND_R, turn * (wb * (_handles[&"R"].axis as Vector3)), _handles[&"R"].pose, _handles[&"R"].radius, arms.position)
 	if left != null:
 		m.hold(-1, m.to_local((left as Vector3) + wb * (_handles[&"L"].off as Vector3)), turn * (wb * (_handles[&"L"].axis as Vector3)), _handles[&"L"].pose, _handles[&"L"].radius, arms.position)
+	_hold_load(w, m, left, going, turn)
+
+
+#region Reloading (WP-240)
+const RELOAD_TURN := Vector3(0.30, 0.22, -0.38)
+const RELOAD_SHIFT := Vector3(-0.07, 0.05, 0.03)
+## The left hand comes from here (in the camera's space): below the view, where his pockets are.
+const POCKET := Vector3(-0.20, -0.62, -0.30)
+## Where each thing is put in: along the line from grip to muzzle, and down from it (m); and how the fingers hold it.
+const LOAD_AT := {&"ammo_9mm": [0.0, 0.11], &"nails": [0.12, 0.10], &"ammo_12gauge": [0.28, 0.035], &"flare_cartridge": [0.35, 0.02],
+	&"rebar": [0.45, 0.0], &"speargun_spear": [0.42, 0.0], &"steel_balls": [0.75, -0.02]}
+## Guns loaded from below come up higher, or the left hand would do it out of sight.
+const RELOAD_LIFT := {&"ammo_9mm": 0.13, &"nails": 0.12, &"flare_cartridge": 0.04, &"steel_balls": 0.04}
+
+
+func reload_progress(w: Node3D) -> float:
+	return w.reload_progress() if w and w.has_method(&"reload_progress") else -1.0
+
+
+## The left hand now: x 0 in the pocket .. 1 at the gun; y 1 on the way there (with something in it), 0 on the way back.
+func reload_stroke(w: Node3D) -> Vector2:
+	var t := clampf((reload_progress(w) - 0.12) / 0.76, 0.0, 1.0) * float(w.reload_motions())
+	var c := 1.0 if t >= w.reload_motions() else fposmod(t, 1.0)
+	return Vector2(smoothstep(0.05, 0.55, c), 1.0) if c < 0.68 else Vector2(1.0 - smoothstep(0.68, 1.0, c), 0.0)
+
+
+func load_point(w: Node3D) -> Vector3:
+	var v := w.get("visual") as CatalogVisual
+	var g := v.socket(&"grip") if v else null
+	var e := v.socket(&"muzzle") if v else null
+	var a := g.global_position if g else w.global_position
+	var b := e.global_position if e else a - w.global_basis.z * 0.3
+	var at : Array = LOAD_AT.get(w.def.ammo_item_id, [0.0, 0.1])
+	return a.lerp(b, at[0]) - w.global_basis.y.normalized() * float(at[1])
+
+
+func _hold_load(w: Node3D, m: FPArms, left: Variant, going: float, turn: Basis) -> void:
+	if going < 0.0:
+		if _load:
+			_load.visible = false
+		return
+	var s := reload_stroke(w)
+	var pocket := camera.global_transform * POCKET
+	var from := pocket
+	if left != null and (going < 0.12 or going > 0.88):      # it leaves the fore-end first and goes back to it last
+		from = pocket.lerp(left as Vector3, 1.0 - smoothstep(0.0, 0.12, going) if going < 0.5 else smoothstep(0.88, 1.0, going))
+	var at := from.lerp(load_point(w), s.x)
+	var fwd := -w.global_basis.z.normalized()
+	m.hold(-1, m.to_local(at), turn * fwd, &"medium", 0.014, arms.position)
+	if _load_of != w.def.ammo_item_id:
+		_load_of = w.def.ammo_item_id
+		if _load == null:
+			_load = MeshInstance3D.new()
+			_load.name = "Load"
+			arms_space.add_child(_load)
+		_load.mesh = _made(_load_of == &"ammo_12gauge") if _load_of in [&"ammo_9mm", &"nails", &"ammo_12gauge"] else ItemModels.shot(_load_of)
+		for i in _load.mesh.get_surface_count():
+			_load.set_surface_override_material(i, load(InHand.HELD))
+		_load.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_load.custom_aabb = AABB(Vector3(-3, -3, -3), Vector3(6, 6, 6))
+	_load.visible = s.y > 0.5
+	_load.global_transform = Transform3D(w.global_basis.orthonormalized(), at + (w.global_basis.y.normalized() * 0.04 if _load_of in [&"ammo_9mm", &"nails"] else Vector3.ZERO))
+
+
+## What has no model of its own: a dark magazine (11 cm), a red shotgun shell.
+static func _made(shell: bool) -> Mesh:
+	var prim : PrimitiveMesh
+	if shell:
+		prim = CylinderMesh.new()
+		prim.top_radius = 0.0095
+		prim.bottom_radius = 0.0095
+		prim.height = 0.062
+		prim.radial_segments = 14
+	else:
+		prim = BoxMesh.new()
+		prim.size = Vector3(0.020, 0.085, 0.030)
+	var a := prim.get_mesh_arrays()
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var lie := Basis(Vector3.RIGHT, -PI * 0.5) if shell else Basis.IDENTITY
+	for i in a[Mesh.ARRAY_INDEX]:
+		var v : Vector3 = a[Mesh.ARRAY_VERTEX][i]
+		var brass : bool = shell and v.y < 0.0 and a[Mesh.ARRAY_NORMAL][i].y < -0.5
+		st.set_color(Color(0.80, 0.68, 0.40) if brass else (Color(0.80, 0.16, 0.13) if shell else Color(0.24, 0.24, 0.25)))      # (the square root of the colour)
+		st.set_uv2(Vector2(0.35, 0.9) if brass else Vector2(0.5, 0.0 if shell else 0.6))
+		st.set_uv(Vector2.ZERO)
+		st.set_normal(lie * a[Mesh.ARRAY_NORMAL][i])
+		st.add_vertex(lie * v)
+	return st.commit()
+#endregion
 
 
 ## Reads the handles of [param w] (WP-147): once per item and model; their axes are kept in the item's own space.

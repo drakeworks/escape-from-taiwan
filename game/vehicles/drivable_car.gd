@@ -262,16 +262,22 @@ func _build() -> void:
 	smoke.initial_velocity_min = 0.6
 	smoke.initial_velocity_max = 1.4
 	smoke.gravity = Vector3(0, 0.4, 0)
-	smoke.scale_amount_min = 0.5
-	smoke.scale_amount_max = 1.4
-	var puff := SphereMesh.new()
-	puff.radius = 0.25
-	puff.height = 0.5
-	var sm := StandardMaterial3D.new()
-	sm.albedo_color = Color(0.35, 0.35, 0.35, 0.55)
-	sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	puff.material = sm
+	smoke.scale_amount_min = 0.7      # (WP-240: soft puffs that grow and thin out, as over a fire; they were grey balls)
+	smoke.scale_amount_max = 1.5
+	smoke.angle_max = 360.0
+	var grow := Curve.new()
+	grow.add_point(Vector2(0.0, 0.35))
+	grow.add_point(Vector2(1.0, 1.0))
+	smoke.scale_amount_curve = grow
+	var thin := Gradient.new()
+	thin.offsets = PackedFloat32Array([0.0, 0.15, 1.0])
+	thin.colors = PackedColorArray([Color(0.3, 0.3, 0.3, 0.0), Color(0.34, 0.34, 0.34, 0.5), Color(0.5, 0.5, 0.5, 0.0)])
+	smoke.color_ramp = thin
+	var puff := QuadMesh.new()
+	puff.size = Vector2(1.0, 1.0)
+	var soft := FireArea.puff_material()
+	soft.billboard_keep_scale = true      # without it a puff that has not risen yet is drawn full size: a black ball on the bonnet
+	puff.material = soft
 	smoke.mesh = puff
 	smoke.position = Vector3(0, 0.9, (lay["size"] as Vector3).z * 0.38)
 	add_child(smoke)

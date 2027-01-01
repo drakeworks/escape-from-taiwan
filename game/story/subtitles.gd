@@ -63,6 +63,14 @@ func _ready() -> void:
 	panel.hide()
 
 
+## A screen that covers the display (the death screen, the end card) has its buttons where the line stands: the line goes down to the edge (WP-240).
+func _process(_delta: float) -> void:
+	if panel.visible:
+		var low := get_tree().get_nodes_in_group(&"covers_hud").any(func(n): return (n as CanvasLayer).visible)
+		panel.offset_top = -56.0 if low else -230.0
+		panel.offset_bottom = -12.0 if low else -186.0
+
+
 func show_line(speaker: String, text: String) -> void:
 	current_speaker = speaker
 	current_text = text

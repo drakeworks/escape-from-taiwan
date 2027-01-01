@@ -3155,6 +3155,15 @@ The user's M1 manual checklist; then M2 planning.
 - **Tests:** test_eft_accessibility 5/5. Full QA (D-096): import 0 errors, project check OK (664 scripts, 314 scenes, 377 resources), 17 scenes clean, 167/167 tests on the first run; the load test 18/18.
 - **D-096:** the next full QA is due with 0156.
 
+## 0270 – 2026-12-31 – WP-240 (D-309)
+
+- **What:** three of the seven checks proposed to the owner: films of everything that moves (tools/qa/visual/action_films.gd), halts while playing (tools/qa/perf/stutter.gd, perf/perf_0270_stutter.md), thirty screens at eight sizes (ui_sizes.gd, 2560x1600 added).
+- **Learned:** a tool can look like a bug: "Taipei does not load" was the tool's clock running ahead under --fixed-fps; an infected that ran away, and one that attacked backwards, had been set up wrongly by the film. A node that becomes top_level keeps the place it had. The ui_sizes check does not see what lies over what on different layers: look at the pictures.
+- **Tests:** the tests round it pass: weapons and throwing (near_links, ranged, ranged_improvised, throwables, impact_fx, firearms_rare, melee_arsenal, fp_arms, fp_weapon, hands, hand_poses, power_hands, powers, item_models), Taipei and Taipei 101 (act2_daan, city_routes, nav_joins, population, leak_watch, leak_watch_taipei, smoothness, bare_places, t101 elevators, floor_materials, infected_floors, infected_mall, level, life, nav_cache, streaming_perf, trim), the other regions (keelung, keelung_port, songshan, tamsui, yonghe_town, zhonghe_south, zhonghe_industrial, regions, region_weather, region_looks, region_threat, act3_tamsui, act4_keelung), vehicles, menus, hints, death, endings, side_order, graphics_audit, graphics_regions, licensing, wording. Three tests were put right: two asked for a path before the links had joined, one took the garbage truck's music for the flare's. The full QA was not run: the last is 0268's.
+- **The freeze (KI-106):** test_t101_elevators hung twice with `p_elem->_root != this`. A sample of the hung program showed the building thread in `load()` of a part, making its StandardMaterial3D, and the main thread walking the engine's list of changed materials for ever. A program of forty lines without the game's code fails the same way, and does not when the materials are kept. test_t101_floor_materials fails on 0269 and passes now; the lift ride ran 27 times without a hang. **Rule:** on a thread, never make or load a standard material only to drop it.
+- **The story by robot** (tools/qa/bots, begun before the last changes of this package, the freeze's cure among them): Acts 1 to 3 and all five ways out: 119 objectives, 200 saves loaded, no problem. Four objectives have no marker, rightly: they come over the radio or stand round the player.
+- **Not done:** a gamepad's prompts were not looked at again; the full QA was not run.
+
 ## 0269 – 2026-12-31 – WP-239 (D-308)
 
 - **What:** the frame rates the owner was asked for can be measured here: this is his Mac. See progress/perf/perf_0269_m1.md.

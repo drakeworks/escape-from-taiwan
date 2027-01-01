@@ -99,14 +99,14 @@ const SPAWN_ZONES := [
 ## Points of interest: [id, label, player position, look at].
 const POIS := [
 	["zs_school_gate", "Zhonghe – Zhu-an Elementary School, the gate", Vector3(-160.0, 1.0, -100.0), Vector3(-190.0, 1.0, -100.0)],
-	["zs_classroom", "Zhu-an Elementary – the classrooms' corridor", Vector3(-267.0, 1.0, -132.8), Vector3(-266.0, 1.0, -140.0)],
-	["zs_shelter", "Zhu-an Elementary – the evacuation shelter (the gym)", Vector3(-194.5, 1.0, -110.0), Vector3(-194.5, 1.0, -125.0)],
+	["zs_classroom", "Zhu-an Elementary – the classrooms", Vector3(-267.0, 1.0, -132.8), Vector3(-266.0, 1.0, -140.0)],
+	["zs_shelter", "Zhu-an Elementary – the shelter (gym)", Vector3(-194.5, 1.0, -110.0), Vector3(-194.5, 1.0, -125.0)],
 	["zs_hospital", "Zhonghe – An-he Hospital, the emergency entrance", Vector3(-120.0, 1.0, -96.0), Vector3(-106.0, 3.0, -118.0)],
 	["zs_er", "An-he Hospital – the emergency hall", Vector3(-110.0, 1.0, -120.5), Vector3(-104.0, 1.0, -128.0)],
 	["zs_tunnel", "Zhonghe – the Honglu tunnel", Vector3(-152.0, 1.0, -150.0), Vector3(-152.0, 2.0, -180.0)],
 	["zs_nanshan_rd", "Zhonghe – Nanshan Rd, the foot of Honglu Mountain", Vector3(-200.0, 1.0, -151.0), Vector3(-260.0, 4.0, -156.0)],
-	["zs_settlement", "Honglu Mountain – the hillside settlement", Vector3(-240.0, 5.0, -160.0), Vector3(-200.0, 5.0, -165.0)],
-	["zs_earth_god", "Honglu Mountain – the Earth God and the Fude Temple", Vector3(-236.0, 13.0, -194.0), Vector3(-236.0, 18.0, -206.0)],
+	["zs_settlement", "Honglu Mountain – the settlement", Vector3(-240.0, 5.0, -160.0), Vector3(-200.0, 5.0, -165.0)],
+	["zs_earth_god", "Honglu Mountain – the Fude Temple", Vector3(-236.0, 13.0, -194.0), Vector3(-236.0, 18.0, -206.0)],
 	["zs_lookout", "Honglu Mountain – the lookout", Vector3(-188.0, 13.0, -196.0), Vector3(-200.0, 6.0, -120.0)],
 ]
 

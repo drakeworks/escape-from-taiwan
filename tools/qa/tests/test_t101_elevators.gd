@@ -30,9 +30,14 @@ func run() -> void:
 	l1.request(20)
 	check(await wait_until(func(): return l1.is_moving(), 12.0), "L1 departs after the doors close")
 	var heights := []
-	for i in 20:
-		await frames(3)
-		heights.append(l1.cab_height())
+	var eyes := p.get_node("Neck/Head/Eyes/Camera") as Node3D
+	var eye := [INF, -INF]      # WP-240: his eyes climbed through the cab's roof while his body stayed where it was
+	for i in 60:
+		await frames(1)
+		if i % 3 == 0:
+			heights.append(l1.cab_height())
+		eye = [minf(eye[0], eyes.global_position.y - l1.cab_height()), maxf(eye[1], eyes.global_position.y - l1.cab_height())]
+	check(eye[1] - eye[0] < 0.05 and eye[1] < 1.85, "and his eyes with him (%.2f to %.2f m over the cab's floor)" % eye)
 	var monotonic := true
 	for i in range(1, heights.size()):
 		if heights[i] < heights[i - 1] - 0.0001:

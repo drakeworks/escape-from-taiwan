@@ -22,6 +22,7 @@ const POSES := {
 	&"bar": [[62, 66, 34, -5, 0], [64, 70, 36, -1, 0], [66, 70, 36, 4, 0], [66, 66, 34, 10, 0], [26, 30, 26, -6, 0]],
 	&"slab": [[10, 16, 14, 1, 0], [8, 16, 14, 0, 0], [10, 18, 16, -1, 0], [12, 22, 18, -3, 0], [34, 8, 6, -8, 20]],
 	&"cup": [[16, 26, 16, 5, 0], [14, 26, 16, 0, 0], [16, 28, 18, -4, 0], [20, 30, 20, -10, 0], [12, 6, 10, 10, 0]],
+	&"hold": [[34, 44, 30, 6, 0], [32, 46, 30, 0, 0], [34, 48, 32, -5, 0], [38, 48, 30, -11, 0], [26, 22, 18, 4, 14]],
 	&"claw": [[-2, 48, 34, 6, 0], [-4, 50, 36, 0, 0], [0, 52, 36, -5, 0], [6, 50, 34, -12, 0], [4, 24, 30, 12, 0]],
 	&"pinch": [[52, 46, 22, -3, 0], [58, 52, 26, 0, 0], [70, 74, 40, 3, 0], [76, 78, 42, 8, 0], [34, 22, 16, -10, 10]],
 	&"two": [[4, 8, 5, -3, 0], [4, 8, 5, 2, 0], [80, 94, 50, 5, 0], [84, 92, 48, 12, 0], [34, 34, 40, -8, 0]],
@@ -45,6 +46,13 @@ const MOVES := {
 	&"slipper_follow": {"len": 0.42, "elbow": Vector3(0.40, -0.42, -0.05),
 		"R": [[0.05, Vector3(0.14, -0.04, -0.70), Vector3(-6, 18, -4), &"open", "out"], [0.17, Vector3(0.00, -0.24, -0.58), Vector3(-46, 32, -20), &"open", ""], [0.42, Vector3(0.12, -0.80, -0.40), Vector3(-60, 20, -30), &"relax", ""]],
 		"L": [[0.30, Vector3(0.30, -0.78, -0.30), Vector3(-30, 0, -60), &"relax", ""]]},
+	# WP-240, a thing thrown (Throwing): up beside his head and held there as long as he aims; the arm comes over; or down again.
+	&"throw_raise": {"len": 0.28, "stay": true, "wait": INF, "elbow": Vector3(0.44, -0.40, -0.06),
+		"R": [[0.28, Vector3(0.27, -0.16, -0.50), Vector3(72, 8, 6), &"hold", "out"]]},
+	&"throw_follow": {"len": 0.46, "elbow": Vector3(0.42, -0.42, -0.05),
+		"R": [[0.06, Vector3(0.17, -0.02, -0.66), Vector3(20, 14, 2), &"open", "in"], [0.18, Vector3(0.02, -0.24, -0.58), Vector3(-46, 30, -18), &"open", ""], [0.46, Vector3(0.12, -0.80, -0.40), Vector3(-60, 20, -30), &"relax", ""]]},
+	&"throw_lower": {"len": 0.30, "elbow": Vector3(0.44, -0.40, -0.06),
+		"R": [[0.30, Vector3(0.28, -0.80, -0.36), Vector3(-10, 8, -20), &"hold", "in"]]},
 	&"slipper_reach": {"len": 0.16, "stay": true, "elbow": Vector3(0.40, -0.42, -0.02),
 		"R": [[0.16, Vector3(0.25, -0.12, -0.60), Vector3(66, 6, -14), &"open", "out"]]},
 	&"slipper_catch": {"len": 0.75, "elbow": Vector3(0.42, -0.42, -0.04),
@@ -285,7 +293,7 @@ func _process(delta: float) -> void:
 	_pose(t)
 	tick(delta)
 	var d : Dictionary = MOVES[move]
-	if t > float(d.len) + WAIT:      # whatever they waited for is not coming (the power was cut short): never leave him without his weapon
+	if t > float(d.len) + float(d.get("wait", WAIT)):      # whatever they waited for is not coming (the power was cut short): never leave him without his weapon
 		stop()
 		return
 	if t >= float(d.len) and !d.get("stay", false) and is_nan(swing):

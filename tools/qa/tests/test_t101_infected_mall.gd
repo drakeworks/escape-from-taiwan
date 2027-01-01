@@ -79,6 +79,8 @@ func run() -> void:
 	# Parking: zones and the ramp down.
 	var yk := T101Spec.elevation(-2)
 	ok = await _hold(Vector3(-100.0, yk + 1.0, 10.0), ["K:-2", "K:-3"])
+	await wait_until(func(): return fp.floors["K:-2"].has("links"), 5.0)      # the ramp is joined a moment after the floor (WP-240)
+	await seconds(0.3)
 	var kz := fp.zones_of("K:-2") + fp.zones_of("K:-3")
 	var lane := T101Parking.down_lane(-2)
 	var cx := lane.get_center().x

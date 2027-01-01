@@ -13,7 +13,7 @@ signal landed(item_id: StringName, position: Vector3)
 const THROW_GRAVITY := 9.8
 const STEP := 1.0 / 30.0
 const MAX_TIME := 4.0
-const PREVIEW_DOTS := 28
+const PREVIEW_DOTS := 22
 
 var player : Node3D
 var camera : Node3D
@@ -22,6 +22,7 @@ var aiming := false
 ## In flight: {id, pos, vel, t, node}.
 var flying : Array = []
 var _dots : MultiMeshInstance3D
+var dots_at : PackedVector3Array = []      # where they stand, in _dots' space
 
 
 func _ready() -> void:
@@ -47,6 +48,7 @@ func _ready() -> void:
 	_dots.top_level = true
 	_dots.visible = false
 	add_child(_dots)
+	_dots.global_transform = Transform3D.IDENTITY      # its dots are places in the world; it kept the player's first place, and they stood 20 m from where he aimed (WP-240)
 
 
 #region Selection
@@ -100,14 +102,59 @@ func begin_aim() -> bool:
 		_hint("Nothing to throw.")
 		return false
 	aiming = true
+	_hands_up()
 	_dots.visible = true
 	_update_preview()
 	return true
 
 
 func cancel() -> void:
+	if aiming:
+		_hands_away(&"throw_lower")
 	aiming = false
 	_dots.visible = false
+
+
+## His hand (WP-240: before, things flew out of nowhere).
+func _hands() -> PowerHands:
+	var c := player.get_node_or_null(^"PowerCaster") if is_instance_valid(player) else null
+	return c.get("hands") as PowerHands if c else null
+
+
+func _hands_up() -> void:
+	var h := _hands()
+	if h == null or !h.is_inside_tree() or (h.is_up() and !String(h.move).begins_with("throw_")):
+		return      # a power has them
+	h.play(&"throw_raise")
+	var m := ItemModels.show(current())
+	if m == null:
+		return
+	for i in m.mesh.get_surface_count():
+		m.set_surface_override_material(i, load(InHand.HELD))
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	m.custom_aabb = AABB(Vector3(-3, -3, -3), Vector3(6, 6, 6))
+	h.hold(m, in_palm(m.mesh.get_aabb()))
+
+
+## How a thing lies in the hand (from the wrist): its longest side across the palm, its thinnest away from it.
+static func in_palm(box: AABB) -> Transform3D:
+	var order := [0, 1, 2]
+	order.sort_custom(func(a: int, b: int) -> bool: return box.size[a] > box.size[b])
+	var b := Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO)
+	b[order[0]] = Vector3.RIGHT
+	b[order[2]] = Vector3.UP
+	b[order[1]] = Vector3.BACK
+	if b.determinant() < 0.0:
+		b[order[1]] = Vector3.FORWARD
+	return Transform3D(b, Vector3(0.0, -0.022 - box.size[order[2]] * 0.5, -0.095) - b * box.get_center())
+
+
+func _hands_away(how: StringName) -> void:
+	var h := _hands()
+	if h and h.move == &"throw_raise":
+		if how == &"throw_follow":
+			h.drop()
+		h.play(how)
 
 
 ## Start point and velocity of a throw from the current view.
@@ -116,7 +163,7 @@ func launch() -> Array:
 	var speed := it.throw_speed if it else 12.0
 	var basis := camera.global_transform.basis if camera else player.global_transform.basis
 	var dir := (-basis.z + Vector3(0, 0.12, 0)).normalized()   # a little loft
-	var from := (camera.global_position if camera else player.global_position + Vector3(0, 1.5, 0)) + dir * 0.4 - basis.x * 0.15
+	var from := (camera.global_position if camera else player.global_position + Vector3(0, 1.5, 0)) + dir * 0.4 + basis.x * 0.18
 	return [from, dir * speed]
 
 
@@ -153,17 +200,24 @@ func _update_preview() -> void:
 	var arc := simulate(l[0], l[1])
 	var pts : Array = arc.points
 	var mm := _dots.multimesh
+	dots_at.resize(PREVIEW_DOTS)
 	for i in PREVIEW_DOTS:
-		var idx := int(float(i) / float(PREVIEW_DOTS - 1) * float(pts.size() - 1))
-		mm.set_instance_transform(i, Transform3D(Basis(), pts[idx]))
+		var at := lerpf(minf(2.0, pts.size() - 1.0), pts.size() - 1.0, float(i) / float(PREVIEW_DOTS - 1))      # not right before his eyes; evenly, between the steps too
+		var k := mini(int(at), pts.size() - 2)
+		var q : Vector3 = (pts[k] as Vector3).lerp(pts[k + 1], at - k) if k >= 0 else pts[0]
+		var big := clampf(q.distance_to(l[0]) * 0.09, 0.22, 1.6) * (2.2 if i == PREVIEW_DOTS - 1 and arc.hit else 1.0)      # the same size to the eye, near and far
+		mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * big), q))
+		dots_at[i] = q
 
 
 ## Throws one of the current throwable. Returns its id ("" if nothing).
 func release() -> StringName:
-	cancel()
 	var id := current()
 	if id == &"" or !_take(id):
+		cancel()
 		return &""
+	_hands_away(&"throw_follow")
+	cancel()
 	var l := launch()
 	var node := MeshInstance3D.new()
 	node.mesh = ItemModels.mesh(id)
@@ -204,8 +258,21 @@ func _physics_process(_delta: float) -> void:
 			if is_instance_valid(f.node):
 				f.node.queue_free()
 			flying.remove_at(i)
+			_look_of_landing(f.id, r.position, v2, r.collider)
 			_land(f.id, r.position, r.collider)
 		i -= 1
+
+
+## What it does to look at where it lands (WP-240): glass splinters, brick crumbles, tiles scatter; on somebody, blood as well.
+const BREAKS := {&"glass_bottle": &"shards", &"kaoliang_cocktail": &"shards", &"brick": &"brick", &"mahjong_tiles": &"tiles"}
+
+func _look_of_landing(id: StringName, pos: Vector3, vel: Vector3, collider: Object) -> void:
+	if collider == null or !BREAKS.has(id):
+		return
+	if ImpactFx.is_flesh(collider):
+		ImpactFx.impact(get_tree(), collider, pos, vel, false)
+	var n : Vector3 = ImpactFx.probe(get_tree(), pos, vel).get("normal", -vel.normalized())
+	ImpactFx.burst(get_tree(), pos + n * 0.03, n, BREAKS[id])
 
 
 func _land(id: StringName, pos: Vector3, collider) -> void:
