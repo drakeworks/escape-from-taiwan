@@ -335,14 +335,15 @@ graph LR
 | WP-239 Speed on a real Mac: measured, four graphics levels; real fire; rain near the eye | WP-238, WP-161 | WP-240 |
 | WP-240 Everything that moves filmed, halts while playing, every menu at the owner's screen size | WP-238, WP-239 | WP-241 |
 | WP-241 A long session, and saving at awkward moments | WP-240 | WP-242 |
-| WP-242 Mishaps: what goes wrong for a player, not for a tester | WP-241 | - |
+| WP-242 Mishaps: what goes wrong for a player, not for a tester | WP-241 | WP-243 |
+| WP-243 Measuring honestly: the game's own clock | WP-242 | WP-261, WP-262 |
 | WP-256 The cure, the 340 and the ten-day rule: lines put right | D-330 | WP-264, WP-265, WP-276, WP-277, WP-278 |
 | WP-257 Act 1: one trip to the shops instead of three | D-330 | WP-262, WP-278 |
 | WP-258 The last shift: work to do while they talk | D-330, FIRST_PLAYTHROUGH_PLAN.md package 5 | WP-278 |
 | WP-259 Serum that comes back | D-330 | WP-260, WP-263, WP-278 |
 | WP-260 The infection can hurt: a dose falls due | WP-259, D-330 | WP-263, WP-267, WP-273, WP-276, WP-278 |
-| WP-261 The market and the temple: two fights that are not the same | D-330, WP-243, FIRST_PLAYTHROUGH_PLAN.md packages 2 and 8 | WP-263, WP-272, WP-273, WP-274, WP-276, WP-278 |
-| WP-262 The Raid with Penglai in it | WP-257, D-330, WP-243 | WP-278 |
+| WP-261 The market and the temple: two fights that are not the same | WP-243, D-330, FIRST_PLAYTHROUGH_PLAN.md packages 2 and 8 | WP-263, WP-272, WP-273, WP-274, WP-276, WP-278 |
+| WP-262 The Raid with Penglai in it | WP-243, WP-257, D-330 | WP-278 |
 | WP-263 Meals worth eating, and a difficulty one can feel | WP-259, WP-260, WP-261, D-330, FIRST_PLAYTHROUGH_PLAN.md package 9 | WP-278 |
 | WP-264 Ten days that count | WP-256, D-330 | WP-270, WP-278 |
 | WP-265 Why Victor waits | WP-256, D-330 | WP-268, WP-277, WP-278 |

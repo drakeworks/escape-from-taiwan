@@ -8,7 +8,7 @@ Master list of every work package. **Status values:** NOT STARTED, PLANNED, IN P
 - **Scope:** S = small (under ~300 lines), M = one full session, L = large; split before starting if it will not fit one session.
 - **Completion evidence** is recorded in the detailed file's 'Completion record' and in `progress/DEVELOPMENT_LOG.md`.
 
-Total: 265 work packages (259 detailed, 6 outline).
+Total: 266 work packages (260 detailed, 6 outline).
 
 ## P0: Project audit and management system
 
@@ -386,6 +386,7 @@ Total: 265 work packages (259 detailed, 6 outline).
 | WP-240 | [Everything that moves filmed, halts while playing, every menu at the owner's screen size](../work_packages/WP-240.md) | P1 | COMPLETE | L | M5 | WP-238, WP-239 | No halt above 120 ms in play; nothing on a screen cut off or covered | Pictures before and after; frame times before and after in perf_0270_stutter.md; ui_sizes without an issue. | test_eft_near_links, test_eft_throwables, test_eft_ranged, test_eft_smoothness, test_t101_elevators, test_t101_floor_materials; tools/qa/bots/acts_1_2, act_3, act_4. | Checkpoint 0270; DEVELOPMENT_LOG.md |
 | WP-241 | [A long session, and saving at awkward moments](../work_packages/WP-241.md) | P1 | COMPLETE | M | M5 | WP-240 | Nothing grows after the first rounds; every saved moment loads where it was | perf_0271_long_session.md; test_eft_save_moments and test_eft_footsteps pass. | test_eft_save_moments, test_eft_footsteps, test_eft_save_roundtrip, test_eft_save_full, test_eft_save_fixtures, test_t101_elevators; tools/qa/perf/long_session.gd. | Checkpoint 0271; DEVELOPMENT_LOG.md |
 | WP-242 | [Mishaps: what goes wrong for a player, not for a tester](../work_packages/WP-242.md) | P1 | COMPLETE | M | M5 | WP-241 | Nothing is lost for good; he is never stuck | test_eft_mishaps passes. | test_eft_mishaps and the tests of death, crafting, dialogue, missions, doors, stores, travel, menus, saving. | Checkpoint 0272; DEVELOPMENT_LOG.md |
+| WP-243 | [Measuring honestly: the game's own clock](../work_packages/WP-243.md) | P1 | COMPLETE | S | M5 | WP-242 | The same fight in a fast run and at true speed | test_eft_play_clock passes. Three walkers against a robot with a bat end the same at both speeds. | test_eft_play_clock and the tests of infected, guards, damage, melee, population, vehicles, powers and the story scenes with timers. | Checkpoint 0273; DEVELOPMENT_LOG.md |
 | WP-277 | [Real voices for six scenes](../work_packages/WP-277.md) | P1 | BLOCKED | L | M5 | D-330, WP-256, WP-265, WP-267, WP-268 | documentation/design/RECORDING_SCRIPT.md (new); recordings under game/audio/voice/lines/ | The owner has heard the six scenes in the game and says yes. No true peak above -1 dB; loudness within 2 dB of the other lines. | test_eft_voice_lines, test_eft_licensing; the owner's ears. | - |
 
 ## P26: Optimisation and performance

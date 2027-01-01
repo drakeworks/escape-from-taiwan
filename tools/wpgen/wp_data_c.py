@@ -3066,6 +3066,22 @@ wp(id="WP-242", title="Mishaps: what goes wrong for a player, not for a tester",
    risks=["Anything that must run while a region loads has to be PROCESS_MODE_ALWAYS."],
    evidence="D-310. DEVELOPMENT_LOG 0272.", followups=[])
 
+wp(id="WP-243", title="Measuring honestly: the game's own clock", phase="P25", priority="P1", status="COMPLETE", completed_in="0273", size="S", milestone="M5",
+   deps=["WP-242"],
+   objective="A test that runs faster than the clock meets the same infected as a player does.",
+   context="Package 1 of FIRST_PLAYTHROUGH_PLAN.md. Infected noticed Zhen by the computer's clock (KI-121): in runs with --fixed-fps they were nearly blind, and tests and measurements of fights were easier than the game.",
+   files=["game/core/play_clock.gd", "game/characters/infected/perception.gd", "game/characters/infected/infected.gd", "game/systems/combat/damageable.gd", "game/characters/penglai/penglai_guard.gd", "tools/qa/tests/test_eft_play_clock.gd", "tools/qa/probes/feel_probe.gd"],
+   prereqs=["None"],
+   scope=["One clock for whatever decides a fight; it stands still in a pause.", "The probes of the exploration, for measuring before and after each package."],
+   excluded=["The full QA and a new app (only on request)."],
+   steps=["Write the test and see it fail on 0272.", "Put every timer of a fight on the clock.", "Fight the same fight at both speeds and compare."],
+   expected=["The same fight in a fast run and at true speed"],
+   tech=["PlayClock counts the physics steps played. Time.get_ticks_msec is for menus, saves and the trackpad only.", "Anything that loads on a thread is waited for by the computer's clock (wait_for_scene)."],
+   acceptance=["test_eft_play_clock passes.", "Three walkers against a robot with a bat end the same at both speeds."],
+   testing=["test_eft_play_clock and the tests of infected, guards, damage, melee, population, vehicles, powers and the story scenes with timers."],
+   risks=["A new timer in a fight that asks the computer's clock: the test looks for it."],
+   evidence="DEVELOPMENT_LOG 0273.", followups=[])
+
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
    objective="Free open-licence assets that beat what AI can make (characters, animations, materials, sounds) arrive in the project with their licences recorded, ready for the style sheet and the presentation packages.",

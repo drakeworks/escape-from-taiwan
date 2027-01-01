@@ -2,6 +2,14 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0273 – 2027-01-01 – WP-243: infected notice by the game's clock
+
+**Fixed**
+- Infected notice Zhen, heal, scream and bark by the game's own clock, and so do the moments of grace after a hit, a guard's retreat and a car's blows. Nothing of it goes on during a pause.
+
+**For the tests**
+- Runs faster than the clock meet infected as sharp as in play. Before, they needed 4.4 s instead of 1 s to notice him at 8 m.
+
 ## Plan – 2027-01-01 – the critical review's fixes (D-330)
 
 **Added**

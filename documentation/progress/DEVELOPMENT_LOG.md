@@ -3161,6 +3161,14 @@ The user's M1 manual checklist; then M2 planning.
 - **Checked:** every file, test, line, function and flag the packages name exists or is marked new; no package waits for itself; each fix compared with its approved wording.
 - **Tests:** test_eft_records passes, run with the documents in a small project of its own, because this folder's import cache was missing. Nothing else ran: no game file changed.
 
+## 0273 – 2027-01-01 – WP-243
+
+- **What:** package 1 of the first playthrough plan. PlayClock (game/core/play_clock.gd) counts the steps played; nine scripts that timed a fight by the computer's clock use it.
+- **Measured:** the same fight (three walkers, a robot with a bat, 24 rounds each) at both speeds: 23 won with 67 of 100 health left in fast runs, 22 won with 71 left at true speed.
+- **Learned:** the plan's first numbers for fights were too easy, because they came from fast runs: three walkers cost about 30 health, not 12. The plan is corrected. A probe that lets its robot die spoils the rounds after it: it only adds up now what he loses.
+- **Also put right:** test_eft_noise counted any noise of the streets with its own (it failed in the old version too).
+- **Tests:** all passing: play_clock (three of its checks fail on 0272), noise, infected_attack, infected_base, infected_fsm, infected_voice, perception, penglai_guard, penglai_infected, variants, damage, melee, combat_feedback, population, vehicle_damage, act2_market, body_motion, swing, power_lure, power_puppet, power_beehive, death, mishaps, ranged, truck_run, small_scenes, side_song, act3_tamsui, act3_temple, act3_lastship, test_plan, records. The full QA was not run: the last is 0270's.
+
 ## 0272 – 2027-01-01 – WP-242 (D-310)
 
 - **What:** the owner asked to keep checking in new ways: what goes wrong for a player and not for a tester. test_eft_mishaps plays it: dying far from home and dying twice, a full bag when something is handed over, a story thing put down, damaged settings, another program in front, keys pressed while a region loads.

@@ -20,6 +20,7 @@ func _enter_tree() -> void:
 	var w := get_window()
 	w.unfocusable = true
 	w.mouse_passthrough = true
+	AwayPause.enabled = false      # its window is never in front: the game would wait for that (WP-243)
 
 
 func _process(_delta: float) -> void:

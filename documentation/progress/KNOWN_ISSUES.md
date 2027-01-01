@@ -97,13 +97,13 @@
 | KI-118 | The Flashlight key (T, Y) does nothing: the game has no torch, though it has a "Light" place in the bag and near-black rooms and streets at night (KI-064). | High | OPEN | 0272 | FIRST_PLAYTHROUGH_PLAN.md, package 4. |
 | KI-119 | A click during a swing is thrown away: 20 clicks 0.3 s apart give 7 swings. | High | OPEN | 0272 | FIRST_PLAYTHROUGH_PLAN.md, package 2. |
 | KI-120 | Loud sounds go over the maximum level and nothing limits them (shotgun +14 dB, pistol +5, nail gun and bat +3); the main menu is at -35 dB beside that. | High | OPEN | 0272 | FIRST_PLAYTHROUGH_PLAN.md, package 7. |
-| KI-121 | Infected notice Zhen by the computer's clock (Time.get_ticks_msec in perception.gd): in runs with --fixed-fps they are nearly blind, so such tests are easier than the game. | Medium | OPEN | 0272 | FIRST_PLAYTHROUGH_PLAN.md, package 1; until then run tests of infected at true speed. |
 | KI-122 | The opening teaches no control before its first fight (84 s in), and the porter does not reach Zhen behind the counter. | High | OPEN | 0272 | FIRST_PLAYTHROUGH_PLAN.md, package 5. |
 | KI-123 | The six bars cover the lower half of whoever he fights; bars, hints and prompts show through the menus and the death screen. | Medium | OPEN | 0272 | FIRST_PLAYTHROUGH_PLAN.md, package 6. |
 | KI-124 | No setting for the field of view (fixed at 75). | Medium | OPEN | 0272 | FIRST_PLAYTHROUGH_PLAN.md, package 12. |
 
 ## Resolved
 
+- **KI-121** infected noticed Zhen by the computer's clock: in runs with --fixed-fps they were nearly blind, so such tests were easier than the game. PlayClock. test_eft_play_clock – version 0273 (WP-243).
 - **KI-111** outside Taipei "Return to safehouse" left the player where he had been killed – version 0272 (WP-242). He wakes at the region's way in. test_eft_mishaps.
 - **KI-112** things lost for good: what was handed over or made with a full bag, and the first bag's story things at a second death – version 0272 (WP-242). StoryKit.put_down(); PlayerDeath.stays_with_him(). test_eft_mishaps.
 - **KI-113** the menu key while a region loaded stopped the loading – version 0272 (WP-242). The loading screen runs by itself and holds the old world still. test_eft_mishaps.
