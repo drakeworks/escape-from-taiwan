@@ -175,6 +175,7 @@
 | D-309 | Only the navigation links near the player are on the map; every region ends its loading with the same shader warm-up. | 0270 |
 | D-310 | Outside Taipei a death ends where the player came into the region; the story's things are never left in the bag; the game waits while another program is in front. | 0272 |
 | D-311 | Blows by hand: clicks wait their turn, six styles, aimed heads, tired blows | 0274 |
+| D-312 | The shove is a way out, not a way to fight; fists are weaker than any weapon | 0275 |
 | D-330 | The critical review's 20 fixes are approved and become WP-256 to WP-278. Four change the owner's story: who offers to stay, the gangway, Dr. Lin in the car, why Victor waits. Plan: design/REVIEW_FIX_PLAN.md. D-311 to D-329 are kept for the first playthrough plan. | plan, 2027-01-01 |
 | D-331 | The review's other line rewrites (WP-279) and more kinds of infected outside Taipei (WP-280) are approved; voices by people are taken out (WP-277); the plane's seats are a line of Amy's, not a count; Keelung's pause waits for the playtest. The voice tools run on the owner's Mac. | plan, 2027-01-01 |
 | D-173 | WP-097 stages 3b/3c: the soak driver's regions mode (a road tour of all five regions with saves and loads); test_eft_route_chains (from the Act 4 save fixture to both endings of every route through the posts and the end card); KI-042's causes found and fixed in the test (overlapping spawns: a pinned chaser, two walkers thrown into the sky; scream bound counted per window); KI-047: the population manager keeps spawns 0.9 m clear of live infected. WP-097 complete | ACCEPTED |
@@ -4233,6 +4234,15 @@ How fighting by hand works from 0274 on (package 2 of the first playthrough plan
 - **Aim.** The part of the body under the crosshair is hit. A head counts only if he aims at it.
 - **Styles.** Swing, chop, knife, spear, poke and ram; light blows go from one side and then the other.
 - **Danger.** Quick blows no longer hold a whole group: walkers, patients and runners need a quick blow of 34 (a good hit on the head) to be stopped by it. Shots, thrown things and cars stop them as before. Walkers and patients rest 1.3 s between attacks. A brute is thrown out of its stride once, then not for 3 s.
+
+### D-312 A shove, and bare hands (WP-245)
+
+What Zhen can do with nothing but his hands (package 3 of the first playthrough plan):
+
+- **The shove** (V, right stick click) works with anything or nothing in hand. Whoever is right before him, three at most, gives about 1.5 m of ground and loses its footing for 1.1 s; he can squeeze past it meanwhile. It does no harm and costs 6 of his 30 breath.
+- **Not a way to fight.** For 3.5 s after it has its footing back a shove only moves it a little and does not stop its attack. Without breath every shove is like that. A brute always keeps its footing. A guard takes a shove as an attack.
+- **Fists.** With nothing in hand the attack button strikes left and right; held, a wide blow. They are weaker than anything he can pick up.
+- **With a weapon in hand** the left hand shoves and the weapon stays in the right. A shove breaks off reloading. What he carries or pushes is set down first.
 
 ### D-330 The critical review's 20 fixes (WP-256 to WP-278)
 

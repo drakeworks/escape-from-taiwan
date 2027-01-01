@@ -123,7 +123,7 @@ func _hands() -> PowerHands:
 
 func _hands_up() -> void:
 	var h := _hands()
-	if h == null or !h.is_inside_tree() or (h.is_up() and !String(h.move).begins_with("throw_")):
+	if h == null or !h.is_inside_tree() or (!h.is_free() and !String(h.move).begins_with("throw_")):
 		return      # a power has them
 	h.play(&"throw_raise")
 	var m := ItemModels.show(current())

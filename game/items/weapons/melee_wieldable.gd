@@ -484,8 +484,22 @@ func _hit(d: Damageable, met: Node3D, at: Vector3) -> void:
 	_stop = maxf(_stop, info.hold * (1.3 if d.is_dead else 1.0) if _hits == 1 else 0.02)
 	Skills.gain(&"melee", Skills.XP.melee_hit)   # WP-090
 	NoiseSystem.emit_noise(at, def.noise_radius, 0.35, NoiseEvent.Type.IMPACT, _player())
-	ImpactFx.impact(get_tree(), collider, at, way, false)   # WP-093: blood, splinters, sparks; a blow leaves no hole
+	_show_hit(collider, at, way)
 	swing_hit.emit(collider, info)
+
+
+## WP-093: blood, splinters, sparks; a blow leaves no hole.
+func _show_hit(collider: Node, at: Vector3, way: Vector3) -> void:
+	ImpactFx.impact(get_tree(), collider, at, way, false)
+
+
+## Something else is wanted of his hands (a shove): a blow he only drew back for is given up. False while one is under way and has not met its end.
+func let_go() -> bool:
+	if state == Mode.SWINGING and _t < _ends() * _duration:
+		return false
+	if state == Mode.CHARGING:
+		state = Mode.IDLE
+	return true
 
 
 ## How long weapon and victim stand still when they meet (s): the heavier the weapon the longer.

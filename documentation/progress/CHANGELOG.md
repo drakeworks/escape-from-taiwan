@@ -2,6 +2,15 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0275 – 2027-01-01 – WP-245: V shoves, bare hands strike
+
+**New**
+- V (right stick click) shoves whoever is right before you, with or without a weapon in hand. It loses its footing and you can get past it. It costs breath, and it does not work twice in a row on the same one.
+- With nothing in your hands you strike with your fists: left and right, or hold the button for a wide blow. They are weaker than any weapon.
+
+**Fixed**
+- In free roam, seen from behind, Zhen was white all over. He wears his clothes again.
+
 ## Version 0274 – 2027-01-01 – WP-244: no click lost, blows with weight, six ways to swing
 
 **Changed**

@@ -350,6 +350,13 @@ func start_reload() -> bool:
 	return true
 
 
+## His left hand is wanted for something else (a shove): nothing was loaded yet.
+func break_off_reload() -> void:
+	if state == Mode.RELOADING:
+		_reload_t = 0.0
+		state = Mode.IDLE
+
+
 ## WP-240: how far the reload is, 0..1; -1 while it is not being reloaded (the hands show it: FPWeaponRig).
 func reload_progress() -> float:
 	return clampf(1.0 - _reload_t / _reload_whole, 0.0, 1.0) if state == Mode.RELOADING else -1.0

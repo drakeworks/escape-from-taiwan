@@ -14,7 +14,7 @@ const GROUPS := [["Movement", [&"forward", &"back", &"left", &"right", &"jump", 
 	["Quick slots", [&"quickslot_1", &"quickslot_2", &"quickslot_3", &"quickslot_4"]],
 	["Camera", [&"free_look", &"zoom_in", &"zoom_out"]]]
 const NAMES := {&"forward": "Forward", &"back": "Back", &"left": "Left", &"right": "Right", &"jump": "Jump", &"crouch": "Crouch",
-	&"sprint": "Sprint", &"action_primary": "Fire / use", &"action_secondary": "Aim", &"reload": "Reload", &"melee": "Melee", &"throw": "Throw",
+	&"sprint": "Sprint", &"action_primary": "Fire / use", &"action_secondary": "Aim", &"reload": "Reload", &"melee": "Shove", &"throw": "Throw",
 	&"power_use": "Use power", &"power_cycle": "Next power", &"interact": "Interact", &"interact2": "Pick up / carry",
 	&"flashlight": "Flashlight", &"inventory": "Inventory", &"map": "Map", &"journal": "Journal", &"objective_marker": "Objective marker",
 	&"menu": "Menu", &"quickslot_1": "Quick slot 1", &"quickslot_2": "Quick slot 2", &"quickslot_3": "Quick slot 3", &"quickslot_4": "Quick slot 4",

@@ -64,6 +64,8 @@ func _bind() -> void:
 				var m := n as MeleeWieldable
 				m.swing_started.connect(func(_heavy): kick(MeleeMoves.move(m.move_name).lean * 0.45))
 				m.swing_hit.connect(func(_target, _info): kick(MeleeMoves.move(m.move_name).lean * (1.0 + (1.8 * m.def.light_time if m.def else 1.0)) * (1.7 if m.heavy else 0.8)))
+			if n is BareHands:
+				(n as BareHands).shoved.connect(func(many): kick(Vector3(-0.6 if many > 0 else -0.2, 0.0, 0.0)))
 			if n.has_signal(&"impact"):
 				n.impact.connect(func(_pos, collider, info): report_hit(collider, info))
 

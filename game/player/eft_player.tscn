@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3]
+[gd_scene load_steps=33 format=3]
 
 [ext_resource type="PackedScene" path="res://framework/player/player.tscn" id="1_base"]
 [ext_resource type="Script" path="res://game/player/eft_player.gd" id="2_eftp"]
@@ -32,6 +32,7 @@
 [ext_resource type="Resource" path="res://game/systems/infection/infection_default.tres" id="29_infset"]
 [ext_resource type="Script" path="res://game/systems/respawn/player_death.gd" id="27_death"]
 [ext_resource type="Script" path="res://game/items/weapons/ranged_wieldable.gd" id="28_ranged"]
+[ext_resource type="Script" path="res://game/player/bare_hands.gd" id="42_bare"]
 [ext_resource type="Script" path="res://game/systems/powers/power_caster.gd" id="35_powers"]
 [ext_resource type="Texture2D" path="res://game/systems/powers/icons/serum.png" id="36_sicon"]
 
@@ -55,6 +56,9 @@ script = ExtResource("14_melee")
 
 [node name="Ranged" type="Node3D" parent="Neck/Head/Wieldables"]
 script = ExtResource("28_ranged")
+
+[node name="BareHands" type="Node3D" parent="Neck/Head/Wieldables"]
+script = ExtResource("42_bare")
 
 [node name="FPRig" type="Node3D" parent="Neck/Head"]
 script = ExtResource("13_rig")

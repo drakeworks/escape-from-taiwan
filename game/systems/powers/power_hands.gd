@@ -34,6 +34,10 @@ const POSES := {
 const WAIT := 3.0
 ## Below the view, where every move begins and ends.
 const AWAY := [Vector3(0.30, -0.78, -0.34), Vector3(-40, 10, -40), &"relax"]
+## His fists up before him, and where their elbows are (WP-245).
+const FIST_R := [Vector3(0.170, -0.235, -0.44), Vector3(44, 12, -60)]
+const FIST_L := [Vector3(0.145, -0.215, -0.50), Vector3(40, 14, -58)]
+const FIST_ELBOW := Vector3(0.40, -0.52, -0.06)
 ## Only the hands and what they hold are on this layer: a small light of their own reaches nothing else, so the slipper is seen on the darkest night.
 const LAYER := 1 << 18
 ## The moves: "len" (s), per hand keys of [when, where (m, from the eye), turned (degrees), fingers, how: "" glide, "in" gathering speed, "out" losing it,
@@ -85,6 +89,31 @@ const MOVES := {
 	# He looks at his own arm: the fist closes, and something green runs under the skin.
 	&"regen_clench": {"len": 2.30, "elbow": Vector3(0.36, -0.52, -0.10), "tremble": [0.45, 1.55, 0.0025],
 		"R": [[0.34, Vector3(0.170, -0.190, -0.44), Vector3(52, 40, -150), &"relax", "out"], [0.62, Vector3(0.165, -0.180, -0.43), Vector3(54, 40, -152), &"fist", ""], [0.95, Vector3(0.168, -0.184, -0.43), Vector3(54, 40, -150), &"cup", ""], [1.30, Vector3(0.165, -0.180, -0.43), Vector3(54, 40, -152), &"fist", ""], [1.75, Vector3(0.170, -0.186, -0.44), Vector3(52, 40, -150), &"open", ""], [2.30, AWAY[0], AWAY[1], &"relax", "in"]]},
+	# WP-245, his own strength (BareHands). Both palms; or only the left, past what he holds in the right.
+	&"push": {"len": 0.50, "elbow": Vector3(0.38, -0.46, -0.02),
+		"R": [[0.05, Vector3(0.175, -0.200, -0.36), Vector3(62, 10, -34), &"claw", "out"], [0.11, Vector3(0.135, -0.105, -0.72), Vector3(80, 4, -12), &"open", "in"], [0.24, Vector3(0.140, -0.110, -0.70), Vector3(78, 4, -12), &"open", ""], [0.50, AWAY[0], AWAY[1], &"relax", "in"]],
+		"L": [[0.05, Vector3(0.175, -0.200, -0.36), Vector3(62, 10, -34), &"claw", "out"], [0.11, Vector3(0.135, -0.105, -0.72), Vector3(80, 4, -12), &"open", "in"], [0.24, Vector3(0.140, -0.110, -0.70), Vector3(78, 4, -12), &"open", ""], [0.50, AWAY[0], AWAY[1], &"relax", "in"]]},
+	&"push_off": {"len": 0.48, "elbow": Vector3(0.40, -0.44, -0.02),
+		"L": [[0.05, Vector3(0.190, -0.220, -0.38), Vector3(58, 10, -34), &"claw", "out"], [0.11, Vector3(0.075, -0.105, -0.74), Vector3(80, 2, -14), &"open", "in"], [0.23, Vector3(0.080, -0.110, -0.72), Vector3(78, 2, -14), &"open", ""], [0.48, AWAY[0], AWAY[1], &"relax", "in"]]},
+	# His fists: drawn back while the button is down (and for the wide one, on behind the shoulder), out, and up before him again.
+	&"fist_draw_jab": {"len": 0.34, "stay": true, "wait": INF, "elbow": FIST_ELBOW,
+		"R": [[0.12, FIST_R[0], FIST_R[1], &"fist", "out"], [0.34, Vector3(0.33, -0.17, -0.30), Vector3(58, -6, -50), &"fist", ""]],
+		"L": [[0.10, Vector3(0.185, -0.235, -0.35), Vector3(50, 8, -60), &"fist", "out"], [0.34, FIST_L[0], FIST_L[1], &"fist", ""]]},
+	&"fist_draw_cross": {"len": 0.34, "stay": true, "wait": INF, "elbow": FIST_ELBOW,
+		"R": [[0.10, Vector3(0.205, -0.235, -0.35), Vector3(50, 8, -60), &"fist", "out"], [0.34, Vector3(0.33, -0.17, -0.30), Vector3(58, -6, -50), &"fist", ""]],
+		"L": [[0.12, FIST_L[0], FIST_L[1], &"fist", "out"]]},
+	&"fist_jab": {"len": 0.42, "stay": true, "elbow": FIST_ELBOW,
+		"R": [[0.12, FIST_R[0], FIST_R[1], &"fist", "out"]],
+		"L": [[0.06, Vector3(0.185, -0.225, -0.35), Vector3(46, 8, -58), &"fist", "out"], [0.145, Vector3(0.045, -0.105, -0.76), Vector3(6, 6, -14), &"fist", "in"], [0.20, Vector3(0.048, -0.110, -0.74), Vector3(6, 6, -14), &"fist", ""], [0.40, FIST_L[0], FIST_L[1], &"fist", ""]]},
+	&"fist_cross": {"len": 0.42, "stay": true, "elbow": FIST_ELBOW,
+		"R": [[0.06, Vector3(0.205, -0.225, -0.35), Vector3(46, 8, -58), &"fist", "out"], [0.145, Vector3(0.045, -0.100, -0.78), Vector3(4, 8, -10), &"fist", "in"], [0.20, Vector3(0.048, -0.105, -0.76), Vector3(4, 8, -10), &"fist", ""], [0.40, FIST_R[0], FIST_R[1], &"fist", ""]],
+		"L": [[0.12, FIST_L[0], FIST_L[1], &"fist", "out"]]},
+	&"fist_haymaker": {"len": 0.62, "stay": true, "elbow": Vector3(0.52, -0.34, -0.06),
+		"R": [[0.05, Vector3(0.35, -0.15, -0.30), Vector3(56, -10, -46), &"fist", "out"], [0.155, Vector3(0.030, -0.095, -0.74), Vector3(2, 46, -8), &"fist", "in"], [0.26, Vector3(-0.130, -0.170, -0.60), Vector3(-10, 70, -10), &"fist", "out"], [0.58, FIST_R[0], FIST_R[1], &"fist", ""]],
+		"L": [[0.12, FIST_L[0], FIST_L[1], &"fist", "out"]]},
+	&"fist_down": {"len": 0.28, "elbow": FIST_ELBOW,
+		"R": [[0.28, AWAY[0], AWAY[1], &"relax", "in"]],
+		"L": [[0.28, AWAY[0], AWAY[1], &"relax", "in"]]},
 	# The stool carries the hands (GRIP): snatched up, shaken at them, wound back to the right.
 	&"stool_wind": {"len": 1.00, "stay": true, "tremble": [0.22, 0.60, 0.007],
 		"T": [[0.0, Vector3(0.0, -1.15, -0.80), Vector3(20, 0, 0), ""], [0.24, Vector3(0.0, -0.23, -0.96), Vector3(58, 0, 0), "back"], [0.50, Vector3(0.0, -0.21, -0.94), Vector3(56, 0, 0), ""], [0.68, Vector3(1.35, -0.62, -0.42), Vector3(20, -60, -40), "in"], [0.681, -30.0, 0.0, "stay"], [0.80, 4.0, 0.0, "out"], [1.0, -7.0, 0.0, ""]]},
@@ -115,6 +144,9 @@ var held : Node3D
 var carried : Node3D
 var _acc : Node
 var outside := false             # he is seen from outside now
+## The hands stop in what they met for so long (s; BareHands), and how fast the move goes.
+var still := 0.0
+var pace := 1.0
 var _body : ZhenBodyArms
 
 
@@ -195,8 +227,17 @@ func is_up() -> bool:
 	return visible
 
 
+## Nobody's power or throw has them: put away, or doing what he does by his own strength (BareHands).
+func is_free() -> bool:
+	return !visible or _own(move)
+
+
+static func _own(m: StringName) -> bool:
+	return m in [&"push", &"push_off"] or String(m).begins_with("fist_")
+
+
 ## Begins [param m] from wherever the hands are.
-func play(m: StringName) -> void:
+func play(m: StringName, how_fast := 1.0) -> void:
 	if !MOVES.has(m):
 		return
 	if !visible:
@@ -206,15 +247,25 @@ func play(m: StringName) -> void:
 			arms[side].now = _key(AWAY)
 	move = m
 	t = 0.0
+	pace = how_fast
+	still = 0.0
 	swing = NAN
 	for side in arms:
 		arms[side].from = arms[side].now
 	visible = true
 	set_process(true)
 	if player:
-		player.set_meta(&"hands_busy", true)
+		_mark(&"hands_busy", !_own(m) or m == &"push")
+		_mark(&"off_hand", m == &"push_off")      # the weapon stays in the right hand
 	_look_from()
 	_pose(0.0)
+
+
+func _mark(what: StringName, on: bool) -> void:
+	if on:
+		player.set_meta(what, true)
+	elif player.has_meta(what):
+		player.remove_meta(what)
 
 
 ## Whose eyes the picture is seen through: his own, or the camera's behind him.
@@ -237,8 +288,9 @@ func stop() -> void:
 	set_process(false)
 	move = &""
 	drop()
-	if player and player.has_meta(&"hands_busy"):
-		player.remove_meta(&"hands_busy")
+	if player:
+		_mark(&"hands_busy", false)
+		_mark(&"off_hand", false)
 
 
 ## Puts [param n] in the right hand, [param at] from it.
@@ -288,7 +340,10 @@ func hand(side: int) -> Transform3D:
 
 
 func _process(delta: float) -> void:
-	t += delta
+	if still > 0.0:
+		still -= delta
+		return
+	t += delta * pace
 	_look_from()
 	_pose(t)
 	tick(delta)

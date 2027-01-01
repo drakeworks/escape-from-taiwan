@@ -59,6 +59,8 @@ func _ready() -> void:
 		if m.skin == null:   # the props carried in the model (weapons) are not his
 			m.visible = false
 			continue
+		if m.name != &"Body":      # his face and his teeth (WP-234) have pictures of their own: with the teeth's, which is none, all of him was white (WP-245)
+			continue
 		var src := m.mesh.surface_get_material(0) as BaseMaterial3D if m.mesh and m.mesh.get_surface_count() > 0 else null
 		if src:
 			material.set_shader_parameter(&"picture", src.albedo_texture)

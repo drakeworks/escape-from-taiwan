@@ -7,6 +7,8 @@ class_name MeleeMoves
 ## From this part of the blow on, and up to this one, it can meet somebody: the weapon is before him then, not beside him.
 const TOUCH := [0.34, 0.85]
 
+const REST := [Vector3(0.32, -0.30, -0.45), 65.0, 10.0, 0.0]
+
 const MOVES := {
 	# Level, from the right to the left: a bat, a pipe, a crowbar, a pan.
 	&"across": {"from": [Vector3(0.44, -0.20, -0.38), 48.0, -48.0, -60.0], "mid": [Vector3(0.20, -0.26, -0.52), 20.0, 30.0, -75.0], "to": [Vector3(-0.26, -0.36, -0.44), 4.0, 98.0, -85.0],
@@ -38,6 +40,10 @@ const MOVES := {
 	# The bottom of something heavy in the face.
 	&"ram": {"from": [Vector3(0.24, -0.22, -0.20), 70.0, 12.0, 0.0], "mid": [Vector3(0.06, -0.12, -0.72), 48.0, 8.0, 0.0], "to": [Vector3(0.20, -0.30, -0.46), 64.0, 10.0, 0.0],
 		"a": Vector2(0.05, 0.0), "b": Vector2(0.0, 0.0), "thrust": true, "way": Vector3(0.0, 0.0, -1.0), "most": 1, "lean": Vector3(-0.7, 0.0, 0.0)},
+	# His fists (WP-245): the left, the right, and a wide one with the shoulder behind it. The hands themselves go by PowerHands.MOVES ("fist_...").
+	&"jab": {"from": REST, "mid": REST, "to": REST, "a": Vector2(-0.06, 0.0), "b": Vector2(0.0, 0.0), "way": Vector3(0.1, 0.0, -1.0), "most": 1, "lean": Vector3(-0.15, -0.35, 0.0)},
+	&"cross": {"from": REST, "mid": REST, "to": REST, "a": Vector2(0.08, 0.0), "b": Vector2(0.0, 0.0), "way": Vector3(-0.15, 0.0, -1.0), "most": 1, "lean": Vector3(-0.15, 0.45, 0.2)},
+	&"haymaker": {"from": REST, "mid": REST, "to": REST, "a": Vector2(0.35, 0.04), "b": Vector2(-0.25, -0.04), "way": Vector3(-0.7, 0.0, -0.7), "most": 1, "lean": Vector3(-0.3, 0.9, 0.8)},
 }
 
 ## Each sort of weapon: its light blows one after the other, and its heavy one.
@@ -48,6 +54,7 @@ const STYLES := {
 	&"spear": {"light": [&"stab"], "heavy": &"lunge"},
 	&"poke": {"light": [&"stab", &"back"], "heavy": &"overhead"},
 	&"ram": {"light": [&"ram"], "heavy": &"overhead"},
+	&"fists": {"light": [&"jab", &"cross"], "heavy": &"haymaker"},
 }
 
 

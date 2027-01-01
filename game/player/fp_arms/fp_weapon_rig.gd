@@ -53,6 +53,8 @@ var _short := Vector3.ZERO         # how far his body's hand is from where he wo
 var put_down := 0.0
 ## WP-240: 0..1, how far the gun is up and tipped over for reloading; and what the left hand brings to it.
 var reloading := 0.0
+## WP-245: 0..1, how far the weapon is drawn back to his right shoulder while the left hand pushes somebody off (meta "off_hand").
+var aside := 0.0
 var _load : MeshInstance3D = null
 var _load_of : StringName = &""
 
@@ -177,6 +179,7 @@ func _process(delta: float) -> void:
 	else:
 		_bob_phase = lerpf(_bob_phase, roundf(_bob_phase / PI) * PI, clampf(delta * 6.0, 0.0, 1.0))
 	put_down = move_toward(put_down, 1.0 if player.has_meta(&"hands_busy") else 0.0, delta * (7.0 if player.has_meta(&"hands_busy") else 3.5))
+	aside = move_toward(aside, 1.0 if player.has_meta(&"off_hand") and (ads_t <= 0.0) else 0.0, delta * (11.0 if player.has_meta(&"off_hand") else 5.0))
 	reloading = move_toward(reloading, 1.0 if reload_progress(w) >= 0.0 else 0.0, delta * 5.0)
 	_recoil = lerpf(_recoil, 0.0, clampf(recoil_return * delta, 0.0, 1.0))
 	_apply(speed)
@@ -193,10 +196,11 @@ func _from_outside(body: ZhenBodyArms, w: Node3D) -> void:
 		return
 	var two := bool(w.get_meta(&"fp_two_handed", false))
 	(m.arms[1].root as Node3D).visible = body == null
-	(m.arms[-1].root as Node3D).visible = body == null and (two or reload_progress(w) >= 0.0)
+	var off := player.has_meta(&"off_hand")
+	(m.arms[-1].root as Node3D).visible = body == null and (two or reload_progress(w) >= 0.0) and !off
 	if body == null or put_down >= 0.25:
 		return
-	for side in ([1, -1] if two else [1]):
+	for side in ([1, -1] if two and !off else [1]):
 		if !m.arms[side].has("hand") or !m.holds.has(side):
 			continue
 		var want := m.global_transform.orthonormalized() * (m.arms[side].hand as Transform3D)
@@ -227,6 +231,11 @@ func _apply(speed: float) -> void:
 		var turn := Basis.from_euler(RELOAD_TURN * k)
 		wieldables.position += w.position - turn * w.position + (RELOAD_SHIFT + Vector3(0, float(RELOAD_LIFT.get(w.def.ammo_item_id, 0.0)) if w.get("def") else 0.0, 0) + Vector3(0, 0.008, 0.012) * knock) * k
 		wieldables.rotation += RELOAD_TURN * k
+	if aside > 0.0 and w:
+		var k := smoothstep(0.0, 1.0, aside) * motion()
+		var turn := Basis.from_euler(ASIDE_TURN * k)
+		wieldables.position += w.position - turn * w.position + ASIDE_SHIFT * k
+		wieldables.rotation += ASIDE_TURN * k
 	var fov := lerpf(base_fov, float(w.get_meta(&"fp_ads_fov", base_fov)) if w else base_fov, ads_t)
 	if cam_ctrl and cam_ctrl.get("target_fov") != null:
 		cam_ctrl.set("target_fov", fov)
@@ -268,7 +277,7 @@ func _align_hand(w: Node3D) -> void:
 		return
 	var two := bool(w.get_meta(&"fp_two_handed", false))
 	var going := reload_progress(w)
-	(m.arms[-1].root as Node3D).visible = two or going >= 0.0
+	(m.arms[-1].root as Node3D).visible = (two or going >= 0.0) and !player.has_meta(&"off_hand")
 	var grip := w.to_global(w.get_meta(&"fp_grip", Vector3.ZERO) as Vector3)
 	arms.position = (arms.get_parent() as Node3D).to_local(grip) - HAND_R
 	var left : Variant = left_grip_point(w) if two else null
@@ -279,6 +288,10 @@ func _align_hand(w: Node3D) -> void:
 	if left != null:
 		m.hold(-1, m.to_local((left as Vector3) + wb * (_handles[&"L"].off as Vector3)), turn * (wb * (_handles[&"L"].axis as Vector3)), _handles[&"L"].pose, _handles[&"L"].radius, arms.position)
 	_hold_load(w, m, left, going, turn)
+
+
+const ASIDE_TURN := Vector3(0.06, -0.16, -0.22)
+const ASIDE_SHIFT := Vector3(0.05, 0.045, 0.05)
 
 
 #region Reloading (WP-240)

@@ -1,6 +1,6 @@
 extends "res://tools/qa/test_case.gd"
 ## QA_TIMEOUT: 6000
-## Exploration (not a test): how the fighting works in numbers. FEEL=keys,clicks,ttk,trade,bouts
+## Exploration (not a test): how the fighting works in numbers. FEEL=keys,clicks,ttk,trade,bouts,spots,squeeze,stays
 ##   FEEL=keys,clicks,ttk,trade,bouts [BOUT=walker3 WAY=light|heavy] <godot> --headless --audio-driver Dummy --path . res://tools/qa/test_runner.tscn -- res://tools/qa/probes/feel_probe.gd
 ## Add --fixed-fps 60 to run faster than the clock (since WP-243 infected are as sharp then). FIRST_PLAYTHROUGH_PLAN.md.
 const SPOT := Vector3(-40.0, 1.2, 142.0)
@@ -81,7 +81,7 @@ func run() -> void:
 		p.get_node(n).enabled = false
 	pop = get_tree().current_scene.find_children("*", "PopulationManager", true, false)[0]
 	p.damageable.damaged.connect(func(i): hits.append([clock, i.applied]))
-	for part in ["keys", "clicks", "ttk", "trade", "bouts", "spots"]:
+	for part in ["keys", "clicks", "ttk", "trade", "bouts", "spots", "squeeze", "stays"]:
 		if part in parts:
 			await call("_" + part)
 	check(true, "probe done")
@@ -284,6 +284,101 @@ func _bouts() -> void:
 				get_tree().paused = false
 				await _unwield(&"baseball_bat")
 			print("PROBE bout %d %s, bat %s: won %d of %d, health left %.0f of 100, %.0f s, out of breath %.1f s %s" % [cfg[1], cfg[0], way, won, tries, left / maxi(won, 1), took / maxi(won, 1), tired / tries, why])
+
+## He stands still for 20 s with three walkers on him and only shoves, or only punches, or does nothing: what does it cost?
+func _stays() -> void:
+	for way in OS.get_environment("WAY").split(","):
+		var lost := 0.0
+		var dead := 0
+		var tries := maxi(OS.get_environment("TRIES").to_int(), 4)
+		for r in range(-1, tries):
+			if r == 0: lost = 0.0; dead = 0
+			await _clear(); await _stand()
+			p.get_attribute("health").set_attribute(10000.0, 10000.0)
+			var them : Array[Infected] = []
+			for i in 3:
+				var inf := await _spawn(Vector3((i - 1) * 1.6, 0, -5.0), "", false)
+				inf.perception.notice_hit(p.global_position)
+				them.append(inf)
+			for t in 60 * 20:
+				var near : Infected = null
+				for inf in them:
+					if !inf.is_dead and (near == null or inf.global_position.distance_to(p.global_position) < near.global_position.distance_to(p.global_position)): near = inf
+				if near == null: break
+				p.look_at(Vector3(near.global_position.x, p.global_position.y, near.global_position.z))
+				var d := near.global_position.distance_to(p.global_position)
+				if way == "shove" and d < 1.9 and t % 6 == 0: tap("melee")
+				if way == "fists" and d < 1.7:
+					if t % 12 == 0: press("action_primary")
+					elif t % 12 == 3: release("action_primary")
+				await get_tree().physics_frame
+			release("action_primary")
+			lost += 10000.0 - p.get_attribute("health").value_current
+			dead += them.filter(func(x): return x.is_dead).size()
+			p.get_attribute("health").set_attribute(100.0, 100.0)
+			p.damageable.is_dead = false
+			get_tree().paused = false
+		print("PROBE stays 20 s with three walkers, %s: health lost %.0f, killed %.1f" % [way, lost / tries, float(dead) / tries])
+
+
+## Empty hands, a passage WIDE m wide, a walker before him and one behind: does he get out past the first? WAY=run only runs, WAY=shove uses V on whoever is in his way.
+func _squeeze() -> void:
+	var wide := maxf(OS.get_environment("WIDE").to_float(), 1.4)
+	var walls := []
+	for x in [-wide * 0.5 - 0.15, wide * 0.5 + 0.15]:
+		var b := StaticBody3D.new()
+		var c := CollisionShape3D.new()
+		c.shape = BoxShape3D.new()
+		(c.shape as BoxShape3D).size = Vector3(0.3, 3.0, 18.0)
+		b.add_child(c)
+		get_tree().current_scene.add_child(b)
+		b.global_position = SPOT + Vector3(x, 0.6, 0)
+		walls.append(b)
+	for way in OS.get_environment("WAY").split(","):
+		var out := 0
+		var lost := 0.0
+		var took := 0.0
+		var said := []
+		var tries := maxi(OS.get_environment("TRIES").to_int(), 4)
+		for r in range(-1, tries):
+			if r == 0: out = 0; lost = 0.0; took = 0.0; said.clear()
+			await _clear(); await _stand()
+			p.get_attribute("health").set_attribute(10000.0, 10000.0)
+			var them : Array[Infected] = []
+			for z in [-2.2, 2.2]:
+				var inf := await _spawn(Vector3(0, 0, z), "", false)
+				inf.global_position = SPOT + Vector3(0, -1.0, z)
+				inf.perception.notice_hit(p.global_position)
+				them.append(inf)
+			p.look_at(p.global_position + Vector3(0, 0, -5))
+			await seconds(0.7)      # (they are upon him)
+			var t := 0
+			var wait := 0
+			Input.action_press("forward"); Input.action_press("sprint")
+			while t < 60 * 10 and p.global_position.z > SPOT.z - 7.0:
+				var d := them[0].global_position - p.global_position
+				wait -= 1
+				if way == "shove" and wait <= 0 and d.z < 0.3 and Vector2(d.x, d.z).length() < 1.5:
+					tap("melee"); wait = 50
+				if way == "shove" and absf(d.x) < 0.9 and d.z < 0.0:      # past him on the wider side
+					Input.action_press("left" if d.x > 0.0 else "right"); Input.action_release("right" if d.x > 0.0 else "left")
+				elif way == "run" and absf(d.x) < 0.9 and d.z < 0.0:
+					Input.action_press("left" if d.x > 0.0 else "right"); Input.action_release("right" if d.x > 0.0 else "left")
+				else:
+					Input.action_release("left"); Input.action_release("right")
+				await get_tree().physics_frame
+				t += 1
+			for a in ["forward", "sprint", "left", "right"]: Input.action_release(a)
+			var gone : float = 10000.0 - p.get_attribute("health").value_current
+			lost += gone
+			if t < 600: out += 1; took += t / 60.0
+			said.append("%.0f" % gone)
+			p.get_attribute("health").set_attribute(100.0, 100.0)
+			p.damageable.is_dead = false
+			get_tree().paused = false
+		print("PROBE squeeze %.1f m, %s: out %d of %d within 10 s, in %.1f s, health lost %.0f (%s)" % [wide, way, out, tries, took / maxi(out, 1), lost / tries, ", ".join(said)])
+	for w in walls: w.queue_free()
+
 
 func _ready_by_clock(c: Callable) -> void:
 	var t := Time.get_ticks_msec()

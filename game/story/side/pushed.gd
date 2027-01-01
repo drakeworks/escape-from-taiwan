@@ -77,6 +77,7 @@ func take() -> void:
 	if pushing:
 		return
 	pushing = true
+	add_to_group(&"hands_full")      # no fists meanwhile; a shove lets go of it (BareHands)
 	_was_down = true
 	_t = 0.0
 	show_handle()
@@ -94,6 +95,7 @@ func leave() -> void:
 	if !pushing:
 		return
 	pushing = false
+	remove_from_group(&"hands_full")
 	var p := StoryKit.player(get_tree())
 	if p and "CAN_SPRINT" in p and _sprint:
 		p.CAN_SPRINT = true
@@ -101,6 +103,10 @@ func leave() -> void:
 	_keep()
 	show_handle()
 	let_go.emit()
+
+
+func set_down() -> void:
+	leave()
 
 
 func _keep() -> void:

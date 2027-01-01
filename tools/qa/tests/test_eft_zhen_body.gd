@@ -54,7 +54,9 @@ func run() -> void:
 	var off_layer := vis.filter(func(v): return (v as VisualInstance3D).layers != bit)
 	var skinned := vis.filter(func(v): return v is MeshInstance3D and (v as MeshInstance3D).skin != null and (v as MeshInstance3D).visible)
 	var props := vis.filter(func(v): return v is MeshInstance3D and (v as MeshInstance3D).skin == null and (v as MeshInstance3D).visible)
-	var mat_ok := skinned.size() > 0 and skinned.all(func(m): return (m as MeshInstance3D).get_surface_override_material(0) == b.material)
+	# His clothes' material on the body alone, with its picture; face and teeth keep their own (WP-245: the teeth's, which is none, had made him white all over).
+	var on := skinned.filter(func(m): return (m as MeshInstance3D).get_surface_override_material(0) == b.material)
+	var mat_ok : bool = on.size() == 1 and on[0].name == &"Body" and [&"picture", &"relief", &"shine"].all(func(t): return b.material.get_shader_parameter(t) is Texture2D)
 	check(b != null and b.get_parent() == host and host.mesh == null and !(host.get_node("Visor") as Node3D).visible and !b.visual.is_placeholder
 		and off_layer.is_empty() and mat_ok and props.is_empty() and b.global_transform.basis.z.dot(p.global_transform.basis.z) > 0.99
 		and absf(b.position.y - ZhenBody.FEET_Y) < 0.001 and !cc.first_person_camera.get_cull_mask_value(cc.body_render_layer),

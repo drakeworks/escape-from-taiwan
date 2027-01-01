@@ -72,6 +72,10 @@ func down() -> void:
 	put_at(Vector3(at.x, y, at.z))
 
 
+func set_down() -> void:
+	down()
+
+
 func put_at(at: Vector3) -> void:
 	mm().set_flag(key, [snappedf(at.x, 0.01), snappedf(at.y, 0.01), snappedf(at.z, 0.01)])
 	put_down.emit()
@@ -87,6 +91,10 @@ func sync() -> void:
 		lying.queue_free()
 	lying = null
 	_free_legs()
+	if carried():
+		add_to_group(&"hands_full")      # no fists meanwhile; a shove sets it down (BareHands)
+	elif is_in_group(&"hands_full"):
+		remove_from_group(&"hands_full")
 	var w : Variant = where()
 	if w is Array and (w as Array).size() == 3:
 		var at := Vector3(w[0], w[1], w[2])

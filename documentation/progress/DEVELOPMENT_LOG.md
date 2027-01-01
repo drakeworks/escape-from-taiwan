@@ -3167,6 +3167,14 @@ The user's M1 manual checklist; then M2 planning.
 - **Checked:** every file, test, line, function and flag the packages name exists or is marked new; no package waits for itself; each fix compared with its approved wording.
 - **Tests:** test_eft_records passes, run with the documents in a small project of its own, because this folder's import cache was missing. Nothing else ran: no game file changed.
 
+## 0275 – 2027-01-01 – WP-245 (D-312)
+
+- **What:** package 3 of the first playthrough plan (D-312, KI-117). BareHands (game/player/bare_hands.gd) stands on the melee script, so his fists have its clicks, aim and tired blows; the hands are those of the powers.
+- **Measured (a robot with empty hands, a walker before and one behind him, 8 tries each, health lost of 100):** passage 1.4 m wide: without the shove out 0 of 8 and 146 lost in 10 s, with it 8 of 8 in 1.4 s and 6 lost. 1.6 m: 5 of 8 and 58 lost, with it 8 of 8 and 2 lost.
+- **Found by measuring:** the first version made him safe by pressing V alone: 2 health lost in 20 s among three walkers. Since they brace themselves it is 212; doing nothing costs 273.
+- **Found in the pictures:** seen from outside he was white from head to foot, in 0272 too. Since 0266 his model has a face and teeth of their own, and his clothes' material took its picture from the last part: the teeth, which have none (KI-125). The test had asked for exactly that; it asks for the picture now.
+- **Tests:** all passing: bare_hands (new), zhen_body, melee_feel, melee, melee_arsenal, combat_feedback, impact_fx, infected_attack, infected_base, infected_fsm, variants, power_hands, power_shove, power_vortex, power_slipper, powers, throwables, fp_weapon, ranged, hands, player, input, rebinding, penglai_guard, audio_feedback, act2_market, act1_prologue, mvp_playthrough, population, car, equipment, side_rice, side_table, side_ferry, side_agei, side_cat, side_song, songshan, test_plan, records. The full QA was not run: the last is 0270's.
+
 ## 0274 – 2027-01-01 – WP-244 (D-311)
 
 - **What:** package 2 of the first playthrough plan (D-311, KI-119). melee_wieldable.gd is rewritten; the strokes are in melee_moves.gd; BodyJolt bends the back and head of whoever is hit.

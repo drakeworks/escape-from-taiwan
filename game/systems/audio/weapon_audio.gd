@@ -53,6 +53,9 @@ func _bind() -> void:
 			m.swing_hit.connect(func(target: Node, info: DamageInfo): play(melee_hit_sound(target, info), m, MELEE_DB))
 			m.blocked.connect(func(_info): play(&"block", m, MELEE_DB))
 			m.sprayed.connect(func(_n): play(&"spray", m, MELEE_DB))
+			if m is BareHands:      # WP-245
+				(m as BareHands).shove_started.connect(func(_armed): play(&"swing_light", m, MELEE_DB - 6.0))
+				(m as BareHands).shoved.connect(func(n: int): if n > 0: play(&"hit_blunt", m, MELEE_DB - 5.0))
 		elif n is RangedWieldable:
 			var r := n as RangedWieldable
 			r.fired.connect(func(_shot): play(shot_sound(r.def), r, SHOT_DB))

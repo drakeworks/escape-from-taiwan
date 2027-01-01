@@ -2,10 +2,11 @@ extends "res://tools/qa/test_case.gd"
 ## QA_TIMEOUT: 1700
 ## Everything Zhen can do with his hands, seen through his own eyes in the real street (WP-240): every weapon used on an infected, everything thrown,
 ## every power, being hit, dying. A row of pictures for each, some frames apart; look at them: tests cannot see.
-##   FILM=<folder> [FILM_ONLY=police_pistol,wok] [FILM_SETS=ranged,melee,throw,power,hurt,infection,car,signs] [FILM_HOUR=21.5] tools/qa/visual/drawn.sh 640x400 <godot> --fixed-fps 60 --path . res://tools/qa/test_runner.tscn -- res://tools/qa/visual/action_films.gd
+##   FILM=<folder> [FILM_ONLY=police_pistol,wok] [FILM_SETS=ranged,melee,hands,throw,power,hurt,infection,car,signs] [FILM_HOUR=21.5] tools/qa/visual/drawn.sh 640x400 <godot> --fixed-fps 60 --path . res://tools/qa/test_runner.tscn -- res://tools/qa/visual/action_films.gd
 const RANGED := [&"police_pistol", &"gang_pistol", &"police_shotgun", &"nail_gun", &"slingshot", &"speargun", &"flare_gun", &"pvc_cannon"]
 const MELEE := [&"baseball_bat", &"nailed_bat", &"kitchen_knife", &"chef_cleaver", &"taped_cleaver", &"metal_pipe", &"electrified_pipe", &"golf_umbrella",
 	&"steering_wheel_lock", &"crowbar", &"mrt_hammer", &"bamboo_spear", &"wok", &"fire_extinguisher"]
+const BARE := [&"fists", &"shove", &"kitchen_knife", &"baseball_bat", &"police_pistol", &"police_shotgun"]
 const THROWN := [&"glass_bottle", &"brick", &"mahjong_tiles", &"firecracker_string", &"kaoliang_cocktail", &"butane_canister"]
 const POWERS := [&"beehive_blast", &"divine_slipper", &"uncle_rage", &"tapioca_vortex", &"lure_scream", &"hive_sense", &"brute_shove", &"regenerate", &"puppet"]
 const SPOT := Vector3(-40.0, 1.2, 142.0)
@@ -118,6 +119,8 @@ func run() -> void:
 	var hour := float(OS.get_environment("FILM_HOUR")) if OS.has_environment("FILM_HOUR") else 14.0
 	get_tree().get_first_node_in_group(&"environment_controller").set_time_of_day(hour)
 	_drop_all()
+	if OS.has_environment("FILM_OUTSIDE"):      # seen from behind him, as in free roam
+		p.get_node("CameraController").set_mode(1)
 	for id in RANGED:
 		if !_wants("ranged", id):
 			continue
@@ -175,6 +178,40 @@ func run() -> void:
 		await _row("m_%s_f" % id, [3, 6, 9, 13, 18, 26, 40])
 		await frames(40)
 		await _unwield(id)
+	# His bare hands (WP-245): left, right, the wide one; and the shove, with nothing and with something in his hand.
+	var bare := p.get_node("Neck/Head/Wieldables/BareHands") as BareHands
+	for id in BARE:
+		if !_wants("hands", id):
+			continue
+		await _clear()
+		await _stand()
+		await _one(Vector3(0.0, 0, -1.25))
+		if id == &"fists":
+			bare.action_primary(null, false)
+			await frames(2)
+			bare.action_primary(null, true)
+			await _row("h_fists_a", [2, 5, 8, 11, 15])
+			bare.action_primary(null, false)
+			await get_tree().process_frame
+			bare.action_primary(null, true)
+			while bare.state == 2 and bare._queued:
+				await get_tree().process_frame
+			await _row("h_fists_b", [2, 5, 8, 11, 15, 24])
+			await frames(20)
+			bare.action_primary(null, false)
+			await _row("h_fists_c", [6, 22])
+			bare.action_primary(null, true)
+			await _row("h_fists_d", [3, 6, 9, 13, 20])
+			await frames(120)
+			continue
+		if id != &"shove":
+			await _wield(id)
+			await _stand()
+		bare.shove()
+		await _row("h_%s_s" % id, [1, 4, 6, 9, 13, 18, 23, 28, 36, 48, 66, 90])
+		await frames(60)
+		if id != &"shove":
+			await _unwield(id)
 	var th := p.get_node("Throwing")
 	for id in THROWN:
 		if !_wants("throw", id):

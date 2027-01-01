@@ -3098,6 +3098,22 @@ wp(id="WP-244", title="Fighting hand to hand feels right", phase="P25", priority
    risks=["A new weapon without a style swings like a bat: the test names it."],
    evidence="DEVELOPMENT_LOG 0274.", followups=["WP-245"])
 
+wp(id="WP-245", title="A shove, and bare hands", phase="P25", priority="P1", status="COMPLETE", completed_in="0275", size="M", milestone="M5",
+   deps=["WP-244"],
+   objective="Zhen can get out from between two walkers with nothing in his hands.",
+   context="Package 3 of FIRST_PLAYTHROUGH_PLAN.md. The key V (right stick click) was in the controls menu and did nothing; without a weapon the attack button did nothing either (KI-117).",
+   files=["game/player/bare_hands.gd", "game/player/bare_hands.tres", "game/player/eft_player.tscn", "game/systems/powers/power_hands.gd", "game/player/fp_arms/fp_weapon_rig.gd", "game/characters/infected/infected.gd", "game/player/zhen_body.gd", "tools/qa/tests/test_eft_bare_hands.gd"],
+   prereqs=["None"],
+   scope=["V shoves whoever is right before him, with anything or nothing in hand.", "Fists when nothing is in his hand, weaker than any weapon.", "His hands do it, seen through his eyes and from outside."],
+   excluded=["Blocking with bare hands.", "Teaching the key in the opening (package 5)."],
+   steps=["Measure getting out of a narrow passage without a shove.", "Build it on the melee script and the hands that do the powers.", "Measure again, and what somebody gains who only shoves.", "Film it from his eyes and from outside."],
+   expected=["A way out that is not a way to fight"],
+   tech=["BareHands is a MeleeWieldable without an item; its moves are PowerHands.MOVES push, push_off and fist_*.", "Whoever lost its footing can be squeezed past: a collision exception until it has it back.", "The group hands_full holds whatever he carries or pushes (Pushed, InHands): no fists then, and a shove sets it down."],
+   acceptance=["test_eft_bare_hands passes.", "Between two walkers in a passage 1.4 m wide he gets out with empty hands."],
+   testing=["test_eft_bare_hands, the melee, infected, power, throwing and arms tests, the side stories in which he carries or pushes something."],
+   risks=["A new scene that fills his hands must join the group hands_full, or he can strike meanwhile."],
+   evidence="DEVELOPMENT_LOG 0275.", followups=["WP-247"])
+
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
    objective="Free open-licence assets that beat what AI can make (characters, animations, materials, sounds) arrive in the project with their licences recorded, ready for the style sheet and the presentation packages.",

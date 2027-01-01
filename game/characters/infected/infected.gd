@@ -394,10 +394,30 @@ func knock(way: Vector3, metres: float, after := 0.0) -> void:
 	_rest_frames = REST_CHECK_FRAMES      # (a body at rest would not look)
 
 
+## Pushed off by his hands (WP-245): no harm, but it knows where he is, gives [param metres] of ground and has lost its footing for [param seconds] (0: it keeps it, and goes on with
+## what it was doing). Shoved again soon after that it has braced itself: it gives a little ground and keeps its footing. Returns whether it lost it.
+func shove(way: Vector3, metres: float, seconds: float, from: Vector3) -> bool:
+	if is_dead or flying:
+		return false
+	var give := infected_settings().shove_give
+	var braced := PlayClock.seconds() < _braced_until
+	var falls := give >= 0.5 and seconds > 0.0 and !braced
+	perception.notice_hit(from)
+	if falls:
+		_braced_until = PlayClock.seconds() + seconds + BRACED
+		_go(&"Stunned", {"point": from, "time": seconds})
+		humanoid.play_action(&"stagger")
+	knock(way, metres * give * (0.4 if braced else 1.0) / clampf(100.0 / maxf(infected_settings().max_health, 1.0), 0.3, 1.3))      # (the same for all but those who give less)
+	return falls
+
+
+## How long after it has its footing back a shove does not take it again (s).
+const BRACED := 3.5
 const KNOCK_TIME := 0.24
 var _knock := Vector3.ZERO
 var _knock_left := 0.0
 var _knock_wait := 0.0
+var _braced_until := 0.0
 
 
 func _knocked(delta: float) -> void:
@@ -611,6 +631,7 @@ func _on_pool_acquire() -> void:
 	_life += 1
 	flying = false
 	_knock_left = 0.0
+	_braced_until = 0.0
 	if humanoid:
 		humanoid.steady_until = 0.0
 		humanoid.rotation = Vector3.ZERO

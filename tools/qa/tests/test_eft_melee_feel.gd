@@ -309,10 +309,11 @@ func run() -> void:
 		var th := nh * (d.heavy_hold + d.heavy_time * d.heavy_active_end)      # (held down again while the last one comes to rest)
 		if th > tl * 1.02 or nh * d.heavy_stamina >= nl * d.light_stamina:
 			bad.append("%s: light %.1f s and %.0f breath, heavy %.1f s and %.0f" % [id, tl, nl * d.light_stamina, th, nh * d.heavy_stamina])
-	check(bad.is_empty() and ways.size() == MeleeMoves.STYLES.size(), "with every weapon heavy blows kill a walker as soon as light ones, for less breath; %d ways to swing (%s)" % [ways.size(), bad])
+	var styles := MeleeMoves.STYLES.keys().filter(func(s): return s != &"fists")      # (test_eft_bare_hands)
+	check(bad.is_empty() and ways.size() == styles.size(), "with every weapon heavy blows kill a walker as soon as light ones, for less breath; %d ways to swing (%s)" % [ways.size(), bad])
 	# Where the tip goes: no two sorts alike.
 	var paths := {}
-	for s in MeleeMoves.STYLES:
+	for s in styles:
 		var m := MeleeMoves.move(MeleeMoves.STYLES[s].light[0])
 		paths[s] = [0.0, 0.25, 0.5, 0.75, 1.0].map(func(k): return MeleeMoves.along(m, k) * Vector3(0, 0, -0.6))
 	var alike := []
@@ -320,4 +321,4 @@ func run() -> void:
 		for b in paths:
 			if a < b and range(5).map(func(i): return (paths[a][i] as Vector3).distance_to(paths[b][i])).max() < 0.15 and MeleeMoves.STYLES[a].light[0] != MeleeMoves.STYLES[b].light[0]:
 				alike.append([a, b])
-	check(alike.is_empty() and MeleeMoves.STYLES.values().map(func(x): return [x.light, x.heavy]).size() == 6, "no two sorts of weapon go the same way (%s)" % [alike])
+	check(alike.is_empty() and styles.size() == 6, "no two sorts of weapon go the same way (%s)" % [alike])

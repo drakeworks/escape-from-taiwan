@@ -28,6 +28,8 @@ extends AIBehaviourSettings
 ## A hit flagged to stagger (heavy melee) only staggers if it removed at least this much; brutes shrug
 ## off light staggering hits (WP-026). 0 = every flagged hit staggers.
 @export var stagger_min_damage := 0.0
+## A shove of his hands (WP-245) drives it this far of what it drives a walker; below 0.5 it does not lose its footing by it.
+@export var shove_give := 1.0
 ## After a stagger no other for so many seconds (WP-244: heavy blows one after the other held a brute for good).
 @export var stagger_rest := 0.0
 

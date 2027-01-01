@@ -24,10 +24,10 @@
 | `jump` | Jump; with an obstacle ahead, vault over it (0.6-1.1 m) or climb onto it (up to 1.8 m), WP-008 | Space | A (0) | Yes |
 | `crouch` | Crouch | C, Left Ctrl | B (1) | Yes (hold) |
 | `sprint` | Sprint | Left Shift | Left stick click (7) | Yes |
-| `action_primary` | Attack / fire the held weapon | LMB | RT | Yes (COGITO wieldables) |
+| `action_primary` | Attack / fire the held weapon (held down and let go: a heavy blow); with nothing in hand he strikes with his fists (WP-245) | LMB | RT | Yes (COGITO wieldables) |
 | `action_secondary` | Aim down sights / block | RMB | LT | Yes (COGITO wieldables; ADS in WP-007) |
 | `reload` | Reload | R | X (2), shared – see below | Yes (wieldables) |
-| `melee` | Quick melee with any weapon | V | Right stick click (8) | **Nothing yet** (KI-117) |
+| `melee` | Shove whoever is right before him, with anything or nothing in hand: it loses its footing and about 1.5 m of ground, no harm done; costs breath (WP-245, D-312) | V | Right stick click (8) | Yes |
 | `throw` | Throw the selected throwable | G | RB (10) | WP-111 |
 | `interact` | Use / activate (doors, switches, lift buttons) | F | X (2), shared | Yes |
 | `interact2` | Pick up / carry; on a door: barricade (planks) or force open (crowbar), WP-010; on the safehouse bed: sleep, WP-044 | E | Y (3), shared | Yes |

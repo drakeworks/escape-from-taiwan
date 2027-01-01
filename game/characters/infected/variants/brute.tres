@@ -16,6 +16,7 @@ limb_multiplier = 0.5
 stagger_damage = 60.0
 stagger_min_damage = 30.0
 stagger_rest = 3.0
+shove_give = 0.35
 walk_speed = 0.7
 run_speed = 2.4
 acceleration = 4.0

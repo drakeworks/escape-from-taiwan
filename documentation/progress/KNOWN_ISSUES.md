@@ -93,7 +93,6 @@
 | KI-085 | On macOS every scene of the project logs "RID allocations ... were leaked at exit" and "Pages in use exist at exit in PagedAllocator" as the engine quits; a blank project does not. Something of the project (autoloads or static variables) still holds fonts, textures and shaders then: the details of "Resources still in use at exit", which the runner already left out. Nothing is seen while playing. | Low | OPEN | 2026-12-30 (first run on a Mac) | run_checks.sh leaves the lines out; find the holder with --verbose |
 | KI-110 | One frame of about 0.1 s (0.5 s the first time), once, about 12 minutes after the start of a long measured session, on an M1, always at the same frame of tools/qa/perf/long_session.gd; not again in two hours. Never seen without drawing. Cause not found; what it is not: perf/perf_0271_long_session.md. | Low | OPEN | 2027-01-01 (WP-241) | None needed: play goes on. tools/qa/perf/halt_hunt.gd says what changed in such a frame. |
 | KI-086 | `assets/textures` and `assets/Textures` were two folders on the Linux build machine; a Mac or Windows disk makes them one, and the 15 materials of the first then had paths spelt otherwise than on the disk: fine in the editor, but an exported game tells capitals apart and would not find them. | High | RESOLVED (CP 0266) | 2026-12-30 (first run on a Mac, test_eft_licensing) | One spelling, `assets/Textures`, in every scene, material, script and register. Never two names that differ only in capitals |
-| KI-117 | The Melee key (V, right stick click) is in the controls menu and does nothing; without a weapon the attack button does nothing either. | High | OPEN | 0272 | FIRST_PLAYTHROUGH_PLAN.md, package 3. |
 | KI-118 | The Flashlight key (T, Y) does nothing: the game has no torch, though it has a "Light" place in the bag and near-black rooms and streets at night (KI-064). | High | OPEN | 0272 | FIRST_PLAYTHROUGH_PLAN.md, package 4. |
 | KI-120 | Loud sounds go over the maximum level and nothing limits them (shotgun +14 dB, pistol +5, nail gun and bat +3); the main menu is at -35 dB beside that. | High | OPEN | 0272 | FIRST_PLAYTHROUGH_PLAN.md, package 7. |
 | KI-122 | The opening teaches no control before its first fight (84 s in), and the porter does not reach Zhen behind the counter. | High | OPEN | 0272 | FIRST_PLAYTHROUGH_PLAN.md, package 5. |
@@ -102,6 +101,8 @@
 
 ## Resolved
 
+- **KI-125** seen from outside (free roam) Zhen was white all over since 0266: his clothes' material took its picture from his teeth. Only the body has it now. test_eft_zhen_body – version 0275 (WP-245).
+- **KI-117** the key V (right stick click) did nothing, and neither did the attack button without a weapon. V shoves, and he has fists (D-312). test_eft_bare_hands – version 0275 (WP-245).
 - **KI-119** a click during a swing was thrown away: 20 clicks 0.3 s apart gave 7 swings. They wait their turn now (D-311). test_eft_melee_feel – version 0274 (WP-244).
 - **KI-121** infected noticed Zhen by the computer's clock: in runs with --fixed-fps they were nearly blind, so such tests were easier than the game. PlayClock. test_eft_play_clock – version 0273 (WP-243).
 - **KI-111** outside Taipei "Return to safehouse" left the player where he had been killed – version 0272 (WP-242). He wakes at the region's way in. test_eft_mishaps.
