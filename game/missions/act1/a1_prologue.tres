@@ -1,9 +1,20 @@
-[gd_resource type="Resource" script_class="MissionDefinition" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
 [ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
 [ext_resource type="Script" path="res://game/systems/missions/objectives/kill_infected_objective.gd" id="3_kill"]
 [ext_resource type="Script" path="res://game/systems/missions/objectives/interact_objective.gd" id="4_int"]
+
+[sub_resource type="Resource" id="serve"]
+script = ExtResource("4_int")
+target_id = &"a1_tea"
+id = &"serve"
+text = "Give Mr. Wu his tea"
+
+[sub_resource type="Resource" id="shift"]
+script = ExtResource("2_obj")
+id = &"shift"
+text = "Mind the shop until closing time"
 
 [sub_resource type="Resource" id="porter"]
 script = ExtResource("3_kill")
@@ -31,5 +42,5 @@ giver = "Act 1"
 start_message = ""
 completion_message = ""
 sequential = true
-objectives = Array[ExtResource("2_obj")]([SubResource("porter"), SubResource("shutter"), SubResource("leave")])
+objectives = Array[ExtResource("2_obj")]([SubResource("serve"), SubResource("shift"), SubResource("porter"), SubResource("shutter"), SubResource("leave")])
 reward_flags = Array[String](["a1_prologue_done"])

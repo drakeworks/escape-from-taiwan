@@ -88,6 +88,9 @@ func _ready() -> void:
 	add_child(KaoAlong.new())   # WP-213: Uncle Kao, once he can leave his building
 	add_child(AwayPause.new())   # WP-242: the game waits while another program is in front
 	add_child(Torch.new())       # WP-246: the light on his strap (T)
+	var lessons := Lessons.new()   # WP-247: each control in one line, when it is first of use
+	lessons.name = "Lessons"
+	add_child(lessons)
 	# After the movement preset: the carry system scales these values.
 	if carry:
 		carry.setup.call_deferred(self)

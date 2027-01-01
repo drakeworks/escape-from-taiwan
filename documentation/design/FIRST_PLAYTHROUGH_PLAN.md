@@ -1,7 +1,7 @@
 # Polish plan before the first playthrough
 
 **Purpose:** what to put right before the owner plays the game through for the first time, in which order, and how we will know each part is done. Written 2027-01-01 on version 0272, after a round of exploring.
-**Status:** ACCEPTED 2027-01-01, with the choices named at the end. Stage 1 is being built: packages 1 to 7 are WP-243 to WP-249. Done: 1 (0273), 2 (0274), 3 (0275), 4 (0276).
+**Status:** ACCEPTED 2027-01-01, with the choices named at the end. Stage 1 is being built: packages 1 to 7 are WP-243 to WP-249. Done: 1 (0273), 2 (0274), 3 (0275), 4 (0276), 5 (0277).
 
 ## In short
 

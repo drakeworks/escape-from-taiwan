@@ -65,6 +65,9 @@ func act1() -> void:
 		if !await arrived("FamiWayPrologue"):
 			block("the prologue does not open")
 			return
+		await step(&"a1_prologue", &"serve", func():
+			await use(get_tree().current_scene.tea), {"save": false, "mid": 0})
+		await step(&"a1_prologue", &"shift", func(): pass, {"save": false, "mid": 0, "time": 200.0})
 		await step(&"a1_prologue", &"porter", func(): await infected_down(), {"wait": 200.0, "save": false, "mid": 0})
 		await step(&"a1_prologue", &"shutter", func():
 			await wait_until(func(): return get_tree().current_scene.stage == "shutter" and !speaking(), 40.0)

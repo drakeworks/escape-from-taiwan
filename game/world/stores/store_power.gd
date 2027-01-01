@@ -56,6 +56,8 @@ var _hum := 0.0
 var _door_target := 0.0
 var _door_close_wait := 0.0
 var _dead_wait := 0.0
+var _look_wait := 0.0
+var _somebody := false
 
 
 static func attach(s: StoreInstance) -> StorePower:
@@ -344,7 +346,12 @@ func _update_door(delta: float) -> void:
 	var player := EntityRegistry.get_entities(&"player")
 	var near := false
 	if player.size() and player[0] is Node3D:
-		near = store.to_global(Vector3(0, 1, 0)).distance_to((player[0] as Node3D).global_position) < DOOR_RANGE
+		near = store.to_global(Vector3(store.layout.door_x, 1, 0)).distance_to((player[0] as Node3D).global_position) < DOOR_RANGE
+	_look_wait -= delta
+	if _look_wait <= 0.0:
+		_look_wait = 0.2
+		_somebody = _living_customer()
+	near = near or _somebody
 	_dead_wait -= delta
 	var dead : Node = null
 	if !near and _dead_wait <= 0.0:
@@ -371,6 +378,17 @@ func _update_door(delta: float) -> void:
 
 
 #region Controls (breaker, generator)
+## Whoever lives and walks up to the doors, from either side (WP-247: they opened for Zhen alone, so Auntie Hui and the porter of the first scene
+## never got in and ran up and down before the glass).
+func _living_customer() -> bool:
+	var at := store.to_global(Vector3(store.layout.door_x, 0.5, 0.0))
+	for who : StringName in [&"survivor", &"penglai"]:
+		for e in EntityRegistry.get_in_radius(who, at, 2.0):
+			if !e.get("is_dead") and e.get("is_moving") == true:
+				return true
+	return false
+
+
 ## The doors open for whoever stands before them: for one of the dead too, when somebody is inside to be found (WP-215). Not where people live
 ## behind them (a claimed outpost).
 func _dead_customer(p: Node3D) -> Node:

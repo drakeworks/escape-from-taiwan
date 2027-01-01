@@ -1,6 +1,6 @@
 extends Node
 ## WP-193 stage 3: every menu and screen at the window sizes players have, measured. Opens the main menu, the options
-## (each tab), the credits, and in Taipei the HUD (an interaction prompt, a hint and a subtitle), the inventory, the
+## (each tab), the credits, the question before a new game, and in Taipei the HUD (a prompt, a hint, a control's line and a subtitle), the inventory, the
 ## map, the journal's three pages, the pause menu, the workbench (crafting), the sleep menu, the household board, the
 ## clerk's dialogue and trade, the serum bench, the death screen and the end card; at 1280x720, 1920x1080 (16:9),
 ## 1680x1050 (16:10), 2560x1080 (ultrawide), 1280x800 (Steam Deck), and with the largest GUI scale (Options, 1.5)
@@ -40,6 +40,7 @@ var region : Node
 var p : Node
 var pic : Node
 var hud : Node
+var lessons : Lessons
 var selftest_ok := false
 var _screen := ""
 
@@ -435,12 +436,18 @@ func _unpause() -> void:
 
 
 func _menus() -> void:
-	if _wanted("main_menu") or _wanted("credits"):
+	if _wanted("main_menu") or _wanted("credits") or _wanted("how_hard"):
 		var menu := (load("res://game/menus/eft_main_menu.tscn") as PackedScene).instantiate()
 		add_child(menu)
 		await _frames(20)
 		if _wanted("main_menu"):
 			await _sweep("main_menu")
+		if _wanted("how_hard"):
+			menu.ask_how_hard(func(): pass)
+			await _frames(5)
+			await _sweep("how_hard")
+			AskPanel.current(get_tree()).queue_free()
+			await _frames(3)
 		if _wanted("credits") and menu.has_method("open_credits"):
 			var cr = menu.call("open_credits")
 			await _frames(10)
@@ -515,8 +522,12 @@ func _in_world() -> void:
 		if pic and pic.has_method("send_hint"):
 			pic.send_hint(null, "Hint: a hint as long as the longest the game shows, to see where it wraps or runs off the screen.")
 		Subtitles.get_or_make(get_tree()).show_line("Zhen", "A subtitle line as long as a long line of dialogue gets, to see how it wraps at each size.")
-		await _frames(5)
+		lessons = Lessons.of(p)      # the longest line about a control (WP-247)
+		lessons._show(&"crouch")
+		lessons._offered[&"crouch"] = true
+		await get_tree().create_timer(0.4, true).timeout
 		await _sweep("hud")
+		lessons._offered.erase(&"crouch")
 		Subtitles.get_or_make(get_tree()).clear()   # a line stays until its caller clears it
 	if _wanted("inventory") and hud and hud.has_method("toggle_inventory_interface"):
 		hud.toggle_inventory_interface()

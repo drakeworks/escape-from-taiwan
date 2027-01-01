@@ -66,6 +66,7 @@
         "test_eft_records",
         "test_eft_first_launch",
         "test_eft_menus_deep",
+        "test_eft_lessons",
         "test_eft_interface"
       ]
     },
@@ -192,6 +193,7 @@
         "test_eft_first_day",
         "test_eft_district_encounters",
         "test_eft_store",
+        "test_eft_store_paths",
         "test_eft_store_layout",
         "test_eft_store_brands",
         "test_eft_store_7go",
@@ -315,6 +317,7 @@
       "purpose": "The FamiWay prologue and the fever night, the first day in Xinyi South, the end of Act 1.",
       "tests": [
         "test_eft_act1_prologue",
+        "test_eft_first_minutes",
         "test_eft_act1_day1",
         "test_eft_act1_end"
       ]

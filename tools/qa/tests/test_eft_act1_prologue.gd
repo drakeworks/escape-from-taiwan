@@ -30,8 +30,11 @@ func run() -> void:
 	pro.start()
 	var fighting := await wait_until(func(): return pro.stage == "fight", 90.0)
 	var expected := ["a1_prologue.01", "a1_prologue.05", "kiosk.news_1", "a1_prologue.09", "a1_prologue.10", "a1_prologue.14", "a1_prologue.15", "a1_prologue.19"]
-	check(fighting and _in_order(pro.spoken, expected) and StoryKit.count(get_tree(), &"golf_umbrella") >= 1,
-		"the shift plays in order (regulars, the kiosk news, Ah-Hui, the porter) and Ah-Hui gives back the umbrella: %s" % [pro.spoken])
+	check(fighting and _in_order(pro.spoken, expected),
+		"the shift plays in order (regulars, the kiosk news, Ah-Hui, the porter): %s" % [pro.spoken])
+	var pic = p.get("player_interaction_component")
+	var armed := await wait_until(func(): return pic.is_wielding and pic.equipped_wieldable_item and EFTItemData.of(pic.equipped_wieldable_item).id == &"golf_umbrella", 5.0)
+	check(armed, "when the porter turns, the big umbrella is in his hand")
 	var mm := get_node("/root/MissionManager")
 	check(mm.is_active(&"a1_prologue") and is_instance_valid(pro.porter_infected) and !pro.npcs.has("porter"),
 		"the porter turns: an infected in his place, the mission 'The Last Shift' starts")

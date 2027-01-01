@@ -21,6 +21,7 @@ const GORE_NAMES := ["Full", "Less: small marks, none on walls", "None"]
 const REMARK_NAMES := ["Often", "Sometimes", "Never"]
 var frame_rate : CheckButton
 var play_log : CheckButton
+var lessons : CheckButton
 var swatch_row : HBoxContainer
 var difficulty_opt : OptionButton
 const DIFFICULTY_NAMES := ["Easy: half the damage, fewer infected, more loot", "Normal", "Hard: more damage, more infected, less loot"]
@@ -41,6 +42,8 @@ func _ready() -> void:
 	note.text = "The number of infected changes from the next region you enter."
 	note.theme_type_variation = &"Muted"
 	add_child(note)
+	lessons = _check("Show a control when it is first needed", acc.lessons if acc else true, "lessons")
+	lessons.name = "Lessons"
 	_header("Subtitles")
 	subtitles = _check("Show subtitles for spoken lines", acc.subtitles if acc else true, "subtitles")
 	size_opt = _options("Subtitle size", SIZES, acc.subtitle_size if acc else 1, func(i: int): _apply_option("subtitle_size", i))

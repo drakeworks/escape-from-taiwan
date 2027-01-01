@@ -3167,6 +3167,16 @@ The user's M1 manual checklist; then M2 planning.
 - **Checked:** every file, test, line, function and flag the packages name exists or is marked new; no package waits for itself; each fix compared with its approved wording.
 - **Tests:** test_eft_records passes, run with the documents in a small project of its own, because this folder's import cache was missing. Nothing else ran: no game file changed.
 
+## 0277 – 2027-01-01 – WP-247 (D-314)
+
+- **What:** package 5 of the first playthrough plan (D-314, KI-122, KI-127).
+- **A player who does nothing, before and after:** first thing to do at 83.8 s, now 6.0 s; health at the start 80, now 100; thirst after the shift 94.3, now 100; nearest the porter came to him behind the counter 2.5 m, now he is hit about 2 s after the porter comes.
+- **A robot that does only what the tracker and the line on the screen say, with real keys:** serves the tea at 6.5 s, wins the first fight in 10 s with 70 health left, and has then looked, walked, used, hit, hit hard, blocked and shoved.
+- **Ways:** in all 8 shop layouts a walker gets from the street behind the counter, into the back room and back again. Before, the path stopped at the counter and at the staff door in every one of them. In the real regions all six shops can be entered.
+- **Found on the way (KI-127):** the shop's automatic door opened for Zhen alone; the old test looked only at the order of the lines. Also: shelves offered "Search" while customers were in the shop; the radio's "Lock your doors" came before the outbreak; the infected porter was a random other person; the new line stood right of the middle and under the subtitles (found by ui_sizes, which now has the question before a new game and the longest line).
+- **The scene, 48 times on a busy computer:** the porter reached a player who stood still every time.
+- **Tests:** all passing: first_minutes, lessons and store_paths (new), act1_prologue, act1_day1, first_day, mission_supply_run, mvp_playthrough, m2_playthrough, story_graph, story_flags, campaign_finds, small_scenes, outbreak_state, people, people_stand, hero_models, item_models, menus_deep, interface, entry, accessibility, difficulty, gamepad_ui, input, rebinding, hints, player, hunger_thirst, powers, torch, bare_hands, melee_feel, death, doors, all twelve store tests, survivor, penglai_guard, kiosk, nav_joins, near_links, discoveries, chapters, test_menu, free_roam, the five save tests, assets, open_assets, licensing, export, test_menus_settings, test_interaction, test_plan, records. The playthrough robot played acts 1 and 2 from New Game to the end without a problem. The full QA was not run: the last is 0270's.
+
 ## 0276 – 2027-01-01 – WP-246 (D-313)
 
 - **What:** package 4 of the first playthrough plan (D-313, KI-118).

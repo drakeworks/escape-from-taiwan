@@ -4,14 +4,19 @@ extends WorldRoot
 ## A scene of its own, before the outbreak: the store is stocked and lit, the doors work. New Game starts
 ## here; the back door leads to Taipei (the safehouse flat), where Act1Director carries on.
 ##
-## Beats: regulars and the kiosk news; Ah-Hui brings back the umbrella (the first weapon); the porter
-## staggers in and turns; mission a1_prologue: stop him, pull the shutter down (Zhen is bitten), leave.
+## Beats: regulars and the kiosk news (mission a1_prologue begins: give Mr. Wu his tea, mind the shop); Ah-Hui brings back his umbrella; the porter
+## staggers in and turns, and Zhen has the big umbrella in his hand (the first weapon): stop him, pull the shutter down (Zhen is bitten), leave.
+## WP-247: Zhen begins in full health, hunger and thirst stand still here, and nothing of them is on the screen.
 ## Saving is off here: a crash or quit restarts the prologue.
 
 const TAIPEI := "res://game/world/regions/taipei/taipei_region.tscn"
 const ARRIVAL := "XinyiSouthSafehouse"
 const STORE_LAYOUT := "res://game/world/stores/layouts/famiway_residential.tres"
 const MISSION := &"a1_prologue"
+## Of a walker's health: he stands long enough for a first lesson in fighting (0.45 until 0276: gone in two blows).
+const PORTER_HEALTH := 0.7
+## So long Mr. Wu waits for his tea before he takes it himself (s).
+const TEA_WAIT := 20.0
 ## The QA runner turns this off; tests call start() themselves.
 static var auto_run := true
 
@@ -20,6 +25,8 @@ var store : StoreInstance
 var kiosk : Node3D
 var shutter : PrologueShutter
 var su : Node3D            # Zhen's umbrella
+var tea : PrologueTea      # the first thing to do
+var big_one : Node3D       # the big umbrella nobody came back for, behind the counter
 var back_door : StaticBody3D
 var npcs := {}          # wu, ting, hui, porter -> Survivor
 var porter_infected : Node3D
@@ -37,12 +44,33 @@ func _ready() -> void:
 	_build()
 	super()
 	CogitoSceneManager.saving_enabled = false
+	_shelves(false)
 	var p := StoryKit.player(get_tree())
 	if p:
 		p.global_position = _counter_spot()
-		p.rotation.y = 0.0   # facing +Z: the door and the street
+		p.look_at(Vector3(_customer_spot().x, p.global_position.y, _customer_spot().z))      # at Mr. Wu (until 0276 it was the parcel shelf)
+		_spare(p)
 	if auto_run:
 		start.call_deferred()
+
+
+## Nobody searches his own shelves while customers look on: "Search" stood beside the tea. Once the shop is shut he may take what he likes.
+func _shelves(free: bool) -> void:
+	for c in store.containers():
+		for i in (c as Node).find_children("*", "InteractionComponent", true, false):
+			(i as InteractionComponent).is_disabled = !free
+
+
+## Nothing to eat or drink, no serum: those bars come with the days after.
+func _spare(p: Node) -> void:
+	for n in ["SurvivalNeeds", "Fatigue"]:
+		var need := p.get_node_or_null(n)
+		if need:
+			need.set("enabled", false)
+	for a in ["hunger", "thirst", "fatigue", "serum"]:
+		var bar : CogitoAttribute = p.get_attribute(a)
+		if bar:
+			bar.shown_in_hud = false
 
 
 func _exit_tree() -> void:
@@ -67,6 +95,14 @@ func _build() -> void:
 		while n and !(n is Node3D):
 			n = n.get_parent()
 		kiosk = n as Node3D
+	tea = PrologueTea.new()
+	tea.position = store.to_local(_counter_top(0.26, 0.03))
+	store.add_child(tea)
+	big_one = ItemModels.show(&"golf_umbrella")
+	if big_one:
+		var down := Vector3(0.05, -0.87, 0.30).normalized()      # leaning on the end of the bench with the coffee machine
+		big_one.transform = Transform3D(Basis.looking_at(down, Vector3.RIGHT), _counter_spot() + Vector3(0.70, -0.09, 0.80) - down * 0.875)
+		add_child(big_one)
 	_street()
 	shutter = PrologueShutter.new()
 	shutter.name = "Shutter"
@@ -224,6 +260,12 @@ func _counter_spot() -> Vector3:
 	return store.to_global(Vector3(x, 0.1, r.get_center().y))
 
 
+## On the counter: [param in_] metres from the customers' edge, [param along] towards the door from where they stand.
+func _counter_top(in_: float, along: float) -> Vector3:
+	var r : Rect2 = store.areas[&"counter"]
+	return store.to_global(Vector3(r.position.x + in_, StoreBuilder.COUNTER.y, r.get_center().y + along))
+
+
 func _customer_spot(dx := 0.0, dz := 0.0) -> Vector3:
 	var r : Rect2 = store.areas[&"counter"]
 	return store.to_global(Vector3(r.position.x - 0.7 + dx, 0.05, r.get_center().y + dz))
@@ -240,7 +282,6 @@ func start() -> void:
 	if _started:
 		return
 	_started = true
-	var mm := get_node_or_null(^"/root/MissionManager")
 	if !navigation.is_baked:   # the extras walk: wait for the store's navmesh
 		await navigation.navigation_ready
 	await _shift()
@@ -268,9 +309,43 @@ func _shift() -> void:
 	npcs["ting"] = StoryKit.npc(self, "Ting", "Ting", &"customer_ting", _area_point(&"snacks_household", 0.5, 0.4), &"character.ting")
 	StoryKit.face(npcs["wu"], _counter_spot())
 	StoryKit.hint(get_tree(), "22:00. Your last shift at the FamiWay.")
-	await _say(["a1_prologue.01", "a1_prologue.02", "a1_prologue.03", "a1_prologue.04", "a1_prologue.05", 0.8,
+	await _say(["a1_prologue.01", "a1_prologue.02", _offer_tea, "a1_prologue.03", _serve, "a1_prologue.04", "a1_prologue.05", 0.8,
 		"a1_prologue.06", "a1_prologue.07", 0.6, "kiosk.news_1", "a1_prologue.08", "a1_prologue.09"])
 	(npcs["ting"] as Survivor).walk_to(_area_point(&"seating", 0.5, 0.5))
+
+
+## The first thing to do: the mission begins with it.
+func _offer_tea() -> void:
+	var mm := get_node_or_null(^"/root/MissionManager")
+	if mm:
+		mm.restart(MISSION)   # left half-way, the shift starts over
+		mm.objective_completed.connect(_on_objective_completed)
+		mm.mission_completed.connect(_on_mission_completed)
+	tea.given.connect(_on_tea_given)
+	tea.offer()
+	Lessons.offer(get_tree(), &"use")
+
+
+func _on_tea_given() -> void:
+	tea.to(npcs.get("wu"))
+	_tea_is_his()
+
+
+func _tea_is_his() -> void:
+	var mm := get_node_or_null(^"/root/MissionManager")
+	if mm and !mm.is_objective_done(MISSION, &"serve"):
+		mm.report(&"interacted", &"a1_tea", 1, {"object": tea})
+
+
+## Mr. Wu waits for it; after a while he helps himself, so nobody is stuck here.
+func _serve() -> void:
+	var t := 0.0
+	while !tea.gone and t < (TEA_WAIT if !StorySequence.fast else 0.4):
+		await get_tree().physics_frame
+		t += get_physics_process_delta_time()
+	if !tea.gone:
+		_on_tea_given()
+	await StoryKit.wait(get_tree(), 0.05 if StorySequence.fast else 0.7)
 
 
 func _ah_hui() -> void:
@@ -278,18 +353,24 @@ func _ah_hui() -> void:
 	npcs["hui"] = StoryKit.npc(self, "AhHui", "Ah-Hui", &"ah_hui", Vector3(2.5, 0.1, 5.0), &"character.ah_hui")
 	(npcs["hui"] as Survivor).walk_to(_customer_spot(0.0, 0.9))
 	await StoryKit.wait(get_tree(), 3.5)
-	await _say(["a1_prologue.10", func(): _give_umbrella(), "a1_prologue.11", "a1_prologue.12", "a1_prologue.13", "a1_prologue.14"])
+	await _say(["a1_prologue.10", _umbrella_back, "a1_prologue.11", "a1_prologue.12", "a1_prologue.13", "a1_prologue.14"])
 
 
-func _give_umbrella() -> void:
+## His own umbrella, back in the stand by the door.
+func _umbrella_back() -> void:
 	var at := store.to_global(LocalThings.stand(store.layout))
 	if su == null:
 		su = StreetKit.single("umbrella_su", Color.WHITE, -0.3)   # his: into the stand by the door, where somebody will take it (WP-215)
 		add_child(su)
 		su.global_position = at + Vector3(0.05, 0.035, 0.02)
 		su.rotation = Vector3(0.10, 0.6, 0.13)
-	StoryKit.give(get_tree(), &"golf_umbrella")
-	StoryKit.hint(get_tree(), "Your umbrella is back in the stand by the door. The big one nobody ever came back for is in your inventory.")
+
+
+## The big one, which nobody ever came back for: from behind the counter into his hand.
+func _take_the_big_one() -> void:
+	if is_instance_valid(big_one):
+		big_one.queue_free()
+	StoryKit.put_in_hand(get_tree(), &"golf_umbrella")
 
 
 func _porter() -> void:
@@ -298,22 +379,42 @@ func _porter() -> void:
 	npcs["porter"] = porter
 	porter.walk_to(store.to_global(Vector3(0.0, 0.05, -1.6)))
 	await StoryKit.wait(get_tree(), 4.0)
-	await _say(["a1_prologue.15", "a1_prologue.16", "a1_prologue.17", "a1_prologue.18", "a1_prologue.19"])
-	# He turns.
-	var at := porter.global_position
+	var late := 0.0
+	while late < 10.0 and is_inside_tree() and store.to_local(porter.global_position).z > -0.6:      # he falls in the shop, not out in the rain
+		await get_tree().process_frame
+		late += get_process_delta_time()
+	await _say(["a1_prologue.15", "a1_prologue.16", "a1_prologue.17", "a1_prologue.18", _take_the_big_one, "a1_prologue.19"])
+	# He turns: goes down, and what gets up is not him (until 0276 somebody else stood in his place).
+	var pace := 0.1 if StorySequence.fast else 1.0
+	StoryKit.turn(porter, StoryKit.player(get_tree()).global_position, 0.3)
+	var lies := await Turning.fall(porter, pace)
+	if lies.is_empty() or !is_inside_tree():
+		return
+	await StoryKit.wait(get_tree(), 1.5 * pace)
 	npcs.erase("porter")
 	porter.queue_free()
-	porter_infected = StoryKit.infected(self, at, 0.45)
+	porter_infected = Turning.rise(self, "PorterTurned", &"character.infected_porter", lies[0], lies[1], PORTER_HEALTH, pace)
+	(porter_infected as Infected).perception.target_categories = [] as Array[StringName]      # Zhen, not the ones who run past him and cannot be hurt
+	Lessons.offer(get_tree(), &"hit")
 	stage = "fight"
 	var mm := get_node_or_null(^"/root/MissionManager")
 	if mm:
-		mm.restart(MISSION)   # left half-way, the shift starts over
-		mm.objective_completed.connect(_on_objective_completed)
-		mm.mission_completed.connect(_on_mission_completed)
+		mm.update_objective(MISSION, &"shift")
 	for k in ["wu", "ting", "hui"]:
 		var n : Survivor = npcs[k]
 		n.walk_to(_area_point(&"back_room", 0.3 + 0.2 * ["wu", "ting", "hui"].find(k), 0.5), true)
 	_say(["a1_prologue.20", "a1_prologue.21", "a1_prologue.22"])
+	_keep_after_him()
+
+
+## The porter comes for Zhen wherever he stands or hides, until one of them is down: the scene cannot go on while he wanders off into the rain.
+func _keep_after_him() -> void:
+	while is_inside_tree() and stage == "fight" and is_instance_valid(porter_infected) and !(porter_infected as Infected).is_dead:
+		var p := StoryKit.player(get_tree())
+		var per := (porter_infected as Infected).perception
+		if p and per.state != Perception.Alert.ALERTED:
+			per.notice_hit(p.global_position)
+		await get_tree().create_timer(1.0, false).timeout
 
 
 func _on_objective_completed(id: StringName, objective_id: StringName) -> void:
@@ -337,6 +438,7 @@ func _after_porter() -> void:
 		await sequence.finished
 	await _say(["a1_prologue.23"])
 	StoryKit.hint(get_tree(), "The shutter control is by the door.")
+	Lessons.offer(get_tree(), &"run")
 
 
 ## The shutter control was used (PrologueShutter calls this).
@@ -357,6 +459,7 @@ func on_shutter_pulled() -> void:
 	if !shutter.is_closed:
 		await shutter.closed
 	stage = "closed"
+	_shelves(true)
 	for inf in outside_infected:
 		if is_instance_valid(inf):
 			inf.queue_free()

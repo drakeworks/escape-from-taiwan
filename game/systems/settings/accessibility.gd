@@ -52,6 +52,8 @@ const GORES := ["full", "less", "none"]
 ## WP-211: how often Zhen and the people with him speak between scenes (Remarks): "often", "sometimes" or "never".
 var remarks := "often"
 const REMARKS := ["often", "sometimes", "never"]
+## WP-247: a control is named on the screen when it is first of use (Lessons).
+var lessons := true
 ## WP-161: the frame-rate readout (FrameTimeOverlay).
 var show_frame_rate := false
 ## WP-162: the local play log (PlayLog), on by default.
@@ -128,6 +130,7 @@ func reset() -> void:
 	reduced_motion = false
 	gore = "full"
 	remarks = "often"
+	lessons = true
 	show_frame_rate = false
 	play_log = true
 	difficulty = "normal"
@@ -137,7 +140,7 @@ func reset() -> void:
 
 func save() -> void:
 	var cf := ConfigFile.new()
-	for k in ["subtitles", "subtitle_size", "vision", "camera_shake", "infection_effects", "reduced_motion", "gore", "remarks", "show_frame_rate", "play_log", "difficulty"]:
+	for k in ["subtitles", "subtitle_size", "vision", "camera_shake", "infection_effects", "reduced_motion", "gore", "remarks", "lessons", "show_frame_rate", "play_log", "difficulty"]:
 		cf.set_value("accessibility", k, get(k))
 	cf.save(path)
 
@@ -156,6 +159,7 @@ func load_file() -> void:
 		gore = g if GORES.has(g) else "full"
 		var r := String(cf.get_value("accessibility", "remarks", "often"))
 		remarks = r if REMARKS.has(r) else "often"
+		lessons = bool(cf.get_value("accessibility", "lessons", true))
 		show_frame_rate = bool(cf.get_value("accessibility", "show_frame_rate", false))
 		play_log = bool(cf.get_value("accessibility", "play_log", true))
 		var d := String(cf.get_value("accessibility", "difficulty", "normal"))

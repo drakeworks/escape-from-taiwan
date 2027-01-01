@@ -64,6 +64,7 @@ script = ExtResource("42_bare")
 script = ExtResource("13_rig")
 
 [node name="HealthAttribute" parent="." instance=ExtResource("6_health")]
+value_start = 100.0
 
 [node name="StaminaAttribute" parent="." instance=ExtResource("7_stam")]
 

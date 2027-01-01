@@ -339,7 +339,8 @@ graph LR
 | WP-243 Measuring honestly: the game's own clock | WP-242 | WP-244, WP-261, WP-262 |
 | WP-244 Fighting hand to hand feels right | WP-243 | WP-245 |
 | WP-245 A shove, and bare hands | WP-244 | WP-246 |
-| WP-246 A torch | WP-245 | - |
+| WP-246 A torch | WP-245 | WP-247 |
+| WP-247 The first ten minutes | WP-246 | - |
 | WP-256 The cure, the 340 and the ten-day rule: lines put right | D-330 | WP-264, WP-265, WP-276, WP-278 |
 | WP-257 Act 1: one trip to the shops instead of three | D-330 | WP-262, WP-278 |
 | WP-258 The last shift: work to do while they talk | D-330, FIRST_PLAYTHROUGH_PLAN.md package 5 | WP-278 |

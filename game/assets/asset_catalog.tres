@@ -2646,6 +2646,48 @@ entries = {
 			"run": 2.88
 		}
 	},
+	"character.infected_porter": {
+		"kind": "character",
+		"path": "res://assets/people/inf_porter.gltf",
+		"anims": "res://assets/people/clips/anim_men.glb",
+		"scale": 0.94,
+		"sockets": {
+			"hand_r": "Wrist.R",
+			"hand_l": "Wrist.L",
+			"head": "Head"
+		},
+		"clips": {
+			"idle": "Zombie_Idle_C",
+			"walk": "Zombie_Walk_C",
+			"run": "Zombie_Run",
+			"attack_1": "Zombie_Scratch",
+			"attack_2": "Zombie_Bite_C",
+			"hit": "Zombie_Hit_C",
+			"stagger": "Zombie_Stagger_C",
+			"death_1": "Death",
+			"death_2": "Death01",
+			"death_3": "Death_Fwd",
+			"shamble": "Zombie_Walk_C",
+			"idle_combat": "Zombie_Idle_C",
+			"jump": "Roll",
+			"crawl": "Crawl",
+			"rise": "LayToIdle"
+		},
+		"clip_choices": {
+			"run": ["Zombie_Run", "Zombie_Run_B", "Zombie_Run_C", "Zombie_Run_D"]
+		},
+		"hide": [],
+		"license": "people_makehuman",
+		"yaw_deg": 180.0,
+		"strikes": {
+			"attack_1": 0.57,
+			"attack_2": 0.52
+		},
+		"clip_speeds": {
+			"walk": 1.03,
+			"run": 2.88
+		}
+	},
 	"character.infected_victor": {
 		"kind": "character",
 		"path": "res://assets/people/inf_victor.gltf",

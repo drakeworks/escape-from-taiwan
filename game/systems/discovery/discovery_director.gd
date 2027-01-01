@@ -47,6 +47,8 @@ func _process(delta: float) -> void:
 ## Adds what the story made known and tells of new radio segments.
 func tick() -> void:
 	var tree := get_tree()
+	if tree.current_scene is FamiWayPrologue:
+		return      # the night it began: "Lock your doors" was on the radio before the first customer was served (WP-247)
 	for id in Discoveries.refresh(tree):
 		var e := Discoveries.entry(id)
 		var what := "A voice message got through: %s" if e.kind == &"voice" else "Added to the journal: %s."

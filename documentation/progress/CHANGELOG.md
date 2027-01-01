@@ -2,6 +2,24 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0277 – 2027-01-01 – WP-247: the opening teaches every control when it is needed; the porter reaches him; the shop's door opens for everybody
+
+**New**
+- The opening starts with Mr. Wu in front of you, and something to do within seconds: give him his tea.
+- The controls are explained one at a time, when you first need them. Each line goes away once you have done it. You can switch this off: Options, Accessibility.
+- A new game asks how hard it should be.
+- The big umbrella goes straight into your hand when you need it.
+
+**Changed**
+- You start in full health. You do not get hungry or thirsty during your shift.
+- The bar for serum is only there once you have a power.
+
+**Fixed**
+- The porter now falls, gets up as himself and comes round the counter. Before, somebody else stood in his place, and behind the counter you were out of everybody's reach.
+- In every shop, people and infected can get behind the counter and into the back room.
+- The shop's door opens for everybody. Auntie Hui and the porter used to run up and down outside it.
+- The radio no longer warns of the outbreak before it has begun.
+
 ## Version 0276 – 2027-01-01 – WP-246: a torch on T; the printed labels are back
 
 **New**

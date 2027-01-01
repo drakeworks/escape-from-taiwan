@@ -274,6 +274,8 @@ func _update_hud() -> void:
 		return
 	var d := definition(equipped)
 	var s := serum()
+	if s:
+		s.shown_in_hud = !unlocked.is_empty()      # WP-247: no bar for what he has never heard of
 	_hud.show_power(d, PowerUpgrades.title(d.id, d.display_name) if d else "", cost_of(d.id) if d else 0.0, s.value_current if s and !GameMode.is_free_roam() else INF, cooldown_left(equipped), cooldown_of(equipped), casting != null, unlocked.size() > 1)
 #endregion
 

@@ -25,6 +25,13 @@ signal attribute_reached_zero(attribute_name:String, value_current:float, value_
 @export var value_start : float
 
 var value_current : float
+## Whether the HUD shows its bar (EFT, WP-247: no serum bar before there is serum).
+signal shown_in_hud_changed(shown: bool)
+var shown_in_hud : bool = true:
+	set(v):
+		if v != shown_in_hud:
+			shown_in_hud = v
+			shown_in_hud_changed.emit(v)
 ## When true, [method subtract] has no effect (debug invulnerability, scripted moments).
 var locked : bool = false
 

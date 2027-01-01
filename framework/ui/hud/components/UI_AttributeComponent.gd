@@ -30,6 +30,8 @@ func initiate_attribute_ui(_player_attribute: CogitoAttribute):
 	attribute_bar.value = assigned_player_attribute.value_current
 	
 	_player_attribute.attribute_changed.connect(on_attribute_changed)
+	visible = _player_attribute.shown_in_hud
+	_player_attribute.shown_in_hud_changed.connect(func(on: bool): visible = on)
 	
 	
 func _recolour() -> void:

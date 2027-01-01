@@ -1,18 +1,20 @@
 class_name AskPanel
 extends CanvasLayer
 ## A question over everything, with two or three answers (WP-207): "Quit without saving?". Works with the mouse, the keys and
-## a pad, also while the game is paused; Escape or a pad's B takes the last answer (the harmless one, which has the focus).
+## a pad, also while the game is paused; Escape or a pad's B takes the last answer (the harmless one, which has the focus unless another is given).
 
 signal answered(index: int)
 
 var _buttons : Array[Button] = []
 var _back : Control = null
+var _first := -1
 
 
 ## Shows [param title] and [param text] with [param answers]; [param then] is called with the answer's index.
-static func ask(from: Node, title: String, text: String, answers: Array, then: Callable) -> AskPanel:
+static func ask(from: Node, title: String, text: String, answers: Array, then: Callable, first := -1) -> AskPanel:
 	var p := AskPanel.new()
 	p._back = from.get_viewport().gui_get_focus_owner()
+	p._first = first
 	p.layer = 120
 	p.process_mode = Node.PROCESS_MODE_ALWAYS
 	p._build(title, text, answers)
@@ -86,7 +88,7 @@ func _build(title: String, text: String, answers: Array) -> void:
 
 
 func _ready() -> void:
-	_buttons.back().grab_focus.call_deferred()
+	_buttons[_first].grab_focus.call_deferred()
 	UIFit.keep(get_child(1) as Control, true)
 
 

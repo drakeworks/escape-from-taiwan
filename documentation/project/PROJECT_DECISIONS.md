@@ -177,6 +177,7 @@
 | D-311 | Blows by hand: clicks wait their turn, six styles, aimed heads, tired blows | 0274 |
 | D-312 | The shove is a way out, not a way to fight; fists are weaker than any weapon | 0275 |
 | D-313 | The torch needs no batteries; its price is being seen | 0276 |
+| D-314 | Each control is taught once, in one line, when it is first needed | 0277 |
 | D-330 | The critical review's 20 fixes are approved and become WP-256 to WP-278. Four change the owner's story: who offers to stay, the gangway, Dr. Lin in the car, why Victor waits. Plan: design/REVIEW_FIX_PLAN.md. D-311 to D-329 are kept for the first playthrough plan. | plan, 2027-01-01 |
 | D-331 | The review's other line rewrites (WP-279) and more kinds of infected outside Taipei (WP-280) are approved; voices by people are taken out (WP-277); the plane's seats are a line of Amy's, not a count; Keelung's pause waits for the playtest. The voice tools run on the owner's Mac. | plan, 2027-01-01 |
 | D-173 | WP-097 stages 3b/3c: the soak driver's regions mode (a road tour of all five regions with saves and loads); test_eft_route_chains (from the Act 4 save fixture to both endings of every route through the posts and the end card); KI-042's causes found and fixed in the test (overlapping spawns: a pinned chaser, two walkers thrown into the sky; scream bound counted per window); KI-047: the population manager keeps spawns 0.9 m clear of live infected. WP-097 complete | ACCEPTED |
@@ -4253,6 +4254,16 @@ Light in the dark (package 4 of the first playthrough plan; no batteries is the 
 - **The key:** T, or Y on a gamepad when nothing in front wants that button. It is off while he drives.
 - **The price:** in the dark his light counts as daylight on him, infected and guards see it from 1.6 times as far, and from twice as far when they look into the beam. One it falls on from behind within 12 m turns round to look. By day it changes nothing.
 - **Below the street it is always night:** in the station's tunnels the hour outside no longer matters for how well he is seen.
+
+### D-314 The first ten minutes (WP-247)
+
+The opening (package 5 of the first playthrough plan):
+
+- **No tutorial level.** A control gets one short line with its key when it is first of use ("[F] use what you look at" with the tea in front of him, "[Left click] hit" when the porter gets up). It stays until the player has done it once and does not come again in that game. A fight goes before the rest. The keys are the player's own. Options, Accessibility: "Show a control when it is first needed". None in free roam; a save from after the first supply run knows everything.
+- **The first thing to do is to serve Mr. Wu.** Who does nothing sees him take the tea himself after 20 seconds.
+- **The porter is after Zhen and nobody else,** wherever he stands, until one of them is down. He has 70 health, so that hitting, hitting hard, blocking and shoving can each be tried on him.
+- **Hunger, thirst and rest stand still during the shift** and have no bars; serum has one from the first power on.
+- **How hard it should be is asked before a new game** (Normal is chosen to begin with). It stays one setting for the whole game, not one for each save.
 
 ### D-330 The critical review's 20 fixes (WP-256 to WP-278)
 

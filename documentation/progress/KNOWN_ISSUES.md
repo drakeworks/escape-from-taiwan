@@ -94,12 +94,13 @@
 | KI-110 | One frame of about 0.1 s (0.5 s the first time), once, about 12 minutes after the start of a long measured session, on an M1, always at the same frame of tools/qa/perf/long_session.gd; not again in two hours. Never seen without drawing. Cause not found; what it is not: perf/perf_0271_long_session.md. | Low | OPEN | 2027-01-01 (WP-241) | None needed: play goes on. tools/qa/perf/halt_hunt.gd says what changed in such a frame. |
 | KI-086 | `assets/textures` and `assets/Textures` were two folders on the Linux build machine; a Mac or Windows disk makes them one, and the 15 materials of the first then had paths spelt otherwise than on the disk: fine in the editor, but an exported game tells capitals apart and would not find them. | High | RESOLVED (CP 0266) | 2026-12-30 (first run on a Mac, test_eft_licensing) | One spelling, `assets/Textures`, in every scene, material, script and register. Never two names that differ only in capitals |
 | KI-120 | Loud sounds go over the maximum level and nothing limits them (shotgun +14 dB, pistol +5, nail gun and bat +3); the main menu is at -35 dB beside that. | High | OPEN | 0272 | FIRST_PLAYTHROUGH_PLAN.md, package 7. |
-| KI-122 | The opening teaches no control before its first fight (84 s in), and the porter does not reach Zhen behind the counter. | High | OPEN | 0272 | FIRST_PLAYTHROUGH_PLAN.md, package 5. |
 | KI-123 | The six bars cover the lower half of whoever he fights; bars, hints and prompts show through the menus and the death screen. | Medium | OPEN | 0272 | FIRST_PLAYTHROUGH_PLAN.md, package 6. |
 | KI-124 | No setting for the field of view (fixed at 75). | Medium | OPEN | 0272 | FIRST_PLAYTHROUGH_PLAN.md, package 12. |
 
 ## Resolved
 
+- **KI-127** the shop's automatic door opened for Zhen alone: Auntie Hui and the porter never got into the shop in the opening scene, and an open shop had no way in for anybody but him. It opens for everybody alive who walks up to it. test_eft_first_minutes, test_eft_store_paths – version 0277 (WP-247).
+- **KI-122** the opening taught no control before its first fight, and the porter did not reach Zhen behind the counter. One line for each control when it is first needed, and ways behind every counter (D-314). test_eft_first_minutes, test_eft_lessons, test_eft_store_paths – version 0277 (WP-247).
 - **KI-126** every printed label of the items (cans, boxes, batteries, cards) was white: their shared sheet had been written anew with one item's labels only. Drawn again; the builder always draws all. test_eft_item_models – version 0276 (WP-246).
 - **KI-118** the key T (Y) did nothing and the bag's Light place was always empty. A torch hangs by the flat's front door (D-313). test_eft_torch – version 0276 (WP-246).
 - **KI-125** seen from outside (free roam) Zhen was white all over since 0266: his clothes' material took its picture from his teeth. Only the body has it now. test_eft_zhen_body – version 0275 (WP-245).

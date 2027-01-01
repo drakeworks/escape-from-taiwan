@@ -28,6 +28,7 @@ func _ready() -> void:
 	var slots := find_child("MainMenu_SaveSlotManager", true, false)
 	if slots and slots.has_signal("visibility_changed"):
 		slots.visibility_changed.connect(func(): if slots.visible: GameMode.set_mode(GameMode.Mode.STORY))
+		slots.before_new_game = ask_how_hard
 	var title := find_child("TitleLabel", true, false) as Label
 	if title:
 		title.text = TITLE
@@ -103,6 +104,14 @@ static func _entry(b: Button, kind := &"MenuEntry") -> void:
 		for k in ["normal", "hover", "focus", "pressed"]:
 			b.remove_theme_stylebox_override(k)
 		b._take_boxes()
+
+
+## WP-247 (D-314): a new game asks how hard it should be; Escape goes back to the slots. [param begin] starts it.
+func ask_how_hard(begin: Callable) -> void:
+	AskPanel.ask(self, "How hard should it be?", "You can change it at any time: Options, Accessibility.", AccessibilityPanel.DIFFICULTY_NAMES + ["Back"], func(i: int):
+		if i < Accessibility.DIFFICULTIES.size():
+			Accessibility.set_option("difficulty", Accessibility.DIFFICULTIES[i])
+			begin.call(), maxi(Accessibility.DIFFICULTIES.find(Accessibility.difficulty), 0))
 
 
 ## WP-206: a low, uneasy track under the menu (the Music slider sets it); it comes up slowly.

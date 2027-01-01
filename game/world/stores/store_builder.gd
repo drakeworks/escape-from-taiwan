@@ -89,6 +89,7 @@ func _build(l: StoreLayout, br: StoreBrand, in_outbreak := false) -> StoreInstan
 		store.set_door_open(l.stuck_door_open)
 	else:
 		store.set_door_open(0.0)
+	StorePaths.add(store)      # behind the counter and through the staff door (WP-247)
 	StorePower.attach(store)   # power, appliances and doors (WP-115)
 	InteriorCull.apply(store)   # WP-190: fixtures and goods drawn within 80 m
 	_draw_fittings()

@@ -40,6 +40,21 @@ static func give(tree: SceneTree, item_id: StringName, n := 1) -> bool:
 	return true
 
 
+## Puts the item into the player's hand, from his bag (given first if he has none).
+static func put_in_hand(tree: SceneTree, item_id: StringName) -> void:
+	if count(tree, item_id) == 0:
+		give(tree, item_id)
+	var p := player(tree)
+	var inv = p.get("inventory_data") if p else null
+	if inv == null:
+		return
+	for i in inv.inventory_slots.size():
+		var s = inv.inventory_slots[i]
+		if s and EFTItemData.of(s.inventory_item) and EFTItemData.of(s.inventory_item).id == item_id:
+			inv.use_slot_data(i)
+			return
+
+
 ## What does not fit in the bag goes to the player's feet, and he is told (WP-242: a gift in a talk, a thing made at the bench, a plank pulled off a door,
 ## hot noodles and a mission's reward were gone for good when the bag was full).
 static func put_down(tree: SceneTree, item_id: StringName, n := 1) -> void:

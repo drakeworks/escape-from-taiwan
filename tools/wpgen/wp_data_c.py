@@ -3130,6 +3130,22 @@ wp(id="WP-246", title="A torch", phase="P25", priority="P1", status="COMPLETE", 
    risks=["A new thing in his hands that is not under Neck would be burnt white by the beam."],
    evidence="DEVELOPMENT_LOG 0276.", followups=["WP-247"])
 
+wp(id="WP-247", title="The first ten minutes", phase="P25", priority="P1", status="COMPLETE", completed_in="0277", size="L", milestone="M5",
+   deps=["WP-246"],
+   objective="Somebody who has never played it knows what to do at every moment of the opening.",
+   context="Package 5 of FIRST_PLAYTHROUGH_PLAN.md. 84 seconds of talk, then the porter attacked; no control was taught, and behind the counter nobody could reach Zhen (KI-122).",
+   files=["game/ui/hud/lessons.gd", "game/story/prologue/famiway_prologue.gd", "game/story/prologue/prologue_tea.gd", "game/missions/act1/a1_prologue.tres", "game/world/stores/store_paths.gd", "game/world/stores/store_power.gd", "game/menus/eft_main_menu.gd", "tools/assets/people/turned.py", "tools/qa/tests/test_eft_first_minutes.gd", "tools/qa/tests/test_eft_lessons.gd", "tools/qa/tests/test_eft_store_paths.gd"],
+   prereqs=["None"],
+   scope=["The view starts on Mr. Wu; giving him his tea is the first thing to do.", "One short line for each control, when it is first of use, until it has been done once.", "The umbrella goes into his hand; the porter gets up as himself and comes round the counter.", "Full health, needs at rest and no bars for them during the shift.", "A new game asks how hard it should be."],
+   excluded=["What is said during the shift (WP-258).", "The place of the bars on the screen (package 6)."],
+   steps=["Measure the opening with a player who does nothing.", "Build and measure again with a robot that does only what the screen says."],
+   expected=["The robot wins the first fight; every control has its line by the end of the supply run"],
+   tech=["Lessons is a child of the player; the story brings a line forward with Lessons.offer(tree, id). What is learned is in the save's globals.", "StorePaths.add() lays two strips of walkable floor and links: behind the counter, through the staff door, and through the doors of an open shop.", "CogitoAttribute.shown_in_hud hides an attribute's bar.", "turned.py makes an infected from one of our people without Blender."],
+   acceptance=["test_eft_first_minutes, test_eft_lessons and test_eft_store_paths pass."],
+   testing=["Those three, the act 1, mission, store, menu, accessibility, save and weapon tests."],
+   risks=["The mission has two objectives more at its start: 'serve' and 'shift'."],
+   evidence="DEVELOPMENT_LOG 0277.", followups=["WP-248", "WP-258"])
+
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
    objective="Free open-licence assets that beat what AI can make (characters, animations, materials, sounds) arrive in the project with their licences recorded, ready for the style sheet and the presentation packages.",
