@@ -11,9 +11,9 @@ const A_FRAME := 120                # how many are looked at each frame
 const INSIDE := ["Interiors"]       # nodes whose things stand indoors (Taipei 101's floors)
 const INSIDE_REACH := 170.0
 const MANY := 4                     # materials: from here on one shape for the shadow
-## Clear glass casts no shadow.
-const CLEAR := "glass_clear"
-const CUT_OUT := ["leaf", "fence", "foliage", "cable"]
+## Clear glass casts no shadow, and a wire's would be dashes.
+const CLEAR := ["glass_clear", "cable"]
+const CUT_OUT := ["leaf", "fence", "foliage"]
 ## Wider than this (m) and a thing is never culled as hidden: Godot 4.2 takes the depth of the box's nearest point for the whole box, and
 ## a district's walls seen through a narrow opening were then hidden by themselves (the market from under the freeway).
 const WIDE := 40.0
@@ -91,7 +91,7 @@ static func _one_shadow(mi: MeshInstance3D) -> MeshInstance3D:
 		if mesh.surface_get_primitive_type(k) != Mesh.PRIMITIVE_TRIANGLES:
 			return null
 		var m := mi.get_active_material(k)
-		if m is ShaderMaterial and (m as ShaderMaterial).shader and (m as ShaderMaterial).shader.resource_path.contains(CLEAR):
+		if m is ShaderMaterial and (m as ShaderMaterial).shader and CLEAR.any(func(c: String) -> bool: return (m as ShaderMaterial).shader.resource_path.contains(c)):
 			continue   # glass (KI-090: the mall's roof of it kept the sun out)
 		if m is ShaderMaterial and (m as ShaderMaterial).shader and CUT_OUT.any(func(c: String) -> bool: return (m as ShaderMaterial).shader.resource_path.contains(c)):
 			return null

@@ -28,6 +28,7 @@ var arcs : Array = []
 
 func _init() -> void:
 	layer = 6
+	add_to_group(PlayerHudManager.LAYERS)
 	veil = TextureRect.new()
 	veil.name = "Veil"
 	veil.texture = load(VEIL)

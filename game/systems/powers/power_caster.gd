@@ -253,6 +253,7 @@ func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "PowerHUD"
 	layer.layer = 4
+	layer.add_to_group(PlayerHudManager.LAYERS)
 	add_child(layer)
 	_hud = PowerPanel.new()
 	_hud.name = "PowerPanel"

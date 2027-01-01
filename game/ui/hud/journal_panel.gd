@@ -13,7 +13,6 @@ var _title : Label
 var _text : Label
 var _ids : Array = []          # per list row: [kind, id] ([&"", &""] for a heading)
 var _mouse_before := Input.MOUSE_MODE_CAPTURED
-var _tracker_was := true
 var audio : RadioPlayback      # WP-094: the chosen entry, heard
 var _fresh : Array = []        # segments heard for the first time on this opening
 var _on_air : Array = []       # ids on air now
@@ -87,10 +86,6 @@ func open() -> void:
 	refresh()
 	_panel.visible = true
 	_fit.call_deferred()   # WP-173: at a large GUI scale the journal is scaled to fit the screen
-	var t := _tracker()
-	if t:   # the mission panel steps aside, as for the Routes page
-		_tracker_was = t.visible
-		t.visible = false
 	_mouse_before = Input.mouse_mode
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_list.grab_focus()
@@ -102,14 +97,7 @@ func close() -> void:
 	_panel.visible = false
 	_list.release_focus()
 	audio.stop()
-	var t := _tracker()
-	if t:
-		t.visible = _tracker_was
 	Input.mouse_mode = _mouse_before
-
-
-func _tracker() -> CanvasLayer:
-	return get_parent().get_node_or_null(^"MissionTracker") as CanvasLayer if get_parent() else null
 
 
 ## Rebuilds the list; selects the radio now if something is on air, else the first entry.

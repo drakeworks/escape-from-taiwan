@@ -103,6 +103,7 @@ static func settings(box: VBoxContainer) -> void:
 static func page(title: String, width: float, about := "") -> Array:
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size.x = width
+	panel.add_to_group(&"hud_page")      # the HUD steps aside for it (PlayerHudManager, WP-248)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override(&"separation", 10)
 	panel.add_child(v)

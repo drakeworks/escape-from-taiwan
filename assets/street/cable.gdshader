@@ -1,22 +1,35 @@
 shader_type spatial;
-render_mode cull_disabled;
-// Cables (WP-208): thin black lines against the sky. Far off, where one is finer than a pixel, it is drawn as wide as a pixel and as much
-// fainter: no dashes, no shimmer.
+render_mode cull_disabled, skip_vertex_transform;
+// Wires (WP-208, made anew in WP-248): a strip turned to the eye (MeshKit.wire), with as much of each pixel filled as the wire covers of it. Far off,
+// where it is finer than a pixel, it grows fainter in place of breaking up into dashes that flicker as he walks. (Until 0277 the widening had the
+// wrong sign and did nothing: from above, every wire was a row of pale dashes.)
 
 uniform vec4 colour : source_color = vec4(0.16, 0.16, 0.165, 1.0);
+const float SOFT = 0.62;      // half a pixel, and a little
 
-varying float faint;
+varying float away;           // metres from the wire's middle line
+varying float pixel;          // metres of half a pixel there
+varying vec3 across;
 
 void vertex() {
-	vec3 v = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	float px = -v.z * (2.0 / PROJECTION_MATRIX[1][1]) / VIEWPORT_SIZE.y;   // metres a pixel covers there
-	float more = max(px * 0.62 - 0.012, 0.0);
-	VERTEX += NORMAL * more;
-	faint = clamp(0.012 / max(px * 0.5, 0.0001), 0.45, 1.0);
+	vec3 at = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	vec3 along = normalize((MODELVIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	vec3 side = cross(along, -at);
+	across = length(side) > 0.00001 ? normalize(side) : vec3(0.0, 1.0, 0.0);
+	pixel = max(-at.z, 0.01) * 2.0 / abs(PROJECTION_MATRIX[1][1]) / VIEWPORT_SIZE.y * SOFT;      // (abs: Godot 4.2 turns the picture over in this matrix)
+	away = UV.x * (UV.y + pixel);
+	VERTEX = at + across * away;
+	NORMAL = normalize(cross(across, along));
 }
 
 void fragment() {
-	ALBEDO = mix(vec3(0.42, 0.45, 0.48), colour.rgb, faint);
+	float r = UV.y;
+	float round_ = clamp(away / max(r, pixel), -1.0, 1.0);
+	vec3 n = normalize(NORMAL);
+	n = dot(n, VIEW) < 0.0 ? -n : n;
+	NORMAL = normalize(n * sqrt(1.0 - round_ * round_ * 0.9) + normalize(across) * round_);
+	ALBEDO = colour.rgb;
 	ROUGHNESS = 0.85;
 	SPECULAR = 0.2;
+	ALPHA = clamp((min(away + pixel, r) - max(away - pixel, -r)) / (2.0 * pixel), 0.0, 1.0);
 }

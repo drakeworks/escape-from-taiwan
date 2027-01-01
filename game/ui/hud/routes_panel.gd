@@ -12,7 +12,6 @@ const LATER := UILook.MUTED
 var _panel : PanelContainer
 var _list : GridContainer
 var routes : Node
-var _tracker_was := true
 
 
 func _ready() -> void:
@@ -36,10 +35,6 @@ func is_open() -> bool:
 
 func open() -> void:
 	_panel.visible = true
-	var t := _tracker()
-	if t:
-		_tracker_was = t.visible
-		t.visible = false
 	refresh()
 
 
@@ -47,13 +42,6 @@ func close() -> void:
 	if !_panel.visible:
 		return
 	_panel.visible = false
-	var t := _tracker()
-	if t:
-		t.visible = _tracker_was
-
-
-func _tracker() -> CanvasLayer:
-	return get_parent().get_node_or_null(^"MissionTracker") as CanvasLayer if get_parent() else null
 
 
 func refresh() -> void:

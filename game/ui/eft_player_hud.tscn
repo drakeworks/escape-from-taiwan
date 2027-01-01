@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="PackedScene" path="res://modules/cogito_kit/player/cogito_player_hud.tscn" id="1_kithud"]
 [ext_resource type="Script" path="res://game/ui/inventory/eft_inventory_screen.gd" id="2_invscreen"]
 [ext_resource type="Script" path="res://game/ui/search_progress.gd" id="3_search"]
+[ext_resource type="Script" path="res://game/ui/hud/vitals.gd" id="4_vitals"]
 
 [node name="Player_HUD" instance=ExtResource("1_kithud")]
 show_death_screen = false
@@ -12,3 +13,6 @@ script = ExtResource("2_invscreen")
 
 [node name="SearchProgress" type="Control" parent="."]
 script = ExtResource("3_search")
+
+[node name="Vitals" type="Node" parent="."]
+script = ExtResource("4_vitals")

@@ -681,10 +681,10 @@ func _harbour_head() -> void:
 		street.walls.box(street._m("tin_grey"), (foot + head) * 0.5, Vector3(1.1, 0.10, d.length()), turn)
 		for sx in [-0.55, 0.55]:
 			for h in [0.55, 1.05]:
-				street.walls.tube("cable", foot + turn * Vector3(sx, h, 0), head + turn * Vector3(sx, h, 0), 0.028, 5)
+				street.walls.wire("cable", foot + turn * Vector3(sx, h, 0), head + turn * Vector3(sx, h, 0), 0.028)
 			for k in 7:
 				var q := foot.lerp(head, k / 6.0) + turn * Vector3(sx, 0, 0)
-				street.walls.tube("cable", q, q + turn * Vector3(0, 1.05, 0), 0.022, 4)
+				street.walls.wire("cable", q, q + turn * Vector3(0, 1.05, 0), 0.022)
 
 
 ## Keelung Station: a long glass-fronted hall south of the road, its forecourt, the bus shelter.
@@ -751,7 +751,7 @@ func _perimeters() -> void:
 		if k % 2 == 0:
 			_container(Vector3(x + w * 0.5, 2.6, AUTHORITY_Z - 1.2), 0.02, w - 0.1, k + 1)
 		for i in 5:   # wire along the top
-			street.walls.tube("cable", Vector3(x + w * i / 5.0, 2.65 + (2.6 if k % 2 == 0 else 0.0), AUTHORITY_Z - 0.4 + 0.3 * (i % 2)), Vector3(x + w * (i + 1) / 5.0, 2.95 + (2.6 if k % 2 == 0 else 0.0), AUTHORITY_Z - 0.1 - 0.3 * (i % 2)), 0.02, 4)
+			street.walls.wire("cable", Vector3(x + w * i / 5.0, 2.65 + (2.6 if k % 2 == 0 else 0.0), AUTHORITY_Z - 0.4 + 0.3 * (i % 2)), Vector3(x + w * (i + 1) / 5.0, 2.95 + (2.6 if k % 2 == 0 else 0.0), AUTHORITY_Z - 0.1 - 0.3 * (i % 2)), 0.02)
 		for s in 5:
 			street.part("sandbags", Transform3D(Basis(Vector3.UP, PI * (s % 2)), Vector3(x + 1.2 + s * 2.3, G, AUTHORITY_Z + 0.5)), Color.WHITE, 0.4)
 		furn.solid_box("sandbag", Vector3(x + w * 0.5, 0.45, AUTHORITY_Z + 0.5), Vector3(w - 0.6, 0.9, 0.7))

@@ -2,11 +2,15 @@ extends CanvasLayer
 class_name StatusEffectsHUD
 ## Status effect icons at the top right (WP-029): icon, name and time left; a suppressed effect is dimmed.
 
+const GROUP := &"status_effects_hud"
+
 var _box : VBoxContainer
 
 
 func _init() -> void:
 	layer = 5
+	add_to_group(PlayerHudManager.LAYERS)
+	add_to_group(GROUP)
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	margin.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -17,6 +21,11 @@ func _init() -> void:
 	_box = VBoxContainer.new()
 	_box.alignment = BoxContainer.ALIGNMENT_BEGIN
 	margin.add_child(_box)
+
+
+## Where the rows end, from the top of the screen (0: none).
+func ends() -> float:
+	return _box.get_global_rect().position.y + _box.get_combined_minimum_size().y if _box.get_child_count() > 0 else 0.0
 
 
 ## Number of rows shown (tests).

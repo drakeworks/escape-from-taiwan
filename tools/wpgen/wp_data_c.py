@@ -3146,6 +3146,22 @@ wp(id="WP-247", title="The first ten minutes", phase="P25", priority="P1", statu
    risks=["The mission has two objectives more at its start: 'serve' and 'shift'."],
    evidence="DEVELOPMENT_LOG 0277.", followups=["WP-248", "WP-258"])
 
+wp(id="WP-248", title="A clear view", phase="P25", priority="P1", status="COMPLETE", completed_in="0278", size="M", milestone="M5",
+   deps=["WP-247"],
+   objective="Nothing but the crosshair, a key prompt and what is being said stands in the middle of the screen.",
+   context="Package 6 of FIRST_PLAYTHROUGH_PLAN.md. Six bars covered the lower half of whoever he fought; bars, hints and prompts showed through the menus and the death screen; the bag's box was empty until the mouse moved (KI-123).",
+   files=["game/ui/hud/vitals.gd", "framework/ui/hud/player_hud_manager.gd", "framework/ui/hud/components/UI_AttributeComponent.gd", "framework/attributes/CogitoAttribute.gd", "game/items/item_facts.gd", "game/ui/inventory/eft_inventory_screen.gd", "game/story/subtitles.gd", "game/ui/hud/mission_tracker.gd", "game/ui/hud/lessons.gd", "game/ui/ui_fit.gd", "taipei101/core/mesh_kit.gd", "assets/street/cable.gdshader", "tools/qa/visual/ui_sizes.gd", "tools/qa/tests/test_eft_clear_view.gd"],
+   prereqs=["None"],
+   scope=["Health at the lower left; breath while it is not full; hunger, thirst, rest and serum when they jump, pass a quarter or run low.", "One rule for all of the HUD: it steps aside for any screen and comes back after.", "Subtitles low, the task in the corner, messages never over the bars, the objective's marker off all of them.", "The bag: what the chosen thing does, its condition and weight; all needs; quick slots that agree with the strip."],
+   excluded=["The prices and the trade screen.", "Icons of the weapons."],
+   steps=["Photograph all screens in eight window sizes.", "Build, and photograph them again, with one more picture of everything at once."],
+   expected=["No text cut, covered or outside the window in any screen at any size"],
+   tech=["CogitoAttribute.hud_when and hud_low say when a bar is shown.", "PlayerHudManager.screen_open(tree, player) is the one question whether a screen is open; a layer of the HUD joins the group hud_layer, a page the group hud_page (UILook.page does it), a covering screen the group covers_hud.", "Vitals.corner(), hand() and messages() are the places taken; clear_of() moves a mark off them.", "ItemFacts.of(item) reads what a thing does from the thing itself."],
+   acceptance=["test_eft_clear_view passes.", "tools/qa/visual/ui_sizes finds nothing in 32 screens at 8 sizes."],
+   testing=["test_eft_clear_view and the interface, inventory, weapon, power, mission, menu, story and region tests round it."],
+   risks=["A new screen that is none of the three groups' and does not set is_showing_ui would have the HUD over it."],
+   evidence="DEVELOPMENT_LOG 0278.", followups=["WP-249"])
+
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
    objective="Free open-licence assets that beat what AI can make (characters, animations, materials, sounds) arrive in the project with their licences recorded, ready for the style sheet and the presentation packages.",

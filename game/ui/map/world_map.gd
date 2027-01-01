@@ -58,6 +58,7 @@ func _ready() -> void:
 	canvas.size = Vector2(760, 600)
 	canvas.clip_contents = true
 	root.add_child(canvas)
+	root.add_to_group(&"hud_page")      # (WP-248)
 	ground = TextureRect.new()
 	ground.stretch_mode = TextureRect.STRETCH_SCALE
 	ground.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -306,6 +307,7 @@ func _label(font: Font, at: Vector2, text: String, c: Color) -> void:
 			break
 		r.position.y += 18
 	_placed.append(r)
+	overlay.draw_rect(r.grow_individual(4, 1, 4, 0), Color(0.02, 0.04, 0.05, 0.72))      # (over pale roofs the letters were lost: WP-248)
 	overlay.draw_string_outline(font, r.position + Vector2(0, 15), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 5, Color(0.02, 0.04, 0.05, 0.85))
 	overlay.draw_string(font, r.position + Vector2(0, 15), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, c)
 

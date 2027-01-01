@@ -41,7 +41,7 @@ Every test the suite runs (`tools/qa/tests/test_*.gd`) belongs to exactly one gr
 |---|---|---|---|
 | `plan` | 2 | The plan's own checks and the story wiring audit | Tests, missions, routes, regions, autoloads, dialogues, the endings |
 | `framework` | 13 | The genre-neutral framework: player controller, camera, interaction, menus, saves, transitions, streaming, AI, world systems, the optional modules | `framework/`, `modules/` |
-| `core` | 33 | Entry and game modes, the EFT player, vaulting and climbing, controls and rebinding, the gamepad, accessibility, difficulty, developer tools, assets and licences, the builds (exports, macOS), the game's icon, splash and menu backdrop | `game/core`, `game/player`, `game/ui`, `game/systems/input`, settings, assets |
+| `core` | 34 | Entry and game modes, the EFT player, vaulting and climbing, controls and rebinding, the gamepad, accessibility, difficulty, developer tools, assets and licences, the builds (exports, macOS), the game's icon, splash and menu backdrop | `game/core`, `game/player`, `game/ui`, `game/systems/input`, settings, assets |
 | `survival` | 20 | Items, weight, equipment, clothing and the first-person look, the inventory screen, loot, crafting, hunger, thirst, fatigue, injuries, infection, sleep, damage, death, skills | `game/items`, `game/systems/inventory`, `survival`, `status`, `combat` (damage), `skills` |
 | `combat` | 29 | First-person weapons, arms and hand poses, melee and ranged arsenals, throwables, feedback, impact effects, noise, the powers | `game/weapons`, `game/player/fp_arms`, `game/systems/powers`, `noise` |
 | `ai` | 20 | Humanoids, the infected (perception, behaviour, attacks, variants, groups, population), the survivor, Penglai Security | `game/characters` |

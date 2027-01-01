@@ -1,6 +1,6 @@
 class_name PowerPanel
 extends Control
-## WP-218 (D-291): the equipped power at the lower left: its picture in a ring that fills while it recharges, its name, the serum it costs (red when there
+## WP-218 (D-291): the equipped power at the lower left ([Vitals] gives it its place over the quick slots, WP-248): its picture in a ring that fills while it recharges, its name, the serum it costs (red when there
 ## is not enough), the keys. Made and fed by the PowerCaster ([method show_power]); it springs once when the power is ready again or another is taken.
 
 const RING := 34.0

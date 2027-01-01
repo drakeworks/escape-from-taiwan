@@ -130,10 +130,20 @@ func _build_ui() -> void:
 	var help_layer := CanvasLayer.new()
 	help_layer.name = "FreeRoamHelp"
 	help_layer.layer = 6
+	help_layer.add_to_group(PlayerHudManager.LAYERS)
 	add_child(help_layer)
 	_help = Label.new()
 	_help.name = "HelpLabel"
-	_help.position = Vector2(16, 690)
+	_help.anchor_top = 1.0      # between the quick slots and what he holds (WP-248: it lay over them)
+	_help.anchor_right = 1.0
+	_help.anchor_bottom = 1.0
+	_help.offset_left = 310.0
+	_help.offset_right = -150.0
+	_help.offset_bottom = -6.0
+	_help.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_help.add_theme_font_size_override("font_size", 14)
 	_help.add_theme_color_override("font_outline_color", Color.BLACK)
 	_help.add_theme_constant_override("outline_size", 4)
 	help_layer.add_child(_help)

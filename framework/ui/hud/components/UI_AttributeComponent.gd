@@ -8,9 +8,14 @@ extends Control
 
 var assigned_player_attribute : CogitoAttribute
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+## How long a bar stays after it has changed (s), and how large a change counts for one that is not always there.
+const STAYS := 4.0
+const LINGERS := 1.5
+const JUMP := 1.0
+## Shown whatever the attribute says about the HUD (a copy in a screen of its own).
+var always := false
+var _left := 0.0
+var _seen := 0.0
 
 
 func initiate_attribute_ui(_player_attribute: CogitoAttribute):
@@ -30,10 +35,49 @@ func initiate_attribute_ui(_player_attribute: CogitoAttribute):
 	attribute_bar.value = assigned_player_attribute.value_current
 	
 	_player_attribute.attribute_changed.connect(on_attribute_changed)
-	visible = _player_attribute.shown_in_hud
-	_player_attribute.shown_in_hud_changed.connect(func(on: bool): visible = on)
+	_seen = assigned_player_attribute.value_current
+	_player_attribute.shown_in_hud_changed.connect(func(_on: bool): _settle())
+	_settle()
 	
 	
+## Whether its bar is wanted now.
+func wanted() -> bool:
+	var a := assigned_player_attribute
+	if a == null or !a.shown_in_hud:
+		return false
+	match a.hud_when if !always else CogitoAttribute.HudWhen.ALWAYS:
+		CogitoAttribute.HudWhen.NOT_FULL:
+			return _left > 0.0 or a.value_current < a.value_max - 0.01
+		CogitoAttribute.HudWhen.CHANGED_OR_LOW:
+			return _left > 0.0 or a.is_low()
+	return true
+
+
+## As it should be, without a fade.
+func _settle() -> void:
+	var on := wanted()
+	modulate.a = 1.0 if on else 0.0
+	_place()
+
+
+## One that comes and goes all the time keeps its place, so nothing else jumps.
+func _place() -> void:
+	var a := assigned_player_attribute
+	visible = a.shown_in_hud and (modulate.a > 0.0 or (a.hud_when == CogitoAttribute.HudWhen.NOT_FULL and !always))
+
+
+func _process(delta: float) -> void:
+	if assigned_player_attribute == null:
+		return
+	_left = maxf(0.0, _left - delta)
+	var to := 1.0 if wanted() else 0.0
+	if modulate.a != to:
+		modulate.a = move_toward(modulate.a, to, delta * (6.0 if to > 0.0 else 2.0))
+		_place()
+	elif to > 0.0 and !visible:
+		_place()
+
+
 func _recolour() -> void:
 	if assigned_player_attribute == null:
 		return
@@ -50,3 +94,24 @@ func on_attribute_changed(_attribute_name:String,_value_current:float,_value_max
 	attribute_bar.max_value = _value_max
 	attribute_bar.value = _value_current
 	attribute_label.text = str(int(_value_current))
+	_number()
+	var a := assigned_player_attribute
+	if a.hud_when == CogitoAttribute.HudWhen.NOT_FULL:
+		if absf(_value_current - _seen) > 0.01:
+			_left = LINGERS
+	elif absf(_value_current - _seen) >= JUMP or _quarter(_value_current, _value_max) != _quarter(_seen, _value_max):
+		_left = STAYS
+	_seen = _value_current
+
+
+static func _quarter(v: float, whole: float) -> int:
+	return ceili(v / maxf(whole, 0.01) * 4.0 - 0.001)
+
+
+func _number() -> void:
+	if assigned_player_attribute.is_low():
+		var acc := get_node_or_null(^"/root/Accessibility")
+		var red := Color(1.0, 0.42, 0.32)
+		attribute_label.add_theme_color_override("font_color", acc.colour(&"danger", red) if acc else red)
+	else:
+		attribute_label.remove_theme_color_override("font_color")

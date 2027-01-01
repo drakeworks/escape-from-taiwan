@@ -11,7 +11,6 @@ var _list : GridContainer
 var skills_label : Label     # WP-090
 var _skills : GridContainer
 var _margin : MarginContainer
-var _tracker_was := true
 var factions : Node
 
 
@@ -61,14 +60,8 @@ func toggle() -> void:
 	_show(!_panel.visible)
 
 
-## Opens or closes the page; the mission panel steps aside, as for the other two.
 func _show(on: bool) -> void:
 	_panel.visible = on
-	var t := get_parent().get_node_or_null(^"MissionTracker") as CanvasLayer if get_parent() else null
-	if t:
-		if on:
-			_tracker_was = t.visible
-		t.visible = false if on else _tracker_was
 	if on:
 		refresh()
 

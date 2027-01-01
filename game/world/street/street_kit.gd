@@ -1789,14 +1789,17 @@ func _hang(parent: Node3D, base: String) -> void:
 
 
 ## A cable hanging from [param a] to [param b], [param sag] metres low in the middle.
-func cable(a: Vector3, b: Vector3, sag: float, radius := 0.012, key := "cable") -> void:
+func cable(a: Vector3, b: Vector3, sag: float, radius := 0.012) -> void:
 	var steps := clampi(int(a.distance_to(b) / 2.6), 4, 12)
 	var last := a
+	var last_way := (b - a - Vector3(0, sag * 4.0, 0)).normalized()
 	for i in range(1, steps + 1):
 		var t := float(i) / steps
 		var p := a.lerp(b, t) - Vector3(0, sag * 4.0 * t * (1.0 - t), 0)
-		walls.tube(key, last, p, radius, 4)
+		var way := (b - a - Vector3(0, sag * 4.0 * (1.0 - 2.0 * t), 0)).normalized()
+		walls.wire("cable", last, p, radius, last_way, way)
 		last = p
+		last_way = way
 #endregion
 
 

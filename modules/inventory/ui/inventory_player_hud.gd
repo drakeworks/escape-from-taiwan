@@ -144,6 +144,14 @@ func toggle_inventory_interface(external_inventory_owner = null):
 	is_inventory_open = inventory_interface.is_inventory_open
 
 
+func _step_aside(screen: bool) -> void:
+	super(screen)
+	inventory_interface.hot_bar_inventory.visible = !screen
+	var bottom := get_node_or_null(^"MarginContainer_BottomUI") as Control      # (what he holds)
+	if bottom:
+		bottom.visible = !screen
+
+
 # Updating HUD wieldable data, used for stuff like flashlight battery charge, ammo display, etc
 func _on_update_wieldable_data(passed_wieldable_item, passed_ammo_in_inventory: int, passed_ammo_item):
 	if passed_wieldable_item:

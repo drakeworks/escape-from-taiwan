@@ -62,8 +62,16 @@ func hold(on: bool) -> void:
 
 
 func on_hint_timeout():
-	fade_out_tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC).set_parallel()
-	fade_out_tween.tween_property(self,"modulate", Color.TRANSPARENT, tween_time*2)
-	
-	await get_tree().create_timer(tween_time*2).timeout
-	queue_free()
+	leave(tween_time * 2.0)
+
+
+## On its way out (it no longer counts).
+var leaving := false
+
+func leave(seconds: float) -> void:
+	if leaving:
+		return
+	leaving = true
+	fade_out_tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	fade_out_tween.tween_property(self, "modulate", Color.TRANSPARENT, seconds)
+	fade_out_tween.tween_callback(queue_free)

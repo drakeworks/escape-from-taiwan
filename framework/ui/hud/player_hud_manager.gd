@@ -150,14 +150,39 @@ func _on_restart_button_pressed():
 	get_tree().reload_current_scene()
 
 
-# EFT (WP-193): a screen that sets is_showing_ui itself (the workbench, a dialogue) left the bed's and doors'
-# prompts drawn over it; the prompts follow the flag whoever sets it.
+## EFT (WP-248): layers of the HUD that are not this node's children (a mission tracker, a status icon) join this group: they step aside with it.
+const LAYERS := &"hud_layer"
+
+
+## Whether a screen covers the view: the game stands still, the player is in an interface (whoever set the flag), or a page (group "hud_page") or a
+## covering layer (group "covers_hud") is open.
+static func screen_open(tree: SceneTree, who: Node) -> bool:
+	return tree.paused or (is_instance_valid(who) and bool(who.get("is_showing_ui"))) \
+		or tree.get_nodes_in_group(&"hud_page").any(func(n): return (n as Control).is_visible_in_tree()) \
+		or tree.get_nodes_in_group(&"covers_hud").any(func(n): return bool(n.get("visible")))
+
+
 func _process(_delta: float) -> void:
 	if player and prompt_area:
-		var screen := bool(player.get("is_showing_ui")) or get_tree().get_nodes_in_group(&"hud_page").any(func(n): return (n as Control).is_visible_in_tree())
-		if prompt_area.visible == screen:
-			prompt_area.visible = !screen
-		_set_hints_aside(screen)
+		_step_aside(screen_open(get_tree(), player))
+
+
+## (This node stands still while the game is paused: it hears of it here.)
+func _notification(what: int) -> void:
+	if (what == NOTIFICATION_PAUSED or what == NOTIFICATION_UNPAUSED) and is_node_ready() and is_inside_tree() and player:
+		_step_aside(screen_open(get_tree(), player))
+
+
+## Nothing of the HUD shows through a screen (WP-193: the prompts; WP-240: the messages; WP-248: all of it).
+func _step_aside(screen: bool) -> void:
+	prompt_area.visible = !screen
+	_set_hints_aside(screen)
+	ui_attribute_panel.visible = !screen and !player.player_attributes.is_empty()
+	if crosshair:
+		crosshair.modulate.a = 0.0 if screen else 1.0
+	for l in get_tree().get_nodes_in_group(LAYERS):
+		if bool(l.get("visible")) == screen:
+			l.set("visible", !screen)
 
 
 # WP-240: messages lay over the open inventory. Those already up wait, unread time and all, until the screen is closed;

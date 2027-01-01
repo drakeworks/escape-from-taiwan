@@ -4,6 +4,8 @@ extends CanvasLayer
 ## One per scene, made on demand under the current scene (so a scene change clears it).
 
 const GROUP := &"subtitles"
+const SIDE := 0.24         # of the width, free at either side
+const EDGE := 34.0
 
 var panel : PanelContainer
 var label : RichTextLabel
@@ -35,12 +37,10 @@ func _ready() -> void:
 	add_child(root)
 	panel = PanelContainer.new()
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.anchor_left = 0.18
-	panel.anchor_right = 0.82
+	panel.anchor_left = SIDE
+	panel.anchor_right = 1.0 - SIDE
 	panel.anchor_top = 1.0
 	panel.anchor_bottom = 1.0
-	panel.offset_top = -230.0      # one line; more grow up
-	panel.offset_bottom = -186.0
 	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN   # longer or larger lines grow up, clear of the HUD (WP-098)
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(UILook.NIGHT, 0.74)
@@ -63,12 +63,25 @@ func _ready() -> void:
 	panel.hide()
 
 
-## A screen that covers the display (the death screen, the end card) has its buttons where the line stands: the line goes down to the edge (WP-240).
+## Low, where nothing else stands since the bars have gone to the corner (WP-248; until 0277 they pushed it up into the picture), and between that corner
+## and what he holds where the window is narrow for its text. Gone with the picture while the game is paused.
+func _place() -> void:
+	var screen := panel.get_viewport_rect().size
+	var left := maxf(screen.x * SIDE, Vitals.corner(get_tree()).end.x + 8.0)
+	var right := minf(screen.x * (1.0 - SIDE), Vitals.hand(get_tree()).position.x - 8.0)
+	panel.offset_left = left - screen.x * SIDE
+	panel.offset_right = right - screen.x * (1.0 - SIDE)
+	var up := EDGE
+	if get_tree().get_nodes_in_group(&"covers_hud").any(func(n): return (n as CanvasLayer).visible):      # the buttons of such a screen stand here (WP-240)
+		up = 12.0
+	panel.offset_bottom = -up
+	panel.offset_top = -up - 44.0
+
+
 func _process(_delta: float) -> void:
+	visible = !get_tree().paused
 	if panel.visible:
-		var low := get_tree().get_nodes_in_group(&"covers_hud").any(func(n): return (n as CanvasLayer).visible)
-		panel.offset_top = -56.0 if low else -230.0
-		panel.offset_bottom = -12.0 if low else -186.0
+		_place()
 
 
 func show_line(speaker: String, text: String) -> void:
@@ -86,6 +99,7 @@ func show_line(speaker: String, text: String) -> void:
 	var who := "[b][color=#%s]%s:[/color][/b] " % [UILook.LIT.to_html(false), speaker] if speaker != "" else ""
 	label.text = "[center]%s%s[/center]" % [who, text.replace("[", "[lb]")]
 	panel.show()
+	_place()
 
 
 func clear() -> void:

@@ -242,6 +242,27 @@ func tube(key: String, a: Vector3, b: Vector3, radius: float, segments := 6, cap
 			tri(key, b, b + d0 * radius, b + d1 * radius, up)
 
 
+## A wire from [param a] to [param b] (WP-248): one strip, which its shader (assets/street/cable.gdshader) turns to the eye. For it the normal is the
+## wire's direction at either end ([param da], [param db]), UV.x the strip's edge (-1 or 1) and UV.y the radius. Never solid.
+func wire(key: String, a: Vector3, b: Vector3, radius: float, da := Vector3.ZERO, db := Vector3.ZERO) -> void:
+	var straight := (b - a).normalized()
+	if straight == Vector3.ZERO:
+		return
+	if da == Vector3.ZERO:
+		da = straight
+	if db == Vector3.ZERO:
+		db = straight
+	var st := _tool(key)
+	var v : PackedVector3Array = st[0]
+	var n : PackedVector3Array = st[1]
+	var uv : PackedVector2Array = st[2]
+	for c : Array in [[a, da, -1.0], [a, da, 1.0], [b, db, 1.0], [a, da, -1.0], [b, db, 1.0], [b, db, -1.0]]:
+		v.append(c[0])
+		n.append(c[1])
+		uv.append(Vector2(c[2], radius))
+	vertex_count += 6
+
+
 ## UV sphere.
 func sphere(key: String, center: Vector3, radius: float, rings := 12, segments := 24) -> void:
 	for r in rings:

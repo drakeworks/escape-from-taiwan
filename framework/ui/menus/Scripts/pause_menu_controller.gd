@@ -60,7 +60,8 @@ func _play_pressed() -> void:
 
 func _ready() -> void:
 	# EFT (WP-193): at a large GUI scale the title rose above the screen; the menu scales to fit.
-	UIFit.keep(get_node_or_null(^"Content") as Control, true)
+	var content := get_node_or_null(^"Content") as Control
+	UIFit.keep(content, true, null, Vector2(content.offset_left, content.offset_top) if content else Vector2.ZERO)
 	game_menu.visibility_changed.connect(func(): %SlotCard.visible = game_menu.visible)
 	var switcher = get_node_or_null("MenuSceneSwitcher")
 	if switcher and main_menu_scene != "":

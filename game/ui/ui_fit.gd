@@ -17,11 +17,12 @@ static func wanted_text(root: Control) -> float:
 
 ## A screen that fills the canvas (anchored full rect): when [param content]'s minimum size is larger than
 ## the visible canvas, [param root] is laid out on a larger rectangle and scaled down to fit. Returns the scale.
-static func fit_full(root: Control, content: Control) -> float:
+## [param inset]: what it keeps free at the left and the top (the pause menu stood against the window's edge: WP-248).
+static func fit_full(root: Control, content: Control, inset := Vector2.ZERO) -> float:
 	if root == null or !root.is_inside_tree():
 		return 1.0
 	var vis := root.get_viewport().get_visible_rect()
-	var need := content.get_combined_minimum_size() if content else root.get_combined_minimum_size()
+	var need := inset + (content.get_combined_minimum_size() if content else root.get_combined_minimum_size())
 	var s := 1.0
 	if need.x > 0.0 and need.y > 0.0:
 		s = minf(1.0, minf(vis.size.x / need.x, vis.size.y / need.y))
@@ -29,11 +30,13 @@ static func fit_full(root: Control, content: Control) -> float:
 		if root.scale != Vector2.ONE:
 			root.scale = Vector2.ONE
 			root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			root.offset_left = inset.x
+			root.offset_top = inset.y
 		return 1.0
 	root.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	root.scale = Vector2(s, s)
-	root.global_position = vis.position
-	root.size = vis.size / s
+	root.global_position = vis.position + inset * s
+	root.size = vis.size / s - inset
 	return s
 
 
@@ -80,13 +83,13 @@ static func fit_box(box: Control, pad := 8.0) -> float:
 ## Keeps [param box] fitted (WP-193, found by the ui_sizes audit at GUI scale 1.5): refits whenever it is shown,
 ## its content changes size or the window does, deferred so the layout has settled. [param full]: a full-rect
 ## screen (fit_full with [param content]); otherwise a placed box (fit_box).
-static func keep(box: Control, full := false, content: Control = null) -> void:
+static func keep(box: Control, full := false, content: Control = null, inset := Vector2.ZERO) -> void:
 	if box == null:
 		return
 	var refit := func() -> void:
 		if is_instance_valid(box) and box.is_visible_in_tree():
 			if full:
-				fit_full(box, content)
+				fit_full(box, content, inset)
 			else:
 				fit_box(box)
 	var later := func() -> void: refit.call_deferred()

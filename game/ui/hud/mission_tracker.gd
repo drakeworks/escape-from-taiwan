@@ -26,6 +26,7 @@ var _marker_target : Node3D
 
 func _ready() -> void:
 	layer = 4
+	add_to_group(PlayerHudManager.LAYERS)
 	mm = get_node_or_null(^"/root/MissionManager")
 	_build()
 	if mm:
@@ -42,9 +43,10 @@ func _ready() -> void:
 
 func _build() -> void:
 	var margin := MarginContainer.new()
+	_margin = margin
 	margin.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	margin.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	margin.add_theme_constant_override("margin_top", 140)
+	margin.add_theme_constant_override("margin_top", 16)
 	margin.add_theme_constant_override("margin_right", 16)
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(margin)
@@ -186,6 +188,10 @@ var _more : Label
 
 ## A story scene that wants the screen to itself puts a node in this group (WP-210: the burial at Tamsui).
 const QUIET := &"quiet_scene"
+var _margin : MarginContainer
+var _top := 0.0
+## The marker with its metres, round its middle.
+const MARKER_ROOM := Rect2(-24, -12, 48, 50)
 
 
 func _process(_delta: float) -> void:
@@ -199,6 +205,12 @@ func _process(_delta: float) -> void:
 	if quiet:
 		_marker.hide()
 		return
+	# In the corner, or right under what ails him (WP-248: it always stood 140 px down, in the picture).
+	var ail := get_tree().get_first_node_in_group(StatusEffectsHUD.GROUP) as StatusEffectsHUD
+	var top := maxf(16.0, (ail.ends() if ail and ail.visible else 0.0) + 12.0)
+	if !is_equal_approx(_top, top):
+		_top = move_toward(_top, top, _delta * 500.0) if _top > 0.0 else top
+		_margin.add_theme_constant_override("margin_top", roundi(_top))
 	# Looked up again every second: what it marks can appear after the objective does (the story places people and
 	# areas a moment later, after a load too), or go.
 	_since_look += _delta
@@ -216,7 +228,8 @@ func _process(_delta: float) -> void:
 		if behind:
 			sp = vp - sp
 			sp.y = vp.y - 40.0
-		sp = sp.clamp(Vector2(24, 24), vp - Vector2(24, 24))
+		sp = sp.clamp(Vector2(24, 24), vp - Vector2(24, 38))
+		sp = Vitals.clear_of(get_tree(), sp, MARKER_ROOM, _panel.get_global_rect())      # (WP-248: behind him it lay over the quick slots, or over what was being said)
 		_marker.position = sp
 		_marker_label.text = "%d m" % int(cam.global_position.distance_to(pos))
 		_marker_label.position = Vector2(-_marker_label.size.x * 0.5, 14)

@@ -4,7 +4,8 @@ extends Control
 ## in game/ui/eft_player_hud.tscn. It keeps COGITO's slot grids, held-item ("grabbed slot") logic,
 ## container panel and "Take all", and adds around them:
 ## - a weight bar (EFTCarry), an equipment panel and a quick-slot panel (EFTEquipment);
-## - an item detail panel (replaces COGITO's floating info panel);
+## - an item detail panel (replaces COGITO's floating info panel): what the chosen thing does, its condition and weight ([ItemFacts], WP-248);
+## - how he is: health, hunger, thirst, rest and the rest of it, which the HUD shows only when they change or run low (WP-248);
 ## - mouse drag and drop between slots (COGITO only has click to pick up / click to place);
 ## - quick-slot bindings shown on the HUD hotbar.
 ## Equip/assign: pick an item up, then press an equipment slot or a quick slot (mouse or gamepad).
@@ -18,6 +19,11 @@ const SLOT_LABELS := {&"melee": "Melee", &"long_gun": "Long gun", &"sidearm": "S
 	&"backpack": "Backpack", &"body_armour": "Body armour", &"light": "Light", &"top": "Top", &"gloves": "Gloves"}
 const QUICK_ACTIONS : Array[StringName] = [&"quickslot_1", &"quickslot_2", &"quickslot_3", &"quickslot_4"]
 const PLAYER_COLUMNS := 6
+## The box is as high as most things need, so that nothing below it moves as the mouse goes over the bag.
+const DETAIL_HIGH := 230.0
+const WIDE := 1100.0        # a window of this width has room for the columns as they are
+const BAR := preload("res://framework/ui/hud/components/UI_AttributeComponent.tscn")
+const NEEDS_ORDER := ["health", "hunger", "thirst", "fatigue", "serum"]
 ## Height kept free at the top of the right column for COGITO's quest panel.
 const QUEST_PANEL_SPACE := 0            # (the game has its own missions: COGITO's empty quest panel is not shown, WP-230)
 
@@ -31,6 +37,9 @@ var quick_buttons : Array[Button] = []
 var detail_name : Label
 var detail_meta : Label
 var detail_desc : Label
+var detail_facts : HFlowContainer
+var needs : GridContainer
+var ailments : HFlowContainer
 var hint_label : Label
 var col_mid : VBoxContainer
 var col_right : VBoxContainer
@@ -148,7 +157,7 @@ func _build() -> void:
 	row.add_child(col_mid)
 	var det := _panel(col_mid, "")
 	det.get_parent().get_parent().name = "DetailPanel"
-	det.get_parent().get_parent().custom_minimum_size = Vector2(420, 130)
+	det.get_parent().get_parent().custom_minimum_size = Vector2(420, DETAIL_HIGH)
 	detail_name = det.get_child(0)
 	detail_meta = Label.new()
 	detail_meta.theme_type_variation = &"Muted"
@@ -157,6 +166,24 @@ func _build() -> void:
 	detail_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	detail_desc.custom_minimum_size.x = 400
 	det.add_child(detail_desc)
+	detail_facts = HFlowContainer.new()
+	detail_facts.name = "Facts"
+	detail_facts.add_theme_constant_override("h_separation", 6)
+	detail_facts.add_theme_constant_override("v_separation", 5)
+	detail_facts.mouse_filter = MOUSE_FILTER_IGNORE
+	det.add_child(detail_facts)
+	var how := _panel(col_mid, "Zhen")
+	how.get_parent().get_parent().name = "NeedsPanel"
+	_mid_panels.append([how.get_parent(), how, how.get_child(0)])
+	needs = GridContainer.new()
+	needs.columns = 2
+	needs.add_theme_constant_override("h_separation", 20)
+	needs.add_theme_constant_override("v_separation", 2)
+	how.add_child(needs)
+	ailments = HFlowContainer.new()
+	ailments.add_theme_constant_override("h_separation", 6)
+	ailments.add_theme_constant_override("v_separation", 5)
+	how.add_child(ailments)
 	var hints := _panel(col_mid, "Controls")
 	hints.get_parent().get_parent().name = "HintPanel"
 	hint_label = Label.new()
@@ -205,6 +232,9 @@ func _setup() -> void:
 	inv_ui.reparent(col_mid, false)
 	col_mid.move_child(inv_ui, 0)
 	inv_ui.grid_container.columns = PLAYER_COLUMNS
+	inv_ui.inventory_name = "Bag"
+	inv_ui.label.text = "Bag"
+	inv_ui.label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	interface.external_inventory_ui.reparent(col_right, false)
 	player.carry.weight_changed.connect(func(_c, _l): _refresh_weight())
 	player.equipment.equipment_changed.connect(func(_s, _i): _refresh_equipment())
@@ -212,8 +242,45 @@ func _setup() -> void:
 	get_viewport().gui_focus_changed.connect(_on_focus_changed)
 	if Engine.has_singleton("InputHelper") or get_node_or_null("/root/InputHelper"):
 		InputHelper.device_changed.connect(func(_d, _i): _refresh_hints())
+	_build_needs()
 	_bind_inventory()
 	_refresh_all()
+
+
+## The same bars as on the HUD, all of them, always.
+func _build_needs() -> void:
+	for name_ : String in NEEDS_ORDER:
+		for a : CogitoAttribute in player.player_attributes:
+			if a.attribute_name != name_:
+				continue
+			var bar := BAR.instantiate()
+			needs.add_child(bar)
+			bar.always = true
+			bar.initiate_attribute_ui(a)
+			bar.custom_minimum_size.x = 188      # its name between the picture and the bar
+			bar.attribute_bar.custom_minimum_size.x = 66
+			bar.attribute_bar.get_parent().custom_minimum_size.x = 188
+			var word := UILook.muted(ItemFacts.NEEDS.get(name_, a.attribute_display_name))
+			word.add_theme_font_size_override("font_size", 16)
+			word.custom_minimum_size.x = 50
+			bar.attribute_bar.add_sibling(word)
+			word.get_parent().move_child(word, 1)
+
+
+## What ails him, or helps him, in words.
+func _refresh_ailments() -> void:
+	for c in ailments.get_children():
+		ailments.remove_child(c)
+		c.queue_free()
+	var se := player.get_node_or_null(^"StatusEffects") as StatusEffects
+	if se:
+		for id : StringName in se.active:
+			var e := StatusEffects.definition(id)
+			if e:
+				ailments.add_child(UILook.tag(e.display_name, e.health_per_minute >= 0.0 and e.speed_multiplier >= 1.0 and !e.blocks_sprint, e.icon))
+		for k : StringName in se.extras:
+			ailments.add_child(UILook.tag(String(se.extras[k][1]), false, se.extras[k][0]))
+	ailments.visible = ailments.get_child_count() > 0
 
 
 ## The player's inventory resource is replaced when a save is loaded.
@@ -235,6 +302,7 @@ var _margin : MarginContainer
 var _fit_key := []
 var _compact := false
 var _left_panels := []                 # [its margins, its list, its title] of the left column's panels
+var _mid_panels := []
 
 
 func _process(_delta: float) -> void:
@@ -246,7 +314,7 @@ func _process(_delta: float) -> void:
 		if open:
 			_bind_inventory()
 			_refresh_all()
-			_show_detail(null, -1)
+			_refresh_ailments()
 			_focus_first_slot.call_deferred()
 	if open:
 		# WP-173: at a large GUI scale the screen is laid out larger and scaled to fit (the container column
@@ -279,10 +347,11 @@ func _set_compact(on: bool) -> void:
 		_margin.add_theme_constant_override("margin_" + side, 10 if on else 28 if side in ["left", "right"] else 16)
 	var row := _margin.get_child(0) as HBoxContainer
 	row.add_theme_constant_override("separation", 8 if on else 14)
-	(row.get_node(^"Left") as Control).custom_minimum_size.x = 226 if on else 270
-	weight_bar.custom_minimum_size.x = 206 if on else 250
+	var thin := on and get_viewport().get_visible_rect().size.x < WIDE      # (1280x720 wants for height, not for width)
+	(row.get_node(^"Left") as Control).custom_minimum_size.x = 226 if thin else 270
+	weight_bar.custom_minimum_size.x = 206 if thin else 250
 	for b : Button in equip_buttons.values() + quick_buttons:
-		b.custom_minimum_size = Vector2(206, 28) if on else Vector2(250, 33)
+		b.custom_minimum_size = Vector2(206 if thin else 250, 28 if on else 33)
 		b.add_theme_constant_override("icon_max_width", 20 if on else 26)
 		for box in ["normal", "hover", "pressed", "focus", "disabled"]:
 			b.remove_theme_stylebox_override(box)
@@ -306,11 +375,17 @@ func _set_compact(on: bool) -> void:
 		quick_list.add_theme_constant_override("separation", 1)
 	else:
 		quick_list.remove_theme_constant_override("separation")
-	(col_mid.get_node(^"DetailPanel") as Control).custom_minimum_size = Vector2(330, 112) if on else Vector2(420, 130)
-	detail_desc.custom_minimum_size.x = 310 if on else 400
-	hint_label.custom_minimum_size.x = 310 if on else 400
-	(col_mid.get_node(^"HintPanel") as Control).visible = !on
-	col_right.custom_minimum_size.x = 250 if on else 300
+	(col_mid.get_node(^"DetailPanel") as Control).custom_minimum_size = Vector2(330 if thin else 420, DETAIL_HIGH - 12 if on else DETAIL_HIGH)
+	detail_desc.custom_minimum_size.x = 310 if thin else 400
+	hint_label.custom_minimum_size.x = 310 if thin else 400
+	for q : Array in _mid_panels:
+		(q[0] as MarginContainer).add_theme_constant_override("margin_top", 5 if on else 12)
+		(q[0] as MarginContainer).add_theme_constant_override("margin_bottom", 6 if on else 12)
+		(q[2] as Label).add_theme_font_size_override("font_size", 17 if on else 20)
+		(q[0].get_parent() as Container).queue_sort()
+		(q[0] as Container).queue_sort()
+	(col_mid.get_node(^"HintPanel") as Control).visible = !thin
+	col_right.custom_minimum_size.x = 250 if thin else 300
 	(col_right.get_node(^"QuestSpace") as Control).custom_minimum_size.y = 0 if on else QUEST_PANEL_SPACE
 
 
@@ -319,12 +394,21 @@ func _set_compact(on: bool) -> void:
 func _focus_first_slot() -> void:
 	if !visible:
 		return
+	var slots : Array = interface.inventory_ui.slot_array if interface.inventory_ui else []
 	var f := get_viewport().gui_get_focus_owner()
-	if f and f.is_visible_in_tree() and is_ancestor_of(f):
+	var here := f and f.is_visible_in_tree() and is_ancestor_of(f)
+	if slots.is_empty() or (here and f != slots[0]):
+		_on_focus_changed(f)
 		return
-	var ui = interface.inventory_ui
-	if ui and !ui.slot_array.is_empty() and (ui.slot_array[0] as Control).is_visible_in_tree():
-		(ui.slot_array[0] as Control).grab_focus()
+	var first := 0      # of the things, not of the places (WP-248)
+	for i in mini(slots.size(), player.inventory_data.inventory_slots.size()):
+		if player.inventory_data.inventory_slots[i]:
+			first = i
+			break
+	if here and first == 0:
+		_on_focus_changed(f)      # (chosen while the screen was still hidden: until 0277 the box then said only "Inventory")
+	elif (slots[first] as Control).is_visible_in_tree():
+		(slots[first] as Control).grab_focus()
 
 
 func _using_mouse() -> bool:
@@ -391,13 +475,22 @@ func _refresh_quick() -> void:
 		return
 	for k in quick_buttons.size():
 		var b := quick_buttons[k]
-		var key := player.equipment.quick_key(k)
-		var item := item_for_key(key)
-		var n := _count(key) if item else 0
+		var item := _on_key(k)
+		var n := _count(EquipmentPD.key_of(item)) if item else 0
 		b.icon = item.icon if item else null
 		b.text = "%d  %s" % [k + 1, (item.name + (" x%d" % n if n > 1 else "")) if item else "empty"]
-		b.modulate = Color.WHITE if n > 0 else Color(1, 1, 1, 0.55)
+		b.modulate = Color.WHITE if n > 0 and player.equipment.quick_key(k) != "" else Color(1, 1, 1, 0.55)
 	_refresh_hotbar.call_deferred()
+
+
+## What key [param k] + 1 uses: the thing assigned to it, or else whatever lies in that place of the bag. (Until 0277 the list said "empty" for the
+## second, while the strip on the HUD showed it and the key used it.)
+func _on_key(k: int) -> InventoryItemPD:
+	var key := player.equipment.quick_key(k)
+	if key != "":
+		return item_for_key(key)
+	var s : InventorySlotPD = player.inventory_data.inventory_slots[k] if k < player.inventory_data.inventory_slots.size() else null
+	return s.inventory_item if s else null
 
 
 ## Bound quick slots show their item on COGITO's hotbar (which otherwise shows inventory slots 1-4).
@@ -424,42 +517,51 @@ func _refresh_hints() -> void:
 	if hint_label == null:
 		return
 	if _using_mouse():
-		hint_label.text = "LMB pick up / place (or drag)   RMB use / place one   Click outside to drop\nHolding an item: click an equipment or quick slot to equip / assign.   Hover an item and press 1-4 to assign."
+		hint_label.text = "Left click: take, put down.   Right click: use.\n1 to 4: put it on that key.   Click outside: drop it."
 	else:
-		hint_label.text = "(%s) pick up / place   (%s) use / place one   (%s) drop one\nHolding an item: choose an equipment or quick slot to equip / assign.   (%s) close" % [
+		hint_label.text = "(%s) pick up, put down   (%s) use, put down one\n(%s) drop one   (%s) close" % [
 			InputLabels.pad(&"inventory_move_item"), InputLabels.pad(&"inventory_use_item"), InputLabels.pad(&"inventory_drop_item"), InputLabels.pad(&"inventory")]
 
 
-func _show_detail(item: InventoryItemPD, quantity: int, extra := "") -> void:
+## [param instead]: words in place of its description (what pressing here does). [param title]: what is written over them when there is no thing.
+func _show_detail(item: InventoryItemPD, quantity: int, instead := "", title := "Empty") -> void:
+	for c in detail_facts.get_children():
+		detail_facts.remove_child(c)
+		c.queue_free()
+	detail_facts.visible = item != null
+	detail_desc.visible = item != null or instead != ""
 	if item == null:
-		detail_name.text = "Inventory"
+		detail_name.text = title
 		detail_meta.text = ""
-		detail_desc.text = extra
+		detail_meta.visible = false
+		detail_desc.text = instead
 		return
 	detail_name.text = item.name
+	detail_meta.visible = true
 	var d := EFTItemData.of(item)
 	var parts : PackedStringArray = []
 	if d:
 		parts.append(String(d.category).capitalize())
-		var w := "%.2f kg" % d.weight_kg
 		if quantity > 1:
-			w += " each, %.2f kg total" % (d.weight_kg * quantity)
-		parts.append(w)
-		if d.carry_bonus_kg > 0.0 or d.extra_slots > 0:
-			parts.append("+%d slots, +%.0f kg capacity" % [d.extra_slots, d.carry_bonus_kg])
+			parts.append("x%d" % quantity)
+		parts.append("%.2f kg" % (d.weight_kg * maxi(quantity, 1)) + (" (%.2f each)" % d.weight_kg if quantity > 1 else ""))
+		if d.value > 0:
+			parts.append("NT$ %d" % d.value)
 	else:
 		parts.append("%.2f kg" % player.carry.settings.default_item_weight_kg)
-	if quantity > 1:
-		parts.append("x%d" % quantity)
 	var fits := EquipmentPD.slot_for_item(item)
-	if fits != &"":
-		parts.append("Equips to: " + SLOT_LABELS[fits])
+	if fits != &"" and SLOT_LABELS[fits].to_lower() != parts[0].to_lower() and item != player.equipment.data.get_item(fits):
+		parts.append("goes to: " + SLOT_LABELS[fits].to_lower())
 	var key := EquipmentPD.key_of(item)
 	for k in EquipmentPD.QUICK_SLOTS:
 		if player.equipment.quick_key(k) == key:
-			parts.append("Quick slot %d" % (k + 1))
+			parts.append("on key %d" % (k + 1))
 	detail_meta.text = ",  ".join(parts)
-	detail_desc.text = item.descpription + ("\n" + extra if extra != "" else "")
+	detail_desc.text = instead if instead != "" else item.descpription
+	for f : Array in ItemFacts.of(item, get_tree()):
+		var t := UILook.tag(f[0], null if f[1] == &"" else f[1] == &"good")
+		(t.find_children("*", "Label", true, false)[0] as Label).add_theme_font_size_override("font_size", 15)
+		detail_facts.add_child(t)
 #endregion
 
 
@@ -489,16 +591,18 @@ func _on_focus_changed(c: Control) -> void:
 		var sn : StringName = c.get_meta(&"equip_slot")
 		var s := player.equipment.data.get_slot(sn)
 		if s:
-			_show_detail(s.inventory_item, s.quantity, "Equipped. Press to unequip.")
+			_show_detail(s.inventory_item, s.quantity)
 		else:
-			_show_detail(null, 0, "%s slot is empty. Pick up an item and press here to equip it." % SLOT_LABELS[sn])
+			_show_detail(null, 0, "Nothing here. Pick a thing up in the bag and press here to equip it.", SLOT_LABELS[sn])
 	elif c.has_meta(&"quick_index"):
 		var k : int = c.get_meta(&"quick_index")
 		var item := item_for_key(player.equipment.quick_key(k))
 		if item:
-			_show_detail(item, _count(player.equipment.quick_key(k)), "Quick slot %d. Press while holding another item to reassign, or empty-handed to clear." % (k + 1))
+			_show_detail(item, _count(player.equipment.quick_key(k)), "On key %d. Press here to take it off the key, or with another thing in hand to put that on it." % (k + 1))
+		elif _on_key(k):
+			_show_detail(_on_key(k), _count(EquipmentPD.key_of(_on_key(k))), "Key %d uses what lies in place %d of the bag. Press here with a thing in hand to put that on the key." % [k + 1, k + 1])
 		else:
-			_show_detail(null, 0, "Quick slot %d is free. Pick up an item and press here to assign it." % (k + 1))
+			_show_detail(null, 0, "Pick a thing up in the bag and press here to put it on key %d." % (k + 1), "Quick slot %d" % (k + 1))
 
 
 func _held() -> InventorySlotPD:

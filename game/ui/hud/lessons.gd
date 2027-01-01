@@ -40,7 +40,7 @@ const PAUSE := 0.9          # s between one line and the next
 const FITS_NOT := 1.5       # s a line stays after its moment has passed
 const LONG := 30.0          # s: nobody has to look at one line for ever; it comes again after AGAIN
 const AGAIN := 75.0
-const LOW := 0.67           # of the screen's height: the line's lower edge
+const LOW := 0.74           # of the screen's height: the line's lower edge
 const FIGHT := 13.0         # m: an infected after him nearer than this is a fight
 
 ## Off: nothing is shown or learned (tests, films).
@@ -343,10 +343,11 @@ func _process(delta: float) -> void:
 		_hide_now()
 		return
 	_watch(delta)
-	var away : bool = bool(player.get("is_showing_ui")) or get_tree().get_nodes_in_group(&"hud_page").any(func(n): return (n as Control).is_visible_in_tree())
+	var away := PlayerHudManager.screen_open(get_tree(), player)
 	panel.visible = current != &"" and !away
 	if panel.visible:
 		_place()
+		panel.visible = !_over_prompts()
 	if _done:
 		return
 	if away:
@@ -391,6 +392,7 @@ func _more_urgent() -> bool:
 func _build() -> void:
 	_layer = CanvasLayer.new()
 	_layer.layer = 3
+	_layer.add_to_group(PlayerHudManager.LAYERS)
 	add_child(_layer)
 	panel = PanelContainer.new()
 	panel.name = "Lesson"
@@ -496,6 +498,15 @@ func _place() -> void:
 	panel.offset_right = 0.0
 	panel.offset_top = up
 	panel.offset_bottom = up
+
+
+## A key prompt stands where the line would be (a large GUI scale in a small window, with a long subtitle): the prompt is the more urgent, the line waits.
+func _over_prompts() -> bool:
+	var hud := player.get_node_or_null(player.get("player_hud")) as PlayerHudManager if player.get("player_hud") else null
+	if hud == null or !hud.prompt_area.visible:
+		return false
+	var mine := panel.get_global_rect()
+	return hud.prompt_area.get_children().any(func(c): return c is Control and c.visible and (c as Control).get_global_rect().intersects(mine))
 
 
 func _show(id: StringName) -> void:

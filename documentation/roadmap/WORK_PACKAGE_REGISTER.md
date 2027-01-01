@@ -8,7 +8,7 @@ Master list of every work package. **Status values:** NOT STARTED, PLANNED, IN P
 - **Scope:** S = small (under ~300 lines), M = one full session, L = large; split before starting if it will not fit one session.
 - **Completion evidence** is recorded in the detailed file's 'Completion record' and in `progress/DEVELOPMENT_LOG.md`.
 
-Total: 271 work packages (265 detailed, 6 outline).
+Total: 272 work packages (266 detailed, 6 outline).
 
 ## P0: Project audit and management system
 
@@ -393,6 +393,7 @@ Total: 271 work packages (265 detailed, 6 outline).
 | WP-245 | [A shove, and bare hands](../work_packages/WP-245.md) | P1 | COMPLETE | M | M5 | WP-244 | A way out that is not a way to fight | test_eft_bare_hands passes. Between two walkers in a passage 1.4 m wide he gets out with empty hands. | test_eft_bare_hands, the melee, infected, power, throwing and arms tests, the side stories in which he carries or pushes something. | Checkpoint 0275; DEVELOPMENT_LOG.md |
 | WP-246 | [A torch](../work_packages/WP-246.md) | P1 | COMPLETE | M | M5 | WP-245 | Every story room can be played with it; without it he is safer and sees less | test_eft_torch passes. | test_eft_torch, the perception, infected, guard, equipment, bag, item, input, save, chapter, safehouse, station and act 1 tests. | Checkpoint 0276; DEVELOPMENT_LOG.md |
 | WP-247 | [The first ten minutes](../work_packages/WP-247.md) | P1 | COMPLETE | L | M5 | WP-246 | The robot wins the first fight; every control has its line by the end of the supply run | test_eft_first_minutes, test_eft_lessons and test_eft_store_paths pass. | Those three, the act 1, mission, store, menu, accessibility, save and weapon tests. | Checkpoint 0277; DEVELOPMENT_LOG.md |
+| WP-248 | [A clear view](../work_packages/WP-248.md) | P1 | COMPLETE | M | M5 | WP-247 | No text cut, covered or outside the window in any screen at any size | test_eft_clear_view passes. tools/qa/visual/ui_sizes finds nothing in 32 screens at 8 sizes. | test_eft_clear_view and the interface, inventory, weapon, power, mission, menu, story and region tests round it. | Checkpoint 0278; DEVELOPMENT_LOG.md |
 
 ## P26: Optimisation and performance
 

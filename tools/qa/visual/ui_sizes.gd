@@ -187,6 +187,17 @@ func _clipped_by_scroll(c: Node) -> bool:
 	return false
 
 
+## A text's box, of it only what the scrolling list it is in lets through.
+func _seen_of(c: Control) -> Rect2:
+	var r := _text_rect(c)
+	var n := c.get_parent()
+	while n and n is Control:
+		if n is ScrollContainer or (n as Control).clip_contents:
+			r = r.intersection(_rect(n))
+		n = n.get_parent()
+	return r
+
+
 ## Wholly outside the scrolling list it is in: nobody sees it.
 func _scrolled_out(c: Node, r: Rect2) -> bool:
 	var n := c.get_parent()
@@ -262,13 +273,13 @@ func _measure(cfg: String) -> Array:
 	# Text boxes overlapping in the same layer (neither inside the other).
 	for i in texts.size():
 		var a := texts[i] as Control
-		var ra := _text_rect(a)
+		var ra := _seen_of(a)
 		var la := _layer_of(a)
 		for j in range(i + 1, texts.size()):
 			var b := texts[j] as Control
 			if _layer_of(b) != la or a.is_ancestor_of(b) or b.is_ancestor_of(a):
 				continue
-			var rb := _text_rect(b)
+			var rb := _seen_of(b)
 			var x := ra.intersection(rb)
 			if x.has_area() and x.get_area() > 30.0 and x.get_area() > 0.2 * minf(ra.get_area(), rb.get_area()):
 				_add(cfg, a, "overlap", "overlaps %s (%d px²)" % [String(b.get_path()), int(x.get_area())], ra)
@@ -507,6 +518,41 @@ func _world() -> bool:
 	return true
 
 
+## The HUD at its fullest (WP-248): every bar low, a power, a gun in hand, what ails him, a hint and a long line spoken.
+func _hud_full() -> void:
+	var back := {}
+	for a : CogitoAttribute in p.player_attributes:
+		back[a] = a.value_current
+	var caster := p.get_node(^"PowerCaster") as PowerCaster
+	caster.unlock(&"divine_slipper")
+	MissionManager.start(&"a2_hospital")
+	var se := p.get_node_or_null(^"StatusEffects") as StatusEffects
+	for e in [&"bleeding", &"limp"]:
+		se.add(e)
+	p.inventory_data.pick_up_slot_data(ItemDatabase.make_slot(&"police_pistol", 1))
+	p.inventory_data.pick_up_slot_data(ItemDatabase.make_slot(&"ammo_9mm", 12))
+	for i in p.inventory_data.inventory_slots.size():
+		var it : InventorySlotPD = p.inventory_data.inventory_slots[i]
+		if it and it.inventory_item is RangedWeaponItemPD:
+			p.inventory_data.use_slot_data(i)
+			break
+	await get_tree().create_timer(1.6, true).timeout
+	for a : CogitoAttribute in p.player_attributes:
+		a.set_attribute(a.value_max * 0.18, a.value_max)
+	pic.send_hint(null, "Hint: a hint as long as the longest the game shows, to see where it wraps or runs off the screen.")
+	Subtitles.get_or_make(get_tree()).show_line("Zhen", "A subtitle line as long as a long line of dialogue gets, to see how it wraps at each size.")
+	await get_tree().create_timer(0.6, true).timeout
+	await _sweep("hud_full")
+	Subtitles.get_or_make(get_tree()).clear()
+	for e in [&"bleeding", &"limp"]:
+		se.remove(e)
+	for a in back:
+		a.set_attribute(back[a], a.value_max)
+	caster.unlocked.clear()
+	caster.equipped = &""
+	caster._update_hud()
+
+
 func _in_world() -> void:
 	var xs := region.find_child("XinyiSouth", true, false)
 	var sh = xs.get("safehouse") if xs else null
@@ -529,6 +575,8 @@ func _in_world() -> void:
 		await _sweep("hud")
 		lessons._offered.erase(&"crouch")
 		Subtitles.get_or_make(get_tree()).clear()   # a line stays until its caller clears it
+	if _wanted("hud_full"):
+		await _hud_full()
 	if _wanted("inventory") and hud and hud.has_method("toggle_inventory_interface"):
 		hud.toggle_inventory_interface()
 		await _frames(6)

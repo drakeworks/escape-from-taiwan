@@ -2,6 +2,26 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0278 – 2027-01-01 – WP-248: bars at the lower left and only when they matter; nothing shows through a screen; the bag tells what each thing does
+
+**New**
+- The bag tells you what each thing does: damage, reach, condition, how far a shot is heard, what food and medicine give, and what a thing is needed for.
+- The bag shows how you are: health, food, water, rest, serum, and anything that ails you.
+
+**Changed**
+- The bars have moved from the middle to the lower left. Hunger, thirst and rest only show when they change or run low. Breath only shows while you are out of it.
+- Subtitles are at the bottom of the screen. Your task is in the upper right corner.
+- At most four messages stand on the screen at once.
+- The names on the map are easier to read.
+
+**Fixed**
+- Bars, messages and key prompts no longer show through the menus, the map, the journal and the death screen.
+- The bag's box was empty until you moved the mouse. A quick slot was called "empty" although its key did use something.
+- The marker of your task no longer lies over the quick slots, messages or subtitles.
+- At the largest text size the pause menu stood against the edge of the window.
+- The wires over the streets are thin lines again. From above they were rows of pale dashes that flickered as you walked.
+- By night the lights of the whole city can be seen from the top of Taipei 101. Most of them were missing.
+
 ## Version 0277 – 2027-01-01 – WP-247: the opening teaches every control when it is needed; the porter reaches him; the shop's door opens for everybody
 
 **New**

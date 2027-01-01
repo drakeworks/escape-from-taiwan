@@ -67,6 +67,7 @@
         "test_eft_first_launch",
         "test_eft_menus_deep",
         "test_eft_lessons",
+        "test_eft_clear_view",
         "test_eft_interface"
       ]
     },

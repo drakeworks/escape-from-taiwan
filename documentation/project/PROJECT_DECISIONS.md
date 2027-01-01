@@ -178,6 +178,7 @@
 | D-312 | The shove is a way out, not a way to fight; fists are weaker than any weapon | 0275 |
 | D-313 | The torch needs no batteries; its price is being seen | 0276 |
 | D-314 | Each control is taught once, in one line, when it is first needed | 0277 |
+| D-315 | The middle of the screen is free; the HUD shows what matters now, and steps aside for every screen | 0278 |
 | D-330 | The critical review's 20 fixes are approved and become WP-256 to WP-278. Four change the owner's story: who offers to stay, the gangway, Dr. Lin in the car, why Victor waits. Plan: design/REVIEW_FIX_PLAN.md. D-311 to D-329 are kept for the first playthrough plan. | plan, 2027-01-01 |
 | D-331 | The review's other line rewrites (WP-279) and more kinds of infected outside Taipei (WP-280) are approved; voices by people are taken out (WP-277); the plane's seats are a line of Amy's, not a count; Keelung's pause waits for the playtest. The voice tools run on the owner's Mac. | plan, 2027-01-01 |
 | D-173 | WP-097 stages 3b/3c: the soak driver's regions mode (a road tour of all five regions with saves and loads); test_eft_route_chains (from the Act 4 save fixture to both endings of every route through the posts and the end card); KI-042's causes found and fixed in the test (overlapping spawns: a pinned chaser, two walkers thrown into the sky; scream bound counted per window); KI-047: the population manager keeps spawns 0.9 m clear of live infected. WP-097 complete | ACCEPTED |
@@ -4264,6 +4265,17 @@ The opening (package 5 of the first playthrough plan):
 - **The porter is after Zhen and nobody else,** wherever he stands, until one of them is down. He has 70 health, so that hitting, hitting hard, blocking and shoving can each be tried on him.
 - **Hunger, thirst and rest stand still during the shift** and have no bars; serum has one from the first power on.
 - **How hard it should be is asked before a new game** (Normal is chosen to begin with). It stays one setting for the whole game, not one for each save.
+
+### D-315 A clear view (WP-248)
+
+Package 6 of the first playthrough plan:
+
+- **Lower left, and nothing in the middle:** the quick slots, over them the power, his health, his breath, and upwards from there hunger, thirst, rest and serum.
+- **A bar is there when it has something to say.** Health always. Breath while it is not full. The others for four seconds when they jump (a meal, a cast) or pass a quarter, and for as long as they are low (30 %, serum 15 %; the number is red). A slow decline shows nothing. All of them are always in the bag.
+- **Messages:** four at the most, and never down to the bars. The oldest makes room.
+- **Subtitles** stand at the lower edge, between the corner and what he holds. The task stands in the upper right corner, under what ails him.
+- **Nothing of the HUD shows through a screen,** whichever it is: the bag, the map, the journal, the pause menu, a workbench, a talk, the death screen, the test menu.
+- **The bag's box tells what the chosen thing does**, read from the thing itself: damage, reach, blocking, condition, rounds, how far it is heard, food, water, rest, health, what it ends, what it is needed for. It says Food, Water and Rest, not Hunger and Thirst: more is better in all of them.
 
 ### D-330 The critical review's 20 fixes (WP-256 to WP-278)
 
