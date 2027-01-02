@@ -721,6 +721,7 @@ func _yard() -> void:
 	var cols := ["car_paint_white", "car_paint_silver", "car_paint_blue", "car_paint_white", "car_paint_red", "black_metal"]
 	for i in [0, 1, 3, 4, 7, 9, 10]:
 		VehicleModels.leave(self, furn, Transform3D(Basis(Vector3.UP, PI if i % 3 else 0.0), Vector3(-170.55 + i * 2.9, G, 274.0)), cols[i % 6])
+	SceneGroups.build(self, &"hospital_yard", furn, func(_x: float, _z: float) -> float: return G)   # WP-253
 	var tank := Vector3(-109.5, G, 256.0)
 	street.part("oxygen_tank", Transform3D(Basis(Vector3.UP, -PI * 0.5), tank), Color.WHITE, 0.3)
 	furn.solid_box("steel_brushed", tank + Vector3(0, 2.0, 0.7), Vector3(3.0, 4.0, 4.6))

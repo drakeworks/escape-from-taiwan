@@ -322,6 +322,7 @@ func _ready() -> void:
 	_container_terminal()
 	KeelungYards.build(self)   # WP-221
 	KeelungHall.build(self)
+	SceneGroups.build(self, &"keelung", furn)   # WP-253
 	_port_edges()
 	_market()
 	stall = Stall56.new()

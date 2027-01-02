@@ -183,6 +183,7 @@
 | D-317 | The streets have a rhythm: something every 60 to 90 seconds on foot, then 30 to 45 quiet ones | 0280 |
 | D-318 | About a month of food in the whole world, and something of its own in every sort of place | 0281 |
 | D-319 | Sneaking is worth it, the view comes back after a shot, and the gamepad helps a little | 0282 |
+| D-320 | The widest grounds get a few large groups, each with a story and a light | 0283 |
 | D-330 | The critical review's 20 fixes are approved and become WP-256 to WP-278. Four change the owner's story: who offers to stay, the gangway, Dr. Lin in the car, why Victor waits. Plan: design/REVIEW_FIX_PLAN.md. D-311 to D-329 are kept for the first playthrough plan. | plan, 2027-01-01 |
 | D-331 | The review's other line rewrites (WP-279) and more kinds of infected outside Taipei (WP-280) are approved; voices by people are taken out (WP-277); the plane's seats are a line of Amy's, not a count; Keelung's pause waits for the playtest. The voice tools run on the owner's Mac. | plan, 2027-01-01 |
 | D-173 | WP-097 stages 3b/3c: the soak driver's regions mode (a road tour of all five regions with saves and loads); test_eft_route_chains (from the Act 4 save fixture to both endings of every route through the posts and the end card); KI-042's causes found and fixed in the test (overlapping spawns: a pinned chaser, two walkers thrown into the sky; scream bound counted per window); KI-047: the population manager keeps spawns 0.9 m clear of live infected. WP-097 complete | ACCEPTED |
@@ -4323,6 +4324,16 @@ Package 10 of the first playthrough plan. What was measured is in the developmen
 - **Beehive Blast:** the rack's landing throws whoever is on him out before it, unhurt, and the rockets meet them there.
 - **Gamepad:** the stick answers finely near its middle and turns him faster at the rim (230 degrees a second, 174 before). It is slower while he aims and while somebody hostile is under the crosshair. With a mouse nothing changes.
 - **Driving is taught** by two lines like the other controls: that a car is worth it when the way is long, and the handbrake, the horn and the way out.
+
+### D-320 Something to walk to (WP-253)
+
+Package 11 of the first playthrough plan. What was measured is in the development log; what was decided:
+
+- **Few and large** instead of much small litter: 21 groups in Keelung, Songshan, Tamsui and Taipei, each readable from across the yard and each telling one thing (a field hospital, the luggage nobody could take on board, a crashed trainer, a tour group's meeting point, the wall of the missing by the tower).
+- **Light from dusk to dawn:** each group has a floodlight, a lantern or a fire. A lamp far off has a ring of light round it, so one sees it before one sees what it lights. These fires hurt nobody.
+- **The runway and the taxiway stay free** and unlit: the story's take-off needs them, and the power is off there.
+- **Groups give nothing:** no finds, no infected and no tasks of their own. What is worth searching for was settled in D-318.
+- **The sign letters** are made with smaller copies of themselves (mipmaps), so that strokes do not break up and signs do not sparkle while one walks.
 
 ### D-330 The critical review's 20 fixes (WP-256 to WP-278)
 

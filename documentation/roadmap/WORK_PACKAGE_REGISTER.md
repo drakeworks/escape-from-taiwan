@@ -8,7 +8,7 @@ Master list of every work package. **Status values:** NOT STARTED, PLANNED, IN P
 - **Scope:** S = small (under ~300 lines), M = one full session, L = large; split before starting if it will not fit one session.
 - **Completion evidence** is recorded in the detailed file's 'Completion record' and in `progress/DEVELOPMENT_LOG.md`.
 
-Total: 276 work packages (270 detailed, 6 outline).
+Total: 277 work packages (271 detailed, 6 outline).
 
 ## P0: Project audit and management system
 
@@ -398,6 +398,7 @@ Total: 276 work packages (270 detailed, 6 outline).
 | WP-250 | [Danger with a rhythm](../work_packages/WP-250.md) | P1 | COMPLETE | L | M5 | WP-249 | Encounters 60 to 90 s apart on the same routes | test_eft_street_danger passes. | test_eft_street_danger and the infected, population, navigation, combat, region and story tests round it. | Checkpoint 0280; DEVELOPMENT_LOG.md |
 | WP-251 | [Things worth searching for](../work_packages/WP-251.md) | P1 | COMPLETE | M | M5 | WP-250 | Food for 25 to 40 days in all | test_eft_worth_searching passes. | test_eft_worth_searching and the loot, store, item, region and mission tests round it. | Checkpoint 0281; DEVELOPMENT_LOG.md |
 | WP-252 | [A second look round](../work_packages/WP-252.md) | P1 | COMPLETE | M | M5 | WP-251 | Numbers before and after for each | test_eft_second_look passes. | test_eft_second_look and the weapon, infected, power, vehicle, control and lesson tests round it. | Checkpoint 0282; DEVELOPMENT_LOG.md |
+| WP-253 | [Something to walk to](../work_packages/WP-253.md) | P2 | COMPLETE | L | M5 | WP-252 | Numbers before and after | test_eft_scene_groups passes; every place stays under two thirds of the time a picture has. | test_eft_scene_groups and the region, story, street and lamp tests round it; movement and world sweeps of the four regions. | Checkpoint 0283; DEVELOPMENT_LOG.md |
 
 ## P26: Optimisation and performance
 

@@ -147,6 +147,7 @@ var st := 3.0
 
 var cell := CELL                # how wide a square is drawn as one, and from how far off simply
 var full := FULL
+var near := NEAR                # how far the small parts are drawn at all (SceneGroups: further, a group is seen across a yard)
 
 
 ## Wires to the houses, still to be hung ([method _drop]); how many were, how many had no wall to go to.
@@ -2211,7 +2212,7 @@ func build_into(parent: Node3D, base := "Street") -> void:
 		_hang(parent, base)
 	for sheet in 2:
 		_copies(parent, base + "_Signs%d" % sheet, sign_mesh(sheet), signs.filter(func(s: Array) -> bool: return s[3] == sheet).map(func(s: Array) -> Array: return [s[0], s[2], s[1]]), FAR * 1.6, true)
-	_copies(parent, base + "_Paint", paint_mesh(), marks, 130.0, false)
+	build_marks(parent, base)
 	set_wet(_wet)   # materials made since the rain began
 	if !lights.is_empty():
 		var sl := StreetLights.new()
@@ -2221,19 +2222,24 @@ func build_into(parent: Node3D, base := "Street") -> void:
 		sl.build(lights, tubes)
 
 
+## Only the paint on the ground.
+func build_marks(parent: Node3D, base := "Street") -> void:
+	_copies(parent, base + "_Paint", paint_mesh(), marks, 130.0, false)
+
+
 ## Only the parts. How finely they are divided and from where on they are drawn simply is this kit's own [member cell] and [member full] (a
 ## mall's shops, WP-204, are smaller than a street's houses).
 func build_parts(parent: Node3D, base := "Street") -> void:
 	var full_heavy := minf(FULL_HEAVY, full * 0.72)
 	var span := _span(parts)
-	var far_ones := {NEAR: {}, FAR: {}}   # how far -> cell -> the simple parts there
+	var far_ones := {near: {}, FAR: {}}   # how far -> cell -> the simple parts there
 	for name : String in parts:
 		var list : Array = parts[name].map(func(p: Array) -> Array: return [p[0], Color.WHITE, p[1]])
 		if name in LANDMARK:
 			_copies(parent, base + "_" + name, part_mesh(name), list, 150.0, true, 0.0, Vector2.ZERO, false, cell)
 			_copies(parent, base + "_" + name + "_far", part_mesh(name + "_far"), list, 0.0, false, 150.0, Vector2.ZERO, false, cell)
 			continue
-		var end := FAR if name in BIG or name in MARKET else NEAR
+		var end := FAR if name in BIG or name in MARKET else near
 		if ResourceLoader.exists(DIR + name + "_far.gltf"):
 			var heavy : bool = (part_mesh(name) as ArrayMesh).surface_get_array_index_len(0) > HEAVY * 3
 			_copies(parent, base + "_" + name, part_mesh(name), list, full_heavy if heavy else full, false, 0.0, span, false, cell)

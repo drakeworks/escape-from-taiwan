@@ -3,7 +3,7 @@ extends "res://tools/qa/test_case.gd"
 ## Exploration (not a test): how wide and bare a region is (WP-253). On a grid over the ground one can walk on: how far is the nearest thing that stands
 ## there, and at night the nearest lamp that burns? Prints the widest empty circles, none inside another.
 ##   REGION=taipei <godot> --headless --audio-driver Dummy --fixed-fps 60 --path . res://tools/qa/test_runner.tscn -- res://tools/qa/probes/empty_probe.gd
-## Only places he can walk to from where he arrives are named. GRID=6 (m), TOP=16, BOX=x0,z0,x1,z1 (only there).
+## Only places he can walk to from where he arrives are named. GRID=6 (m), TOP=16, BOX=x0,z0,x1,z1 (only there), START=x,y,z (walk from there instead).
 const STEPS := [4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0, 23.0, 26.0, 30.0, 35.0, 40.0, 50.0, 60.0]
 
 
@@ -72,8 +72,10 @@ func run() -> void:
 	found.sort_custom(func(a, c): return a[0] > c[0])
 	print("PROBE empty %s: %d places on a %.0f m grid in %s, nearest thing %.1f m off on average; %d %% have nothing within 20 m; %d %% no lamp within 40 m at night (%d lamps burn)" % [id, n, grid, box, sum / maxf(n, 1), 100 * wide / maxi(n, 1), 100 * dark / maxi(n, 1), lamps.size()])
 	var kept := []
+	var s := OS.get_environment("START").split_floats(",", false)
+	var start := Vector3(s[0], s[1], s[2]) if s.size() == 3 else p.global_position
 	for f in found:
-		var way := NavigationServer3D.map_get_path(map, p.global_position, f[1], true)
+		var way := NavigationServer3D.map_get_path(map, start, f[1], true)
 		if way.is_empty() or way[way.size() - 1].distance_to(f[1]) > 3.0: continue      # (nobody gets there: inside a block of houses)
 		if kept.all(func(k): return Vector2(k[1].x - f[1].x, k[1].z - f[1].z).length() > maxf(k[0], 24.0)):
 			kept.append(f)

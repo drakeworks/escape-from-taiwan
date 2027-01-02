@@ -782,6 +782,7 @@ func _yard() -> void:
 			street.part(q[2], Transform3D(Basis(Vector3.UP, i * 1.9) * Basis.from_scale(Vector3.ONE * (0.8 + 0.12 * (i % 3))), Vector3(t.x, G + 0.05, t.y)), Color.WHITE, 0.3)
 			furn.solid_box("wood_dark", Vector3(t.x, G + 1.0, t.y), Vector3(0.36, 2.0, 0.36))
 	_bays()
+	SceneGroups.build(self, &"lab_yard", furn, func(_x: float, _z: float) -> float: return G)   # WP-253
 	for k in 3:
 		rooms.put("crates", Vector3(444.0 + k * 1.35, G, -42.9), PI, Color.WHITE, 0.4)
 	for q : Array in [[353.6, -31.2, 0.3], [353.8, -19.0, -0.2], [420.6, 37.0, PI * 0.5]]:

@@ -3167,6 +3167,17 @@ The user's M1 manual checklist; then M2 planning.
 - **Checked:** every file, test, line, function and flag the packages name exists or is marked new; no package waits for itself; each fix compared with its approved wording.
 - **Tests:** test_eft_records passes, run with the documents in a small project of its own, because this folder's import cache was missing. Nothing else ran: no game file changed.
 
+## 0283 – 2027-01-02 – WP-253 (D-320)
+
+- **What:** package 11 of the first playthrough plan (D-320).
+- **How it was measured:** tools/qa/probes/empty_probe.gd lays a grid over the ground one can walk on and looks for the nearest thing taller than 1.15 m and, at night, the nearest lamp that burns.
+- **Nothing within 20 m:** Keelung 10 to 7 % of the places, Songshan 39 to 33, Tamsui 10 to 5, Taipei 1 to 0. **No lamp within 40 m at night:** Keelung 35 to 17 %, Songshan 50 to 32, Tamsui 29 to 15, Taipei 22 to 19. What stays wide at Songshan is the runway and the taxiway. New Taipei was left alone (1 %).
+- **Speed (M1, 1280 x 720, each place with and without its group in turn, 18 places by day and by night):** by day at most 0.8 ms more of the graphics chip's time. At night up to 2.5 ms more where it was nearly black before; the dearest place of all takes 9.6 ms of the 16.7 there are. The processor's share grows by less than 0.2 ms.
+- **Found by looking at the pictures and measuring:** the crashed plane stood with its nose up and touched nothing (its nose is +x, not -z); two racks hung 16 cm in the air; the SOS on the quay was never drawn, because the kit draws marks in a step of its own. The test checks all three now.
+- **Signs:** my pictures draw the 3D at half the sharpness of the owner's screen; at the real sharpness the boards read well. The letters' broken strokes and black specks came from the font having no smaller copies of its letters.
+- **Taipei's streets** were baked again with the groups standing there (3,575 polygons, 287 ways over, the same pieces as before).
+- **Tests:** test_eft_scene_groups (34 checks) and 51 round it pass. Movement sweep from 14 starts beside the groups and the world sweep of the four regions: nothing found. The full QA was not run: the last is 0270's.
+
 ## 0282 – 2027-01-02 – WP-252 (D-319)
 
 - **What:** package 10 of the first playthrough plan (D-319).

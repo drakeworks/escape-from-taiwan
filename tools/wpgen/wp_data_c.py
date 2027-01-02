@@ -3226,6 +3226,22 @@ wp(id="WP-252", title="A second look round", phase="P25", priority="P1", status=
    risks=["Blows from behind make a careful player much stronger: the owner's playthrough will say if it is too much."],
    evidence="DEVELOPMENT_LOG 0282.", followups=[])
 
+wp(id="WP-253", title="Something to walk to", phase="P25", priority="P2", status="COMPLETE", completed_in="0283", size="L", milestone="M5",
+   deps=["WP-252"],
+   objective="The widest, barest grounds tell what happened there, and at night there is a light to walk to.",
+   context="Package 11 of FIRST_PLAYTHROUGH_PLAN.md: the plaza by the tower, Keelung's port yard, the airport, the beach and the yards were wide, flat and bare; at night there was little to walk towards.",
+   files=["game/world/street/scene_groups.gd", "game/world/street/watch_fire.gd", "game/world/street/lamp_halo.gdshader", "game/world/street/street_lights.gd", "game/world/street/street_kit.gd", "game/world/regions/taipei/streets/taipei_streets.res", "tools/qa/probes/empty_probe.gd", "tools/qa/tests/test_eft_scene_groups.gd"],
+   prereqs=["None"],
+   scope=["Measure how wide and how dark each region is.", "Few, large groups, each with a story and a light.", "Measure again, and what they cost."],
+   excluded=["New places to enter, new finds or new infected.", "New Taipei (1 % of it is bare)."],
+   steps=["Measure.", "Build.", "Photograph by day and night.", "Measure again."],
+   expected=["Numbers before and after"],
+   tech=["A group is a row of data in SceneGroups.GROUPS; KEEP names what has to stay free. After a change on Taipei's plaza bake the streets again (tools/navmesh/bake_taipei_streets.gd)."],
+   acceptance=["test_eft_scene_groups passes; every place stays under two thirds of the time a picture has."],
+   testing=["test_eft_scene_groups and the region, story, street and lamp tests round it; movement and world sweeps of the four regions."],
+   risks=["The runway stays bare: the take-off needs it."],
+   evidence="DEVELOPMENT_LOG 0283.", followups=[])
+
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
    objective="Free open-licence assets that beat what AI can make (characters, animations, materials, sounds) arrive in the project with their licences recorded, ready for the style sheet and the presentation packages.",

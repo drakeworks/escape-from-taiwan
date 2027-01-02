@@ -292,6 +292,7 @@
         "test_eft_trader",
         "test_eft_graphics_regions",
         "test_eft_bare_places",
+        "test_eft_scene_groups",
         "test_eft_region_looks",
         "test_eft_region_weather",
         "test_eft_vehicle_ram",

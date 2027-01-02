@@ -191,6 +191,11 @@ func _ready() -> void:
 	add_child(lab)
 	if xs and xs.population:
 		lab.add_zones_to(xs.population)
+	if outbreak:      # WP-253: what happened at the tower's foot (the streets' walkable ground was made with it standing there)
+		var solid := MeshKit.new()
+		T101Materials.apply(solid, ["wood_light", "wood_dark", "white_paint", "car_paint_white"])
+		SceneGroups.build(self, &"taipei_tower", solid, func(_x: float, _z: float) -> float: return T101SiteLayout.SIDEWALK_HEIGHT)
+		solid.build_into(self, "TowerFoot", true, 1)
 	streets = StreetNav.place(self)      # WP-250: and between them, the streets
 	if streets and xs and xs.population:
 		streets.add_zones_to(xs.population)

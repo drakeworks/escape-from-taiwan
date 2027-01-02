@@ -213,6 +213,7 @@ func _ready() -> void:
 	_wharf()
 	_beach()
 	_golden_harvest()
+	SceneGroups.build(self, &"tamsui", furn, func(x: float, _z: float) -> float: return TamsuiRegion.sand_y(x) if x < BEACH.end.x else G)   # WP-253
 	_edges()
 	_signs()
 	shell.build_into(geo, "Shell", true, 1)

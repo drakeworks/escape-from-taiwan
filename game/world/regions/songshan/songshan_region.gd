@@ -159,6 +159,7 @@ func _ready() -> void:
 	_airfield()
 	_terminal()
 	SongshanLeft.build(self)   # WP-221
+	SceneGroups.build(self, &"songshan", furn)   # WP-253
 	_tower()
 	_hangar()
 	_apron_masts()

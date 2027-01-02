@@ -2,6 +2,15 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0283 – 2027-01-02 – WP-253: 21 large groups on the widest, barest grounds, islands of light at night, calmer letters on signs
+
+**New**
+- 21 large scenes on the emptiest grounds: among them a field hospital and a heap of left luggage in Keelung's port, an SOS on the quay, a crashed trainer and a closed runway at Songshan, boats and a stranded container on Tamsui's beach, a wall of the missing and a tour group's meeting point by Taipei 101, and what was left in the yards of the hospital and the laboratory.
+- At night each of them has a floodlight, lanterns or a fire that can be seen from far away.
+
+**Changed**
+- The letters on signs no longer break up or sparkle in the distance.
+
 ## Version 0282 – 2027-01-02 – WP-252: the view comes back after a shot, sneaking is worth it, Beehive Blast meets who is on him, a finer stick, driving is taught
 
 **New**

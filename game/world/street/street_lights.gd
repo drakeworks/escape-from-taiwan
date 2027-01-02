@@ -19,6 +19,20 @@ static func at_dusk(l: Light3D) -> void:
 	l.visible = false
 
 
+## The same for something that only glows: [param m] shines with [param energy] from dusk to dawn (the faces of a lamp on a pole, the ring of light round it; WP-253).
+static func glow_at_dusk(n: Node, m: Material, energy: float) -> void:
+	_glow(m, 0.0)
+	n.set_meta(&"glows", [m, energy])
+	n.add_to_group(&"dusk_glow")
+
+
+static func _glow(m: Material, energy: float) -> void:
+	if m is StandardMaterial3D:
+		m.emission_energy_multiplier = energy
+	else:
+		(m as ShaderMaterial).set_shader_parameter("power", energy)
+
+
 func build(lights: Array, tubes: Array) -> void:
 	for l : Array in lights:
 		var o := OmniLight3D.new()
@@ -82,6 +96,9 @@ func set_factor(f: float) -> void:
 	for l : Light3D in get_tree().get_nodes_in_group(&"dusk_light"):
 		l.light_energy = float(l.get_meta(&"dusk_energy")) * f
 		l.visible = f > 0.01
+	for n in get_tree().get_nodes_in_group(&"dusk_glow"):
+		var g : Array = n.get_meta(&"glows")
+		_glow(g[0], float(g[1]) * f)
 	_tube.emission_energy_multiplier = 2.6 * f
 	for m in signs:
 		m.set_shader_parameter("power", lerpf(1.0, 2.4, f))
