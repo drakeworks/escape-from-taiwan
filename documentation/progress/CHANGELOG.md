@@ -9,6 +9,7 @@
 
 **Changed**
 - The speed test always measures at a new player's field of view.
+- The note beside a built app names the newest version, no longer that of the last checkpoint ZIP.
 
 ## Version 0284 – 2027-01-02 – WP-254: field of view from 65 to 100, options over the whole window that say what each setting does, the makers' entries off the title
 

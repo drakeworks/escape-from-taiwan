@@ -84,9 +84,10 @@ def project_setting(key, default=""):
 
 
 def checkpoint_number():
+    """The newest version in the changelog, e.g. '0285'. (CHECKPOINT_MANIFEST.md names the last ZIP, which may be many versions old: D-307.)"""
     try:
-        with open(os.path.join(ROOT, "CHECKPOINT_MANIFEST.md"), encoding="utf-8") as f:
-            m = re.search(r"\| Checkpoint number \| (\d+) \|", f.read())
+        with open(os.path.join(ROOT, "documentation", "progress", "CHANGELOG.md"), encoding="utf-8") as f:
+            m = re.search(r"^## Version (\d{4})\b", f.read(), re.M)
         return m.group(1) if m else "unknown"
     except OSError:
         return "unknown"
@@ -700,6 +701,12 @@ def main():
     if missing:
         log("BUILD: FAILED (export templates missing in %s: %s; NEW_SESSION_SETUP section 3)" % (TEMPLATES, sorted(set(missing))))
         return 1
+    if set(platforms) & {"windows", "macos"}:   # their icons are checked after minutes of exporting: better said now
+        try:
+            import PIL  # noqa: F401
+        except ImportError:
+            log("BUILD: FAILED (this Python has no Pillow: pip install pillow, or another python3 that has it)")
+            return 1
     log("Escape from Taiwan v%s, checkpoint %s, commit %s" % (project_setting("config/version"), checkpoint_number(), git_commit()))
     t0 = time.time()
     failed = {}
