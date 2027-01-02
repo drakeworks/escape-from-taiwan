@@ -106,6 +106,11 @@ func forward() -> Vector3:
 	return f.normalized() if f.length() > 0.001 else Vector3.FORWARD
 
 
+## It knows of nobody: a blow comes out of nowhere (WP-252). Not for one whose senses are switched off.
+func is_unaware() -> bool:
+	return active and !blind and state != Alert.ALERTED and !can_see_target
+
+
 ## 1 by day .. 0 at night, and 0 at any hour deep below the street (WP-246: the tunnels are as black at noon as at midnight).
 func light_level() -> float:
 	if light_override >= 0.0:
@@ -198,6 +203,8 @@ func visibility_of(t: Node3D) -> float:
 	var sight := settings.sight_range * Weather.sight_factor(get_tree())   # rain shortens sight (WP-131)
 	if at_rest < 1.0 and state == Alert.CALM and t.is_in_group(&"Player"):
 		sight *= at_rest
+	if state != Alert.ALERTED and t.get("is_crouching"):
+		sight *= settings.crouch_sight
 	var torch := torch_of(t)   # a light in the dark is seen from further off, furthest by who looks into it (WP-246)
 	if torch > 0.0:
 		sight *= lerpf(1.0, settings.torch_dazzle if Torch.of(t).lights_up(eye) else settings.torch_sight, torch)

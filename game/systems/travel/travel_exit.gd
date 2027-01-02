@@ -60,7 +60,7 @@ func occupant() -> Node3D:
 	if p == null:
 		return null
 	var car = (p.get_meta(&"in_vehicle") if p.has_meta(&"in_vehicle") else null)
-	var at : Vector3 = (car as Node3D).global_position if car is Node3D else p.global_position
+	var at : Vector3 = (car as Node3D).global_position if is_instance_valid(car) and car is Node3D else p.global_position
 	var local := global_transform.affine_inverse() * at
 	return p if AABB(-size * 0.5, size).has_point(local) else null
 

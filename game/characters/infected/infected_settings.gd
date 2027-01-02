@@ -80,6 +80,8 @@ extends AIBehaviourSettings
 @export var alerted_threshold := 0.8
 ## Visibility multipliers: crouching, sprinting, darkness (at daylight 0).
 @export var crouch_visibility := 0.5
+## WP-252: who has not noticed anybody yet sees one who crouches only this share as far.
+@export var crouch_sight := 0.6
 @export var sprint_visibility := 1.3
 @export var dark_visibility := 0.35
 ## His torch in the dark (WP-246): the sight range grows by this for who sees its light, and by this for who looks into the beam.

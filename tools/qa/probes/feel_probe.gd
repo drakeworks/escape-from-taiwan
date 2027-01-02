@@ -81,9 +81,8 @@ func run() -> void:
 		p.get_node(n).enabled = false
 	pop = get_tree().current_scene.find_children("*", "PopulationManager", true, false)[0]
 	p.damageable.damaged.connect(func(i): hits.append([clock, i.applied]))
-	for part in ["keys", "clicks", "ttk", "trade", "bouts", "spots", "squeeze", "stays"]:
-		if part in parts:
-			await call("_" + part)
+	for part in parts:
+		await call("_" + part)
 	check(true, "probe done")
 
 ## Taps [param action] five times with the infected held 1.2 m before him; what it cost the infected.

@@ -20,12 +20,13 @@ const LIST := [
 	[&"aim", "Hold {action_secondary} aim"],
 	[&"reload", "{reload} reload"],
 	[&"power", "{power_use} use your power"],
+	[&"wheel", "{jump} handbrake, {sprint} horn, {interact} get out"],
 	[&"run", "Hold {sprint} run"],
 	[&"look", "{mouse} look round"],
 	[&"use", "{interact} use what you look at"],
 	[&"walk", "{forward}{left}{back}{right} walk"],
 	[&"torch", "{flashlight} torch on and off"],
-	[&"crouch", "Hold {crouch} walk crouched: they see and hear you later"],
+	[&"crouch", "Hold {crouch} walk crouched: they see and hear you later, and a blow they do not expect counts double"],
 	[&"heal", "{inventory} your bag: use a bandage from it"],
 	[&"bag", "{inventory} your bag"],
 	[&"quick", "{quickslot_1}{quickslot_2} what you have in your hand"],
@@ -33,6 +34,7 @@ const LIST := [
 	[&"climb", "{jump} climb over"],
 	[&"journal", "{journal} what there is to do"],
 	[&"map", "{map} the map"],
+	[&"drive", "A long way: {interact} at a car or a scooter to drive it"],
 ]
 const NAMES := {"LMB": "Left click", "RMB": "Right click", "MMB": "Middle click"}
 const EVERY := 0.2          # s between looks at what fits
@@ -41,6 +43,8 @@ const FITS_NOT := 1.5       # s a line stays after its moment has passed
 const LONG := 30.0          # s: nobody has to look at one line for ever; it comes again after AGAIN
 const AGAIN := 75.0
 const LOW := 0.74           # of the screen's height: the line's lower edge
+const FAR := 350.0          # m to the next objective: worth driving (WP-252)
+const NEAR_CAR := 30.0
 const FIGHT := 13.0         # m: an infected after him nearer than this is a fight
 
 ## Off: nothing is shown or learned (tests, films).
@@ -70,6 +74,7 @@ var _held := {}             # id -> seconds it has been done
 var _weapon : Node
 var _usable := false
 var _push := 0.0
+var _drove := false
 
 
 static func of(p: Node) -> Lessons:
@@ -218,6 +223,13 @@ func _watch(delta: float) -> void:
 	_at = at
 	_keep(&"run", player.is_sprinting and step > 0.0, delta, 0.4)
 	_keep(&"crouch", player.is_crouching, delta, 0.5)
+	var driving := player.has_meta(&"in_vehicle")
+	if driving:
+		learn(&"drive")
+		_keep(&"wheel", Input.is_action_pressed(&"jump"), delta, 0.15)
+	elif _drove:
+		learn(&"wheel")
+	_drove = driving
 	_watch_weapon()
 	_keep(&"block", _weapon is MeleeWieldable and (_weapon as MeleeWieldable).is_blocking(), delta, 0.25)
 	_keep(&"aim", _weapon is RangedWieldable and (_weapon as RangedWieldable).is_aiming(), delta, 0.2)
@@ -253,6 +265,8 @@ func _flag(f: String) -> bool:
 
 
 func fits(id: StringName) -> bool:
+	if player.has_meta(&"in_vehicle"):
+		return id == &"wheel"
 	if _offered.has(id):
 		return true
 	var near := threat()
@@ -306,6 +320,24 @@ func fits(id: StringName) -> bool:
 			return t != null and t.current() != &""
 		&"climb":
 			return _push > 0.5
+		&"drive":
+			return _flag("a1_done") and _far_to_go() and _car_near()
+	return false
+
+
+## The way to what he is after is a long one, in a straight line.
+func _far_to_go() -> bool:
+	var mm := get_node_or_null(^"/root/MissionManager")
+	var o : MissionObjective = mm.current_objective(mm.tracked) if mm and mm.tracked != &"" else null
+	var mk := ObjectivePlaces.find(get_tree(), o.marker_key()) if o else null
+	return mk != null and mk.global_position.distance_to(player.global_position) > FAR
+
+
+func _car_near() -> bool:
+	for c in get_tree().get_nodes_in_group(&"drivable_cars"):
+		var car := c as DrivableCar
+		if car and !car.stowed and car.locked_text == "" and car.fuel > 1.0 and car.is_visible_in_tree() and car.global_position.distance_to(player.global_position) < NEAR_CAR:
+			return true
 	return false
 
 
@@ -339,7 +371,7 @@ func _process(delta: float) -> void:
 		_hide_now()
 		return
 	_clock += delta
-	if bool(player.get("is_dead")) or player.has_meta(&"in_vehicle"):
+	if bool(player.get("is_dead")):
 		_hide_now()
 		return
 	_watch(delta)

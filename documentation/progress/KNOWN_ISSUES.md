@@ -98,6 +98,8 @@
 
 ## Resolved
 
+- **KI-134** In the driver's seat an empty key symbol hung beside the crosshair: the seat's interaction has no words – version 0282 (WP-252).
+- **KI-133** Beehive Blast did no harm to infected already within three metres: its rack comes down in front of Zhen and they were past it when it fired – version 0282 (WP-252).
 - **KI-132** in Zhonghe the walkable ground runs through the yard gate of the old houses, which is shut until he opens it: whoever had business beyond it pushed against it for good (one in four sent past it). An infected held up on one spot for 25 seconds gives up now, as if it had arrived, and looks about. (The ground itself stays: closing it there broke a stair elsewhere in the same bake.) Found by the world sweep and fixed in WP-250 (0280). test_eft_held_up, test_eft_world_sweep.
 - **KI-131** an infected stood a few metres from him for good, with him in full sight, where the walkable ground is baked in pieces that do not touch (the stalls of Keelung's market, between two counters). It goes straight on now where the way is clear. Found with the walking robot and fixed in WP-250 (0280). test_eft_ground_gap.
 - **KI-130** the streets between Taipei's sites had no walkable ground: nobody could be there, and whoever chased him stopped at the edge of a site for good. Ground for all of them, and ways over from one to the next (D-317). Found and fixed in WP-250 (0280). test_eft_street_danger.

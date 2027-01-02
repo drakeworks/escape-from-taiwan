@@ -1,7 +1,7 @@
 # Polish plan before the first playthrough
 
 **Purpose:** what to put right before the owner plays the game through for the first time, in which order, and how we will know each part is done. Written 2027-01-01 on version 0272, after a round of exploring.
-**Status:** ACCEPTED 2027-01-01, with the choices named at the end. **Stage 1 is built:** packages 1 to 7 are WP-243 to WP-249, versions 0273 to 0279. **Stage 2** (packages 8 to 12) is under way by the owner's go of 2027-01-01: package 8 is WP-250 (0280), package 9 is WP-251 (0281).
+**Status:** ACCEPTED 2027-01-01, with the choices named at the end. **Stage 1 is built:** packages 1 to 7 are WP-243 to WP-249, versions 0273 to 0279. **Stage 2** (packages 8 to 12) is under way by the owner's go of 2027-01-01: package 8 is WP-250 (0280), package 9 is WP-251 (0281), package 10 is WP-252 (0282). On 2027-01-02 the owner gave the go for stage 3 as well, straight after stage 2.
 
 ## In short
 
@@ -27,6 +27,15 @@ The game is stable and complete, but it does not yet **feel** or **explain itsel
 | Distances between the 41 objectives of Acts 1 and most of 2 | Measured. Acts 3 and 4 not yet |
 
 **Not looked at in this round:** how guns, powers, driving, sneaking and the gamepad feel, and the pace of Acts 3 and 4. That is package 10.
+
+**What package 10 found** (WP-252, all put right in it):
+
+- **Guns:** the number of shots is right for each. The view climbed with every shot and stayed up (five pistol shots: 17 degrees).
+- **Powers:** seven of nine do in a fight what they say, and Lure Scream is meant for before one. Beehive Blast did nothing to a crowd already close, and cost him more health than no power at all.
+- **Driving:** the vehicles are good. Nobody was told that one can drive, or how to get out.
+- **Sneaking:** was not worth it: seen from as far off as walking, and a blow from behind counted no more.
+- **Gamepad:** the stick jumped from nothing to 45 degrees a second, and aiming did not slow it.
+- **Pace of Acts 3 and 4:** good. No way is longer than 475 m, and no scene between two objectives longer than 109 seconds. The long ways are at the end of Act 2, to the lab and back (almost 1 km each): that is what the new line about cars is for.
 
 ## What other games do, and where we stand
 

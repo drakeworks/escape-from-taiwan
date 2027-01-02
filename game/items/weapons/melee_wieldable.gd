@@ -32,6 +32,10 @@ const COMBO := 0.9
 ## Out of breath: how much longer a swing takes, and what is left of its damage.
 const TIRED_TIME := 1.45
 const TIRED_DAMAGE := 0.6
+## WP-252: a light and a heavy blow on somebody who knows of nobody count this many times (the heavy one kills a walker with any
+## weapon that is one; a brute takes two).
+const UNAWARE := [2.0, 3.0]
+const UNAWARE_BIG := 2.0
 ## How near the crosshair must pass a head's middle to hit it (m, of a body 1.75 m tall).
 const HEAD_AIM := 0.19
 
@@ -477,6 +481,10 @@ func _hit(d: Damageable, met: Node3D, at: Vector3) -> void:
 	var info := DamageInfo.new(amount * Skills.bonus(&"melee") * Clothing.melee_factor(_player()), def.damage_type, _player()).at(at, way)   # WP-090; WP-091 gloves
 	info.stagger = !tired and (def.heavy_stagger if heavy else def.light_stagger)
 	info.quick = !heavy
+	var inf := d.get_parent() as Infected
+	if inf and !inf.is_dead and inf.perception.is_unaware():      # WP-252: sneaking up on somebody is worth it
+		info.amount *= UNAWARE_BIG if inf.health.value_max > 200.0 else UNAWARE[1 if heavy else 0]
+		info.stagger = true
 	info.hold = stop_time()
 	info.push = (0.6 if heavy else 0.14) * clampf(def.light_time / 0.6, 0.6, 1.2) * (0.5 if tired else 1.0) * (0.35 if _move.get("thrust", false) else 1.0)      # (a point goes in; it does not push)
 	Damageable.deal(collider, info)

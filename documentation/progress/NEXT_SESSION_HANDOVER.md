@@ -4,13 +4,17 @@
 
 **In a new conversation, read [../development/NEW_SESSION_SETUP.md](../development/NEW_SESSION_SETUP.md) first:** what the ZIP holds, the setup, the commands and the way of working.
 
-## Stopping point (0281)
+## Stopping point (0282)
 
-WP-251 is done (CHANGELOG 0281, D-318): about a month of food in all, something of its own in every sort of place, a good find in 20 places that are hard to get to. Stage 2 of the first playthrough plan is under way by the owner's go of 2027-01-01 (packages 8 to 12, one after the other without asking). The last Mac app and the last full QA are 0270's: both only when the owner asks.
+WP-252 is done (CHANGELOG 0282, D-319): guns, powers, driving, sneaking, the gamepad and the pace of Acts 3 and 4 measured; the view comes back after a shot, sneaking is worth it, Beehive Blast meets a crowd that is close, a finer stick, driving is taught. Stage 2 of the first playthrough plan is under way; on 2027-01-02 the owner gave the go for stage 3 too (package 13: the full test and a new Mac app) as soon as stage 2 is done.
 
-**Next:** package 10 of [../design/FIRST_PLAYTHROUGH_PLAN.md](../design/FIRST_PLAYTHROUGH_PLAN.md), WP-252: a second look round (guns, the nine powers, driving, sneaking, the gamepad, the pace of Acts 3 and 4), measured as before. After it 11 (empty squares and dark corners) and 12 (settings); then the owner plays. Next free: WP-252, D-319, KI-133, version 0282.
+**Next:** package 11 of [../design/FIRST_PLAYTHROUGH_PLAN.md](../design/FIRST_PLAYTHROUGH_PLAN.md), WP-253: empty squares and dark corners (tools/qa/probes/empty_probe.gd measures them). After it 12 (settings) and 13 (the full test and a new Mac app); then the owner plays. Next free: WP-253, D-320, KI-135, version 0283.
 
 **After it:** the critical review's 20 fixes, all approved by the owner on 2027-01-01: [../design/REVIEW_FIX_PLAN.md](../design/REVIEW_FIX_PLAN.md), WP-256 to WP-280 without WP-277 (D-330, D-331), in that document's order. Nothing of them is built. WP-243 to WP-255, D-311 to D-329 and KI-125 to KI-139 are kept for the first playthrough plan. 13 of the packages change spoken lines; the voice tools are on the owner's Mac (`. ~/tts/env.sh` first). His answers to the open questions: the last section of that plan.
+
+## Before it (0281)
+
+WP-251 is done (CHANGELOG 0281, D-318): about a month of food in all, something of its own in every sort of place, a good find in 20 places that are hard to get to. Stage 2 of the first playthrough plan is under way by the owner's go of 2027-01-01 (packages 8 to 12, one after the other without asking). The last Mac app and the last full QA are 0270's: both only when the owner asks.
 
 ## Before it (0280)
 
@@ -81,7 +85,7 @@ Lips, cloth and hair, KI-074, KI-075 and the owner's list of visual problems (1 
   **When the owner says "go": begin here.** In this order:
   a. If he sent EFT-report-….zip files: open each (tools/qa/open_report.sh), put them right first.
   b. If he sent frame rates (item 13 of his list: near fires, crowds, trees, at the top of the tower; and which Mac): put right what is slow (KI-062, KI-004). From the top the nearest blocks cost up to about 170 more draw calls since KI-095: look there first.
-  c. Otherwise no package is entered. Next free: WP-252, D-319, KI-133, version 0282. Slowest place: a crowd in central Taipei, about 40 frames a second on an M1.
+  c. Otherwise no package is entered. Next free: WP-253, D-320, KI-135, version 0283. Slowest place: a crowd in central Taipei, about 40 frames a second on an M1.
   1. The owner's playthrough on his Mac, with the test menu (the key left of 1, or Cmd+T). A build went out with 0266.
   2. The owner's word on the city from the tower and the menus (cp0264, cp0265), the faces and the powers (cp0263), the Golden Harvest's singing, the night of the fireworks, the night and menu music (WP-206) and the voices (WP-171); the names in the credits; commercial or not (RF-28).
   3. Polish before new features; no more download requests; no extra agents if they slow the work down (the owner).

@@ -84,7 +84,7 @@ func _on_input_device_change(_device, _device_index):
 ### Interaction Prompt UI:
 func set_interaction_prompts(passed_interaction_nodes : Array[Node]):
 	for node in passed_interaction_nodes:
-		if !node.is_disabled:
+		if !node.is_disabled and node.interaction_text != "":      # (a key with nothing said of it, in the driver's seat: WP-252)
 			var instanced_prompt = prompt_component.instantiate()
 			prompt_area.add_child(instanced_prompt)
 			instanced_prompt.set_prompt(node.interaction_text, node.input_map_action)

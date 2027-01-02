@@ -204,6 +204,32 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+## WP-252: with the gamepad the view turns slower while he aims, and slower while somebody hostile is under the crosshair (looked for only while the
+## stick is in use): a thumb is not as exact as a mouse.
+const PAD_AIMING := 0.5
+const PAD_ON_TARGET := 0.6
+const PAD_TARGET_FAR := 30.0
+
+func joy_look_factor() -> float:
+	var k := 1.0
+	var rig := get_node_or_null(^"Neck/Head/FPRig") as FPWeaponRig
+	if rig and rig.aiming:
+		k = PAD_AIMING
+	if rig and rig.wielded_node() and pad_on_target(rig):
+		k *= PAD_ON_TARGET
+	return k
+
+
+func pad_on_target(rig: FPWeaponRig) -> bool:
+	var r := rig.get_aim_ray(PAD_TARGET_FAR)
+	var n : Node = r.get("collider") if r.get("hit", false) else null
+	if n == null:
+		return false
+	var hz := HitZone.of(n)
+	var d : Damageable = hz.damageable() if hz else Damageable.on(n)
+	return d != null and !d.is_dead and (d.get_parent() is Infected or d.get_parent() is PenglaiGuard)
+
+
 func _on_options_changed() -> void:
 	var ib := get_node_or_null(^"/root/InputBindings")
 	apply_headbob_comfort(ib.headbob if ib else headbob_comfort)

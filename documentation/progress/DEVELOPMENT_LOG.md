@@ -3167,6 +3167,20 @@ The user's M1 manual checklist; then M2 planning.
 - **Checked:** every file, test, line, function and flag the packages name exists or is marked new; no package waits for itself; each fix compared with its approved wording.
 - **Tests:** test_eft_records passes, run with the documents in a small project of its own, because this folder's import cache was missing. Nothing else ran: no game file changed.
 
+## 0282 – 2027-01-02 – WP-252 (D-319)
+
+- **What:** package 10 of the first playthrough plan (D-319).
+- **How it was measured:** tools/qa/probes/second_probe.gd, and the mission bot with BOT_PACE=1, which plays from New Game to an ending without loading and writes down each way and the lines spoken on it.
+- **Guns (walker, 5 tries each):** the police pistol kills in 3 shots aimed at up to 20 m, in 3 from the hip at 4 m and 7 at 10 m; the gang's in 4 to 6; the shotgun in 1 to 2 up to 4 m and 3 at 10 m; the nail gun in 5 up to 10 m; the slingshot in 10. Left as they are. **Recoil:** five pistol shots lifted the view 17.5 degrees, five of the shotgun 35, and it stayed there; now 4.3 and 7 at most, and a second later nothing.
+- **Powers (five walkers on him from 5 m):** seven of nine do what they say. Without a power he loses 130 health in ten seconds; with Tapioca Vortex nothing, Uncle Rage 66, Puppet 67, Brute Shove 86, Divine Slipper 98. **Beehive Blast did no harm at all and cost him 179:** the rack comes down three metres ahead, and by the time it fires they are past it. Now 4 of 5 dead and 4 health lost. Lure Scream does not help in a fight; its text says so.
+- **Driving:** the car does 60 km/h in 5 s and stops from 89 in 24 m, the truck 54 km/h, the scooter as fast as the car; a right angle at 35 km/h in 1.1 to 1.4 s. Nothing to change, but nobody was ever told that one can drive, nor how to get out.
+- **Sneaking:** one who came crouching was suspected at the same 16 m as one who walked, and a blow from behind was worth no more than any other. Now 9 m by day and 6 at night.
+- **Gamepad:** nothing up to a quarter of the way, then 45 degrees a second at once, and no slower while aiming. Now 2 degrees a second at 0.2, 51 at 0.5, 232 at the rim; half of that while aiming.
+- **Pace:** no way in Acts 3 and 4 is longer than 475 m (most are under 150), and no scene between two objectives longer than 109 s. The long ones are at the end of Act 2: to the lab and back, 980 and 970 m. That is what the line about the car is for.
+- **The story, played through by the bot** on the way: Acts 1 to 3 and the endings by ship, plane and boat, without a stop. Two things it named are its own doing in this mode: Maya leaves her shift when a game is loaded, by design, and Victor's marker comes a moment after the line that names him.
+- **Found and fixed on the way:** KI-133, KI-134; a travel sign stumbled over a vehicle that was gone.
+- **Tests:** test_eft_second_look and 63 round it pass. test_eft_hospital_dangers failed once on a busy computer: it divided each frame's change by the next frame's length; corrected, and passed seven times. The full QA was not run: the last is 0270's.
+
 ## 0281 – 2027-01-02 – WP-251 (D-318)
 
 - **What:** package 9 of the first playthrough plan (D-318).

@@ -154,9 +154,11 @@ const LADDER_JUMP_SCALE : float = 0.5
 var ladder_on_cooldown : bool = false
 
 @export_group("Gamepad Properties")
-@export var JOY_DEADZONE : float = 0.25
-@export var JOY_V_SENS : int = 3
-@export var JOY_H_SENS : int = 2
+@export var JOY_DEADZONE : float = 0.15
+@export var JOY_V_SENS : int = 4
+@export var JOY_H_SENS : int = 3
+## WP-252: beyond the dead zone the stick's answer rises from nothing, by this power: fine near the middle, full speed at the rim.
+@export var JOY_CURVE : float = 1.7
 
 var joystick_h_event
 var joystick_v_event
@@ -481,23 +483,33 @@ func _joy_scale() -> float:
 func _process_joystick_look() -> void:
 	if (joystick_h_event or joystick_v_event) and _overlay_page_open():
 		return
-	if look_input_handler and !is_movement_paused:
-		var h : float = joystick_h_event.get_axis_value() if joystick_h_event and abs(joystick_h_event.get_axis_value()) > JOY_DEADZONE else 0.0
-		var v : float = joystick_v_event.get_axis_value() if joystick_v_event and abs(joystick_v_event.get_axis_value()) > JOY_DEADZONE else 0.0
-		look_input_handler.handle_joystick_look(h * _joy_scale(), v * _joy_scale())
+	if is_movement_paused:
 		return
-	if joystick_h_event and !is_movement_paused:
-		if abs(joystick_h_event.get_axis_value()) > JOY_DEADZONE:
-			if INVERT_Y_AXIS:
-				head.rotate_x(deg_to_rad(joystick_h_event.get_axis_value() * JOY_H_SENS * _joy_scale()))
-			else:
-				head.rotate_x(-deg_to_rad(joystick_h_event.get_axis_value() * JOY_H_SENS * _joy_scale()))
-			head.rotation.x = clamp(head.rotation.x, deg_to_rad(-PITCH_LIMIT_DEG), deg_to_rad(PITCH_LIMIT_DEG))
+	var look := stick_look(Vector2(joystick_v_event.get_axis_value() if joystick_v_event else 0.0, joystick_h_event.get_axis_value() if joystick_h_event else 0.0))
+	if look_input_handler:
+		look_input_handler.handle_joystick_look(look.y * _joy_scale(), look.x * _joy_scale())
+		return
+	if look == Vector2.ZERO:
+		return
+	look *= _joy_scale() * joy_look_factor()
+	head.rotate_x(deg_to_rad(look.y * JOY_H_SENS) * (1.0 if INVERT_Y_AXIS else -1.0))
+	head.rotation.x = clamp(head.rotation.x, deg_to_rad(-PITCH_LIMIT_DEG), deg_to_rad(PITCH_LIMIT_DEG))
+	neck.rotate_y(deg_to_rad(-look.x * JOY_V_SENS))
+	neck.rotation.y = clamp(neck.rotation.y, deg_to_rad(-120), deg_to_rad(120))
 
-	if joystick_v_event and !is_movement_paused:
-		if abs(joystick_v_event.get_axis_value()) > JOY_DEADZONE:
-			neck.rotate_y(deg_to_rad(-joystick_v_event.get_axis_value() * JOY_V_SENS * _joy_scale()))
-			neck.rotation.y = clamp(neck.rotation.y, deg_to_rad(-120), deg_to_rad(120))
+
+## WP-252: what the view makes of the stick at [param raw] (x = turn, y = up and down): the same dead zone in every direction, then from nothing to 1 along
+## [member JOY_CURVE].
+func stick_look(raw: Vector2) -> Vector2:
+	var l := raw.length()
+	if l <= JOY_DEADZONE:
+		return Vector2.ZERO
+	return raw / l * pow(clampf((l - JOY_DEADZONE) / (1.0 - JOY_DEADZONE), 0.0, 1.0), JOY_CURVE)
+
+
+## Extension point (WP-252): slows the stick's look down for a moment (aiming, somebody under the crosshair). 1 = as it is.
+func joy_look_factor() -> float:
+	return 1.0
 
 
 ### LADDER MOVEMENT

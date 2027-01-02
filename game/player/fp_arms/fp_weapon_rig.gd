@@ -7,7 +7,7 @@ extends Node3D
 ## - ADS: for wieldables that opt in with meta "fp_ads_fov" (optional "fp_ads_offset"): holding
 ##   action_secondary narrows the camera FOV, centres the weapon, scales mouse sensitivity and hides
 ##   the crosshair. COGITO's own pistol/laser rifle keep their built-in ADS.
-## - Sway (mouse motion), bob (ground speed), recoil hook ([method add_recoil]). Reduced motion (WP-150, D-216)
+## - Sway (mouse motion), bob (ground speed), recoil hook ([method add_recoil]): the view climbs with the shot and comes back (WP-252). Reduced motion (WP-150, D-216)
 ##   stills the sway and the bob; the recoil stays (it tells the player the shot went off).
 ## - [method get_aim_ray]: the crosshair ray (Aim.from_camera) without the player's own body.
 ## - Seen from outside (free roam's other cameras; WP-223) his body's arms hold it (ZhenBodyArms), and it is a thing in the world.
@@ -46,6 +46,12 @@ var _base_rot := Vector3.ZERO
 var _sway := Vector2.ZERO
 var _bob_phase := 0.0
 var _recoil := 0.0
+## WP-252: how much of the climb is still to be given back (rad), how long until it begins, and where the view stood last.
+var _climb := 0.0
+var _climb_wait := 0.0
+var _pitch_was := 0.0
+const CLIMB_WAIT := 0.07
+const CLIMB_BACK := 7.0
 var _wielded : Node3D = null
 var _acc : Node = null
 var _short := Vector3.ZERO         # how far his body's hand is from where he would see it himself (m, world)
@@ -141,8 +147,28 @@ func motion() -> float:
 ## Recoil hook (WP-019): kicks the view up by [param pitch_deg] and the weapon back.
 func add_recoil(pitch_deg: float, kick := 0.04) -> void:
 	var head := player.get_node("Neck/Head") as Node3D
-	head.rotation.x = clampf(head.rotation.x + deg_to_rad(pitch_deg), deg_to_rad(-player.PITCH_LIMIT_DEG), deg_to_rad(player.PITCH_LIMIT_DEG))
+	_give_back(0.0)      # (what he moved himself since the last look counts first)
+	var was := head.rotation.x
+	head.rotation.x = clampf(was + deg_to_rad(pitch_deg), deg_to_rad(-player.PITCH_LIMIT_DEG), deg_to_rad(player.PITCH_LIMIT_DEG))
+	_climb += head.rotation.x - was
+	_climb_wait = CLIMB_WAIT
+	_pitch_was = head.rotation.x
 	_recoil += kick
+
+
+## The view sinks back to where he aimed before the shot (WP-252: it stayed up, 17 degrees after five shots). What he pulls down himself is not
+## taken a second time.
+func _give_back(delta: float) -> void:
+	if _climb <= 0.0:
+		return
+	var head := player.get_node("Neck/Head") as Node3D
+	_climb = maxf(_climb + minf(head.rotation.x - _pitch_was, 0.0), 0.0)
+	_climb_wait -= delta
+	if _climb_wait <= 0.0:
+		var back := minf(_climb, (_climb * CLIMB_BACK + 0.03) * delta)
+		head.rotation.x -= back
+		_climb -= back
+	_pitch_was = head.rotation.x
 
 
 func _input(event: InputEvent) -> void:
@@ -151,6 +177,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	_give_back(delta)
 	var w := wielded_node()
 	if w != _wielded:
 		_on_wielded_changed(w)

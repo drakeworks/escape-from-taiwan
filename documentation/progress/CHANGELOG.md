@@ -2,6 +2,21 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0282 – 2027-01-02 – WP-252: the view comes back after a shot, sneaking is worth it, Beehive Blast meets who is on him, a finer stick, driving is taught
+
+**New**
+- Sneaking is worth it: crouching, you are seen from much less far, and a heavy blow on an infected that has not noticed you kills it. A brute takes two.
+- Two lines teach driving: one when a car is near and the way is long, one in the driver's seat.
+
+**Changed**
+- After a shot the view sinks back to where you aimed. It used to stay up.
+- Beehive Blast throws everybody who is already close to you out in front of its rockets.
+- Gamepad: the stick aims more finely, turns faster at the rim, and slows down while you aim or have an infected under the crosshair.
+
+**Fixed**
+- Beehive Blast did nothing at all to a crowd that was already close.
+- In the driver's seat an empty key symbol hung beside the crosshair.
+
 ## Version 0281 – 2027-01-02 – WP-251: a quarter of the food, something of its own in every sort of place, a good find where hardly anybody gets to
 
 **New**

@@ -280,6 +280,7 @@ func step(mission: StringName, objective: StringName, act: Callable, o := {}) ->
 		if x.id == objective:
 			ob = x
 	print("BOT %s: \"%s\"" % [name_, ob.text])
+	_pace(name_, ob)
 	if !is_done(mission, objective):
 		var tr := tracker()
 		var mk := tr.find_marker(ob) if tr else null
@@ -297,7 +298,7 @@ func step(mission: StringName, objective: StringName, act: Callable, o := {}) ->
 		rewound[mission] = true
 		await _close_all()
 		CogitoSceneManager.save_game("bot_at_" + mission)
-	var mid : int = o.get("mid", 1)
+	var mid : int = o.get("mid", 1) if !pace else 0
 	var tries := 0
 	while !is_done(mission, objective) and tries < 4:
 		tries += 1
@@ -319,7 +320,7 @@ func step(mission: StringName, objective: StringName, act: Callable, o := {}) ->
 				break
 	if !is_done(mission, objective):
 		return block("%s cannot be finished" % name_)
-	if rewind:
+	if rewind and !pace:
 		print("BOT   back to the save before it")
 		o = o.duplicate()
 		o["rewind"] = false
@@ -334,7 +335,7 @@ func step(mission: StringName, objective: StringName, act: Callable, o := {}) ->
 			problem("%s is still done after loading the save from before it" % name_)
 		return await step(mission, objective, act, o)
 	steps_done += 1
-	if o.get("save", true):
+	if o.get("save", true) and !pace:
 		await save_and_load("%s done" % name_, !o.get("restarts", false))
 	return true
 
@@ -354,11 +355,51 @@ func block(why: String) -> bool:
 #endregion
 
 
+#region The pace of the story (WP-252)
+## BOT_PACE=1: no loads; for each objective the way to its marker from where the last one was done, and the spoken lines and the fallen since.
+var pace := OS.get_environment("BOT_PACE") != ""
+var _spoken := [0, 0.0]
+var _fell := 0
+var _legs : Array = []
+
+
+func _pace(name_: String, ob: MissionObjective) -> void:
+	if !pace:
+		return
+	if !get_tree().node_added.is_connected(_listen):
+		get_tree().node_added.connect(_listen)
+	var tr := tracker()
+	var mk := tr.find_marker(ob) if tr else null
+	var straight := -1.0
+	var way := -1.0
+	if mk:
+		straight = mk.global_position.distance_to(player.global_position)
+		var map := player.get_world_3d().navigation_map
+		var path := NavigationServer3D.map_get_path(map, player.global_position, mk.global_position, true)
+		way = 0.0
+		for i in range(1, path.size()):
+			way += path[i].distance_to(path[i - 1])
+		if path.size() < 2 or path[path.size() - 1].distance_to(mk.global_position) > 6.0:
+			way = -1.0
+	print("BOT PACE %s | %s | straight %.0f | way %.0f | before it: %d lines, %.0f s spoken, %d fell" % [get_tree().current_scene.name, name_, straight, way, _spoken[0], _spoken[1], _fell])
+	_spoken = [0, 0.0]
+	_fell = 0
+
+
+func _listen(n: Node) -> void:
+	if n is StorySequence:
+		(n as StorySequence).line_started.connect(func(id: String):
+			_spoken[0] += 1
+			_spoken[1] += float(VoiceLibrary.line(id).get("seconds", 1.0)))
+#endregion
+
+
 #region What a player does
 func infected_down(within := 60.0) -> void:
 	for inf in EntityRegistry.get_entities(&"infected").duplicate():
 		if is_instance_valid(inf) and inf is Node3D and !bool(inf.get("is_dead")) and (inf as Node3D).global_position.distance_to(player.global_position) < within:
 			inf.damageable.apply_damage(DamageInfo.new(100000.0, DamageInfo.Type.BULLET, player))
+			_fell += 1
 	await seconds(0.3)
 
 

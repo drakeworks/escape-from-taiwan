@@ -2,7 +2,8 @@ extends PowerEffect
 ## BEEHIVE BLAST (蜂炮, WP-106, D-083; rebuilt WP-218, D-291): the Yanshui beehive fireworks rack. Phases:
 ## 1. Activation (ANTICIPATION s): an oversized rack slams down 3 m ahead: battens and netting, a rocket in every mesh, red cloth, couplets, lanterns.
 ##    Zhen holds the end of its fuse and lights it with three sticks of incense (PowerHands); the fire runs along the cord, up both posts and across
-##    the rows, spitting sparks, smoke gathers; his hands go to his ears. No damage yet.
+##    the rows, spitting sparks, smoke gathers; his hands go to his ears. No damage yet, but whoever is on him already is thrown out before it
+##    (WP-252: they stood between him and the rack, and not one rocket met them).
 ## 2. Eruption: ROCKETS rockets streak out over ERUPTION s into a cone in front (RANGE m, HALF_ANGLE°), each aimed at an infected in the cone
 ##    (or open ground); each impact is a gold-orange burst that damages and flings infected within BURST_RADIUS. With them goes the rest of the rack:
 ##    hundreds that only look and sound (WILD to each). Every rocket seen leaving is gone from its mesh. The rack lights the street; the noise
@@ -24,6 +25,10 @@ const RACK_OFFSET := 3.0
 ## The rack stands ahead and to the right, so it never hides the target area (readability).
 const RACK_SIDE := 1.8
 const RACK_SCALE := 0.86
+## The rack's landing throws those within CLEAR m before him to about THROWN m: into its fire.
+const CLEAR := 5.5
+const CLEAR_ANGLE := 100.0
+const THROWN := 7.0
 ## Rockets for the eye and the ear to each one that hits (48 x 5.5 empties the rack).
 const WILD := (BeehiveRack.ROWS * BeehiveRack.COLS - ROCKETS) / float(ROCKETS)
 const FIRES := [Color(1.0, 0.50, 0.12), Color(1.0, 0.82, 0.25), Color(1.0, 0.26, 0.10), Color(1.0, 0.66, 0.18)]
@@ -49,6 +54,7 @@ var bursts := 0
 ## How far from the rack the farthest one burst (m).
 var farthest := 0.0
 var hits := 0
+var thrown := 0
 var _rng := RandomNumberGenerator.new()
 var _flying : Array = []   # [from, to, t, duration]
 var _look : BeehiveRack     # the power's own, as it is seen: drops, shakes, falls
@@ -306,10 +312,26 @@ func _drop_in() -> void:
 func _landed() -> void:
 	sound(&"hive_drop", rack.global_position + Vector3(0, 0.5, 0), 1.0, 1.0, 11.0)
 	shake(0.04, 0.3)
+	_make_room()
 	var fx := particles()
 	for k in 22:
 		var d := Vector3.RIGHT.rotated(Vector3.UP, TAU * k / 22.0)
 		fx.puff(_rng.randi() % 8, rack.global_position + d * Vector3(1.0, 0, 0.6) + Vector3(0, 0.1, 0), d * _rng.randf_range(1.8, 3.8) + Vector3(0, 0.4, 0), Vector2(0.3, 1.1), _rng.randf_range(0.6, 1.1), Color(0.70, 0.66, 0.58, 0.42), 0.0, 2.4, 0.1)
+
+
+func _make_room() -> void:
+	if caster == null or stand_at != Vector3.INF:
+		return
+	var him := caster.global_position
+	for inf in infected_in(him, CLEAR):
+		var to := inf.global_position - him
+		to.y = 0.0
+		var d := to.length()
+		if inf.flying or (d > 0.4 and rad_to_deg(forward.angle_to(to / d)) > CLEAR_ANGLE) or !clear_to(inf, him + Vector3(0, 0.6, 0)):
+			continue
+		var way := (to.normalized() * 0.6 + forward).normalized()
+		inf.fling(way * clampf((THROWN - d) / 0.7, 3.0, 9.0) + Vector3.UP * 3.4)
+		thrown += 1
 
 
 ## Where the fuse is, [param u] 0 (its end, in his left hand) to 1 (the foot of the rack).

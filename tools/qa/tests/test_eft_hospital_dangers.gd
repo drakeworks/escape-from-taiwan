@@ -48,9 +48,11 @@ func run() -> void:
 	var fastest := 0.0
 	var was := {}
 	var t0 := Time.get_ticks_msec()
+	var next := 0.0                                                   # what is read here was moved by the frame before
 	while Time.get_ticks_msec() - t0 < 5000:
 		await get_tree().process_frame
-		var dt := get_process_delta_time()
+		var dt := next
+		next = get_process_delta_time()
 		for l in h.flicker:
 			if was.has(l) and dt > 0.0:
 				fastest = maxf(fastest, absf(l.light_energy - was[l]) / dt)

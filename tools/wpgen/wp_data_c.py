@@ -3210,6 +3210,22 @@ wp(id="WP-251", title="Things worth searching for", phase="P25", priority="P1", 
    risks=["A new container's table counts towards its region's food: the test says when it is too much."],
    evidence="DEVELOPMENT_LOG 0281.", followups=[])
 
+wp(id="WP-252", title="A second look round", phase="P25", priority="P1", status="COMPLETE", completed_in="0282", size="M", milestone="M5",
+   deps=["WP-251"],
+   objective="Guns, the nine powers, driving, sneaking, the gamepad and the pace of Acts 3 and 4 measured, and what was wrong put right.",
+   context="Package 10 of FIRST_PLAYTHROUGH_PLAN.md: what the first round of exploring had not looked at.",
+   files=["tools/qa/probes/second_probe.gd", "tools/qa/bots/campaign_bot.gd", "game/player/fp_arms/fp_weapon_rig.gd", "framework/player/player_controller.gd", "game/player/eft_player.gd", "game/characters/infected/perception.gd", "game/items/weapons/melee_wieldable.gd", "game/systems/powers/effects/beehive_blast.gd", "game/ui/hud/lessons.gd", "tools/qa/tests/test_eft_second_look.gd"],
+   prereqs=["None"],
+   scope=["Measure each of the six.", "Put right what is small."],
+   excluded=["New weapons, powers or vehicles."],
+   steps=["Measure.", "Put right.", "Measure again."],
+   expected=["Numbers before and after for each"],
+   tech=["The stick's curve is the framework's; slowing it while he aims is the game's (joy_look_factor)."],
+   acceptance=["test_eft_second_look passes."],
+   testing=["test_eft_second_look and the weapon, infected, power, vehicle, control and lesson tests round it."],
+   risks=["Blows from behind make a careful player much stronger: the owner's playthrough will say if it is too much."],
+   evidence="DEVELOPMENT_LOG 0282.", followups=[])
+
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
    objective="Free open-licence assets that beat what AI can make (characters, animations, materials, sounds) arrive in the project with their licences recorded, ready for the style sheet and the presentation packages.",

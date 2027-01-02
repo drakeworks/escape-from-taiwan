@@ -112,6 +112,7 @@
         "test_eft_torch",
         "test_eft_ranged",
         "test_eft_ranged_improvised",
+        "test_eft_second_look",
         "test_eft_firearms_rare",
         "test_eft_throwables",
         "test_eft_combat_feedback",
