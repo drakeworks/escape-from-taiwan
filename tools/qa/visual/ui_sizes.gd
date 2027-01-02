@@ -466,13 +466,13 @@ func _menus() -> void:
 			_close_generic(cr)
 		menu.queue_free()
 		await _frames(3)
-	var bg := ColorRect.new()
-	bg.color = Color(0.08, 0.09, 0.1)
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
-	var opt := (load("res://framework/ui/menus/Scenes/OptionsTabMenu.tscn") as PackedScene).instantiate() as TabContainer
-	bg.add_child(opt)
-	opt.set_anchors_preset(Control.PRESET_FULL_RECT)
+	# The options where the player meets them (WP-254): opened from the title, which makes the page as large as the window.
+	var title := (load("res://game/menus/eft_main_menu.tscn") as PackedScene).instantiate()
+	add_child(title)
+	await _frames(10)
+	var fw := title.get_node(^"MainMenu")
+	fw.open_options_menu()
+	var opt := fw.options_tab_menu as TabContainer
 	await _frames(5)
 	for i in opt.get_tab_count():
 		var nm := "options_" + opt.get_tab_title(i).to_lower().replace(" ", "_")
@@ -481,7 +481,7 @@ func _menus() -> void:
 		opt.current_tab = i
 		await _frames(3)
 		await _sweep(nm)
-	bg.queue_free()
+	title.queue_free()
 	await _frames(3)
 
 

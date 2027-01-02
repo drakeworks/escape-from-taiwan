@@ -1,15 +1,10 @@
 class_name EFTMainMenu
 extends Control
 ## Escape from Taiwan main menu: the framework main menu (instanced as "MainMenu") with game titles.
-## Entries: New Game (save slots -> Taipei region), Free Roam (debug), and developer entries for the
-## framework demo and the Taipei 101 showcase; Credits (WP-100). See documentation/work_packages/WP-001.md.
+## Entries: Continue, New Game (save slots -> the prologue), Options, Credits (WP-100), Quit; small at the foot the test menu, which holds what is for the makers
+## (free roam, the Taipei 101 showcase, the framework's demo: WP-254, D-321). See documentation/work_packages/WP-001.md.
 
-const TITLE := "ESCAPE FROM TAIWAN"
-const FREE_ROAM_ENTRY := "Free Roam (debug)"
-## WP-099 (D-174): developer entries an exported build leaves out. The framework demo is not in the build at all
-## (its entry goes by itself); the Taipei 101 showcase is, as the Taipei region's parts, but its own scene quits to
-## the framework's demo menu.
-const DEVELOPER_ENTRIES := ["Taipei 101 (showcase)", "Framework demo"]
+const COLUMN := Vector2(76, 26)      # where the title's one column begins
 ## The command-line switch for a build's smoke run (tools/build/build.py): godot -- --smoke-test
 const SMOKE_ARG := "--smoke-test"
 
@@ -20,26 +15,15 @@ func _ready() -> void:
 	var bd := MenuBackdrop.new()
 	add_child(bd)
 	move_child(bd, 0)
-	# Back at the menu: story mode unless the free-roam entry is chosen (D-024).
+	# Back at the menu: story mode unless free roam is chosen in the test menu (D-024).
 	GameMode.set_mode(GameMode.Mode.STORY)
-	var fr := find_child("Extra_" + FREE_ROAM_ENTRY.validate_node_name(), true, false) as Button
-	if fr:
-		fr.pressed.connect(func(): GameMode.set_mode(GameMode.Mode.FREE_ROAM))
 	var slots := find_child("MainMenu_SaveSlotManager", true, false)
 	if slots and slots.has_signal("visibility_changed"):
 		slots.visibility_changed.connect(func(): if slots.visible: GameMode.set_mode(GameMode.Mode.STORY))
 		slots.before_new_game = ask_how_hard
-	var title := find_child("TitleLabel", true, false) as Label
-	if title:
-		title.text = TITLE
 	_lay_out()
 	# At a large GUI scale the buttons ran off the bottom of the screen (WP-193): the column scales to fit.
 	UIFit.keep(find_child("ContentMain", true, false) as Control)
-	if is_export():
-		for e in DEVELOPER_ENTRIES:
-			var b := find_child("Extra_" + String(e).validate_node_name(), true, false)
-			if b:
-				b.queue_free()
 	if OS.get_cmdline_user_args().has(SMOKE_ARG):
 		SmokeTest.run.call_deferred(get_tree())
 	_add_credits.call_deferred()   # after the framework menu's own extra entries
@@ -53,7 +37,7 @@ func _lay_out() -> void:
 	var title := find_child("TitleLabel", true, false) as Label
 	var small := find_child("TitleLabel2", true, false) as Label
 	var list := col.get_node(^"GameMenu/VBoxContainer") as VBoxContainer
-	col.position = Vector2(76, 26)
+	col.position = COLUMN
 	col.grow_horizontal = Control.GROW_DIRECTION_END
 	col.grow_vertical = Control.GROW_DIRECTION_END
 	col.size.x = TitleSign.SIZE.x
@@ -61,7 +45,26 @@ func _lay_out() -> void:
 	var sign_ := TitleSign.new()
 	col.add_child(sign_)
 	col.move_child(sign_, 0)
+	# The options page needs the sign's room (WP-254): over it stands what it is.
+	title.text = "Options"
+	title.theme = load("res://framework/ui/theme/Cogito_Theme_A.tres")
+	title.theme_type_variation = &"Title"
+	title.add_theme_font_size_override(&"font_size", 40)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	title.hide()
+	var options := col.get_node(^"OptionsTabMenu") as Control
+	# The column as large as what it shows now, and where it belongs. By itself it keeps the largest size it ever had (the page's text is very high for a moment,
+	# until it knows its width) and is shrunk for that: the page came out at less than half its size when it was opened for the first time.
+	var settle := func() -> void:
+		col.scale = Vector2.ONE
+		col.position = COLUMN
+		col.reset_size()
+		UIFit.fit_box(col)
+	options.visibility_changed.connect(func() -> void:
+		title.visible = options.visible
+		sign_.visible = !options.visible
+		settle.call_deferred())
+	col.minimum_size_changed.connect(func() -> void: settle.call_deferred())
 	small.reparent(self)
 	small.text = "v" + version()
 	small.theme = load("res://framework/ui/theme/Cogito_Theme_A.tres")
@@ -70,7 +73,7 @@ func _lay_out() -> void:
 	small.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 18)
 	for side in ["top", "bottom"]:
 		(col.get_node(^"GameMenu") as MarginContainer).add_theme_constant_override("margin_" + side, 6)
-	list.custom_minimum_size.x = 440
+	list.custom_minimum_size.x = 600
 	list.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	list.add_theme_constant_override("separation", 4)
 	(list.get_node(^"Separator_PanelContainer2") as Control).custom_minimum_size.y = 4

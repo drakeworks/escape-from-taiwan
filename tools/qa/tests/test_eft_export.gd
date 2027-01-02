@@ -72,7 +72,7 @@ func run() -> void:
 	var re := RegEx.create_from_string("\"res://(demo|tools|documentation|docs|modules/cogito_kit/demo_scenes|taipei101/tools)/")
 	for root in SHIPPED:
 		for f in TestPlan.scripts_in(root):
-			if !_left_out(f) and re.search(FileAccess.get_file_as_string(f)):
+			if !_left_out(f) and f != "res://game/debug/test_menu.gd" and re.search(FileAccess.get_file_as_string(f)):      # (its list for the makers: checked below)
 				bad_scripts.append(f)
 	check(res_files.size() > 500 and bad_deps.is_empty() and bad_scripts.is_empty(),
 		"%d shipped scenes and resources depend on nothing left out %s; no shipped script names a left-out path %s" % [res_files.size(), bad_deps.slice(0, 4), bad_scripts.slice(0, 4)])
@@ -83,11 +83,10 @@ func run() -> void:
 	var sub := menu.find_child("TitleLabel2", true, false) as Label
 	var version := String(ProjectSettings.get_setting("application/config/version", ""))
 	var fw := menu.find_child("MainMenu", true, false)
-	var keys : Array = fw.extra_entries.keys()
 	check(version.length() >= 5 and sub != null and sub.text.ends_with("v" + version) and EFTMainMenu.version() == version and !EFTMainMenu.is_export(),
 		"the menu shows the version: '%s' (not an export here)" % [sub.text if sub else ""])
-	check(EFTMainMenu.DEVELOPER_ENTRIES.all(func(e): return keys.has(e)) and keys.has(EFTMainMenu.FREE_ROAM_ENTRY) and !EFTMainMenu.DEVELOPER_ENTRIES.has(EFTMainMenu.FREE_ROAM_ENTRY),
-		"the developer entries dropped from exports %s are the menu's own; Free Roam stays" % [EFTMainMenu.DEVELOPER_ENTRIES])
+	var in_build := TestMenu.makers(true).map(func(m: Array) -> String: return m[0])
+	check(in_build == ["free_roam"] and !_left_out(TestMenu.makers(true)[0][2]) and TestMenu.makers(false).size() == 3 and fw.extra_entries.is_empty(), "of what is for the makers a finished build has free roam only %s; none of it is on the title" % [in_build])
 	# Framework: an entry whose scene is not there gets no button.
 	var fwm := (load("res://framework/ui/menus/Scenes/main_menu.tscn") as PackedScene).instantiate() if ResourceLoader.exists("res://framework/ui/menus/Scenes/main_menu.tscn") else null
 	if fwm == null:

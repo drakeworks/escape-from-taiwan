@@ -64,6 +64,8 @@ func _process(_delta: float) -> void:
 
 
 func _arrange() -> void:
+	if is_instance_valid(hud.wieldable_hud):      # he drives: what he holds is put away (KI-137)
+		hud.wieldable_hud.modulate.a = 0.0 if hud.player and hud.player.has_meta(&"in_vehicle") else 1.0
 	var whole := hud.get_viewport_rect().size
 	var low := whole.y - EDGE
 	var strip := hud.inventory_interface.hot_bar_inventory as Control
@@ -127,7 +129,7 @@ static func hand(tree: SceneTree) -> Rect2:
 	if v == null or v.hud == null or !is_instance_valid(v.hud.wieldable_hud):
 		return none
 	var h := v.hud.wieldable_hud as Control
-	return h.get_global_rect() if h.is_visible_in_tree() else none
+	return h.get_global_rect() if h.is_visible_in_tree() and h.modulate.a > 0.0 else none
 
 
 ## [param at], moved off everything that stands along the edges: the messages and the corner at the left, what he holds, a line being spoken, and

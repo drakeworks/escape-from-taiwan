@@ -16,7 +16,7 @@
 | Endings | 10 (each route good and bitter) | `Ending.TITLES` (`game/systems/endings/ending.gd`) |
 | Autoloads | 21 | `project.godot` |
 | Game classes | 192 `class_name` scripts | `game/` |
-| Functional tests | 319 in the suite, in 17 groups | `tools/qa/tests/`, `tools/qa/test_plan.json` |
+| Functional tests | 320 in the suite, in 17 groups | `tools/qa/tests/`, `tools/qa/test_plan.json` |
 
 ## 2. Test layers
 
@@ -25,7 +25,7 @@
 | Import | Every asset and script imports; 0 errors on the second pass | `godot --headless --editor --path . --quit-after 3000` | Every session; inside `run_checks.sh` and `make_checkpoint.py` |
 | Project check | Every script parses, every scene and resource loads | `tools/qa/check_project.tscn` | Full QA; every checkpoint |
 | Scene runs | 17 scenes run 600 frames without an error | `tools/qa/scenes_to_run.txt` | Full QA |
-| Functional tests | The features, each in a live tree, headless | `tools/qa/tests/test_*.gd` (319) | Each package runs its own and the related groups; the full QA runs all |
+| Functional tests | The features, each in a live tree, headless | `tools/qa/tests/test_*.gd` (320) | Each package runs its own and the related groups; the full QA runs all |
 | Plan checks | Every test grouped; every mission, region, site, route, ending and autoload named by a test; the story wired | `test_eft_test_plan`, `test_eft_story_graph` (group `plan`) | Every full QA; after adding a test, mission, route, region or autoload |
 | Load test | A test is stable under 3-way parallel load (18 runs) | `tools/qa/stress_test.sh godot <test> 6 3` | Each new or changed test with physics, AI or timing |
 | Soak | No script error in a long session with saves and loads | `tools/qa/soak/soak_runner.tscn` | Milestones (WP-043: 20 minutes; WP-126: 30 minutes) |
@@ -41,7 +41,7 @@ Every test the suite runs (`tools/qa/tests/test_*.gd`) belongs to exactly one gr
 |---|---|---|---|
 | `plan` | 2 | The plan's own checks and the story wiring audit | Tests, missions, routes, regions, autoloads, dialogues, the endings |
 | `framework` | 13 | The genre-neutral framework: player controller, camera, interaction, menus, saves, transitions, streaming, AI, world systems, the optional modules | `framework/`, `modules/` |
-| `core` | 34 | Entry and game modes, the EFT player, vaulting and climbing, controls and rebinding, the gamepad, accessibility, difficulty, developer tools, assets and licences, the builds (exports, macOS), the game's icon, splash and menu backdrop | `game/core`, `game/player`, `game/ui`, `game/systems/input`, settings, assets |
+| `core` | 35 | Entry and game modes, the EFT player, vaulting and climbing, controls and rebinding, the gamepad, accessibility, difficulty, developer tools, assets and licences, the builds (exports, macOS), the game's icon, splash and menu backdrop | `game/core`, `game/player`, `game/ui`, `game/systems/input`, settings, assets |
 | `survival` | 21 | Items, weight, equipment, clothing and the first-person look, the inventory screen, loot, crafting, hunger, thirst, fatigue, injuries, infection, sleep, damage, death, skills | `game/items`, `game/systems/inventory`, `survival`, `status`, `combat` (damage), `skills` |
 | `combat` | 30 | First-person weapons, arms and hand poses, melee and ranged arsenals, throwables, feedback, impact effects, noise, the powers | `game/weapons`, `game/player/fp_arms`, `game/systems/powers`, `noise` |
 | `ai` | 21 | Humanoids, the infected (perception, behaviour, attacks, variants, groups, population), the survivor, Penglai Security | `game/characters` |
@@ -284,7 +284,7 @@ Each run starts from **New Game** in story mode at the default difficulty. Note,
 - any stuck spot, falling through the world, or missing sound or line;
 - saves and loads made, and whether they restored everything.
 
-**Frame times (WP-161, D-234; KI-004).** Turn on *Options → Accessibility → Show frame rate and frame times*; the readout sits in the top-right corner (frames per second, the average and the worst frame of the last second). Note the worst you see over about ten seconds at each place, in run 1:
+**Frame times (WP-161, D-234; KI-004).** Turn on *Options → Accessibility → Show the frame rate*; the readout sits in the top-right corner (frames per second, the average and the worst frame of the last second). Note the worst you see over about ten seconds at each place, in run 1:
 
 | Place | When you get there | fps | Avg ms | Worst ms |
 |---|---|---|---|---|

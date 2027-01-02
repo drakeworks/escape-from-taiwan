@@ -15,8 +15,3 @@ script = ExtResource("1_eftmm")
 [node name="MainMenu" parent="." instance=ExtResource("2_fwmm")]
 layout_mode = 1
 start_game_scene = "res://game/story/prologue/famiway_prologue.tscn"
-extra_entries = {
-"Free Roam (debug)": "res://game/world/regions/taipei/taipei_region.tscn",
-"Framework demo": "res://demo/demo_world.tscn",
-"Taipei 101 (showcase)": "res://taipei101/scenes/taipei101.tscn"
-}

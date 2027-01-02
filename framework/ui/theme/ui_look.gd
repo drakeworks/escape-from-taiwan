@@ -82,7 +82,7 @@ static func settings(box: VBoxContainer) -> void:
 			c.remove_theme_font_size_override(&"font_size")
 	var all := box.get_children()
 	for i in range(1, all.size()):   # room between the settings and what resets them
-		if all[i] is Button and !(all[i] is CheckButton) and !(all[i - 1] is Button) and !all[i - 1].has_meta(&"gap"):
+		if all[i] is Button and !(all[i] is CheckButton) and (!(all[i - 1] is Button) or all[i - 1] is CheckButton) and !all[i - 1].has_meta(&"gap"):
 			var g := gap(1, 12)
 			g.set_meta(&"gap", true)
 			box.add_child(g)

@@ -2,7 +2,8 @@ extends "res://tools/qa/test_case.gd"
 ## WP-001: Escape from Taiwan identity and entry flow.
 ## Project name and main scene; EFT menu entries (New Game opens the Act 1 prologue since WP-071, D-109);
 ## a game started in the Taipei region (as the prologue's back door, free roam and saves do) has a first-person
-## player standing at the Xinyi South start marker (the safehouse balcony since WP-035); the showcase and demo stay reachable.
+## player standing at the Xinyi South start marker (the safehouse balcony since WP-035); the showcase and demo stay reachable
+## (from the test menu since WP-254).
 
 const MENU := "res://game/menus/eft_main_menu.tscn"
 const REGION := "res://game/world/regions/taipei/taipei_region.tscn"
@@ -16,17 +17,14 @@ func run() -> void:
 
 	var menu := await open_scene(MENU)
 	await frames(5)
-	var title := menu.find_child("TitleLabel", true, false) as Label
-	check(title != null and title.text == "ESCAPE FROM TAIWAN", "menu shows the game title")
+	var title := menu.find_children("*", "TitleSign", true, false)
+	check(title.size() == 1 and (title[0] as Control).is_visible_in_tree(), "the menu shows the game's title, the lit sign")
 	var main_menu := menu.get_node("MainMenu")
 	check(main_menu.start_game_scene == PROLOGUE, "New Game starts the Act 1 prologue (WP-071)")
 	var slots := menu.find_child("MainMenu_SaveSlotManager", true, false)
 	check(slots != null and slots.start_game_scene == PROLOGUE, "save-slot New Game uses the prologue too")
-	for label in ["Free Roam (debug)", "Framework demo", "Taipei 101 (showcase)"]:
-		var b := menu.find_child("Extra_" + String(label).validate_node_name(), true, false) as Button
-		check(b != null and b.visible, "menu entry '%s'" % label)
-	check(ResourceLoader.exists(main_menu.extra_entries["Framework demo"]), "framework demo scene exists")
-	check(ResourceLoader.exists(main_menu.extra_entries["Taipei 101 (showcase)"]), "Taipei 101 showcase scene exists")
+	# WP-254: what is for the makers is in the test menu, not on the title (test_eft_settings).
+	check(menu.find_children("Extra_*", "Button", true, false).is_empty() and TestMenu.makers(false).size() == 3, "nothing for the makers on the title; the showcase, the demo and free roam are still there, in the test menu")
 
 	# A game started in Taipei through the scene manager (the prologue's back door leads here too).
 	CogitoSceneManager.start_new_game(REGION)

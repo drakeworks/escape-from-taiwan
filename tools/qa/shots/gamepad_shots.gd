@@ -76,7 +76,7 @@ func _run() -> void:
 	bg2.add_child(menu)
 	menu.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for i in menu.get_tab_count():
-		if menu.get_tab_title(i) == "Bindings":
+		if menu.get_tab_title(i) == "Controls":
 			menu.current_tab = i
 	await get_tree().process_frame
 	var opt := menu.find_child("ButtonPrompts", true, false) as OptionButton

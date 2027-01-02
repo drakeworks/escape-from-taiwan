@@ -36,7 +36,14 @@ func run() -> void:
 	check(car != null and car.global_position.distance_to(XinyiSouth.CAR_POS) < 1.5 and car.linear_velocity.length() < 0.3 and car.interaction_text == "Drive",
 		"a car stands in the Xinyi South parking lot, settled on its wheels, offering \"Drive\"")
 
-	# Get in.
+	# Get in, with a weapon in his hands (KI-137: he kept it there, in front of the windscreen, and could aim it).
+	p.inventory_data.pick_up_slot_data(ItemDatabase.make_slot(&"police_pistol", 1))
+	for i in p.inventory_data.inventory_slots.size():
+		var sl : InventorySlotPD = p.inventory_data.inventory_slots[i]
+		if sl and EFTItemData.of(sl.inventory_item) and EFTItemData.of(sl.inventory_item).id == &"police_pistol":
+			p.inventory_data.use_slot_data(i)
+			break
+	await seconds(1.5)
 	place_player(p, car.global_position + car.global_transform.basis.x * -2.0, car.global_position)
 	await frames(3)
 	car.interact(pic)
@@ -46,6 +53,15 @@ func run() -> void:
 	var held := p.get_node("Neck/Head/Wieldables") as Node3D
 	check(car.is_driving() and car.driver == p and p.collision_layer == 0 and !p.is_physics_processing() and cam.global_position.distance_to(seat) < 0.8 and p.has_meta(&"in_vehicle") and !held.visible,
 		"interacting gets in: the player sits at the driver's seat in first person (camera %.2f m from the seat); weapons and powers are off and nothing is held" % cam.global_position.distance_to(seat))
+
+	var rig : Node = p.find_children("*", "FPWeaponRig", true, false)[0]
+	var wide := p.camera.fov
+	press("action_secondary")
+	await seconds(1.0)
+	check(pic.is_wielding and rig.wielded_node() != null and !held.visible and !rig.aiming and absf(p.camera.fov - wide) < 0.1,
+		"the pistol he had in his hands is out of sight a second later too, and he cannot aim it")
+	release("action_secondary")
+	await frames(3)
 
 	# Drive forward, steer, handbrake (inputs set directly).
 	car.use_input_actions = false
@@ -98,6 +114,7 @@ func run() -> void:
 	q.exclude = [p.get_rid()]
 	var clear := space.intersect_shape(q, 1).is_empty()
 	await seconds(1.0)
+	check(pic.is_wielding and held.visible and rig.put_down < 0.01, "out of the car the pistol is in his hands again")
 	check(ok and !car.is_driving() and p.is_physics_processing() and p.collision_layer != 0 and clear and p.is_on_floor() and p.global_position.distance_to(car.global_position) < 4.0 and !p.has_meta(&"in_vehicle") and held.visible,
 		"getting out puts the player on free ground beside the car (%.1f m away), able to move and fight again" % p.global_position.distance_to(car.global_position))
 

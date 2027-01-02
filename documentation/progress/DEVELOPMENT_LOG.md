@@ -3167,6 +3167,18 @@ The user's M1 manual checklist; then M2 planning.
 - **Checked:** every file, test, line, function and flag the packages name exists or is marked new; no package waits for itself; each fix compared with its approved wording.
 - **Tests:** test_eft_records passes, run with the documents in a small project of its own, because this folder's import cache was missing. Nothing else ran: no game file changed.
 
+## 0284 – 2027-01-02 – WP-254 (D-321)
+
+- **What:** package 12 of the first playthrough plan, the last of its stage 2 (D-321, KI-124).
+- **Aiming twice quickly (KI-135):** four quick double presses took the view from 75 to 68.3, 63.9, 60.9 and 59.0 degrees, and it stayed there. The half-narrowed view was taken for the player's own. Now 75.0 after each.
+- **Zoom (KI-136):** the weapon's own control of the view was written back at every picture, so the zoom keys did nothing with a weapon in the hands. It now has the view only while he aims.
+- **Driving (KI-137):** found in the pictures of the car and the scooter at 75 and 100 degrees. Getting in hid the weapon once, and the weapon's own code showed it again at the next picture. The car's test had empty hands and could not see it; it has a pistol now.
+- **Speed at 100 against 75 degrees (M1, 1280 x 720, seven places by day and by night, in turn):** at most 0.9 ms more of the graphics chip's time (Taipei, by the plaza), often nothing; the dearest place takes 10.95 ms of the 16.7 there are.
+- **Looked at:** the title and every page of the options in 8 window sizes, 64 pictures; the tool opens the options from the real title now. It finds no fault. The pistol, the bat and the shotgun, looking down, the car and the scooter at 75 and 100.
+- **Found by the new test:** opened for the first time at the title, the page came out at 44 % of its size, for its text is very high for a moment until it knows its width. My own pictures had hidden it: they changed the window's size first.
+- **Looking through walls:** the movement sweep with the view at 100 in all five regions and the tower, 72 hours of walking: nothing found.
+- **Tests:** test_eft_settings (33 checks) and 53 round it pass: the menus, options, entry, export and first launch, accessibility, rebinding and the gamepad, the camera, weapons, hands and powers, the vehicles, the HUD, saves and the test menu. test_eft_car drives with a pistol in the hand now. The full QA comes next, by the owner's word.
+
 ## 0283 – 2027-01-02 – WP-253 (D-320)
 
 - **What:** package 11 of the first playthrough plan (D-320).

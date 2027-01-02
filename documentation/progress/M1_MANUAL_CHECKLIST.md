@@ -47,7 +47,7 @@ Mark each line **pass / fail / note**. A failure in a line marked **(M1)** block
 ## G. Stability and performance (12)
 - [ ] (M1) Play for 20 minutes: no crash, no frozen state, no error popups.
 - [ ] (M1) Press F3 at the views below and note FPS and draw calls on your hardware (target D-017: GTX 1660 / RX 580, 1080p, 60 fps): safehouse flat, Lane A × Lane B, inside FamiWay, Xinyi Rd facing Taipei 101, parking lot with infected around.
-- [ ] Free roam (main menu → Free Roam): no infected, no hunger or damage, noclip (N) and teleports (F2) work.
+- [ ] Free roam (title → Test menu → Places → Free roam): no infected, no hunger or damage, noclip (N) and teleports (F2) work.
 
 ## Result
 | Section | Result | Notes |

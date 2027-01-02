@@ -3242,6 +3242,22 @@ wp(id="WP-253", title="Something to walk to", phase="P25", priority="P2", status
    risks=["The runway stays bare: the take-off needs it."],
    evidence="DEVELOPMENT_LOG 0283.", followups=[])
 
+wp(id="WP-254", title="Settings", phase="P25", priority="P2", status="COMPLETE", completed_in="0284", size="S", milestone="M5",
+   deps=["WP-253"],
+   objective="The player chooses how wide the view is, and the options page explains itself.",
+   context="Package 12 of FIRST_PLAYTHROUGH_PLAN.md: the field of view was fixed at 75 (KI-124), the options used the left half of the screen, and entries for the makers stood on the title.",
+   files=["framework/camera/player_camera_controller.gd", "framework/ui/menus/Scripts/OptionsTabMenu.gd", "framework/ui/menus/Scripts/options_constants.gd", "game/ui/options/option_help.gd", "game/player/fp_arms/fp_weapon_rig.gd", "game/menus/eft_main_menu.gd", "game/debug/test_menu.gd", "tools/qa/tests/test_eft_settings.gd"],
+   prereqs=["None"],
+   scope=["Field of view from 65 to 100.", "The options over the whole window, with a sentence for every setting.", "The makers' entries in the test menu."],
+   excluded=["New graphics settings."],
+   steps=["Build.", "Photograph every page in eight sizes.", "Test."],
+   expected=["A settings test"],
+   tech=["A new setting needs its sentence in OptionHelp.WORDS, by the name it has on the page; the test fails without it. Whoever changes the view's width tells the group field_of_view (set_fov)."],
+   acceptance=["test_eft_settings passes; no fault in the eight window sizes."],
+   testing=["test_eft_settings and the menu, options, camera and weapon tests round it; ui_sizes."],
+   risks=["A very wide view asks more of the graphics chip."],
+   evidence="DEVELOPMENT_LOG 0284.", followups=[])
+
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
    objective="Free open-licence assets that beat what AI can make (characters, animations, materials, sounds) arrive in the project with their licences recorded, ready for the style sheet and the presentation packages.",

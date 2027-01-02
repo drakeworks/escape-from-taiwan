@@ -63,6 +63,8 @@ func _ready() -> void:
 	var content := get_node_or_null(^"Content") as Control
 	UIFit.keep(content, true, null, Vector2(content.offset_left, content.offset_top) if content else Vector2.ZERO)
 	game_menu.visibility_changed.connect(func(): %SlotCard.visible = game_menu.visible)
+	options_tab_menu.back.connect(close_options_menu)
+	options_tab_menu.visibility_changed.connect(func(): ($Content/PauseMenuLabel as Label).text = "Options" if options_tab_menu.visible else "Paused")
 	var switcher = get_node_or_null("MenuSceneSwitcher")
 	if switcher and main_menu_scene != "":
 		switcher.main_menu_scene = main_menu_scene
@@ -101,6 +103,12 @@ func open_options_menu():
 	options_tab_menu.show()
 	options_tab_menu.nodes_to_focus[0].grab_focus.call_deferred()
 	game_menu.hide()
+
+
+func close_options_menu():
+	options_tab_menu.hide()
+	game_menu.show()
+	resume_game_button.grab_focus.call_deferred()
 
 
 func grab_temp_screenshot() -> Image:
@@ -227,9 +235,7 @@ func _input(event):
 		return   # a question is up: its answers first
 	if _closing(event) and !game_menu.visible:
 		accept_event()
-		options_tab_menu.hide()
-		game_menu.show()
-		resume_game_button.grab_focus.call_deferred()
+		close_options_menu()
 		return
 		
 	if _closing(event) and visible:

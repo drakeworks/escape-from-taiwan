@@ -34,6 +34,7 @@ var arms : CatalogVisual
 var aiming := false
 var ads_t := 0.0
 var base_fov := 75.0
+var _narrowed := false      # the view is being narrowed for aiming, or is on its way back
 ## The player's camera controller owns the FOV (it lerps toward target_fov every frame).
 var cam_ctrl : Node
 ## The hand poses shown now, {R, L} (WP-147, HandPoses), and the item and model they were read from.
@@ -55,7 +56,7 @@ const CLIMB_BACK := 7.0
 var _wielded : Node3D = null
 var _acc : Node = null
 var _short := Vector3.ZERO         # how far his body's hand is from where he would see it himself (m, world)
-## WP-218: 0 the weapon in hand, 1 put down below the view while his hands do something else (a power: meta "hands_busy" on the player).
+## WP-218: 0 the weapon in hand, 1 put down below the view while his hands do something else (a power: meta "hands_busy" on the player) or he drives.
 var put_down := 0.0
 ## WP-240: 0..1, how far the gun is up and tipped over for reloading; and what the left hand brings to it.
 var reloading := 0.0
@@ -77,6 +78,8 @@ func _ready() -> void:
 	cam_ctrl = player.get_node_or_null("CameraController")
 	_acc = get_node_or_null(^"/root/Accessibility")
 	base_fov = float(cam_ctrl.get("target_fov")) if cam_ctrl and cam_ctrl.get("target_fov") else camera.fov
+	if cam_ctrl and cam_ctrl.has_signal(&"fov_changed"):      # WP-254: chosen anew in the options; aimed, a weapon shows what it always did
+		cam_ctrl.fov_changed.connect(func(fov: float) -> void: base_fov = fov)
 	if wieldables:
 		_base_pos = wieldables.position
 		_base_rot = wieldables.rotation
@@ -192,7 +195,8 @@ func _process(delta: float) -> void:
 		return
 	var ib := get_node_or_null(^"/root/InputBindings")   # WP-121: hold or toggle
 	var pressed : bool = ib.is_held(&"action_secondary") if ib else Input.is_action_pressed("action_secondary")
-	var want : bool = can_ads() and pressed and put_down <= 0.0 and reload_progress(w) < 0.0 and !player.is_movement_paused and !player.get("is_showing_ui")
+	var driving := player.has_meta(&"in_vehicle")      # KI-137: he drove with the weapon in front of the windscreen, and could aim it
+	var want : bool = can_ads() and pressed and !driving and put_down <= 0.0 and reload_progress(w) < 0.0 and !player.is_movement_paused and !player.get("is_showing_ui")
 	if want != aiming:
 		_set_aiming(want)
 	ads_t = move_toward(ads_t, 1.0 if aiming else 0.0, ads_speed * delta)
@@ -205,7 +209,7 @@ func _process(delta: float) -> void:
 		_bob_phase += delta * TAU * bob_frequency * clampf(speed / 3.0, 0.5, 2.0)
 	else:
 		_bob_phase = lerpf(_bob_phase, roundf(_bob_phase / PI) * PI, clampf(delta * 6.0, 0.0, 1.0))
-	put_down = move_toward(put_down, 1.0 if player.has_meta(&"hands_busy") else 0.0, delta * (7.0 if player.has_meta(&"hands_busy") else 3.5))
+	put_down = 1.0 if driving else move_toward(put_down, 1.0 if player.has_meta(&"hands_busy") else 0.0, delta * (7.0 if player.has_meta(&"hands_busy") else 3.5))
 	aside = move_toward(aside, 1.0 if player.has_meta(&"off_hand") and (ads_t <= 0.0) else 0.0, delta * (11.0 if player.has_meta(&"off_hand") else 5.0))
 	reloading = move_toward(reloading, 1.0 if reload_progress(w) >= 0.0 else 0.0, delta * 5.0)
 	_recoil = lerpf(_recoil, 0.0, clampf(recoil_return * delta, 0.0, 1.0))
@@ -217,7 +221,7 @@ func _process(delta: float) -> void:
 ## Seen from outside: his body's hands where these are, and the weapon where his body's hand got to (it does not reach as far as he sees himself reach).
 func _from_outside(body: ZhenBodyArms, w: Node3D) -> void:
 	if wieldables:
-		wieldables.visible = body == null or put_down < 0.25
+		wieldables.visible = !player.has_meta(&"in_vehicle") and (body == null or put_down < 0.25)
 	var m := arms_model()
 	if m == null or !m.is_inside_tree():
 		return
@@ -263,11 +267,14 @@ func _apply(speed: float) -> void:
 		var turn := Basis.from_euler(ASIDE_TURN * k)
 		wieldables.position += w.position - turn * w.position + ASIDE_SHIFT * k
 		wieldables.rotation += ASIDE_TURN * k
-	var fov := lerpf(base_fov, float(w.get_meta(&"fp_ads_fov", base_fov)) if w else base_fov, ads_t)
-	if cam_ctrl and cam_ctrl.get("target_fov") != null:
-		cam_ctrl.set("target_fov", fov)
-	else:
-		camera.fov = fov
+	# While he aims the view is this rig's; otherwise it is the camera controller's, with his own zoom (KI-136: it was written back at every frame).
+	if ads_t > 0.0 or _narrowed:
+		_narrowed = ads_t > 0.0
+		var fov := lerpf(base_fov, float(w.get_meta(&"fp_ads_fov", base_fov)) if w else base_fov, ads_t)
+		if cam_ctrl and cam_ctrl.get("target_fov") != null:
+			cam_ctrl.set("target_fov", fov)
+		else:
+			camera.fov = fov
 
 
 func _set_aiming(on: bool) -> void:
@@ -275,8 +282,8 @@ func _set_aiming(on: bool) -> void:
 		return
 	aiming = on
 	if on:
-		if cam_ctrl and cam_ctrl.get("target_fov") != null:
-			base_fov = float(cam_ctrl.get("target_fov"))   # keep the player's zoom level
+		if cam_ctrl and cam_ctrl.get("target_fov") != null and !_narrowed:
+			base_fov = float(cam_ctrl.get("target_fov"))   # keep the player's zoom level; but not the half-aimed view of a moment ago (KI-135)
 		_base_sens = player.MOUSE_SENS
 		player.MOUSE_SENS = _base_sens * ads_sensitivity
 	elif _base_sens > 0.0:

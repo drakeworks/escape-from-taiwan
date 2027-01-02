@@ -68,6 +68,7 @@
         "test_eft_menus_deep",
         "test_eft_lessons",
         "test_eft_clear_view",
+        "test_eft_settings",
         "test_eft_interface"
       ]
     },

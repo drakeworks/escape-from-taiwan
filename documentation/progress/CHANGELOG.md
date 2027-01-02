@@ -2,6 +2,22 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0284 – 2027-01-02 – WP-254: field of view from 65 to 100, options over the whole window that say what each setting does, the makers' entries off the title
+
+**New**
+- **Field of view:** 65 to 100 degrees under Options, Gameplay. It acts at once, and beside it a small picture shows what you would see.
+- **The options take the whole window,** and say at the right what the chosen setting does. With a large interface the words come up under the mouse.
+- A "Back" button under the options.
+
+**Changed**
+- Free roam, the Taipei 101 showcase and the framework's demo moved from the title to the test menu, under Places.
+- Shorter names for three settings under Accessibility, and the tab with the keys is called "Controls".
+
+**Fixed**
+- Pressing aim twice quickly left the view narrower each time (KI-135).
+- The zoom keys did nothing with a weapon in the hands (KI-136).
+- Whoever had a weapon in his hands drove with it in front of the windscreen, and could aim it (KI-137).
+
 ## Version 0283 – 2027-01-02 – WP-253: 21 large groups on the widest, barest grounds, islands of light at night, calmer letters on signs
 
 **New**

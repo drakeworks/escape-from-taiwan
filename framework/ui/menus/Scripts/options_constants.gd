@@ -123,6 +123,11 @@ const msaa_3d_key = "msaa_3d"
 const invert_vertical_axis_key = "invert_vertical_axis"
 const head_bobble_key = "head_bobble"
 const mouse_sensitivity_key = "mouse_sensitivity"
+## WP-254 (D-321): how much one sees at once, in degrees from top to bottom (at 16:9, 75 is 107 from side to side).
+const fov_key = "field_of_view"
+const FOV_MIN := 65.0
+const FOV_MAX := 100.0
+const FOV_DEFAULT := 75.0
 
 
 ## 3D edge smoothing: 0 off, 1 quick (FXAA), 2 4x, 3 8x (MSAA). 2x MSAA is not offered: with the ambient occlusion,
@@ -137,7 +142,7 @@ static func apply_aa_3d(vp: Viewport, index: int) -> void:
 const RANGES := {
 	sfx_volume_key_name: [0.0, 1.0], music_volume_key_name: [0.0, 1.0], "voice_volume": [0.0, 1.0], "ambience_volume": [0.0, 1.0],
 	windowmode_key_name: [0, 3], resolution_index_key_name: [0, 7], render_scale_key: [0.25, 2.0], gui_scale_key: [0.5, 2.0],
-	msaa_2d_key: [0, 3], msaa_3d_key: [0, 3], mouse_sensitivity_key: [0.001, 10.0], version_key: [0, 1000],
+	msaa_2d_key: [0, 3], msaa_3d_key: [0, 3], mouse_sensitivity_key: [0.001, 10.0], fov_key: [FOV_MIN, FOV_MAX], version_key: [0, 1000],
 	vsync_key: true, invert_vertical_axis_key: true,
 }
 

@@ -59,14 +59,14 @@ func _ready() -> void:
 	_header("Effects")
 	shake = _check("Camera shake when hit", acc.camera_shake if acc else true, "camera_shake")
 	blur = _check("Infection blur and vignette", acc.infection_effects if acc else true, "infection_effects")
-	motion = _check("Reduced motion: still the menu, head bob, weapon sway and camera shake", acc.reduced_motion if acc else false, "reduced_motion")
+	motion = _check("Reduced motion", acc.reduced_motion if acc else false, "reduced_motion")
 	motion.name = "ReducedMotion"
 	var gi : int = Accessibility.GORES.find(acc.gore) if acc else 0
 	gore_opt = _options("Blood", GORE_NAMES, maxi(gi, 0), func(i: int): _apply_option("gore", Accessibility.GORES[i]))
 	_header("Performance")
-	frame_rate = _check("Show frame rate and frame times (top right)", acc.show_frame_rate if acc else false, "show_frame_rate")
+	frame_rate = _check("Show the frame rate", acc.show_frame_rate if acc else false, "show_frame_rate")
 	frame_rate.name = "ShowFrameRate"
-	play_log = _check("Keep a play log on this computer (time per act, deaths, saves)", acc.play_log if acc else true, "play_log")
+	play_log = _check("Keep a play log on this computer", acc.play_log if acc else true, "play_log")
 	play_log.name = "PlayLog"
 	var open_logs := Button.new()
 	open_logs.name = "OpenPlayLogs"

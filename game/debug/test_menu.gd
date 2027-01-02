@@ -16,6 +16,11 @@ const KINDS := [["Walker", "res://game/characters/infected/walker.tres"], ["Runn
 const KITS := [["Medicine", [["bandage", 4], ["first_aid_kit", 2], ["painkillers", 2], ["suppressant", 3]]], ["Food and water", [["bottled_water", 3], ["instant_noodles", 2], ["bento", 2]]],
 	["Weapons", [["baseball_bat", 1], ["police_pistol", 1], ["ammo_9mm", 45], ["police_shotgun", 1], ["ammo_12gauge", 12]]], ["Torch and keys", [["torch", 1], ["batteries", 4], ["keycard_skylobby", 1], ["keycard_observatory", 1], ["crowbar", 1]]],
 	["Fuel and parts", [["fuel_can", 2], ["diesel_can", 1]]]]
+## What is for the makers (WP-254; they stood on the title): [id, name, scene, in a finished build too, what it is]. A build has the showcase's parts as the Taipei
+## region's, but its own scene quits to the framework's demo menu, and the demo is not in it at all (WP-099, D-174).
+const MAKERS := [["free_roam", "Free roam", "res://game/world/regions/taipei/taipei_region.tscn", true, "No infected, no hunger, nothing saved, every camera: for looking round."],
+	["showcase", "Taipei 101 by itself", "res://taipei101/scenes/taipei101.tscn", false, "The tower with its people, before the outbreak."],
+	["demo", "The framework's demo", "res://demo/demo_world.tscn", false, "The room the framework came with."]]
 const WIDE := 1040.0
 const HIGH := 470.0
 
@@ -265,6 +270,24 @@ func _places() -> void:
 				if _was_paused:
 					get_tree().paused = false
 				return TestPlaces.go(get_tree(), p.id)).name = "Place_" + String(p.id)
+
+
+	_head("Outside the story", "From the title only." if _in_world() else "")
+	var g := _grid(3)
+	for m : Array in makers():
+		var b := _button(g, m[1], func() -> String:
+			close()
+			GameMode.set_mode(GameMode.Mode.FREE_ROAM if m[0] == "free_roam" else GameMode.Mode.STORY)
+			CogitoSceneManager.start_new_game(m[2])
+			return "", !_in_world(), "Go back to the title first.")
+		b.name = "Maker_" + String(m[0])
+		if !_in_world():
+			b.tooltip_text = m[4]
+
+
+## Those of MAKERS that this build has.
+static func makers(build := EFTMainMenu.is_export()) -> Array:
+	return MAKERS.filter(func(m: Array) -> bool: return (m[3] or !build) and ResourceLoader.exists(m[2]))
 
 
 func _zhen() -> void:

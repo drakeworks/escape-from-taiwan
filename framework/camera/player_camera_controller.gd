@@ -16,6 +16,8 @@ extends Node
 ## [member zoom_out_action].
 
 signal camera_mode_changed(mode: CameraMode)
+## The player chose another field of view in the options.
+signal fov_changed(fov: float)
 
 enum CameraMode { FIRST_PERSON, THIRD_PERSON, ORBIT }
 
@@ -87,6 +89,11 @@ func _ready() -> void:
 		return
 	if first_person_camera == null:
 		first_person_camera = player.camera
+	var cfg := ConfigFile.new()
+	if cfg.load(OptionsConstants.config_file_name) == OK:
+		OptionsConstants.drop_nonsense(cfg)
+		fov_default = cfg.get_value(OptionsConstants.section_name, OptionsConstants.fov_key, fov_default)
+	add_to_group(&"field_of_view")      # the options page tells it at once
 	target_fov = fov_default
 	target_distance = distance_default
 	if first_person_camera:
@@ -227,6 +234,16 @@ func zoom(steps: float) -> void:
 		target_distance = clampf(target_distance - steps * distance_step, distance_min, distance_max)
 	else:
 		target_fov = clampf(target_fov - steps * fov_step, fov_min, fov_default)
+
+
+## Another field of view from now on; how far the player has zoomed in stays.
+func set_fov(fov: float) -> void:
+	var zoomed := minf(target_fov - fov_default, 0.0)
+	fov_default = clampf(fov, OptionsConstants.FOV_MIN, OptionsConstants.FOV_MAX)
+	target_fov = maxf(fov_default + zoomed, fov_min)
+	if first_person_camera:
+		first_person_camera.fov = target_fov
+	fov_changed.emit(fov_default)
 
 
 func reset_zoom() -> void:

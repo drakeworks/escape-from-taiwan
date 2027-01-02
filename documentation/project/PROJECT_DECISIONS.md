@@ -184,6 +184,7 @@
 | D-318 | About a month of food in the whole world, and something of its own in every sort of place | 0281 |
 | D-319 | Sneaking is worth it, the view comes back after a shot, and the gamepad helps a little | 0282 |
 | D-320 | The widest grounds get a few large groups, each with a story and a light | 0283 |
+| D-321 | The view from 65 to 100 degrees; the options explain themselves; the makers' entries are in the test menu | 0284 |
 | D-330 | The critical review's 20 fixes are approved and become WP-256 to WP-278. Four change the owner's story: who offers to stay, the gangway, Dr. Lin in the car, why Victor waits. Plan: design/REVIEW_FIX_PLAN.md. D-311 to D-329 are kept for the first playthrough plan. | plan, 2027-01-01 |
 | D-331 | The review's other line rewrites (WP-279) and more kinds of infected outside Taipei (WP-280) are approved; voices by people are taken out (WP-277); the plane's seats are a line of Amy's, not a count; Keelung's pause waits for the playtest. The voice tools run on the owner's Mac. | plan, 2027-01-01 |
 | D-173 | WP-097 stages 3b/3c: the soak driver's regions mode (a road tour of all five regions with saves and loads); test_eft_route_chains (from the Act 4 save fixture to both endings of every route through the posts and the end card); KI-042's causes found and fixed in the test (overlapping spawns: a pinned chaser, two walkers thrown into the sky; scream bound counted per window); KI-047: the population manager keeps spawns 0.9 m clear of live infected. WP-097 complete | ACCEPTED |
@@ -4334,6 +4335,15 @@ Package 11 of the first playthrough plan. What was measured is in the developmen
 - **The runway and the taxiway stay free** and unlit: the story's take-off needs them, and the power is off there.
 - **Groups give nothing:** no finds, no infected and no tasks of their own. What is worth searching for was settled in D-318.
 - **The sign letters** are made with smaller copies of themselves (mipmaps), so that strokes do not break up and signs do not sparkle while one walks.
+
+### D-321 Settings (WP-254)
+
+Package 12 of the first playthrough plan:
+
+- **Field of view:** 75 for a new player, 65 to 100 to choose from (up and down; 75 is about 107 from side to side on a wide screen). It acts at once. Aimed weapons show what they always did, and the hands keep their look at every setting.
+- **The options page takes the whole window.** At its right stands what the chosen setting does, and for the field of view, in the game, a picture of what one would see. With a large interface there is no room for that: the same words come up under the mouse.
+- **"Back" under the page** closes it, for whoever has only the mouse.
+- **Free roam, the Taipei 101 showcase and the framework's demo** are in the test menu, under Places. A finished build has free roam only, as before (D-174).
 
 ### D-330 The critical review's 20 fixes (WP-256 to WP-278)
 

@@ -1,6 +1,8 @@
 extends TabContainer
 class_name OptionsTabMenu
 signal options_updated
+## "Back" under the page (WP-254): the menu it belongs to closes it, as Escape does.
+signal back
 
 const HSliderWLabel = preload("res://framework/ui/menus/Scripts/slider_w_labels.gd")
 
@@ -25,6 +27,10 @@ var sfx_bus_index
 var music_bus_index
 ## WP-092 (D-178): sliders for buses beyond SFX and Music, bus name -> slider (built in code after Music).
 var extra_volume_sliders := {}
+## WP-254 (D-321): the field of view, built in code after the mouse's sensitivity; what the chosen setting does, at the right; the line under the page.
+var fov_slider : HSliderWLabel
+var help : OptionHelp
+var foot : HBoxContainer
 var config = ConfigFile.new()
 var render_scale_val : float
 ## The game keeps every change as it is made (WP-207): there is no "Apply" to forget. A page's button puts back what a new
@@ -33,6 +39,7 @@ func _ready() -> void:
 	_add_bindings()   # WP-121
 	_add_accessibility()   # WP-098
 	_add_volume_sliders()   # WP-092: Voice and Ambience
+	_add_fov()   # WP-254
 	add_window_mode_items()
 	add_resolution_items()
 	window_mode_option_button.item_selected.connect(func(_i: int): _on_window_changed())
@@ -75,12 +82,23 @@ func _ready() -> void:
 	
 	load_options()
 	_even_pages()
+	_add_help()
+	_add_foot.call_deferred()
+	var keys := get_node_or_null(^"Bindings")
+	if keys:
+		set_tab_title(get_tab_idx_from_control(keys), "Controls")
 	get_viewport().size_changed.connect(_fit)
 	visibility_changed.connect(_fit)
 	_fit()
 
 
-const PAGE_WIDTH := 720.0
+## The page takes the whole window (WP-254; it was 720 wide, the left half): as far from its edges as the menus stand, under their heading, the settings at the left
+## and what the one he is on does at the right. With a large interface there is room for the settings alone.
+const ASIDE := 76.0
+const ABOVE_AND_BELOW := 186.0
+const WIDEST := 1500.0
+const LIST := 0.60
+const BOTH_FROM := 900.0
 
 ## Every page the same width, its rows across all of it (KI-071: the panel changed its place and size from tab to tab).
 func _even_pages() -> void:
@@ -108,10 +126,73 @@ func _even_pages() -> void:
 					m.add_theme_constant_override("margin_" + side, 0)
 
 
-## As tall as the window leaves room for under the title.
 func _fit() -> void:
-	if is_inside_tree():
-		custom_minimum_size = Vector2(PAGE_WIDTH, clampf(get_viewport().get_visible_rect().size.y - 215.0, 330.0, 720.0))
+	if !is_inside_tree():
+		return
+	var vis := get_viewport().get_visible_rect().size
+	var wide := clampf(vis.x - ASIDE * 2.0, 640.0, WIDEST)
+	custom_minimum_size = Vector2(wide, clampf(vis.y - ABOVE_AND_BELOW, 280.0, 1000.0))
+	var both := wide >= BOTH_FROM and help != null
+	for page in get_children():
+		var sc := page.get_node_or_null(^"ScrollContainer") as ScrollContainer
+		if sc == null:
+			for c in page.get_children():
+				sc = c as ScrollContainer if c is ScrollContainer else sc
+		if sc:
+			sc.custom_minimum_size.x = (wide - 36.0) * LIST if both else 0.0
+			sc.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN if both else Control.SIZE_EXPAND_FILL
+	if help:
+		help.visible = both
+		help.under_the_mouse(!both, get_children())
+		help.custom_minimum_size.x = (wide - 36.0) * (1.0 - LIST) - 28.0
+
+
+func _add_help() -> void:
+	help = OptionHelp.new()
+	help.size_flags_horizontal = Control.SIZE_SHRINK_END
+	help.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	var page := get_current_tab_control()
+	if page == null:
+		return
+	page.add_child(help)
+	tab_changed.connect(_on_page)
+	visibility_changed.connect(func() -> void: if is_visible_in_tree(): _on_page(current_tab))
+	for p in get_children():
+		help.listen(p)
+	help.set_fov(fov_slider.hslider.value if fov_slider else OptionsConstants.FOV_DEFAULT)
+	_on_page(current_tab)
+
+
+func _on_page(i: int) -> void:
+	var page := get_tab_control(i)
+	if page and help.get_parent() != page:
+		help.reparent(page, false)
+	if page:
+		help.page_opened(page.name, get_tab_title(i))
+
+
+## Under the page, where a menu's column holds it: the way back, for whoever has only the mouse.
+func _add_foot() -> void:
+	var column := get_parent() as VBoxContainer
+	if column == null or foot:
+		return
+	foot = HBoxContainer.new()
+	foot.name = "OptionsFoot"
+	foot.add_theme_constant_override(&"separation", 18)
+	var b := Button.new()
+	b.name = "OptionsBack"
+	b.text = "Back"
+	b.custom_minimum_size = Vector2(170, 40)
+	b.pressed.connect(func() -> void: back.emit())
+	foot.add_child(b)
+	var l := UILook.muted("Every change is kept at once.")
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.size_flags_vertical = Control.SIZE_FILL
+	foot.add_child(l)
+	column.add_child(foot)
+	column.move_child(foot, get_index() + 1)
+	foot.visible = visible
+	visibility_changed.connect(func() -> void: foot.visible = visible)
 
 # Called from outside initializes the options menu
 func on_open():
@@ -245,6 +326,8 @@ func save_options():
 		v[OptionsConstants.EXTRA_VOLUMES[bus]] = extra_volume_sliders[bus].hslider.value
 	if mouse_sensitivity_slider:
 		v[OptionsConstants.mouse_sensitivity_key] = mouse_sensitivity_slider.hslider.value
+	if fov_slider:
+		v[OptionsConstants.fov_key] = fov_slider.hslider.value
 	OptionsConstants.store(v)
 
 
@@ -255,6 +338,8 @@ func reset_page(page: String) -> void:
 			invert_y_check_button.button_pressed = false
 			if mouse_sensitivity_slider:
 				mouse_sensitivity_slider.hslider.value = 0.25
+			if fov_slider:
+				fov_slider.hslider.value = OptionsConstants.FOV_DEFAULT
 		"Graphics":
 			window_mode_option_button.selected = OptionsConstants.DEFAULT_WINDOW_MODE
 			resolution_option_button.selected = OptionsConstants.default_size_index()
@@ -286,6 +371,8 @@ func load_options():
 	var invert_y = config.get_value(OptionsConstants.section_name, OptionsConstants.invert_vertical_axis_key, false)
 	if mouse_sensitivity_slider:
 		mouse_sensitivity_slider.hslider.value = config.get_value(OptionsConstants.section_name, OptionsConstants.mouse_sensitivity_key, 0.25)
+	if fov_slider:
+		fov_slider.hslider.value = config.get_value(OptionsConstants.section_name, OptionsConstants.fov_key, OptionsConstants.FOV_DEFAULT)
 	var msaa_2d = config.get_value(OptionsConstants.section_name, OptionsConstants.msaa_2d_key, 0)
 	var msaa_3d = config.get_value(OptionsConstants.section_name, OptionsConstants.msaa_3d_key, OptionsConstants.DEFAULT_AA_3D)
 
@@ -447,13 +534,37 @@ func _add_volume_sliders() -> void:
 		extra_volume_sliders[bus] = sl
 
 
+## WP-254 (D-321): the field of view, after the mouse's sensitivity and built like it. It acts at once: the picture at the right, and the world behind the page.
+func _add_fov() -> void:
+	if mouse_sensitivity_slider == null:
+		return
+	var box := mouse_sensitivity_slider.get_parent()
+	fov_slider = (load(mouse_sensitivity_slider.scene_file_path) as PackedScene).instantiate() as HSliderWLabel
+	fov_slider.name = "FieldOfViewSlider"
+	fov_slider.title = "Field of view"
+	box.add_child(fov_slider)
+	box.move_child(fov_slider, mouse_sensitivity_slider.get_index() + 1)
+	var s := fov_slider.hslider
+	s.max_value = OptionsConstants.FOV_MAX      # the larger end first: a slider pushes its other end along
+	s.min_value = OptionsConstants.FOV_MIN
+	s.step = 1.0
+	s.value = OptionsConstants.FOV_DEFAULT
+	fov_slider.show_percentage = false
+	fov_slider.value_changed.connect(func(fov: float) -> void:
+		if help:
+			help.set_fov(fov)
+		if !_loading:
+			get_tree().call_group(&"field_of_view", &"set_fov", fov)
+		_changed())
+
+
 func _add_accessibility() -> void:
 	if get_node_or_null(^"Accessibility") != null:
 		return
 	var tab := MarginContainer.new()
 	tab.name = "Accessibility"
 	for side in ["left", "right", "top", "bottom"]:
-		tab.add_theme_constant_override("margin_" + side, 25 if side in ["top", "bottom"] else 18)
+		tab.add_theme_constant_override("margin_" + side, 12 if side in ["top", "bottom"] else 18)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.custom_minimum_size = Vector2(620, 0)

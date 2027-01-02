@@ -58,6 +58,7 @@ func _ready():
 	if slot_manager and start_game_scene != "":
 		slot_manager.start_game_scene = start_game_scene
 	_add_extra_entries()
+	options_tab_menu.back.connect(close_options_menu)
 	first_focus_button.grab_focus()
 
 
@@ -85,9 +86,13 @@ func quit():
 func _input(event):
 	if (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")) and !game_menu.visible:
 		accept_event()
-		options_tab_menu.hide()
-		game_menu.show()
-		options_button.grab_focus.call_deferred()
+		close_options_menu()
+
+
+func close_options_menu():
+	options_tab_menu.hide()
+	game_menu.show()
+	options_button.grab_focus.call_deferred()
 
 
 func open_options_menu():

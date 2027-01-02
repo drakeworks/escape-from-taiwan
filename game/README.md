@@ -8,7 +8,7 @@ Folders are created only when a work package puts a file in them. The planned la
 
 | Path | What | Added by |
 |---|---|---|
-| `menus/eft_main_menu.tscn/.gd` | Main menu (the project's main scene). Its entries are New Game (save slots → Taipei region), Free Roam (debug), Framework demo and Taipei 101 (showcase). | WP-001 |
+| `menus/eft_main_menu.tscn/.gd` | Main menu (the project's main scene). Its entries are Continue, New Game (save slots → the prologue), Options, Credits and Quit; free roam, the Taipei 101 showcase and the framework's demo are in the test menu (WP-254). | WP-001 |
 | `player/eft_player.tscn/.gd` | The game's first-person player (`EFTPlayer`, inherits the framework player): inventory, wieldables, attributes, civilian movement preset (`eft_movement_settings.tres`), 12-slot inventory. The `Wieldables` mount carries COGITO's flashlight (WP-009). | WP-005 |
 | `ui/eft_player_hud.tscn` | Game HUD; inherits the COGITO kit HUD (inventory screen, hotbar, wieldable HUD). | WP-005 |
 | `systems/inventory/` | Carry weight: `CarrySettings`, `EFTInventoryPD` (weight-limited player inventory), `EFTCarry` player component (D-031). Equipment and quick slots: `EquipmentPD`, `EFTEquipment` (D-032). | WP-012, WP-013 |

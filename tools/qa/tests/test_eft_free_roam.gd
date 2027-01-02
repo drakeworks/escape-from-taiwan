@@ -10,8 +10,10 @@ func run() -> void:
 	var menu := await open_scene(MENU)
 	await frames(5)
 	check(GameMode.is_story(), "menu starts in story mode")
-	var fr := menu.find_child("Extra_" + "Free Roam (debug)".validate_node_name(), true, false) as Button
-	check(fr != null, "Free Roam entry exists")
+	var tm := DevTools.open_menu() as TestMenu      # (WP-254: it stood on the title)
+	tm.show_page("places")
+	var fr := tm.find_child("Maker_free_roam", true, false) as Button
+	check(fr != null and !fr.disabled, "Free Roam is in the test menu, and can be chosen at the title")
 	if fr == null:
 		return
 	fr.pressed.emit()
