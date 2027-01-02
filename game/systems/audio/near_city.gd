@@ -156,7 +156,7 @@ func start(id: StringName, at: Vector3) -> void:
 	p.unit_size = maxf(d * 0.7, 3.0)
 	p.max_distance = d * 4.0
 	p.stream = stream((r[0] as Array)[_rng.randi() % (r[0] as Array).size()])
-	p.volume_db = float(r[6])
+	Ear.heard(p, float(r[6]), 4.0)
 	p.pitch_scale = _rng.randf_range(0.95, 1.05)
 	p.play()
 	if float(r[8]) > 0.0:   # (a loop: it goes on for a while, and fades)
@@ -192,7 +192,7 @@ func _places(delta: float, at: Vector3, hour: float) -> void:
 			p.top_level = true
 			p.unit_size = float(r[4]) * 0.32
 			p.max_distance = float(r[4]) * 1.6
-			p.volume_db = float(r[5])
+			Ear.level(p, float(r[5]), 5.0)
 			add_child(p)
 			p.global_position = r[2]
 			spots[i] = p

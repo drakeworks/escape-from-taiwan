@@ -107,7 +107,7 @@ func _line(line_id: String) -> void:
 		if node and is_instance_valid(node) and node.is_inside_tree():
 			var p := AudioStreamPlayer3D.new()
 			p.unit_size = 6.0
-			p.max_db = 3.0
+			p.max_db = 0.0      # (WP-249: nobody louder for being nearer)
 			p.position = Vector3(0, 1.6, 0)
 			p.bus = VoiceLibrary.bus()
 			p.stream = stream

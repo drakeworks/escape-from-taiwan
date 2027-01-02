@@ -8,8 +8,9 @@ const DIR := "res://assets/Audio/Vehicles/"
 const IDLE_PITCH := 0.85
 const PITCH_PER_KMH := 0.018
 const PITCH_MAX := 2.6
-const ENGINE_DB := -8.0
+const ENGINE_DB := -11.0
 const THROTTLE_DB := 5.0
+const LEVELS := {&"horn": -3.0, &"door": -3.0}          # (dB, where the caller says nothing)
 const START_TIME := 0.8   # the starter cranks this long before the engine catches
 
 var car : DrivableCar
@@ -42,10 +43,10 @@ func _ready() -> void:
 func _make(db: float) -> AudioStreamPlayer3D:
 	var p := AudioStreamPlayer3D.new()
 	p.bus = &"World"
-	p.volume_db = db
 	p.unit_size = 8.0
 	p.max_distance = 90.0
 	add_child(p)
+	Ear.level(p, db)
 	return p
 
 
@@ -55,7 +56,7 @@ func play(name: StringName, db := 0.0) -> void:
 	if s == null or !is_inside_tree():
 		return
 	fx_player.stream = s
-	fx_player.volume_db = db
+	Ear.level(fx_player, db + float(LEVELS.get(name, 0.0)))
 	fx_player.play()
 
 
@@ -84,4 +85,4 @@ func _process(delta: float) -> void:
 	if !engine_player.playing:
 		engine_player.play()
 	engine_player.pitch_scale = engine_pitch(car.speed_kmh(), car.throttle_input)
-	engine_player.volume_db = ENGINE_DB + absf(car.throttle_input) * THROTTLE_DB
+	Ear.level(engine_player, ENGINE_DB + absf(car.throttle_input) * THROTTLE_DB)

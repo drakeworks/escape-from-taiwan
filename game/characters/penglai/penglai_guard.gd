@@ -138,6 +138,7 @@ func _ready() -> void:
 	add_child(_gun)
 	_voice = AudioStreamPlayer3D.new()
 	_voice.unit_size = 8.0
+	_voice.max_db = 0.0
 	_voice.position = Vector3(0, 1.6, 0)
 	add_child(_voice)
 	(func(): post = global_position).call_deferred()

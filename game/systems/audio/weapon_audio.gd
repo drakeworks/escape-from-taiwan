@@ -19,8 +19,15 @@ const SHOTS := {
 	"speargun": "shot_speargun", "nail_gun": "shot_nailgun",
 }
 const VOICES := 4
-const SHOT_DB := 2.0
-const MELEE_DB := -2.0
+## WP-249 (D-316): how loud each is at the ear (dB over its file): a shot over a blow, a blow over a swing. They were all equally loud (Ear).
+const LEVELS := {
+	&"shot_shotgun": 6.0, &"shot_pistol": 4.0, &"shot_pneumatic": 3.0, &"shot_flare": 0.0, &"shot_nailgun": 0.0, &"shot_speargun": -3.0, &"shot_slingshot": -3.0,
+	&"hit_blunt": 0.0, &"hit_sharp": -1.0, &"hit_hard": 0.0, &"hit_wood": 1.0, &"block": 1.0, &"spray": -7.0,
+	&"swing_light": -10.0, &"swing_heavy": -8.0, &"dry": 0.0, &"reload": -2.0, &"ricochet": -3.0, &"impact_soft": -3.0,
+}
+const HEAVY_DB := 3.0               # a heavy blow lands so much louder
+const FISTS_DB := -3.0
+const TOGETHER_MS := 40             # a shotgun's pellets land as one: two sounds of them, not eight
 
 var player : Node3D
 var counts := {}
@@ -28,6 +35,8 @@ var last_sound : StringName = &""
 var _players : Array[AudioStreamPlayer3D] = []
 var _next := 0
 var _cache := {}
+var _landed := 0
+var _landed_at := -1000
 
 
 func _ready() -> void:
@@ -49,18 +58,18 @@ func _bind() -> void:
 	for n in w.get_children():
 		if n is MeleeWieldable:
 			var m := n as MeleeWieldable
-			m.swing_started.connect(func(heavy: bool): play(&"swing_heavy" if heavy else &"swing_light", m, MELEE_DB - 4.0))
-			m.swing_hit.connect(func(target: Node, info: DamageInfo): play(melee_hit_sound(target, info), m, MELEE_DB))
-			m.blocked.connect(func(_info): play(&"block", m, MELEE_DB))
-			m.sprayed.connect(func(_n): play(&"spray", m, MELEE_DB))
+			m.swing_started.connect(func(heavy: bool): play(&"swing_heavy" if heavy else &"swing_light", m))
+			m.swing_hit.connect(func(target: Node, info: DamageInfo): play(melee_hit_sound(target, info), m, (HEAVY_DB if m.heavy else 0.0) + (FISTS_DB if m is BareHands else 0.0)))
+			m.blocked.connect(func(_info): play(&"block", m))
+			m.sprayed.connect(func(_n): play(&"spray", m))
 			if m is BareHands:      # WP-245
-				(m as BareHands).shove_started.connect(func(_armed): play(&"swing_light", m, MELEE_DB - 6.0))
-				(m as BareHands).shoved.connect(func(n: int): if n > 0: play(&"hit_blunt", m, MELEE_DB - 5.0))
+				(m as BareHands).shove_started.connect(func(_armed): play(&"swing_light", m, -2.0))
+				(m as BareHands).shoved.connect(func(n: int): if n > 0: play(&"hit_blunt", m, FISTS_DB))
 		elif n is RangedWieldable:
 			var r := n as RangedWieldable
-			r.fired.connect(func(_shot): play(shot_sound(r.def), r, SHOT_DB))
-			r.dry_fired.connect(func(): play(&"dry", r, MELEE_DB))
-			r.reload_started.connect(func(): play(&"reload", r, MELEE_DB - 2.0))
+			r.fired.connect(func(_shot): play(shot_sound(r.def), r))
+			r.dry_fired.connect(func(): play(&"dry", r))
+			r.reload_started.connect(func(): play(&"reload", r))
 			r.impact.connect(func(pos: Vector3, collider: Node, info: DamageInfo): _impact(pos, collider, info))
 
 
@@ -87,7 +96,12 @@ func _impact(pos: Vector3, collider: Node, info: DamageInfo) -> void:
 	if info and info.applied > 0.0:
 		return   # a hit on something alive: CombatFeedback's cue
 	var hard := collider is StaticBody3D or collider is VehicleBody3D or collider is CSGShape3D
-	play_at(&"ricochet" if hard else &"impact_soft", pos, MELEE_DB - 3.0)
+	var now := Time.get_ticks_msec()
+	_landed = _landed + 1 if now - _landed_at < TOGETHER_MS else 1
+	if _landed == 1:
+		_landed_at = now
+	if _landed <= 2:
+		play_at(&"ricochet" if hard else &"impact_soft", pos)
 
 
 func stream(name: StringName) -> AudioStream:
@@ -106,7 +120,7 @@ func stream(name: StringName) -> AudioStream:
 	return _cache[name]
 
 
-## Plays [param name] at [param at] (a node, or its parent's place if it is not 3D).
+## Plays [param name] at [param at] (a node, or its parent's place if it is not 3D), [param db] louder than its level.
 func play(name: StringName, at: Node, db := 0.0) -> void:
 	var pos := Vector3.ZERO
 	if at is Node3D and (at as Node3D).is_inside_tree():
@@ -125,7 +139,7 @@ func play_at(name: StringName, pos: Vector3, db := 0.0) -> void:
 	var p := _players[_next]
 	_next = (_next + 1) % _players.size()
 	p.stream = s
-	p.volume_db = db
 	p.pitch_scale = randf_range(0.95, 1.05)
 	p.global_position = pos
+	Ear.heard(p, float(LEVELS.get(name, -2.0)) + db)
 	p.play()

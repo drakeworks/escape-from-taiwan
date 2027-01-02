@@ -427,10 +427,14 @@ func puddle_at(pos: Vector3) -> bool:
 	return false
 
 
+## WP-249: rain is behind everything (-24 LUFS, a storm -20). At 0.5 it was as loud as somebody speaking, and a storm hid whatever came.
+const RAIN_LOUD := 0.18
+
+
 ## Rain hiss: filtered noise, louder with the rain, muffled under a roof.
 func _fill_audio(_cam: Camera3D) -> void:
 	var level := rain * (0.35 if indoors else 1.0) * (1.0 + 0.7 * wind)   # a storm roars
-	_audio.volume_db = linear_to_db(maxf(level * 0.5, 0.0001))
+	_audio.volume_db = linear_to_db(maxf(level * RAIN_LOUD, 0.0001))
 	var cut := 0.08 if indoors else 0.35   # one-pole low-pass: muffled indoors
 	var frames := _playback.get_frames_available()
 	for i in frames:

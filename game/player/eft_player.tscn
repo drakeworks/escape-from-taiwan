@@ -41,6 +41,9 @@ script = ExtResource("2_eftp")
 collision_mask = 11
 inventory_data = ExtResource("3_inv")
 movement_settings = ExtResource("4_move")
+walk_volume_db = -14.0
+sprint_volume_db = -11.0
+crouch_volume_db = -24.0
 
 [node name="PlayerInteractionComponent" parent="." node_paths=PackedStringArray("wieldable_nodes")]
 script = ExtResource("5_wpic")

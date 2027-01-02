@@ -8,6 +8,8 @@ extends Node
 func _play_sound(sound: AudioStream, player, autoplay := true):
 	player.stream = sound
 	player.autoplay = autoplay
+	if AudioServer.get_bus_index(&"SFX") >= 0:   # (this game: the volume slider for sounds sets these too)
+		player.bus = &"SFX"
 	player.finished.connect(func(): player.queue_free())
 	tree.current_scene.add_child(player)
 	return player

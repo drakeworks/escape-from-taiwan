@@ -526,7 +526,7 @@ func _player_of(file: String, at: Vector3, size: float, reach: float, db: float)
 	a.bus = &"World"
 	a.unit_size = size
 	a.max_distance = reach
-	a.volume_db = db
+	Ear.level(a, db, 3.0)
 	region.add_child(a)
 	a.global_position = at
 	return a
@@ -583,7 +583,7 @@ func _echoes(horn: Node3D) -> void:
 		a.bus = &"World"
 		a.unit_size = 14.0
 		a.max_distance = 120.0
-		a.volume_db = -7.0 - 6.0 * k
+		Ear.level(a, -7.0 - 6.0 * k)
 		horn.add_child(a)
 		a.play(maxf(s.get_length() - 1.5, 0.0))
 

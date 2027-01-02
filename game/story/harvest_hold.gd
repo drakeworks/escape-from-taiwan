@@ -64,7 +64,7 @@ func sound(what: String, db := 0.0, at := HATCH - Vector3(0, 0.6, 0)) -> float:
 		return 0.0
 	_out.position = at
 	_out.stream = s
-	_out.volume_db = db
+	Ear.level(_out, db, 3.0)
 	_out.play()
 	return s.get_length()
 

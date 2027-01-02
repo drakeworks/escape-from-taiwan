@@ -126,7 +126,7 @@ func _music() -> void:
 	p.volume_db = -40.0
 	add_child(p)
 	p.play()
-	create_tween().tween_property(p, "volume_db", -8.0, 4.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	create_tween().tween_property(p, "volume_db", -3.0, 4.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
 ## WP-207: "Continue", first in the list, when there is a game to go on with (EFTSave.newest: a slot or the autosave).

@@ -22,6 +22,8 @@ const SOUNDS := {
 	&"kill": preload("res://assets/Audio/Combat/hit_kill.ogg"),
 	&"hurt": preload("res://assets/Audio/Combat/hurt.ogg"),
 }
+## They lie over the blow itself (WeaponAudio): quieter than it, but for the last one.
+const CUE_DB := {&"body": -5.0, &"head": -1.0, &"kill": 0.0, &"hurt": -1.0}
 ## Camera offset (m) per point of damage taken, and its cap.
 const SHAKE_PER_DAMAGE := 0.006
 const SHAKE_MAX := 0.08
@@ -35,6 +37,7 @@ var camera : Camera3D
 var last_kind : StringName = &""
 var _hp : CogitoAttribute
 var _look_in := 0.0
+var _cued := {}                  # kind -> when it was heard last (ms)
 var _shake := 0.0
 var _shake_left := 0.0
 ## The kick now and how fast it changes (radians: pitch, yaw, roll); what of it is in the camera's rotation already.
@@ -192,5 +195,9 @@ func _process(delta: float) -> void:
 
 
 func _sound(kind: StringName) -> void:
+	var now := Time.get_ticks_msec()
+	if now - int(_cued.get(kind, -1000)) < 50:      # eight pellets, one hit (WP-249: eight times the same sound at once is 18 dB louder)
+		return
+	_cued[kind] = now
 	if sounds_enabled and SOUNDS.has(kind):
-		Audio.play_sound(SOUNDS[kind])
+		Audio.play_sound(SOUNDS[kind]).volume_db = float(CUE_DB.get(kind, 0.0))

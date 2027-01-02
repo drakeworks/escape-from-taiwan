@@ -156,7 +156,7 @@ func _play_tape(from := 0.0) -> void:
 			a.bus = &"World"
 			a.unit_size = 9.0 if k < h.horns.size() - 1 else 3.0
 			a.max_distance = 95.0 if k < h.horns.size() - 1 else 18.0
-			a.volume_db = -9.0
+			Ear.level(a, -9.0)
 			region.add_child(a)
 			a.global_position = h.horns[k]
 			_voices.append(a)

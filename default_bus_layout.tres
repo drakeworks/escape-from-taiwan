@@ -1,8 +1,29 @@
-[gd_resource type="AudioBusLayout" load_steps=3 format=3 uid="uid://yl83ywtlw332"]
+[gd_resource type="AudioBusLayout" load_steps=6 format=3 uid="uid://yl83ywtlw332"]
+
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_hold"]
+resource_name = "Hold"
+threshold = -3.0
+ratio = 1.92
+attack_us = 20.0
+release_ms = 70.0
+
+[sub_resource type="AudioEffectLimiter" id="AudioEffectLimiter_top"]
+resource_name = "Top"
+ceiling_db = -1.0
+threshold_db = -1.0
+soft_clip_db = 2.0
 
 [sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_muffle"]
 resource_name = "LowPassFilter"
 cutoff_hz = 700.0
+
+[sub_resource type="AudioEffectCompressor" id="AudioEffectCompressor_speech"]
+resource_name = "UnderSpeech"
+threshold = -32.0
+ratio = 1.12
+attack_us = 2000.0
+release_ms = 600.0
+sidechain = &"Voice"
 
 [sub_resource type="AudioEffectReverb" id="AudioEffectReverb_space"]
 resource_name = "Reverb"
@@ -12,6 +33,15 @@ damping = 0.7
 wet = 0.08
 
 [resource]
+bus/0/name = &"Master"
+bus/0/solo = false
+bus/0/mute = false
+bus/0/bypass_fx = false
+bus/0/volume_db = 0.0
+bus/0/effect/0/effect = SubResource("AudioEffectCompressor_hold")
+bus/0/effect/0/enabled = true
+bus/0/effect/1/effect = SubResource("AudioEffectLimiter_top")
+bus/0/effect/1/enabled = true
 bus/1/name = &"SFX"
 bus/1/solo = false
 bus/1/mute = false
@@ -52,3 +82,5 @@ bus/6/volume_db = 0.0
 bus/6/send = &"SFX"
 bus/6/effect/0/effect = SubResource("AudioEffectReverb_space")
 bus/6/effect/0/enabled = true
+bus/6/effect/1/effect = SubResource("AudioEffectCompressor_speech")
+bus/6/effect/1/enabled = true

@@ -15,7 +15,7 @@ class_name MusicDirector
 enum Mood { CALM, TENSE, COMBAT, SAFE }
 const STATE_NAMES : Array[StringName] = [&"calm", &"tense", &"combat", &"safe"]
 const DIR := "res://assets/Audio/Music/"
-const LEVELS := {Mood.CALM: -9.0, Mood.TENSE: -7.0, Mood.COMBAT: -5.0, Mood.SAFE: -11.0}
+const LEVELS := {Mood.CALM: -9.0, Mood.TENSE: -3.0, Mood.COMBAT: -5.0, Mood.SAFE: -11.0}
 const SILENT := -60.0
 const COMBAT_RANGE := 25.0
 const TENSE_RANGE := 40.0

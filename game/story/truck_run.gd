@@ -180,7 +180,7 @@ func _music(on: Node3D) -> void:
 	music.stream = load(MUSIC)   # (looped: its import)
 	music.position = Vector3(0, 2.3, 1.9)
 	music.unit_size = 14.0
-	music.volume_db = -5.0
+	Ear.level(music, -9.0, 2.0)
 	music.max_distance = 160.0
 	on.add_child(music)
 	music.play()

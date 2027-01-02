@@ -12,6 +12,7 @@ const LENGTH := 7.4
 const WIDTH := 2.45
 const MUSIC := preload("res://assets/Audio/Ambience/fur_elise_truck.wav")
 const FONT := preload("res://assets/Fonts/NotoSansTC/NotoSansTC-Bold-signage.otf")
+const MUSIC_DB := -11.0                           # WP-249: it covered the whole district, through every wall
 const NOISE_EVERY := 4.0                          # s between noise events while playing
 const NOISE_RADIUS := 28.0
 const NOISE_LOUDNESS := 0.8                       # heard (investigated) out to about 24 m in the open
@@ -24,6 +25,7 @@ var beacon : OmniLight3D
 var beacon_material : StandardMaterial3D
 var noise_events := 0
 var _noise_t := 0.0
+var _ear_t := 0.0
 var _beacon_t := 0.0
 var _night := 0.0
 
@@ -177,9 +179,9 @@ func _music() -> void:
 	player.stream = s
 	player.position = Vector3(LENGTH * 0.5 - 1.0, 2.7, 0)
 	player.unit_size = 14.0
-	player.volume_db = -2.0
 	player.max_distance = 140.0
 	player.autoplay = playing
+	Ear.level(player, MUSIC_DB, 4.0)
 	add_child(player)
 
 
@@ -242,6 +244,10 @@ func _process(delta: float) -> void:
 	beacon.visible = on and _night > 0.05
 	if !playing:
 		return
+	_ear_t += delta
+	if _ear_t >= 0.1:
+		_ear_t = 0.0
+		Ear.follow(player, MUSIC_DB, 4.0, global_position + Vector3(0, 3.6, 0))      # (from above its roof: its own body is no wall)
 	_noise_t += delta
 	if _noise_t >= NOISE_EVERY:
 		_noise_t = 0.0

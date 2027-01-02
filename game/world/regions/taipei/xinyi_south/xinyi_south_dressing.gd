@@ -366,7 +366,7 @@ func _ambience() -> void:
 		a.stream = stream
 		a.position = spec[1]
 		a.unit_size = spec[2]
-		a.volume_db = spec[3]
+		Ear.level(a, spec[3])
 		a.max_distance = spec[4]
 		a.bus = &"World"   # WP-092: rings in the space it is heard in
 		a.autoplay = true

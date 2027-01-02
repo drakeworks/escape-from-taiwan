@@ -31,7 +31,7 @@ const SITE_BEDS := {"MrtStation": [&"tunnel", "below"], "XinyiHospital": [&"hosp
 ## Below this height a site's "below" bed applies (street level is about 0 in every region).
 const BELOW_Y := -1.5
 ## Space -> World bus reverb [room_size, damping, wet, predelay_msec].
-const SPACES := {&"outdoor": [0.25, 0.7, 0.08, 20.0], &"interior": [0.45, 0.5, 0.22, 12.0], &"tunnel": [0.85, 0.25, 0.4, 60.0]}
+const SPACES := {&"outdoor": [0.25, 0.7, 0.08, 20.0], &"interior": [0.45, 0.5, 0.22, 12.0], &"tunnel": [0.85, 0.25, 0.24, 60.0]}
 
 var bed : StringName = &""
 var outside : StringName = &""

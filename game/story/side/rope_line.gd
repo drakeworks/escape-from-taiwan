@@ -52,7 +52,7 @@ func _ready() -> void:
 	_steps.bus = &"World"
 	_steps.unit_size = 3.0
 	_steps.max_distance = 22.0
-	_steps.volume_db = -14.0
+	Ear.level(_steps, -14.0)
 	add_child(_steps)
 	var ns := get_node_or_null(^"/root/NoiseSystem")
 	if ns:

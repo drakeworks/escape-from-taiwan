@@ -7,6 +7,7 @@ const FX := "res://assets/powers/fx/"
 const SOUNDS := "res://assets/Audio/Powers/"
 ## Lights alive at once: a storm of rockets lights the street with these, the newest burst taking the oldest's.
 const LIGHTS := 5
+const TRIM_DB := -2.0               # all of them together (WP-249)
 enum Word { SLAP, WHACK }
 
 static var _takes := {}                 # sound -> its takes (kept)
@@ -26,11 +27,10 @@ static func sound(tree: SceneTree, n: StringName, at: Vector3, db := 0.0, pitch 
 	a.bus = &"World"
 	a.unit_size = reach
 	a.max_distance = reach * 14.0
-	a.volume_db = db
 	a.pitch_scale = pitch
-	a.attenuation_filter_cutoff_hz = 9000.0
 	tree.current_scene.add_child(a)
 	a.global_position = at
+	Ear.heard(a, db + TRIM_DB)
 	a.finished.connect(a.queue_free)
 	a.play()
 	return a

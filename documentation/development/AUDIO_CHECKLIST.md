@@ -9,16 +9,36 @@ under `tools/audio/` (seeded, so the same files come out each time); every audio
 
 | Bus | Sends to | Effects | Carries |
 |---|---|---|---|
-| Master | — | — | everything |
-| SFX | Master | — | the interface cues, the menus' button sounds, combat feedback |
+| Master | — | limiter: "Hold" (-3 dB), then "Top" (-1 dB) (WP-249) | everything |
+| SFX | Master | — | the interface cues, the menus' button sounds, combat feedback, everything played through `Audio.play_sound` |
 | Music | Master | — | the music director's loops, the end card |
 | Voice | Master | — | dialogue voices, the radio (voices, the tone, the song), the mother's messages |
 | Ambience | SFX | — | ambience beds, rain |
 | AmbienceMuffled | Ambience | low-pass 700 Hz | the outside heard from indoors |
-| World | SFX | reverb, set per space by AmbienceDirector | footsteps, infected, weapons, cars, things in the world |
+| World | SFX | reverb, set per space by AmbienceDirector; gives way by about 6 dB while the Voice bus sounds (WP-249) | footsteps, infected, weapons, cars, things in the world |
 
 The options' Audio tab has a slider for SFX, Music, Voice and Ambience (Voice and Ambience added by WP-092). The SFX slider
 therefore also scales ambience and the world; the Ambience slider sets the beds and rain on their own.
+
+## How loud (WP-249, D-316)
+
+Measured with `tools/qa/mix_meter.gd` on the running game, in LUFS; `tools/qa/probes/sound_probe.gd` prints the table for every situation, `test_eft_sound_mix` guards it.
+
+| What | At his ear |
+|---|---|
+| Somebody speaking | -18 |
+| A shotgun, a pistol | -13, -14 to -16 (the limiter holds them) |
+| A blow, a heavy one; a swing | -17, -16; -25 |
+| A groan, a growl, a snarl within 10 m; a scream | -15 to -18; -12 |
+| Running feet of an infected within 10 m | -20 to -26 |
+| His own steps: walking, running | -28 to -35, about -23 |
+| A car idling, at full throttle; its horn | -26, -18; -10 |
+| The street, a room; rain; a storm | -28 to -31; -24; -20 |
+| The main menu's music | -25 to -27 |
+
+**A new sound in the world** gets its level from `Ear` and not from `volume_db` alone: Godot adds the nearness first and cuts at `max_db` afterwards, so beside the ear every
+`volume_db` is the same. `Ear.level(player, db)` for what stays where it is, `Ear.heard(player, db)` for what starts now (distance and walls), `Ear.follow()` ten times a second for
+what goes on and matters behind a wall.
 
 ## Ambience and spaces (stage 1, D-175)
 
@@ -49,6 +69,8 @@ therefore also scales ambience and the world; the Ambience slider sets the beds 
 | Idle groan | `Infected/groan_0..7`, timed; each infected keeps to two or three takes of its own (big, a woman, young, old, wet) | wandering, idle, searching | `InfectedVoice` | `test_eft_infected_voice` |
 | Scream | `scream_0..4` | on seeing the player (the scream that calls others) | same | same |
 | Snarl | `snarl_0..5` | an attack | same | same |
+| Growl | the snarls, lower (WP-249) | every 1.6 to 3.4 s while it hunts | same | `test_eft_sound_mix` |
+| A crowd | two or three voices of a kind and two steps at once (WP-249) | near him | `InfectedVoice.AT_ONCE` | same |
 | Hurt | `hurt_0..5`, at most every 0.6 s | taking damage | same | same |
 | Death | `death_0..4` | dying | same | same |
 | Steps | the surface's footsteps | walking and running, within 25 m, full detail only | same | same |

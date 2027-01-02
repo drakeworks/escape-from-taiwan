@@ -179,6 +179,7 @@
 | D-313 | The torch needs no batteries; its price is being seen | 0276 |
 | D-314 | Each control is taught once, in one line, when it is first needed | 0277 |
 | D-315 | The middle of the screen is free; the HUD shows what matters now, and steps aside for every screen | 0278 |
+| D-316 | The mix: speech in the middle, nothing over the top, and every sound has a level that counts beside the ear | 0279 |
 | D-330 | The critical review's 20 fixes are approved and become WP-256 to WP-278. Four change the owner's story: who offers to stay, the gangway, Dr. Lin in the car, why Victor waits. Plan: design/REVIEW_FIX_PLAN.md. D-311 to D-329 are kept for the first playthrough plan. | plan, 2027-01-01 |
 | D-331 | The review's other line rewrites (WP-279) and more kinds of infected outside Taipei (WP-280) are approved; voices by people are taken out (WP-277); the plane's seats are a line of Amy's, not a count; Keelung's pause waits for the playtest. The voice tools run on the owner's Mac. | plan, 2027-01-01 |
 | D-173 | WP-097 stages 3b/3c: the soak driver's regions mode (a road tour of all five regions with saves and loads); test_eft_route_chains (from the Act 4 save fixture to both endings of every route through the posts and the end card); KI-042's causes found and fixed in the test (overlapping spawns: a pinned chaser, two walkers thrown into the sky; scream bound counted per window); KI-047: the population manager keeps spawns 0.9 m clear of live infected. WP-097 complete | ACCEPTED |
@@ -4276,6 +4277,17 @@ Package 6 of the first playthrough plan:
 - **Subtitles** stand at the lower edge, between the corner and what he holds. The task stands in the upper right corner, under what ails him.
 - **Nothing of the HUD shows through a screen,** whichever it is: the bag, the map, the journal, the pause menu, a workbench, a talk, the death screen, the test menu.
 - **The bag's box tells what the chosen thing does**, read from the thing itself: damage, reach, blocking, condition, rounds, how far it is heard, food, water, rest, health, what it ends, what it is needed for. It says Food, Water and Rest, not Hunger and Thirst: more is better in all of them.
+
+### D-316 Sound that does not hurt (WP-249)
+
+Package 7 of the first playthrough plan:
+
+- **Speech is the measure** (-18 LUFS). The street lies 10 dB under it, rain 6 and a storm 2; an infected near him 2 dB over it, a blow about the same, a shot 4 to 5 dB over it. While somebody speaks the world gives way by about 6 dB.
+- **Nothing over the top.** The Master bus ends in a limiter (-3 dB, with a hard ceiling at -1 dB behind it).
+- **A sound has its level beside the ear too** (Ear). A shotgun is louder than a pistol, a pistol than a bat, a bat than its swing, a hard crash than a scratch.
+- **Walls count.** What is behind one is 8 dB quieter and dull: an infected in the next room does not sound as if it stood in this one.
+- **Who hunts is heard.** An infected that hunts growls every two or three seconds and its feet are louder. Of a crowd two or three voices and as many steps are heard at once, the near ones first.
+- **The garbage truck** is heard in its street and not in the whole district. Its noise for the infected has not changed.
 
 ### D-330 The critical review's 20 fixes (WP-256 to WP-278)
 

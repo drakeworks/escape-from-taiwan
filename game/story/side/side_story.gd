@@ -212,7 +212,7 @@ static func sound(parent: Node3D, file: String, at: Vector3, size := 5.0, db := 
 	a.stream = load(file)
 	a.bus = &"World"
 	a.unit_size = size
-	a.volume_db = db
+	Ear.level(a, db, 3.0)
 	parent.add_child(a)
 	a.global_position = at
 	a.play()

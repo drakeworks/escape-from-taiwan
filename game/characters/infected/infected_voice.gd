@@ -6,7 +6,9 @@ extends Node3D
 ## - a groan now and then (GROAN_GAP seconds apart, at random) while it idles, wanders, searches or feeds;
 ## - a scream when it screams (Infected.screamed), a snarl as an attack starts, a cry when hurt (at most every
 ##   HURT_GAP s), a death rattle as it dies; a death or a scream cuts off whatever it was saying;
-## - a footstep every step_length metres it moves on the ground, by the surface under it (FootstepSurfaces), quiet.
+## - a growl now and then while it hunts (WP-249): from behind, this and its feet are all the warning he has;
+## - a footstep every step_length metres it moves on the ground, by the surface under it (FootstepSurfaces); running feet are louder.
+## Walls muffle both (Ear).
 ## Nothing is played farther than HEAR_RANGE from the camera, or while the body is frozen far away (LOD) or pooled.
 
 const DIR := "res://assets/Audio/Infected/"
@@ -24,7 +26,26 @@ const GROAN_GAP := Vector2(5.0, 14.0)
 const HURT_GAP := 0.6
 const HEAR_RANGE := 45.0
 const STEP_RANGE := 25.0
-const VOICE_DB := {&"groan": -4.0, &"scream": 4.0, &"snarl": 0.0, &"hurt": 0.0, &"death": 0.0}
+## WP-249 (D-316): how loud within MOUTH_UNIT metres (dB over the file). Less than before beside him, and more where it counts: at 8 to 18 m.
+const VOICE_DB := {&"groan": -6.0, &"scream": -2.0, &"snarl": -6.0, &"growl": -7.0, &"hurt": -11.0, &"death": -9.0}
+const MOUTH_UNIT := 12.0
+const FEET_UNIT := 12.0
+const STEP_DB := -3.0
+const HUNT_STEP_DB := 2.0          # running feet
+## WP-249: one that hunts is heard: a growl every so often (its snarls, lower), never two of them in the same moment.
+const GROWL_GAP := Vector2(1.6, 3.4)
+const GROWL_APART := 0.35
+const HUNTING := [&"Chase", &"Attack", &"BreakDoor"]
+
+## Of a crowd only so many are heard in the same moment, by kind, and one more of those within CLOSE metres. Twelve at once were one loud noise
+## in which nobody was anywhere.
+const AT_ONCE := {&"groan": 2, &"growl": 2, &"scream": 2, &"snarl": 2, &"hurt": 2, &"death": 2}
+const STEPS_AT_ONCE := 2           # in a fifth of a second
+const CLOSE := 4.0
+
+static var _growled_at := -10.0
+static var _sounding : Array = []  # the voices that said something, as long as it sounds
+static var _stepped : Array = []   # when (ms)
 
 static var _streams := {}
 
@@ -37,6 +58,7 @@ var counts := {}             # kind -> times played (tests)
 var steps_played := 0
 var last_step_surface : StringName = &""
 var _next_groan := 0.0
+var _next_growl := 1.0
 var _hurt_at := -10.0
 var _walked := 0.0
 var _last_pos := Vector3.ZERO
@@ -49,8 +71,9 @@ static func stream(kind: StringName, who := &"") -> AudioStreamRandomizer:
 		var r := AudioStreamRandomizer.new()
 		r.random_pitch = 1.06
 		r.playback_mode = AudioStreamRandomizer.PLAYBACK_RANDOM_NO_REPEATS
-		for i in (PEOPLE[who][kind] if PEOPLE.has(who) else range(TAKES[kind])):
-			var s := load("%s%s_%d.ogg" % [DIR, kind, i]) as AudioStream
+		var of := &"snarl" if kind == &"growl" else kind
+		for i in (PEOPLE[who][of] if PEOPLE.has(who) else range(TAKES[of])):
+			var s := load("%s%s_%d.ogg" % [DIR, of, i]) as AudioStream
 			if s:
 				r.add_stream(-1, s)
 		_streams[key] = r
@@ -73,16 +96,15 @@ func _ready() -> void:
 	mouth.name = "Mouth"
 	mouth.bus = &"World"
 	mouth.position = Vector3(0, 1.55, 0)
-	mouth.unit_size = 6.0
+	mouth.unit_size = MOUTH_UNIT
 	mouth.max_distance = HEAR_RANGE
 	mouth.max_polyphony = 1
 	add_child(mouth)
 	feet = AudioStreamPlayer3D.new()
 	feet.name = "Feet"
 	feet.bus = &"World"
-	feet.unit_size = 3.0
-	feet.max_distance = STEP_RANGE
-	feet.volume_db = -8.0
+	feet.unit_size = FEET_UNIT
+	feet.max_distance = STEP_RANGE + 7.0
 	feet.max_polyphony = 2
 	add_child(feet)
 	_next_groan = randf_range(1.0, GROAN_GAP.y)
@@ -100,15 +122,34 @@ func say(kind: StringName, urgent := false) -> bool:
 		return false
 	if mouth.playing and !urgent:
 		return false
+	if !_room_for(kind):
+		return false
+	_sounding.append(self)
 	var s := inf.infected_settings()
 	if person == &"":
 		person = _whose()
 	mouth.stream = stream(kind, person)
-	mouth.pitch_scale = (s.voice_pitch if s else 1.0)
-	mouth.volume_db = VOICE_DB.get(kind, 0.0)
+	mouth.pitch_scale = (s.voice_pitch if s else 1.0) * (0.86 if kind == &"growl" else 1.0)
+	Ear.heard(mouth, VOICE_DB.get(kind, -6.0))
 	mouth.play()
 	last_kind = kind
 	counts[kind] = int(counts.get(kind, 0)) + 1
+	return true
+
+
+## Whether one more [param kind] may be heard now.
+func _room_for(kind: StringName) -> bool:
+	_sounding = _sounding.filter(func(x): return is_instance_valid(x) and x != self and x.is_inside_tree() and x.mouth.playing)
+	return _sounding.filter(func(x): return x.last_kind == kind).size() < int(AT_ONCE.get(kind, 3)) + int(_heard(CLOSE))
+
+
+## The same for a step, which is counted.
+func _room_for_step() -> bool:
+	var now := Time.get_ticks_msec()
+	_stepped = _stepped.filter(func(x): return now - x < 200)
+	if _stepped.size() >= STEPS_AT_ONCE + int(_heard(CLOSE)):
+		return false
+	_stepped.append(now)
 	return true
 
 
@@ -124,7 +165,13 @@ func _physics_process(delta: float) -> void:
 	if inf == null or inf.is_dead or !inf.is_inside_tree() or inf.lod != Infected.Lod.FULL:
 		_last_pos = inf.global_position if inf and inf.is_inside_tree() else _last_pos
 		return
-	# Groans while it is not hunting.
+	# Groans while it is not hunting, growls while it is.
+	var hunting : bool = inf.current_state() in HUNTING
+	_next_growl = _next_growl - delta if hunting else randf_range(0.5, GROWL_GAP.x)
+	if _next_growl <= 0.0 and PlayClock.seconds() - _growled_at >= GROWL_APART:
+		_next_growl = randf_range(GROWL_GAP.x, GROWL_GAP.y)
+		if say(&"growl"):
+			_growled_at = PlayClock.seconds()
 	_next_groan -= delta
 	if _next_groan <= 0.0:
 		_next_groan = randf_range(GROAN_GAP.x, GROAN_GAP.y)
@@ -141,11 +188,12 @@ func _physics_process(delta: float) -> void:
 	var s := inf.infected_settings()
 	if _walked >= (s.step_length if s else 0.75):
 		_walked = 0.0
-		if _heard(STEP_RANGE):
+		if _heard(STEP_RANGE) and _room_for_step():
 			var hit := inf.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(p + Vector3(0, 0.3, 0), p + Vector3(0, -0.6, 0), 1))
 			last_step_surface = FootstepSurfaces.surface_of(get_tree(), hit)[0]
 			feet.stream = FootstepSurfaces.steps(last_step_surface)
 			feet.pitch_scale = 0.9 if s == null else clampf(0.75 + 0.15 * s.voice_pitch, 0.7, 1.0)
+			Ear.heard(feet, HUNT_STEP_DB if hunting else STEP_DB, 0.0, mouth.global_position)
 			feet.play()
 			steps_played += 1
 

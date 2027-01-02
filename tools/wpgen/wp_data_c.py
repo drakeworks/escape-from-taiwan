@@ -3162,6 +3162,22 @@ wp(id="WP-248", title="A clear view", phase="P25", priority="P1", status="COMPLE
    risks=["A new screen that is none of the three groups' and does not set is_showing_ui would have the HUD over it."],
    evidence="DEVELOPMENT_LOG 0278.", followups=["WP-249"])
 
+wp(id="WP-249", title="Sound that does not hurt", phase="P25", priority="P1", status="COMPLETE", completed_in="0279", size="M", milestone="M5",
+   deps=["WP-248"],
+   objective="Nothing over the maximum, every sound as loud as its importance, and an infected behind him heard before it strikes.",
+   context="Package 7, the last of stage 1 of FIRST_PLAYTHROUGH_PLAN.md. Loud sounds went up to 9 dB over the maximum with nothing to hold them, and the main menu was far quieter than the street (KI-120).",
+   files=["game/systems/audio/ear.gd", "default_bus_layout.tres", "game/systems/audio/weapon_audio.gd", "game/characters/infected/infected_voice.gd", "game/vehicles/vehicle_audio.gd", "game/systems/powers/fx/power_fx.gd", "game/systems/combat/combat_feedback.gd", "game/systems/weather/weather.gd", "game/world/regions/taipei/xinyi_south/garbage_truck.gd", "addons/quick_audio/Audio.gd", "tools/qa/mix_meter.gd", "tools/qa/probes/sound_probe.gd", "tools/qa/tests/test_eft_sound_mix.gd"],
+   prereqs=["None"],
+   scope=["A limiter at the end of the mix.", "Levels that count beside the ear too, for every 3D sound the game makes.", "Weapons, blows, cars, powers, steps, rain, the garbage truck and the menu balanced against speech.", "Infected: heard over the street to 15 m, growls while they hunt, a few voices of a crowd at a time, muffled by walls."],
+   excluded=["New recordings.", "The voices' own files: they are even already."],
+   steps=["Measure every situation on the running mix, as an ear hears it (LUFS).", "Find why everything near is equally loud.", "Set the levels, measure again."],
+   expected=["Nothing over -1 dB; menu and street within 6 dB; an infected behind him stands out for two seconds and more before it strikes"],
+   tech=["Godot adds the nearness of a 3D sound to volume_db and cuts at max_db (3 dB) afterwards: beside the ear volume_db means nothing. Ear.level() moves the cap with the level; Ear.heard() adds distance and walls for what starts now; Ear.follow() is for what goes on.", "Godot 4.2 has no true limiter. Its compressor takes 2.08 times every dB over the threshold, so ratio 1.92 holds the threshold exactly; AudioEffectLimiter stands behind it as a ceiling.", "tools/qa/mix_meter.gd measures loudness (BS.1770) at the end of any bus while the game runs."],
+   acceptance=["test_eft_sound_mix passes."],
+   testing=["test_eft_sound_mix and the audio, weapon, vehicle, power, weather, infected and story tests round it."],
+   risks=["A new AudioStreamPlayer3D that sets volume_db and not Ear.level() is loud beside the ear again.", "Measured, not listened to: the owner's ears decide in the playthrough."],
+   evidence="DEVELOPMENT_LOG 0279.", followups=[])
+
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
    objective="Free open-licence assets that beat what AI can make (characters, animations, materials, sounds) arrive in the project with their licences recorded, ready for the style sheet and the presentation packages.",

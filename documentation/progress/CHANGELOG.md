@@ -2,6 +2,26 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0279 – 2027-01-01 – WP-249: nothing over the top, a shot louder than a blow, infected heard from behind, walls that muffle
+
+**New**
+- You can hear an infected coming from behind before it strikes. While it hunts you it growls, and its steps are louder.
+- Walls muffle what is behind them.
+- While somebody speaks, the other sounds give way a little.
+
+**Changed**
+- Every weapon has its own loudness: a shotgun is louder than a pistol, and a pistol is louder than a bat. Before, a punch was as loud as a shotgun.
+- In a crowd of infected you hear a few of them at a time, not all at once.
+- Rain and storms are quieter. Heavy rain was as loud as somebody speaking.
+- The garbage truck's music no longer fills the whole district.
+- The main menu's music is louder, and so is the music when danger is near.
+- Your own steps can be heard.
+
+**Fixed**
+- Loud sounds no longer go over the maximum, where they distort.
+- Hits, eating, picking things up and other small sounds now follow the volume slider for sounds.
+- A light bump with the car was as loud as a hard crash, and its engine as loud standing still as at full speed.
+
 ## Version 0278 – 2027-01-01 – WP-248: bars at the lower left and only when they matter; nothing shows through a screen; the bag tells what each thing does
 
 **New**

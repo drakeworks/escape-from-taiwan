@@ -752,7 +752,7 @@ func _sing(line: String) -> void:
 	_voice.bus = VoiceLibrary.bus()
 	_voice.unit_size = 5.0
 	_voice.max_distance = 60.0
-	_voice.volume_db = -5.0
+	Ear.level(_voice, -5.0)
 	_voice.position = Vector3(0, 1.6, 0)
 	_voice.stream = s
 	chen.add_child(_voice)

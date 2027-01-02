@@ -447,7 +447,7 @@ func _speak(id: String, from: Node3D) -> bool:
 		_out3 = AudioStreamPlayer3D.new()
 		_out3.bus = VoiceLibrary.bus()
 		_out3.unit_size = 6.0
-		_out3.max_db = 3.0
+		_out3.max_db = 0.0
 		_out3.position = Vector3(0, 1.6, 0)
 		_out3.stream = stream
 		from.add_child(_out3)

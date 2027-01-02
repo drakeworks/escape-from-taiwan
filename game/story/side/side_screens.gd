@@ -124,6 +124,7 @@ func _make() -> void:
 	_tape.bus = &"World"
 	_tape.unit_size = 16.0
 	_tape.max_distance = 170.0
+	_tape.max_db = 0.0
 	van.add_child(_tape)
 	_tape.position = Vector3(0, 2.3, 0.6)
 	_engine = AudioStreamPlayer3D.new()
@@ -131,7 +132,7 @@ func _make() -> void:
 	_engine.pitch_scale = 0.62
 	_engine.bus = &"World"
 	_engine.unit_size = 4.0
-	_engine.volume_db = -8.0
+	Ear.level(_engine, -8.0)
 	van.add_child(_engine)
 	_engine.finished.connect(_engine.play)
 	_engine.play()

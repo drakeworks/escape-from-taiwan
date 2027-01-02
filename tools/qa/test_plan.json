@@ -164,9 +164,10 @@
     {
       "name": "audio",
       "title": "Audio",
-      "purpose": "The audio pass: ambience per place and the spaces sounds ring in (buses, beds, reverb); footsteps per surface; the infected's voices and steps; weapons, the car and the interface cues.",
+      "purpose": "The audio pass: ambience per place and the spaces sounds ring in (buses, beds, reverb); footsteps per surface; the infected's voices and steps; weapons, the car and the interface cues; how loud all of it is on the running mix.",
       "tests": [
         "test_eft_audio_ambience",
+        "test_eft_sound_mix",
         "test_eft_footsteps",
         "test_eft_infected_voice",
         "test_eft_audio_feedback",
@@ -447,7 +448,6 @@
     "TruckSwitch": "test_eft_first_day (the garbage truck's switch body, built by GarbageTruck)"
   },
   "exempt_autoloads": {
-    "MenuTemplateManager": "Framework menu templates (third-party base); exercised through the menus in test_menus_settings and test_eft_entry, never named.",
-    "Audio": "The quick_audio addon (third party); exercised by every sound the tests play, never named."
+    "MenuTemplateManager": "Framework menu templates (third-party base); exercised through the menus in test_menus_settings and test_eft_entry, never named."
   }
 }

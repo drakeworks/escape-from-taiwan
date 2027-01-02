@@ -46,6 +46,8 @@ func _ready() -> void:
 	if footstep_surface_detector:
 		footstep_surface_detector.surface_resolver = FootstepSurfaces.resolver(get_tree())
 		footstep_surface_detector.bus = &"World"
+		footstep_surface_detector.unit_size = 2.0      # (WP-249: his own ears are 1.6 m off: the levels below are what he hears)
+		Ear.level(footstep_surface_detector, walk_volume_db, 40.0)
 	landed.connect(_on_landed_sound)
 	# WP-092 stage 4: weapon sounds.
 	weapon_audio = WeaponAudio.new()
@@ -124,7 +126,7 @@ func _on_landed_sound(fall_speed: float) -> void:
 	var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + Vector3(0, -1.2, 0)))
 	last_land_surface = FootstepSurfaces.surface_of(get_tree(), hit)[0]
 	footstep_surface_detector.stream = FootstepSurfaces.land_stream(last_land_surface)
-	footstep_surface_detector.volume_db = clampf(-6.0 + fall_speed, -6.0, 4.0)
+	Ear.level(footstep_surface_detector, clampf(-8.0 + fall_speed, -5.0, 4.0))
 	footstep_surface_detector.play()
 
 
