@@ -16,7 +16,7 @@
 | Endings | 10 (each route good and bitter) | `Ending.TITLES` (`game/systems/endings/ending.gd`) |
 | Autoloads | 21 | `project.godot` |
 | Game classes | 192 `class_name` scripts | `game/` |
-| Functional tests | 320 in the suite, in 17 groups | `tools/qa/tests/`, `tools/qa/test_plan.json` |
+| Functional tests | 321 in the suite, in 17 groups | `tools/qa/tests/`, `tools/qa/test_plan.json` |
 
 ## 2. Test layers
 
@@ -25,7 +25,7 @@
 | Import | Every asset and script imports; 0 errors on the second pass | `godot --headless --editor --path . --quit-after 3000` | Every session; inside `run_checks.sh` and `make_checkpoint.py` |
 | Project check | Every script parses, every scene and resource loads | `tools/qa/check_project.tscn` | Full QA; every checkpoint |
 | Scene runs | 17 scenes run 600 frames without an error | `tools/qa/scenes_to_run.txt` | Full QA |
-| Functional tests | The features, each in a live tree, headless | `tools/qa/tests/test_*.gd` (320) | Each package runs its own and the related groups; the full QA runs all |
+| Functional tests | The features, each in a live tree, headless | `tools/qa/tests/test_*.gd` (321) | Each package runs its own and the related groups; the full QA runs all |
 | Plan checks | Every test grouped; every mission, region, site, route, ending and autoload named by a test; the story wired | `test_eft_test_plan`, `test_eft_story_graph` (group `plan`) | Every full QA; after adding a test, mission, route, region or autoload |
 | Load test | A test is stable under 3-way parallel load (18 runs) | `tools/qa/stress_test.sh godot <test> 6 3` | Each new or changed test with physics, AI or timing |
 | Soak | No script error in a long session with saves and loads | `tools/qa/soak/soak_runner.tscn` | Milestones (WP-043: 20 minutes; WP-126: 30 minutes) |

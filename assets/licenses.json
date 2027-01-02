@@ -520,7 +520,7 @@
    "paths": [
     "assets/Audio/Story/*"
    ],
-   "source": "Synthesised by tools/audio/make_story.py (WP-212)",
+   "source": "Synthesised by tools/audio/make_story.py (WP-212; the busy tone, the mop and the cup: WP-258)",
    "author": "Escape from Taiwan project",
    "licence": "Project-owned"
   },

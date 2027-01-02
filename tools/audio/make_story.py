@@ -5,8 +5,9 @@ hits (assets/open/sounds) in a steel box.
 - line_cut: the line gone: a click, a breath of carrier, and the network's three falling tones;
 - ship_horn, lamp_clack, shutter_up, coffee, cabin: what is heard in the endings (EndFilm): a ship leaving, a strip light's starter, the
   shop's shutter, its coffee machine, and six seconds of a light aircraft from within;
+- busy_tone, mop, cup_down: the last shift (WP-258): an engaged line out of a handset, a wet mop to and fro over tiles for three seconds, a paper bowl set down;
 - truck_bang: a fist on the inside of a catering truck's door, in a hurry; truck_door: the door run up on its rollers.
-Mono 22.05 kHz, Ogg Vorbis. Seeded. Usage (project root): python3 tools/audio/make_story.py
+Mono 22.05 kHz, Ogg Vorbis. Seeded. Usage (project root): python3 tools/audio/make_story.py [names]
 """
 import os, sys
 import numpy as np
@@ -77,9 +78,32 @@ def cabin(r):
     return np.tanh(1.2 * k) * .8 + body * .5
 
 
-SOUNDS = {"phone_ring": ring_, "line_cut": cut, "truck_bang": bang, "truck_door": door, "ship_horn": horn, "lamp_clack": clack, "shutter_up": shutter, "coffee": coffee, "cabin": cabin}
+def busy(r):
+    """Half a second on, half a second off (480 and 620 Hz), as thin as an earpiece held away from the ear; the handset taken off first."""
+    N = 4.6; t = t_(.5); e = np.minimum(1, np.minimum(t, .5 - t) / .006); tone = np.tanh(1.5 * (np.sin(2 * np.pi * 480 * t) + np.sin(2 * np.pi * 620 * t))) * e
+    lift = mix((bp(noise(r, .05), 900, 5000) * np.exp(-70 * t_(.05)), 1.0), (at(ring(r, 410, [1.0, 2.4, 4.1], .06, 70), .0, .08), .5)); x = mix(*[(at(tone, .55 + k, N), .5) for k in range(4)], (at(bp(noise(r, 3.9), 400, 3000), .35, N), .012))
+    return mix((bp(x, 420, 3300), 1.0), (at(lift, .05, N), .5))
+
+
+def mopping(r):
+    """Six strokes of wet cords over tiles, and the drops between them."""
+    N = 3.2; out = []
+    for k in range(6):
+        d = .42 + .05 * r.random(); t = t_(d); s = np.sin(np.pi * t / d) ** 1.3; rub = bp(noise(r, d), 260 + 60 * (k % 2), 2100) * s; wet = hp(noise(r, d), 2600) * s * (.5 + .5 * (bp(noise(r, d), 20, 60) > .0))
+        out += [(at(rub, .06 + k * .505, N), .8 + .15 * r.random()), (at(wet, .06 + k * .505, N), .20)]
+        for _ in range(3): q = t_(.035); f = r.uniform(900, 2300); out.append((at(np.sin(2 * np.pi * f * q * (1 + 6 * q)) * np.exp(-90 * q), min(N - .05, .1 + k * .505 + r.uniform(0, .45)), N), .05))
+    return lp(mix(*out), 6500)
+
+
+def cup(r):
+    """A paper bowl of dry noodles on a shelf's sheet steel."""
+    N = .28; return mix((lp(ring(r, 205, [1.0, 1.9, 3.1], .16, 42), 1600), .8), (bp(noise(r, .07), 700, 4200) * np.exp(-55 * t_(.07)), .55), (at(bp(noise(r, .09), 1800, 6500) * np.exp(-40 * t_(.09)), .035, N), .18), (np.zeros(int(N * SR)), 1))
+
+
+SOUNDS = {"phone_ring": ring_, "line_cut": cut, "truck_bang": bang, "truck_door": door, "ship_horn": horn, "lamp_clack": clack, "shutter_up": shutter, "coffee": coffee, "cabin": cabin, "busy_tone": busy, "mop": mopping, "cup_down": cup}
 
 if __name__ == "__main__":
     for i, (name, fn) in enumerate(SOUNDS.items()):
+        if sys.argv[1:] and name not in sys.argv[1:]: continue
         out = os.path.join(ROOT, "assets/Audio/Story", name + ".ogg"); os.makedirs(os.path.dirname(out), exist_ok=True); x = fn(np.random.default_rng(21200 + i)); e = int(.02 * SR); x[-e:] *= 1.0 if name == "cabin" else np.linspace(1, 0, e); write(out, x)
-    print("%d sounds" % len(SOUNDS))
+    print("%d sounds" % (len(sys.argv[1:]) or len(SOUNDS)))

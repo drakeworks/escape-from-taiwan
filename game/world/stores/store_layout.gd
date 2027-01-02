@@ -45,6 +45,9 @@ extends Resource
 @export var in_building : bool = false
 ## Downtown stores (WP-114) get the window seating corner whatever the brand's seating density.
 @export var seating_corner : bool = false
+## A shelf module (rows from the -x side, modules from the front, the two sides) whose lowest board is left empty, to be filled in the story
+## (WP-258); where the board is: the store's meta "bare_shelf". -1: none.
+@export var bare_shelf : int = -1
 
 @export_group("Outbreak state")
 ## Stock share when built in the outbreak state.

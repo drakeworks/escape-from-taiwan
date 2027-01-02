@@ -3167,6 +3167,17 @@ The user's M1 manual checklist; then M2 planning.
 - **Checked:** every file, test, line, function and flag the packages name exists or is marked new; no package waits for itself; each fix compared with its approved wording.
 - **Tests:** test_eft_records passes, run with the documents in a small project of its own, because this folder's import cache was missing. Nothing else ran: no game file changed.
 
+## 0286 – 2027-01-02 – WP-258 (D-322)
+
+- **What:** WP-258, the first package of the review's fix plan (fix 6; step 1, "before new players try it").
+- **Measured with a robot that uses the player's own keys and follows the marker:** never more than 13.9 s without something to do; the porter turns after 78.7 s (0285: 89 s). Hands off: 99 s, and the scene still goes on by itself.
+- **Code:** `prologue_job.gd` (one job: looked at, held, done), `prologue_shift.gd` (the shop's jobs), `famiway_prologue.gd` (when each is offered), `from_step` and `until_step` in `mission_objective.gd`, `marked_objective()` in the mission manager.
+- **Found on the way:** the search bar (KI-139); the kiosk was looked up wrongly, so its news came from the door and Mr. Wu would have stood in it, in the porter's way; the character 故障 was missing from the sign font (built anew, 827 characters).
+- **The story robot found two more:** whoever rang at once was told to take the umbrella before it could be taken, and its box lay inside the shop's wall for a look from the side. After that the list would have said "Stop the porter" while he was still himself. Put right: the umbrella is there as soon as he has rung, and the step in between is "Stay behind the counter".
+- **Tests:** test_eft_prologue_jobs is new (321 now): with keys, in another order, hands off. It, the five story tests round it and 22 surrounding ones pass; the full QA was not run. The story robot plays the new opening without a problem.
+- **Looked at in pictures:** every job and its things, the tracker with the indented list, the guests in their places.
+- **Not tested:** how it sounds (three new sounds, made by our own tool) and whether it is fun; that needs a person.
+
 ## 0285 – 2027-01-02 – WP-255
 
 - **What:** package 13, stage 3 of the first playthrough plan: the full QA, for the first time since 0270, and a new Mac app.

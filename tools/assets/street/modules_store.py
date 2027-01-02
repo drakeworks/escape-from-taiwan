@@ -61,7 +61,7 @@ def st_counter(i):
     i.box(.10, .11, .15, "black", (.76, 1.045, -.12), bevel=.012, segs=1); i.box(.075, .002, .05, "paper", (.76, 1.115, -.08), (-24, 0, 0), 0); i.box(.09, .04, .13, "shopgrey", (.18, 1.01, .22), bevel=.008, segs=1); i.box(.06, .10, .035, "black", (.12, 1.10, -.05), (-20, 0, 0), .010, 1); i.tube([(.12, 1.05, -.06), (.16, 1.0, -.14), (.26, .995, -.16)], .005, "black", 5)
     i.box(.16, .22, .002, "paper", (1.10, .62, .3905), (0, 0, 2), 0)
     # tea eggs in their pot
-    i.lathe([(.15, 0), (.17, .02), (.175, .17), (.185, .18)], "steel_i", (-.55, .990, 0), seg=20); i.cyl(.168, .012, "broth_t", (-.55, 1.135, 0), seg=18, bevel=0); [i.blob(.052, .044, .044, "tea_egg", (-.55 + math.cos(a) * q, 1.146, math.sin(a) * q), nu=8, nv=6) for a, q in ((.2, .10), (1.3, .11), (2.4, .09), (3.5, .11), (4.7, .10), (5.6, .05), (0, 0))]; i.rod((-.45, 1.12, .05), (-.32, 1.30, .14), .007, "steel_i", 5, 0); i.lathe([(.18, 0), (.10, .035), (0, .045)], "glass_st", (-.72, 1.02, -.24), (68, 0, 0), 18); i.box(.20, .12, .005, T, (-.55, 1.06, .20), (-10, 0, 0), 0); i.box(.17, .035, .002, "shopwhite", (-.55, 1.07, .2025), (-10, 0, 0), 0)
+    i.lathe([(.15, 0), (.17, .02), (.175, .17), (.185, .18), (.170, .176), (.166, .10), (0, .10)], "steel_i", (-.55, .990, 0), seg=20); i.cyl(.166, .012, "broth_t", (-.55, 1.135, 0), seg=18, bevel=0); [i.blob(.052, .044, .044, "tea_egg", (-.55 + math.cos(a) * q, 1.146, math.sin(a) * q), nu=8, nv=6) for a, q in ((.2, .10), (1.3, .11), (2.4, .09), (3.5, .11), (4.7, .10), (5.6, .05), (0, 0))]; i.rod((-.45, 1.12, .05), (-.32, 1.30, .14), .007, "steel_i", 5, 0); i.lathe([(.178, 0), (.184, .006), (.176, .014), (.10, .030), (0, .038)], "steel_i", (-.97, .990, -.17), seg=20); i.cyl(.020, .028, "black", (-.97, 1.040, -.17), seg=10, bevel=.005); i.box(.20, .12, .005, T, (-.55, 1.06, .20), (-10, 0, 0), 0); i.box(.17, .035, .002, "shopwhite", (-.55, 1.07, .2025), (-10, 0, 0), 0)
     # a lucky cat, straws, a box for coins, bags
     i.blob(.11, .13, .10, "clinwhite", (-1.02, 1.05, .10), p=2.4, nu=12, nv=8); i.blob(.095, .085, .085, "clinwhite", (-1.02, 1.145, .11), p=2.2, nu=11, nv=8); [i.blob(.026, .035, .015, "clinwhite", (-1.02 + s * .030, 1.19, .11), nu=6, nv=5) for s in (-1, 1)]; i.blob(.030, .10, .030, "clinwhite", (-.965, 1.165, .13), (0, 0, -10), nu=7, nv=6); i.box(.07, .014, .075, "vermil", (-1.02, 1.103, .11), bevel=.004, segs=1); i.cyl(.018, .010, "goldleaf", (-1.02, 1.085, .155), (90, 0, 0), 9, 0); [i.cyl(.006, .004, "black", (-1.02 + s * .018, 1.150, .1515), (90, 0, 0), 6, 0) for s in (-1, 1)]
     i.box(.12, .13, .10, "acryl", (-.20, 1.055, .24), bevel=.004, segs=1); i.box(.09, .05, .002, "vermil", (-.20, 1.06, .2915), bevel=0); i.lathe([(.045, 0), (.05, .13), (.046, .13), (.04, .01), (0, .01)], "acryl", (1.10, .990, .20), seg=12); [i.rod((1.10 + math.cos(k) * .025, 1.0, .20 + math.sin(k) * .025), (1.10 + math.cos(k) * .035, 1.21, .20 + math.sin(k) * .035), .004, ("clinwhite", "vermil", "green")[k % 3], 4, 0) for k in range(9)]
@@ -154,3 +154,58 @@ def st_parcels(i):
             else: i.blob(w, h * .7, d * .8, ("clingrey", "tag", "black")[int(g.integers(0, 3))], (c, y + .010 + h * .35, .16 - d * .4), p=3, rough=.008, nu=10, nv=6)
             i.box(min(w * .7, .12), min(h * .5, .08), .002, "clinwhite", (c, y + .010 + h * .45, .170), bevel=0); [i.box(.004, .025, .001, "black", (c - .03 + k * .009, y + .010 + h * .42, .1715), bevel=0) for k in range(7)] if not FAR(i) else None
             x += w + g.uniform(.01, .05)
+
+
+# --- the last shift (WP-258): what Zhen works with while they talk
+@module("st_mop")   # a mop along y, its cords' ends at 0, 1.42 long
+def st_mop(i):
+    i.rod((0, .26, 0), (0, 1.38, 0), .0125, "blue", 9, 0); i.cyl(.0155, .07, "black", (0, 1.385, 0), seg=10, bevel=.004); i.box(.17, .035, .045, "shopgrey", (0, .265, 0), bevel=.008, segs=1); i.cyl(.020, .08, "shopgrey", (0, .315, 0), seg=10, bevel=.003)
+    g = np.random.default_rng(258); n = 11 if FAR(i) else 72; i.blob(.17, .10, .075, "cloth_grey", (0, .215, 0), nu=10, nv=6)
+    for k in range(n):      # cords out to every side of it, down and along the floor
+        x = (-.5 + (k % 12 + .5) / 12) * .155; t = k * 2.39996 + g.uniform(-.2, .2); o = g.uniform(.05, .145); dx, dz = math.cos(t) * o, math.sin(t) * o
+        i.tube([(x, .268, math.copysign(.012, dz)), (x + dx * .45, .19 + g.uniform(-.02, .02), dz * .55), (x + dx * .85, .075, dz * .95), (x + dx * 1.1, .010, dz * 1.2), (x + dx * 1.3, .008, dz * 1.45)], .0088 if not FAR(i) else .017, ("cloth_white", "cloth_grey", "cloth_white", "shopgrey")[k % 4], 5)
+
+
+@module("st_bucket")   # its bucket on castors, .48 x .62 x .32, the wringer on one end, grey water in it
+def st_bucket(i):
+    Y = "yellow"; i.slab([(-.20, .07), (.20, .07), (.235, .37), (-.235, .37)], .25, Y, "z", (0, 0, 0), bevel=.02, segs=2); i.box(.42, .004, .22, "water", (0, .373, 0), bevel=0)
+    [i.box(.48, .022, .022, Y, (0, .378, s * .130), bevel=.006, segs=1) for s in (-1, 1)]; [i.box(.022, .022, .26, Y, (s * .235, .378, 0), bevel=.006, segs=1) for s in (-1, 1)]
+    [(i.cyl(.030, .022, "rubber", (sx * .16, .030, sz * .10), (0, 0, 90), 12, .003), i.box(.03, .04, .03, "shopgrey", (sx * .16, .065, sz * .10), bevel=0)) for sx in (-1, 1) for sz in (-1, 1)]
+    i.slab([(.045, .36), (.235, .36), (.255, .60), (.025, .60)], .23, "shopgrey", "z", bevel=.010, segs=1); [i.box(.012, .17, .006, "black", (.075 + k * .030, .48, .1175), bevel=0) for k in range(5)]; i.box(.17, .004, .17, "black", (.14, .602, 0), bevel=0)
+    i.cyl(.016, .030, "steel_i", (.14, .54, -.125), (90, 0, 0), 10, .003); i.rod((.14, .54, -.134), (.33, .78, -.134), .010, "steel_i", 7, 0); i.cyl(.016, .10, "black", (.348, .803, -.134), (0, 0, -38), 9, .004); i.tube([(-.235, .36, -.10), (-.33, .50, -.10), (-.33, .50, .10), (-.235, .36, .10)], .008, "steel_i", 6)
+
+
+@module("st_wetsign")   # the folding board for a wet floor, .30 x .62 x .32: a triangle, and somebody slipping in it
+def st_wetsign(i):
+    for s in (-1, 1):
+        c, a = math.cos(math.radians(13)), math.sin(math.radians(13)); P = lambda x, y, o=.0075: (x, y * c - s * 0 - o * a, s * (.148 - y * a + o * c)); r = (-13 * s, 0 if s > 0 else 180, 0)
+        i.box(.30, .62, .012, "yellow", (0, .31 * c, s * (.148 - .31 * a)), (-13 * s, 0, 0), .006, 1)
+        T3 = [(-.105, .20), (.105, .20), (0, .385)]; [i.rod(P(*T3[k]), P(*T3[(k + 1) % 3]), .0065, "black", 5, 0) for k in range(3)]
+        i.blob(.030, .030, .012, "black", P(-.012, .325), nu=8, nv=6); [i.rod(P(*a_), P(*b_), .0075, "black", 5, 0) for a_, b_ in (((-.008, .307), (.018, .262)), ((.018, .262), (.052, .272)), ((.018, .262), (-.022, .232)), ((-.004, .300), (.034, .306)), ((-.004, .300), (-.040, .285)))]
+        [i.box(.18 - k * .05, .014, .004, "black", P(0, .150 - k * .032), (-13 * s, 0, 0), 0) for k in range(2)]
+    i.cyl(.012, .28, "yellow", (0, .606, 0), (0, 0, 90), 9, .002)
+
+
+@module("st_carton")   # a delivery carton cut open, .46 x .22 x .36, its flaps out; what is in it lies on y .03
+def st_carton(i):
+    K_ = "card"; i.box(.46, .010, .36, K_, (0, .006, 0), bevel=0); [i.box(.46, .21, .007, K_, (0, .11, s * .177), bevel=.001, segs=1) for s in (-1, 1)]; [i.box(.007, .21, .35, K_, (s * .227, .11, 0), bevel=.001, segs=1) for s in (-1, 1)]
+    [i.box(.44, .005, .15, K_, (0, .198, s * .247), (s * 14, 0, 0), .001, 1) for s in (-1, 1)]; [i.box(.14, .005, .33, K_, (s * .290, .190, 0), (0, 0, -s * 20), .001, 1) for s in (-1, 1)]; i.box(.20, .05, .002, "vermil", (-.08, .13, .1820), bevel=0); i.box(.10, .012, .002, "black", (.12, .15, .1820), bevel=0); i.box(.10, .012, .002, "black", (.12, .125, .1820), bevel=0); i.box(.045, .10, .002, "tape_pack" if "tape_pack" in M else "paper", (0, .15, -.1820), bevel=0)
+
+
+@module("st_wallphone")   # a telephone on the wall (behind at z 0), its middle at y 0: .23 x .25 x .09, the handset on its hook, the cord down and up again
+def st_wallphone(i):
+    C = "cream"; i.box(.20, .24, .050, C, (.015, 0, .026), bevel=.012, segs=2); i.box(.105, .125, .006, "shopgrey", (.055, -.035, .053), bevel=.003, segs=1); [i.box(.024, .020, .008, "shopwhite", (.055 + (k % 3 - 1) * .032, .010 - (k // 3) * .029, .058), bevel=.002, segs=1) for k in range(12)]
+    i.box(.10, .030, .004, "vermil", (.055, .075, .053), bevel=0); [i.box(.008, .016, .003, "shopwhite", (.055 + (k - 1) * .016, .075, .056), bevel=0) for k in range(3)]; i.box(.05, .018, .03, C, (-.060, .078, .055), bevel=.004, segs=1)
+    i.tube([(-.062, .085, .078), (-.062, .045, .100), (-.062, -.045, .100), (-.062, -.085, .078)], .0135, C, 9); [i.cyl(.027, .030, C, (-.062, s * .088, .070), (90, 0, 0), 14, .006) for s in (-1, 1)]
+    n = 28 if FAR(i) else 84; i.tube([(-.062 + .05 * t + math.cos(t * 2 * math.pi * 13) * .009, -.10 - .17 * math.sin(math.pi * t), .050 + math.sin(t * 2 * math.pi * 13) * .009) for t in np.linspace(0, 1, n)], .0026, C, 4)
+
+
+@module("st_paper")   # yesterday's newspaper, folded: .27 x .20 lying, the headline up
+def st_paper(i):
+    [i.box(.27 - k * .004, .0045, .20 - k * .003, "paper", (0, .003 + k * .0042, k * .0008), (0, k * .8, 0), .001, 1) for k in range(4)]; y = .0182; i.box(.235, .0008, .020, "vermil", (0, y, -.078), (0, 2.4, 0), 0); i.box(.22, .0008, .016, "black", (-.004, y, -.050), (0, 2.4, 0), 0); i.box(.10, .0008, .075, "grey", (-.062, y, .010), (0, 2.4, 0), 0)
+    [i.box(.105 - (k % 4 == 3) * .04, .0008, .0035, "grey_dark", (.062 - (k % 4 == 3) * .02, y, -.022 + k * .0092), (0, 2.4, 0), 0) for k in range(11)]; [i.box(.10, .0008, .0035, "grey_dark", (-.062, y, .060 + k * .0092), (0, 2.4, 0), 0) for k in range(3)]
+
+
+@module("st_eggs")   # two tea eggs in a paper cup: .10 x .10
+def st_eggs(i):
+    i.lathe([(.036, 0), (.050, .062), (.052, .064), (.047, .060), (.034, .012), (0, .012)], "shopwhite", seg=16); i.lathe([(.0455, .030), (.0488, .046)], "blue", seg=16); [i.blob(.050, .058, .050, "tea_egg", (s * .019, .062, s * .009), (12 * s, 0, 18 * s), nu=11, nv=8) for s in (-1, 1)]

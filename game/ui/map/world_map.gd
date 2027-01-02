@@ -280,7 +280,7 @@ func objective_node() -> Node3D:
 	var mm := get_node_or_null(^"/root/MissionManager")
 	if mm == null or mm.tracked == &"":
 		return null
-	var o : MissionObjective = mm.current_objective(mm.tracked)
+	var o : MissionObjective = mm.marked_objective(mm.tracked)
 	if o == null:
 		return null
 	return ObjectivePlaces.find(get_tree(), o.marker_key())

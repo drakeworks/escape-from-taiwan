@@ -129,6 +129,9 @@ func run() -> void:
 	await seconds(fridge.search_time * 0.5)
 	check(fridge.is_searching and bar.visible and bar.fraction() > 0.2 and bar.fraction() < 0.8 and !iface.is_inventory_open,
 		"searching: HUD bar at %.0f %%, inventory not open yet" % (bar.fraction() * 100.0))
+	var room := hud.get_viewport().get_visible_rect().size as Vector2
+	check(absf(bar.shown_at().get_center().x - room.x * 0.5) < 3.0 and bar.shown_at().position.y > room.y * 0.5 and bar.shown_at().end.y < room.y * 0.72,
+		"the bar stands under the crosshair, not in a corner (KI-139: %s in %s)" % [bar.shown_at(), room])
 	check(heard.size() == 1 and is_equal_approx(heard[0][1], fridge.noise_radius), "the fridge's search makes noise (radius %.0f m) heard by noise listeners" % fridge.noise_radius)
 	await wait_until(func(): return fridge.searched, fridge.search_time + 2.0)
 	await frames(3)

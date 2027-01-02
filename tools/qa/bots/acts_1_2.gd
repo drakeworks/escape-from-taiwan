@@ -67,7 +67,17 @@ func act1() -> void:
 			return
 		await step(&"a1_prologue", &"serve", func():
 			await use(get_tree().current_scene.tea), {"save": false, "mid": 0})
-		await step(&"a1_prologue", &"shift", func(): pass, {"save": false, "mid": 0, "time": 200.0})
+		var shift = get_tree().current_scene.shift      # the jobs, in the order of the list (WP-258)
+		await step(&"a1_prologue", &"coffee", func(): await use(shift.coffee), {"save": false, "mid": 0})
+		await step(&"a1_prologue", &"mop", func(): await use(shift.mop), {"save": false, "mid": 0})
+		await step(&"a1_prologue", &"lock", func(): await use(get_tree().current_scene.back_door), {"save": false, "mid": 0})
+		await step(&"a1_prologue", &"noodles", func():
+			if !shift.carton.carried():
+				await use(shift.carton.lying)
+			await use(shift.shelf), {"save": false, "mid": 0})
+		await step(&"a1_prologue", &"eggs", func(): await use(shift.eggs), {"wait": 200.0, "save": false, "mid": 0})
+		await step(&"a1_prologue", &"call", func(): await use(shift.phone), {"wait": 60.0, "save": false, "mid": 0})
+		await step(&"a1_prologue", &"arm", func(): await use(shift.umbrella), {"wait": 60.0, "save": false, "mid": 0})
 		await step(&"a1_prologue", &"porter", func(): await infected_down(), {"wait": 200.0, "save": false, "mid": 0})
 		await step(&"a1_prologue", &"shutter", func():
 			await wait_until(func(): return get_tree().current_scene.stage == "shutter" and !speaking(), 40.0)

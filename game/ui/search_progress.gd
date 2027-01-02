@@ -1,6 +1,7 @@
 class_name EFTSearchProgress
 extends Control
-## HUD bar for searching loot containers (WP-015). LootContainer calls the "eft_search_ui" group.
+## HUD bar for searching loot containers (WP-015), and for work that takes a moment (WP-258: PrologueJob, with words of its own in "bar_text").
+## They call the "eft_search_ui" group.
 
 var _bar : ProgressBar
 var _label : Label
@@ -10,8 +11,11 @@ var _container : Node
 func _ready() -> void:
 	add_to_group("eft_search_ui")
 	mouse_filter = MOUSE_FILTER_IGNORE
-	set_anchors_preset(PRESET_CENTER)
-	position = Vector2(-110, 60)
+	set_anchors_preset(PRESET_CENTER)      # under the crosshair (KI-139: "position" counts from the corner; until 0286 the bar lay half outside the window, top left)
+	offset_left = -110.0
+	offset_right = 110.0
+	offset_top = 60.0
+	offset_bottom = 100.0
 	var v := VBoxContainer.new()
 	v.custom_minimum_size = Vector2(220, 0)
 	add_child(v)
@@ -36,7 +40,7 @@ func _ready() -> void:
 
 func on_search_progress(container: Node, fraction: float) -> void:
 	_container = container
-	_label.text = "Searching %s…" % container.inventory_name
+	_label.text = String(container.get("bar_text")) if container.get("bar_text") else "Searching %s…" % container.inventory_name
 	_bar.value = fraction
 	visible = true
 
@@ -50,3 +54,8 @@ func on_search_ended(container: Node, _completed: bool) -> void:
 ## Value shown (for tests).
 func fraction() -> float:
 	return _bar.value
+
+
+## Where it is drawn (for tests).
+func shown_at() -> Rect2:
+	return _label.get_global_rect().merge(_bar.get_global_rect())

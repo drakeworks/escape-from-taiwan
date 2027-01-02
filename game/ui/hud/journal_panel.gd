@@ -168,8 +168,8 @@ func _show_mission(row: int, id: StringName) -> void:
 	var lines := [def.description, ""]
 	for o in def.objectives:
 		var done : bool = mm.is_objective_done(id, o.id)
-		if done or !def.sequential or o.optional or o == mm.current_objective(id):   # later steps stay hidden, as on the screen
-			lines.append(("✓ " if done else "• ") + o.text)
+		if done or !def.sequential or (o.optional and mm.is_listed(id, o)) or o == mm.current_objective(id):   # later steps stay hidden, as on the screen
+			lines.append(("    " if def.sequential and o.optional and o.from_step != &"" else "") + ("✓ " if done else "• ") + o.text)
 	lines.append("")
 	lines.append("Shown on the screen and the map.")
 	_text.text = "\n".join(lines)

@@ -20,6 +20,11 @@ var hold := ARMS
 var hold_yaw := 0.0
 ## Zhen cannot run with it.
 var slow := false
+## false: only as long as this scene lasts, and no flag of the story's (WP-258).
+var kept := true
+## Called with what is shown, in his hands or lying there: to put something in it (WP-258).
+var dress : Callable
+var _place : Variant = false
 var held : Node3D
 var lying : StaticBody3D
 var _t := 0.0
@@ -43,7 +48,17 @@ func mm() -> Node:
 
 
 func where() -> Variant:
+	if !kept:
+		return _place
 	return mm().get_flag(key, false) if mm() else false
+
+
+func _put(w: Variant) -> void:
+	if kept:
+		mm().set_flag(key, w)
+	else:
+		_place = w
+		sync.call_deferred()
 
 
 func carried() -> bool:
@@ -52,12 +67,12 @@ func carried() -> bool:
 
 
 func take() -> void:
-	mm().set_flag(key, true)
+	_put(true)
 	picked_up.emit()
 
 
 func gone() -> void:
-	mm().set_flag(key, false)
+	_put(false)
 
 
 ## Down at Zhen's feet, on whatever is there.
@@ -77,7 +92,7 @@ func set_down() -> void:
 
 
 func put_at(at: Vector3) -> void:
-	mm().set_flag(key, [snappedf(at.x, 0.01), snappedf(at.y, 0.01), snappedf(at.z, 0.01)])
+	_put([snappedf(at.x, 0.01), snappedf(at.y, 0.01), snappedf(at.z, 0.01)])
 	put_down.emit()
 
 
@@ -100,6 +115,10 @@ func sync() -> void:
 		var at := Vector3(w[0], w[1], w[2])
 		lying = StoryKit.prop(region, "Carried_" + key, at + Vector3(0, box.y * 0.5, 0), words, StringName(key), func(_pic): take(), part, box)
 		lying.collision_layer = 3
+		if dress.is_valid():
+			for c in lying.get_children():
+				if c is MultiMeshInstance3D:
+					dress.call(c)
 	elif carried():
 		var cam := _camera()
 		if cam:
@@ -108,6 +127,8 @@ func sync() -> void:
 			cam.add_child(held)
 			held.position = hold
 			held.rotation.y = hold_yaw
+			if dress.is_valid():
+				dress.call(held)
 			for c in held.find_children("*", "GeometryInstance3D", true, false) + [held]:
 				if c is GeometryInstance3D:
 					(c as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -161,6 +182,6 @@ func _process(delta: float) -> void:
 		var pic := _pic()
 		if pic and pic.get("equipped_wieldable_item") != null and pic.get("is_changing_wieldables") != true and _t > 1.5:
 			down()   # he wants his hands
-		elif !_said and _t > 1.0:
+		elif !_said and _t > 1.0 and full != "":
 			_said = true
 			StoryKit.hint(get_tree(), "%s Taking out a weapon sets it down." % full)

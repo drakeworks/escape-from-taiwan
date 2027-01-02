@@ -66,7 +66,7 @@ pack(id="WP-257", title="Act 1: one trip to the shops instead of three", phase="
    testing=["test_eft_act1_day1, test_eft_mission_supply_run, test_eft_save_fixtures, test_eft_chapters, and the story tests."],
    risks=["Ah-Hui says in the store that she is coming (`a1_supply.04`), and Kao speaks of her back before that: check that he can know she is alive, or let him ask for \"somebody's back\"."])
 
-pack(id="WP-258", title="The last shift: work to do while they talk", phase="P17", priority="P0", size="M", deps=["D-330", "FIRST_PLAYTHROUGH_PLAN.md package 5"],
+pack(id="WP-258", status="COMPLETE", completed_in="0286", evidence="DEVELOPMENT_LOG 0286.", title="The last shift: work to do while they talk", phase="P17", priority="P0", size="M", deps=["D-330", "FIRST_PLAYTHROUGH_PLAN.md package 5"],
    objective="The opening is a shift the player works, not a conversation the player watches.",
    context="Fixes 2 and 6. The controls, the first task within 15 seconds and the umbrella in the hand are FIRST_PLAYTHROUGH_PLAN.md package 5 and are not repeated here. This package fills the rest: about 84 seconds in `FamiWayPrologue._shift()` and `_ah_hui()`, with no step in the tracker until the porter turns.",
    files=["game/story/prologue/famiway_prologue.gd", "game/story/prologue/prologue_control.gd", "game/missions/act1/a1_prologue.tres", "game/world/stores/layouts/famiway_residential.tres"],

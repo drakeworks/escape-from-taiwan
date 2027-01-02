@@ -1,5 +1,5 @@
 extends StaticBody3D
-## The FamiWay's back door in the prologue (WP-071): home, once the store is shut.
+## The FamiWay's back door in the prologue (WP-071): home, once the store is shut. Locked by Zhen during the shift (WP-258), it opens from the inside all the same.
 
 signal object_state_updated(interaction_text: String)
 
@@ -14,6 +14,11 @@ func _ready() -> void:
 		if c is InteractionComponent:
 			interaction_nodes.append(c)
 	object_state_updated.emit(interaction_text)
+
+
+func say(text: String) -> void:
+	interaction_text = text
+	object_state_updated.emit(text)
 
 
 ## WP-213: it falls shut behind those who have gone.

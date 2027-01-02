@@ -184,7 +184,12 @@ func is_objective_active(id: StringName, objective_id: StringName) -> bool:
 	if !def.sequential:
 		return true
 	var o := def.objective(objective_id)
-	return o.optional or current_objective(id) == o
+	return is_listed(id, o) if o.optional else current_objective(id) == o
+
+
+## Whether the optional step [param o] belongs to the part of the mission that is being played (WP-258).
+func is_listed(id: StringName, o: MissionObjective) -> bool:
+	return (o.from_step == &"" or is_objective_done(id, o.from_step)) and (o.until_step == &"" or !is_objective_done(id, o.until_step))
 
 
 ## First open non-optional objective (the HUD marks it), or null.
@@ -196,6 +201,17 @@ func current_objective(id: StringName) -> MissionObjective:
 		if !o.optional and !is_objective_done(id, o.id):
 			return o
 	return null
+
+
+## The step whose place is shown on the screen and the map: the current one, or, while that has no place, the first open one of the jobs that belong
+## to this part of the mission (WP-258).
+func marked_objective(id: StringName) -> MissionObjective:
+	var cur := current_objective(id)
+	if cur and cur.marker_key() == &"":
+		for o in definition(id).objectives:
+			if o.optional and o.from_step != &"" and o.marker_key() != &"" and is_objective_active(id, o.id):
+				return o
+	return cur
 
 
 func player() -> Node:
@@ -447,6 +463,9 @@ func _activate(id: StringName, late: bool) -> void:
 	if !_watchers.has(id):
 		_watchers[id] = {}
 	for o in def.objectives:
+		if o.optional and def.sequential and _watchers[id].has(o.id) and !is_listed(id, o):
+			_watchers[id][o.id].stop()      # its part of the mission is over
+			_watchers[id].erase(o.id)
 		if _watchers[id].has(o.id) or !is_objective_active(id, o.id):
 			continue
 		var w = o.create_watcher(self, id)   # ObjectiveWatcher (untyped: autoload parses before the class cache exists)

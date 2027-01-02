@@ -777,6 +777,9 @@ func _shelf_unit(c: Vector3, rot: Vector3, stocked: bool, tilt := 0.0) -> void:
 	if stocked:
 		var list := StoreGoods.of(_kinds(_module_index), String(brand.id))
 		for y : float in SHELF_LEVELS:
+			if y == SHELF_LEVELS[0] and layout.bare_shelf >= 0 and _module_index - 1 == layout.bare_shelf:
+				store.set_meta(&"bare_shelf", Transform3D(basis, c + Vector3(0, y + 0.011, 0)))
+				continue
 			_row(list, c + Vector3(0, y + 0.011, 0) + fwd * 0.005, basis, SHELF.x * 0.96, 0.34, 0.36, stock)
 	_record("shelf", SHELF)
 

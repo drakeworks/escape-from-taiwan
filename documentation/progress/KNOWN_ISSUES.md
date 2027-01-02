@@ -97,6 +97,7 @@
 
 ## Resolved
 
+- **KI-139** The bar that shows how long a search takes lay half outside the top left corner of the window instead of under the crosshair. test_eft_loot – version 0286 (WP-258).
 - **KI-138** At the end of Act 3 Maya, the infirmary and the papers for the ship were now and then missing in Keelung until the next load: the routes had begun Act 4's first missions a moment before Keelung looked, and it took that for its own work done. test_eft_act3_lastship – version 0285 (WP-255).
 - **KI-137** Whoever had a weapon in his hands drove with it in front of the windscreen, and could aim it: getting in hid it once, and the weapon's own code showed it again at the next picture. test_eft_car – version 0284 (WP-254).
 - **KI-136** The zoom keys did nothing with a weapon in the hands: its control of the view was written back at every picture. test_eft_settings – version 0284 (WP-254).

@@ -2,6 +2,21 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0286 – 2027-01-02 – WP-258: the opening is a shift the player works
+
+**Added**
+- The last shift at the FamiWay is work now: hang a sign on the broken coffee machine, mop the floor by the door, lock the back door, fill the noodle shelf, put the umbrella away, hand Ah-Hui her tea eggs, ring for an ambulance, take the big umbrella. Each job takes a few seconds and can be left undone.
+- New things in the shop: a mop and bucket, a wet floor sign, a carton of noodles, a wall telephone, a newspaper, tea eggs that can be seen in their pot.
+- Ting takes her noodles to the window, and Mr. Wu reads the news at the kiosk.
+
+**Changed**
+- Jobs that belong to one part of a mission stand indented under it in the tracker, the journal and on the map.
+- The mission's text no longer says beforehand what will happen to the porter.
+
+**Fixed**
+- The bar that shows how long a search takes lay half outside the top left corner of the window, everywhere in the game. It is under the crosshair now (KI-139).
+- The kiosk's news came from the shop's doorway instead of the kiosk.
+
 ## Version 0285 – 2027-01-02 – WP-255: the full test, the faults it found put right, and a new Mac app
 
 **Fixed**

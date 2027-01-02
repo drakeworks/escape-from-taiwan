@@ -18,6 +18,10 @@ enum Kind { FLAG, MANUAL }
 @export var flag_value := true
 ## Optional objectives do not block completion.
 @export var optional := false
+## In a sequential mission an optional step can belong to a part of it (WP-258): it is on the list once the step [member from_step] is done, and off
+## it again once [member until_step] is (empty: from the start, to the end).
+@export var from_step : StringName = &""
+@export var until_step : StringName = &""
 ## Marker shown by the HUD (an ObjectiveArea / ObjectiveTarget key); types default to their area or target.
 @export var marker_id : StringName = &""
 

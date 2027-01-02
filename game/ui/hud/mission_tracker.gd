@@ -125,12 +125,15 @@ func refresh() -> void:
 	for o in def.objectives:
 		if def.sequential and !o.optional and o != cur and o != last:
 			continue   # later steps stay hidden
+		if def.sequential and o.optional and !mm.is_listed(id, o):
+			continue
+		var job : bool = def.sequential and o.optional and o.from_step != &""      # part of the step over it (WP-258)
 		var done : bool = mm.is_objective_done(id, o.id)
 		var goal := maxi(o.goal, 1) if o.kind == MissionObjective.Kind.MANUAL else 1
-		var text := ("✓ " if done else "• ") + o.text
+		var text := ("    " if job else "") + ("✓ " if done else "• ") + o.text
 		if goal > 1:
 			text += "  %d/%d" % [mm.progress(id, o.id), goal]
-		if o.optional:
+		if o.optional and !job:
 			text += "  (optional)"
 		var l := Label.new()
 		l.text = text
@@ -140,8 +143,9 @@ func refresh() -> void:
 			l.custom_minimum_size.x = 440.0
 		l.add_theme_color_override("font_color", _c(&"done", COLOR_DONE) if done else (_c(&"current", COLOR_CURRENT) if o == cur else COLOR_OPEN))
 		_list.add_child(l)
-	if cur:
-		_marker_target = find_marker(cur)
+	var shown_ : MissionObjective = mm.marked_objective(id)
+	if shown_:
+		_marker_target = find_marker(shown_)
 
 
 ## The world node marking [param o] (ObjectiveArea / ObjectiveTarget by key, or the nearest safe zone).
@@ -216,8 +220,8 @@ func _process(_delta: float) -> void:
 	_since_look += _delta
 	if _since_look > 1.0 and mm and mm.tracked != &"":
 		_since_look = 0.0
-		var cur : MissionObjective = mm.current_objective(mm.tracked)
-		_marker_target = find_marker(cur) if cur else null
+		var shown_ : MissionObjective = mm.marked_objective(mm.tracked)
+		_marker_target = find_marker(shown_) if shown_ else null
 	var cam := get_viewport().get_camera_3d()
 	var show := markers_enabled and _panel.visible and is_instance_valid(_marker_target) and cam != null
 	if show:

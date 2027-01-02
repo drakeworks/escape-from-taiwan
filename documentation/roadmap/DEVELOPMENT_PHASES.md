@@ -42,7 +42,7 @@ Phases are not strictly sequential: a phase can start once the packages it depen
 | P14 | Vehicles | COMPLETE (WP-057; WP-058, 0147-0148; WP-061, 0169; WP-059, 0170; WP-060 the scooter, 0180) | WP-057 to WP-061 | M2/M3 |
 | P15 | Regional structure and travel | COMPLETE (WP-062, 0093; WP-063, 0115; WP-065, 0145-0146; WP-064 map, 0173; corrected at 0205, D-223) | WP-062 to WP-065 | M3 |
 | P16 | World simulation | COMPLETE (WP-068 regional threat, 0171; WP-066 fog and storms, 0175; WP-067 world events, 0176) | WP-066 to WP-068 | M3 |
-| P17 | Story and narrative systems | IN PROGRESS (the review fix plan adds WP-256 to WP-258, WP-262, WP-264, WP-265, WP-271, WP-272, WP-279, D-330; before it: COMPLETE (WP-069 bible, WP-071 Act 1, WP-070 notes, phones and the radio at 0174; the story plan, WP-209 to WP-217, 0251 to 0259)) | WP-069 to WP-071, WP-209 to WP-215, WP-256 to WP-258, WP-262, WP-264, WP-265, WP-271, WP-272, WP-279 | M3 |
+| P17 | Story and narrative systems | IN PROGRESS (WP-258 COMPLETE at 0286; the review fix plan adds WP-256 to WP-258, WP-262, WP-264, WP-265, WP-271, WP-272, WP-279, D-330; before it: COMPLETE (WP-069 bible, WP-071 Act 1, WP-070 notes, phones and the radio at 0174; the story plan, WP-209 to WP-217, 0251 to 0259)) | WP-069 to WP-071, WP-209 to WP-215, WP-256 to WP-258, WP-262, WP-264, WP-265, WP-271, WP-272, WP-279 | M3 |
 | P18 | Taipei region completion | COMPLETE (WP-072 to WP-076) | WP-072 to WP-076 | M3 |
 | P19 | New Taipei region | COMPLETE (WP-077, 0116-0118; WP-078, 0119-0121; WP-079 with Tamsui, 0122-0124) | WP-077 to WP-079 | M3 |
 | P20 | Keelung region (harbour, port factions, finale) | COMPLETE (WP-080, 0125-0127; WP-081, 0129-0130; WP-082, 0133-0140; corrected at 0205, D-223) | WP-080 to WP-082 | M4 |

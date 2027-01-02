@@ -1,7 +1,7 @@
 # The critical review's 20 fixes, as work packages
 
 **Purpose:** which package answers which fix, in which order, and what is still open. For the owner and for the session that builds a package.
-**Status:** all 20 fixes APPROVED by the owner on 2027-01-01 (D-330), the four that change his story among them (5, 11, 14, 17). Fix 20 was taken out again the same day (D-331). Nothing here is built yet.
+**Status:** all 20 fixes APPROVED by the owner on 2027-01-01 (D-330), the four that change his story among them (5, 11, 14, 17). Fix 20 was taken out again the same day (D-331). Built so far: WP-258 (0286).
 
 The review read the scripts, all 1,070 spoken lines and the game's numbers at 0270 to 0272. It did not play the game. "Fun" in it is an opinion until new players have played.
 

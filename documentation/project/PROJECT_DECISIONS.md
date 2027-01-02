@@ -185,6 +185,7 @@
 | D-319 | Sneaking is worth it, the view comes back after a shot, and the gamepad helps a little | 0282 |
 | D-320 | The widest grounds get a few large groups, each with a story and a light | 0283 |
 | D-321 | The view from 65 to 100 degrees; the options explain themselves; the makers' entries are in the test menu | 0284 |
+| D-322 | The opening's jobs are steps that exist only for a part of a mission; whoever leaves them undone misses nothing | 0286 |
 | D-330 | The critical review's 20 fixes are approved and become WP-256 to WP-278. Four change the owner's story: who offers to stay, the gangway, Dr. Lin in the car, why Victor waits. Plan: design/REVIEW_FIX_PLAN.md. D-311 to D-329 are kept for the first playthrough plan. | plan, 2027-01-01 |
 | D-331 | The review's other line rewrites (WP-279) and more kinds of infected outside Taipei (WP-280) are approved; voices by people are taken out (WP-277); the plane's seats are a line of Amy's, not a count; Keelung's pause waits for the playtest. The voice tools run on the owner's Mac. | plan, 2027-01-01 |
 | D-173 | WP-097 stages 3b/3c: the soak driver's regions mode (a road tour of all five regions with saves and loads); test_eft_route_chains (from the Act 4 save fixture to both endings of every route through the posts and the end card); KI-042's causes found and fixed in the test (overlapping spawns: a pinned chaser, two walkers thrown into the sky; scream bound counted per window); KI-047: the population manager keeps spawns 0.9 m clear of live infected. WP-097 complete | ACCEPTED |
@@ -4344,6 +4345,16 @@ Package 12 of the first playthrough plan:
 - **The options page takes the whole window.** At its right stands what the chosen setting does, and for the field of view, in the game, a picture of what one would see. With a large interface there is no room for that: the same words come up under the mouse.
 - **"Back" under the page** closes it, for whoever has only the mouse.
 - **Free roam, the Taipei 101 showcase and the framework's demo** are in the test menu, under Places. A finished build has free roam only, as before (D-174).
+
+### D-322 The last shift is work, not a conversation to watch (WP-258)
+
+The review (fix 6) found about 84 seconds of the opening with nothing to do. The shop's work now lies under the same lines, in the same order:
+
+- **Four jobs of his own choice** once Mr. Wu has his tea: a sign on the broken coffee machine, the wet floor by the door, the back door, the noodle shelf. Then his own umbrella into the stand, two tea eggs for Ah-Hui, the telephone, the big umbrella.
+- **No job is needed.** The story does not wait for them; it waits at most eight seconds for the eggs. Whoever does nothing still meets the porter, with the big umbrella in his hand.
+- **How it is built:** a mission's step can say from which step and until which step it exists (`from_step`, `until_step`). Such jobs stand indented under the step they belong to, without "(optional)", and the marker shows the nearest thing to do. They close by themselves when their part of the mission is over.
+- **Nothing gives the porter away** any more: the mission's text and its steps name him only when he has turned.
+- No line is new, and none has changed.
 
 ### D-330 The critical review's 20 fixes (WP-256 to WP-278)
 

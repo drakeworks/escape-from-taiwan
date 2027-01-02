@@ -6,6 +6,7 @@ extends WorldRoot
 ##
 ## Beats: regulars and the kiosk news (mission a1_prologue begins: give Mr. Wu his tea, mind the shop); Ah-Hui brings back his umbrella; the porter
 ## staggers in and turns, and Zhen has the big umbrella in his hand (the first weapon): stop him, pull the shutter down (Zhen is bitten), leave.
+## WP-258: he works while they talk ([PrologueShift]): three jobs to do in any order, or none; the lines go on, and wait only where somebody is served.
 ## WP-247: Zhen begins in full health, hunger and thirst stand still here, and nothing of them is on the screen.
 ## Saving is off here: a crash or quit restarts the prologue.
 
@@ -17,6 +18,10 @@ const MISSION := &"a1_prologue"
 const PORTER_HEALTH := 0.7
 ## So long Mr. Wu waits for his tea before he takes it himself (s).
 const TEA_WAIT := 20.0
+## The longest that Auntie Hui waits for her eggs (s); she waits no longer than until the porter is in the shop.
+const EGGS_WAIT := 8.0
+## Of the bar by the window.
+const BAR_TOP := 1.06
 ## The QA runner turns this off; tests call start() themselves.
 static var auto_run := true
 
@@ -27,6 +32,7 @@ var shutter : PrologueShutter
 var su : Node3D            # Zhen's umbrella
 var tea : PrologueTea      # the first thing to do
 var big_one : Node3D       # the big umbrella nobody came back for, behind the counter
+var shift : PrologueShift  # the work (WP-258)
 var back_door : StaticBody3D
 var npcs := {}          # wu, ting, hui, porter -> Survivor
 var porter_infected : Node3D
@@ -38,6 +44,7 @@ var sequence : StorySequence
 var spoken : Array[String] = []
 var weather : Weather
 var _started := false
+var _bowl : Node3D         # Ting's noodles
 
 
 func _ready() -> void:
@@ -83,26 +90,30 @@ func _build() -> void:
 	navigation.name = "Navigation"
 	navigation.bake_bounds = AABB(Vector3(-14, -1, -13), Vector3(28, 5, 28))
 	add_child(navigation)
-	store = StoreBuilder.build(load(STORE_LAYOUT), null, false)
+	var plan : StoreLayout = (load(STORE_LAYOUT) as StoreLayout).duplicate()
+	plan.bare_shelf = PrologueShift.BARE_SHELF
+	store = StoreBuilder.build(plan, null, false)
 	store.name = "FamiWayStore"
 	navigation.add_child(store)
 	store.set_door_open(1.0)
 	var drum := StreetKit.single("umbrella_drum", Color.WHITE, -0.3)
 	store.add_child(drum)
 	drum.position = LocalThings.stand(store.layout)
-	for k in store.find_children("*", "StoreKiosk", true, false):   # its screen UI: the news comes from the machine
-		var n : Node = k
-		while n and !(n is Node3D):
-			n = n.get_parent()
-		kiosk = n as Node3D
+	for a in store.appliances():      # the news comes from the machine (until WP-258 from the middle of the door: the shop itself was taken for it)
+		if (a as StoreAppliance).kind == &"kiosk":
+			kiosk = a
 	tea = PrologueTea.new()
 	tea.position = store.to_local(_counter_top(0.26, 0.03))
 	store.add_child(tea)
+	shift = PrologueShift.new()
+	shift.build(store)
 	big_one = ItemModels.show(&"golf_umbrella")
 	if big_one:
 		var down := Vector3(0.05, -0.87, 0.30).normalized()      # leaning on the end of the bench with the coffee machine
 		big_one.transform = Transform3D(Basis.looking_at(down, Vector3.RIGHT), _counter_spot() + Vector3(0.70, -0.09, 0.80) - down * 0.875)
 		add_child(big_one)
+		shift.build_umbrella(big_one)
+		shift.umbrella.done.connect(_take_the_big_one)
 	_street()
 	shutter = PrologueShutter.new()
 	shutter.name = "Shutter"
@@ -309,9 +320,50 @@ func _shift() -> void:
 	npcs["ting"] = StoryKit.npc(self, "Ting", "Ting", &"customer_ting", _area_point(&"snacks_household", 0.5, 0.4), &"character.ting")
 	StoryKit.face(npcs["wu"], _counter_spot())
 	StoryKit.hint(get_tree(), "22:00. Your last shift at the FamiWay.")
-	await _say(["a1_prologue.01", "a1_prologue.02", _offer_tea, "a1_prologue.03", _serve, "a1_prologue.04", "a1_prologue.05", 0.8,
-		"a1_prologue.06", "a1_prologue.07", 0.6, "kiosk.news_1", "a1_prologue.08", "a1_prologue.09"])
-	(npcs["ting"] as Survivor).walk_to(_area_point(&"seating", 0.5, 0.5))
+	await _say(["a1_prologue.01", "a1_prologue.02", _offer_tea, "a1_prologue.03", _serve, "a1_prologue.04", "a1_prologue.05", _wu_to_the_news, 0.4,
+		"a1_prologue.06", "a1_prologue.07", _ting_takes_one, 0.3, "kiosk.news_1", _hui_comes, "a1_prologue.08", "a1_prologue.09"])
+	_ting_to_the_window()
+
+
+## With his tea to the kiosk, where the news is: out of the way of who works.
+func _wu_to_the_news() -> void:
+	if kiosk == null:
+		return
+	var wu : Survivor = npcs["wu"]
+	wu.walk_to(Vector3(kiosk.global_position.x - 0.5, 0.05, kiosk.global_position.z + 0.1))      # (people stop a step short of where they are sent)
+	_look_when_there(wu, kiosk.global_position)
+
+
+func _look_when_there(who: Survivor, at: Vector3) -> void:
+	await StoryKit.wait(get_tree(), 0.5)
+	while is_instance_valid(who) and who.is_inside_tree() and who.is_moving:
+		await get_tree().physics_frame
+	if is_instance_valid(who):
+		StoryKit.turn(who, at)
+
+
+func _ting_takes_one() -> void:
+	_bowl = shift.a_bowl_for(npcs["ting"])
+
+
+## She stands hers on the bar by the window.
+func _ting_to_the_window() -> void:
+	var ting : Survivor = npcs["ting"]
+	ting.walk_to(store.to_global(Vector3(-1.72, 0.05, -0.2)))      # to the free end of it (to its middle she went over a chair)
+	await StoryKit.wait(get_tree(), 0.5)
+	while is_instance_valid(ting) and ting.is_inside_tree() and ting.is_moving:
+		await get_tree().physics_frame
+	if is_instance_valid(ting) and is_instance_valid(_bowl) and stage in ["shift", "hui", "porter"]:
+		var r : Rect2 = store.areas[&"seating"]
+		var at := store.to_global(Vector3(clampf(store.to_local(ting.global_position).x, r.position.x + 0.2, r.end.x - 0.2), BAR_TOP, -0.50))
+		StoryKit.face(ting, at)
+		ting.humanoid.play_action(&"interact")
+		_bowl.reparent(self)
+		var t := _bowl.create_tween().set_parallel()
+		t.tween_property(_bowl, "global_position", at, 0.35)
+		t.tween_property(_bowl, "global_rotation", Vector3.ZERO, 0.35)
+	elif is_instance_valid(_bowl):
+		_bowl.queue_free()
 
 
 ## The first thing to do: the mission begins with it.
@@ -335,6 +387,8 @@ func _tea_is_his() -> void:
 	var mm := get_node_or_null(^"/root/MissionManager")
 	if mm and !mm.is_objective_done(MISSION, &"serve"):
 		mm.report(&"interacted", &"a1_tea", 1, {"object": tea})
+	shift.start()
+	back_door.call("say", "Lock the back door")
 
 
 ## Mr. Wu waits for it; after a while he helps himself, so nobody is stuck here.
@@ -348,48 +402,117 @@ func _serve() -> void:
 	await StoryKit.wait(get_tree(), 0.05 if StorySequence.fast else 0.7)
 
 
+## Auntie Hui is at the counter when the last of them has done talking (until WP-258 everybody waited for her).
+func _hui_comes() -> void:
+	npcs["hui"] = StoryKit.npc(self, "AhHui", "Ah-Hui", &"ah_hui", Vector3(2.5, 0.1, 5.0), &"character.ah_hui")
+	(npcs["hui"] as Survivor).walk_to(_customer_spot(0.05, -0.55))
+	_keep_looking(npcs["hui"])
+
+
+## She talks to somebody who is at work all over the shop: she turns after him.
+func _keep_looking(who: Survivor) -> void:
+	while is_instance_valid(who) and who.is_inside_tree() and stage in ["shift", "hui"]:
+		var p := StoryKit.player(get_tree())
+		if p and !who.is_moving and who.facing_node:
+			var d := p.global_position - who.global_position
+			if absf(angle_difference(who.facing_node.global_rotation.y, atan2(-d.x, -d.z))) > 0.6:
+				StoryKit.turn(who, p.global_position)
+		await get_tree().create_timer(0.7, false).timeout
+
+
 func _ah_hui() -> void:
 	stage = "hui"
-	npcs["hui"] = StoryKit.npc(self, "AhHui", "Ah-Hui", &"ah_hui", Vector3(2.5, 0.1, 5.0), &"character.ah_hui")
-	(npcs["hui"] as Survivor).walk_to(_customer_spot(0.0, 0.9))
-	await StoryKit.wait(get_tree(), 3.5)
-	await _say(["a1_prologue.10", _umbrella_back, "a1_prologue.11", "a1_prologue.12", "a1_prologue.13", "a1_prologue.14"])
+	await _say([_umbrella_back, "a1_prologue.10", "a1_prologue.11", "a1_prologue.12", _offer_eggs, _porter_comes, "a1_prologue.13", "a1_prologue.14", _eggs])
 
 
-## His own umbrella, back in the stand by the door.
+func _step(step: StringName) -> void:
+	var mm := get_node_or_null(^"/root/MissionManager")
+	if mm:
+		mm.update_objective(MISSION, step)
+
+
+func _offer_eggs() -> void:
+	shift.eggs.done.connect(_on_eggs)
+	shift.eggs.offer()
+	_step(&"hui")
+
+
+func _on_eggs() -> void:
+	shift.give_eggs(npcs.get("hui"))
+	_step(&"eggs")
+
+
+## Auntie Hui waits for her eggs until the porter is in the door, then she has helped herself.
+func _eggs() -> void:
+	var t := 0.0
+	while !shift.eggs.finished and !_porter_in() and t < (EGGS_WAIT if !StorySequence.fast else 0.3):
+		await get_tree().physics_frame
+		t += get_physics_process_delta_time()
+	shift.eggs.finish()
+
+
+## His own umbrella, on the counter: for the stand by the door, where somebody will take it (WP-215).
 func _umbrella_back() -> void:
-	var at := store.to_global(LocalThings.stand(store.layout))
-	if su == null:
-		su = StreetKit.single("umbrella_su", Color.WHITE, -0.3)   # his: into the stand by the door, where somebody will take it (WP-215)
-		add_child(su)
-		su.global_position = at + Vector3(0.05, 0.035, 0.02)
-		su.rotation = Vector3(0.10, 0.6, 0.13)
+	su = shift.own_model
+	shift.bring_own()
+	_step(&"shift")
+
+
+## "Sit down, I'll call an ambulance." The work is over, whatever is left of it. (Not waited for: he says it meanwhile.)
+func _offer_phone_soon() -> void:
+	shift.stop()
+	get_tree().create_timer(0.02 if StorySequence.fast else 1.8, false).timeout.connect(func():
+		shift.phone.offer()
+		_step(&"late"))
+
+
+func _offer_umbrella() -> void:
+	shift.umbrella.offer()
+	_let(shift.phone, &"call")
 
 
 ## The big one, which nobody ever came back for: from behind the counter into his hand.
 func _take_the_big_one() -> void:
+	_step(&"arm")
 	if is_instance_valid(big_one):
 		big_one.queue_free()
 	StoryKit.put_in_hand(get_tree(), &"golf_umbrella")
 
 
-func _porter() -> void:
-	stage = "porter"
+## Up the lane in the rain, while Auntie Hui has her eggs: it takes him six or seven seconds.
+func _porter_comes() -> void:
+	if npcs.has("porter"):
+		return
 	var porter := StoryKit.npc(self, "Porter", "Porter", &"porter", Vector3(-1.5, 0.1, 7.0), &"character.porter")
 	npcs["porter"] = porter
-	porter.walk_to(store.to_global(Vector3(0.0, 0.05, -1.6)))
-	await StoryKit.wait(get_tree(), 4.0)
+	porter.walk_to(store.to_global(Vector3(0.1, 0.05, -2.5)))
+
+
+## The story's own, when Zhen has not done it.
+func _let(job: PrologueJob, step: StringName) -> void:
+	job.withdraw()
+	_step(step)
+
+
+func _porter_in() -> bool:
+	return npcs.has("porter") and store.to_local((npcs["porter"] as Node3D).global_position).z < -0.6
+
+
+func _porter() -> void:
+	stage = "porter"
+	var porter : Survivor = npcs["porter"]
 	var late := 0.0
-	while late < 10.0 and is_inside_tree() and store.to_local(porter.global_position).z > -0.6:      # he falls in the shop, not out in the rain
+	while late < 14.0 and is_inside_tree() and !_porter_in():      # he falls in the shop, not out in the rain
 		await get_tree().process_frame
 		late += get_process_delta_time()
-	await _say(["a1_prologue.15", "a1_prologue.16", "a1_prologue.17", "a1_prologue.18", _take_the_big_one, "a1_prologue.19"])
+	await _say(["a1_prologue.15", _offer_phone_soon, "a1_prologue.16", "a1_prologue.17", _offer_umbrella, "a1_prologue.18", "a1_prologue.19"])
 	# He turns: goes down, and what gets up is not him (until 0276 somebody else stood in his place).
 	var pace := 0.1 if StorySequence.fast else 1.0
 	StoryKit.turn(porter, StoryKit.player(get_tree()).global_position, 0.3)
 	var lies := await Turning.fall(porter, pace)
 	if lies.is_empty() or !is_inside_tree():
 		return
+	shift.umbrella.finish()      # in his hand now, whether he thought of it or not
 	await StoryKit.wait(get_tree(), 1.5 * pace)
 	npcs.erase("porter")
 	porter.queue_free()
@@ -397,9 +520,7 @@ func _porter() -> void:
 	(porter_infected as Infected).perception.target_categories = [] as Array[StringName]      # Zhen, not the ones who run past him and cannot be hurt
 	Lessons.offer(get_tree(), &"hit")
 	stage = "fight"
-	var mm := get_node_or_null(^"/root/MissionManager")
-	if mm:
-		mm.update_objective(MISSION, &"shift")
+	_step(&"behind")
 	for k in ["wu", "ting", "hui"]:
 		var n : Survivor = npcs[k]
 		n.walk_to(_area_point(&"back_room", 0.3 + 0.2 * ["wu", "ting", "hui"].find(k), 0.5), true)
@@ -468,6 +589,7 @@ func on_shutter_pulled() -> void:
 		if npcs.has(k) and is_instance_valid(npcs[k]):
 			npcs[k].queue_free()
 		npcs.erase(k)
+	back_door.call("say", "Back door: go home")
 	await _say(["a1_prologue.26"])
 	StoryKit.hint(get_tree(), "Ah-Hui and the customers slipped out the back. Go home.")
 
@@ -529,6 +651,10 @@ func _shut_back_door() -> void:
 
 ## The back door: once the store is shut, home (Taipei, the safehouse flat).
 func on_back_door(pic) -> void:
+	if shift.can_lock:
+		shift.lock_back_door(back_door)
+		back_door.call("say", "Back door: locked")
+		return
 	if stage != "closed":
 		if pic and pic.has_method("send_hint"):
 			pic.send_hint(null, "Not now. They need you out front.")

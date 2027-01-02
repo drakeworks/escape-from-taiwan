@@ -326,6 +326,7 @@
       "tests": [
         "test_eft_act1_prologue",
         "test_eft_first_minutes",
+        "test_eft_prologue_jobs",
         "test_eft_act1_day1",
         "test_eft_act1_end"
       ]

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="MissionDefinition" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="MissionDefinition" load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://game/systems/missions/mission_definition.gd" id="1_def"]
 [ext_resource type="Script" path="res://game/systems/missions/mission_objective.gd" id="2_obj"]
@@ -14,7 +14,85 @@ text = "Give Mr. Wu his tea"
 [sub_resource type="Resource" id="shift"]
 script = ExtResource("2_obj")
 id = &"shift"
-text = "Mind the shop until closing time"
+text = "Mind the shop"
+
+[sub_resource type="Resource" id="hui"]
+script = ExtResource("2_obj")
+id = &"hui"
+text = "See what Auntie Hui wants"
+
+[sub_resource type="Resource" id="eggs"]
+script = ExtResource("2_obj")
+id = &"eggs"
+text = "Two tea eggs for Auntie Hui"
+marker_id = &"a1_eggs"
+
+[sub_resource type="Resource" id="late"]
+script = ExtResource("2_obj")
+id = &"late"
+text = "Finish up: it is nearly closing time"
+
+[sub_resource type="Resource" id="call"]
+script = ExtResource("2_obj")
+id = &"call"
+text = "Call an ambulance: the phone is behind the counter"
+marker_id = &"a1_phone"
+
+[sub_resource type="Resource" id="arm"]
+script = ExtResource("2_obj")
+id = &"arm"
+text = "Take the big umbrella from behind the counter"
+marker_id = &"a1_umbrella"
+
+[sub_resource type="Resource" id="behind"]
+script = ExtResource("2_obj")
+id = &"behind"
+text = "Stay behind the counter"
+
+[sub_resource type="Resource" id="coffee"]
+script = ExtResource("2_obj")
+id = &"coffee"
+text = "Hang a sign on the broken coffee machine"
+optional = true
+from_step = &"serve"
+until_step = &"late"
+marker_id = &"a1_coffee"
+
+[sub_resource type="Resource" id="mop"]
+script = ExtResource("2_obj")
+id = &"mop"
+text = "Mop the wet floor by the door"
+optional = true
+from_step = &"serve"
+until_step = &"late"
+marker_id = &"a1_mop"
+
+[sub_resource type="Resource" id="noodles"]
+script = ExtResource("2_obj")
+id = &"noodles"
+text = "Fill up the noodle shelf: the carton is in the back room"
+optional = true
+from_step = &"serve"
+until_step = &"late"
+marker_id = &"a1_noodles"
+
+[sub_resource type="Resource" id="lock"]
+script = ExtResource("2_obj")
+id = &"lock"
+text = "Lock the back door"
+optional = true
+from_step = &"serve"
+until_step = &"late"
+marker_id = &"a1_back_door"
+
+[sub_resource type="Resource" id="own"]
+script = ExtResource("2_obj")
+id = &"own"
+text = "Put your umbrella in the stand by the door"
+optional = true
+from_step = &"shift"
+until_step = &"late"
+marker_id = &"a1_own_umbrella"
 
 [sub_resource type="Resource" id="porter"]
 script = ExtResource("3_kill")
@@ -37,10 +115,10 @@ text = "Go home through the back door"
 script = ExtResource("1_def")
 id = &"a1_prologue"
 title = "The Last Shift"
-description = "22:00, rain. Your last shift at the FamiWay on Lane A. A hospital porter staggered in, bleeding, and turned on everyone. Get the others out, close the store and get home."
+description = "22:00, rain. Your last shift at the FamiWay on Lane A. Mind the shop until closing time, close up and go home."
 giver = "Act 1"
 start_message = ""
 completion_message = ""
 sequential = true
-objectives = Array[ExtResource("2_obj")]([SubResource("serve"), SubResource("shift"), SubResource("porter"), SubResource("shutter"), SubResource("leave")])
+objectives = Array[ExtResource("2_obj")]([SubResource("serve"), SubResource("shift"), SubResource("hui"), SubResource("eggs"), SubResource("late"), SubResource("coffee"), SubResource("mop"), SubResource("lock"), SubResource("noodles"), SubResource("own"), SubResource("call"), SubResource("arm"), SubResource("behind"), SubResource("porter"), SubResource("shutter"), SubResource("leave")])
 reward_flags = Array[String](["a1_prologue_done"])
