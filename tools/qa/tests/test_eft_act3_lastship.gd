@@ -132,6 +132,11 @@ func run() -> void:
 	k.line.tell_ho()
 	await wait_until(func(): return mm.get_flag("a3_done", false), 15.0)
 	check(mm.get_flag("a3_done", false), "an older save in the middle of it ends act 3 the new way")
+	# KI-138: Routes begins "Papers for the Ship" too, and when it came before the harbour's own look there was no infirmary until the next load.
+	mm.start(Act3Keelung.PAPERS_MISSION)
+	await seconds(2.0)
+	check(mm.is_active(Act3Keelung.PAPERS_MISSION) and is_instance_valid(k.night) and is_instance_valid(k.night.maya) and String(k.desk.interaction_text).contains("papers"),
+		"whoever begins 'Papers for the Ship' first: Maya and her nine beds are there, and the Colonel can be asked")
 
 	# A load after: nothing again.
 	await _load(KEELUNG, "KeelungRegion", KEELUNG_DONE + ["a3_ho_announce", "a3_line_decided", "a3_line_ho", "a3_line_done", "a3_fei_price", "a3_chen_pump", "a3_amy_runway", "a3_done"])

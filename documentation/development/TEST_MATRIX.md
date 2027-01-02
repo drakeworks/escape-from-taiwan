@@ -59,7 +59,7 @@ Part of the full-game test plan ([FULL_GAME_TEST_PLAN.md](FULL_GAME_TEST_PLAN.md
 | `a4_broadcast` | Midnight Taipei | `test_eft_broadcast` |
 | `a4_freighter` | Passage on the Orient Star | `test_eft_act4_boat_stay`, `test_eft_act4_keelung` |
 | `a4_last_night` | The Last Night | `test_eft_last_night`, `test_eft_victor` |
-| `a4_papers` | Papers for the Ship | `test_eft_act4_boat_stay`, `test_eft_act4_keelung`, `test_eft_act4_night` |
+| `a4_papers` | Papers for the Ship | `test_eft_act3_lastship`, `test_eft_act4_boat_stay`, `test_eft_act4_keelung`, `test_eft_act4_night` |
 | `a4_plane` | The Light Aircraft | `test_eft_act4_boat_stay`, `test_eft_act4_plane` |
 | `a4_pump` | The Fuel Pump | `test_eft_act3_tamsui`, `test_eft_act4_boat_stay` |
 | `a4_runway` | Clear the Runway | `test_eft_act4_runway` |

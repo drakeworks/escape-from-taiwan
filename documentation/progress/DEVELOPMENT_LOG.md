@@ -3167,6 +3167,16 @@ The user's M1 manual checklist; then M2 planning.
 - **Checked:** every file, test, line, function and flag the packages name exists or is marked new; no package waits for itself; each fix compared with its approved wording.
 - **Tests:** test_eft_records passes, run with the documents in a small project of its own, because this folder's import cache was missing. Nothing else ran: no game file changed.
 
+## 0285 – 2027-01-02 – WP-255
+
+- **What:** package 13, stage 3 of the first playthrough plan: the full QA, for the first time since 0270, and a new Mac app.
+- **Tests:** 320 of 320 pass. Three failed the first time, each for a reason of the test's own: the torch (0276) was missing in the list of items that protects old saves; a bandage was used on a man in full health, and since 0277 it is not used up then; five infected now and then all looked the other way. Put right, and passed again.
+- **The story robot:** New Game to all five endings, 188 saves and loads, no script error. It found one fault:
+- **Maya missing at the end of Act 3 (KI-138):** the routes' own once-a-second look starts the first missions of Act 4 as well. When it came before Keelung's look, which waited for just those missions not to have begun, Keelung never set up Act 4: no Maya, no infirmary, no papers, until the next load. By the two clocks that is about one time in six. Keelung now remembers by itself whether it has done so. The new check in test_eft_act3_lastship fails on the old code. The robot played this end eight times with it, each time in order, and then Acts 1 to 3 and two of the endings (the ship, staying) with the streets' infected on: no problem, no script error.
+- **Speed:** all 13 views inside the limits at 75 degrees; the dearest takes 13.9 ms of 16.7 (the safehouse's door). First measured by mistake at 100 degrees, the width my measuring profile still had from 0284: there one view, Xinyi Road from its east end, has 2,042 drawing steps where 2,000 is the limit, at 12.0 ms. perf_regions no longer reads the saved option, and says at which width it measured.
+- **Also:** 1,122 scripts, 369 scenes and 466 resources load; 1,472 sounds inside their range; the 14 places of the look sweep looked at; the scene audit has nothing new that floats, overlaps or lacks its material; the stress test 18 of 18; the two sweeps caught every fault planted for them (3 of 3, 6 of 6). The coverage map is new.
+- **Open:** KI-110 and KI-129, both rare. Nobody has listened to the sound yet.
+
 ## 0284 – 2027-01-02 – WP-254 (D-321)
 
 - **What:** package 12 of the first playthrough plan, the last of its stage 2 (D-321, KI-124).

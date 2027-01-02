@@ -1,7 +1,7 @@
 # Polish plan before the first playthrough
 
 **Purpose:** what to put right before the owner plays the game through for the first time, in which order, and how we will know each part is done. Written 2027-01-01 on version 0272, after a round of exploring.
-**Status:** ACCEPTED 2027-01-01, with the choices named at the end. **Stage 1 is built:** packages 1 to 7 are WP-243 to WP-249, versions 0273 to 0279. **Stage 2 is built:** packages 8 to 12 are WP-250 to WP-254, versions 0280 to 0284. **Stage 3** (package 13, the full test and a new Mac app) is under way by the owner's go of 2027-01-02.
+**Status:** ACCEPTED 2027-01-01, with the choices named at the end. **Stage 1 is built:** packages 1 to 7 are WP-243 to WP-249, versions 0273 to 0279. **Stage 2 is built:** packages 8 to 12 are WP-250 to WP-254, versions 0280 to 0284. **Stage 3 is built:** package 13, the full test and a new Mac app, is WP-255, version 0285. Next the owner plays.
 
 ## In short
 

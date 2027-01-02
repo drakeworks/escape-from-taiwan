@@ -130,6 +130,7 @@ var box : DialogueBox
 var line : BlueLine
 ## The night in the infirmary, once act 3 is over (WP-212).
 var night : NightDuty
+var _act4_on := false
 var _people_placed := false
 var _saying := false
 
@@ -227,7 +228,7 @@ func _authority() -> void:
 				await meet_victor()
 			elif flag("a3_victor_met") and !flag("a3_victor_escaped") and (_escort_down() or at.distance_to(VICTOR_SPOT) > ESCAPE_RANGE):
 				m.set_flag("a3_victor_escaped", true)
-			elif flag("a3_done") and !(m.is_active(PAPERS_MISSION) or m.is_completed(PAPERS_MISSION) or flag("a4_papers_done")):
+			elif flag("a3_done") and !_act4_on:
 				_act4_begin()
 			elif flag("a3_authority_done") and flag("a3_crew_done") and !flag("a3_done"):
 				# WP-082 stage 1: Act 3's end begins here.
@@ -262,14 +263,17 @@ func _authority() -> void:
 
 
 ## WP-082 stage 2: Act 4's two Keelung missions, Fei's table and the searchlight's switch.
+## Once for each time the region is there. It went by whether "Papers for the Ship" had begun, and Routes, which looks once a second, begins it as well: when
+## that came first there was no infirmary, and no papers to be had until the next load (KI-138).
 func _act4_begin() -> void:
+	_act4_on = true
 	var m := mm()
 	for mid in [PAPERS_MISSION, FREIGHTER_MISSION]:
 		if !m.is_active(mid) and !m.is_completed(mid) and !flag(String(mid) + "_done"):
 			m.start(mid)
 	if is_instance_valid(desk):
 		_relabel(desk, "Ask Colonel Ho about papers")
-	if night == null:
+	if night == null and !flag("a4_ship_papers"):
 		night = NightDuty.new()
 		night.setup(self)
 	line.after_dark()

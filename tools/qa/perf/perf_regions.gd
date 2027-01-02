@@ -10,7 +10,8 @@ extends Node
 ## On the VM run it at 640x360: the counts do not depend on the resolution, and software rendering takes seconds
 ## a frame at 1080p.
 ## (--hardware: also check the ms budgets; only meaningful on the target GPU. --only <region>: just that region,
-## repeatable.)
+## repeatable. --fov <degrees>: another width of view than a new player's; the saved option is never used, for a wide
+## view has up to a quarter more in it.)
 
 const FRAMES := 8
 const SETTLE := 2.0
@@ -25,6 +26,7 @@ const EXTRA := {&"taipei": [
 var out := "/tmp/perf"
 var on_hardware := false
 var only := []   # --only <region>: just these regions (repeatable)
+var fov := OptionsConstants.FOV_DEFAULT
 var rows : Array = []
 
 
@@ -42,6 +44,9 @@ func _run() -> void:
 			on_hardware = true
 		elif a == "--only" and i + 1 < args.size():
 			only.append(StringName(args[i + 1]))
+			i += 1
+		elif a == "--fov" and i + 1 < args.size():
+			fov = float(args[i + 1])
 			i += 1
 		elif !a.begins_with("--"):
 			out = a
@@ -79,6 +84,7 @@ func _run() -> void:
 			bad += 1
 			print("PERF over budget: %s / %s: %s" % [r.region, r.view, ", ".join(v)])
 	_write()
+	print("PERF at a field of view of %d degrees" % roundi(fov))
 	print("PERF: PASS (%d views)" % rows.size() if bad == 0 else "PERF: FAIL %d of %d views" % [bad, rows.size()])
 	get_tree().quit(0 if bad == 0 else 1)
 
@@ -112,6 +118,7 @@ func _region(id: StringName, load_s: float) -> void:
 	if env:
 		env.set_time_of_day(14.0)
 	await get_tree().create_timer(4.0).timeout   # the population spawns
+	get_tree().call_group(&"field_of_view", &"set_fov", fov)
 	var first := true
 	for v in _views(id):
 		p.set_physics_process(false)

@@ -3258,6 +3258,22 @@ wp(id="WP-254", title="Settings", phase="P25", priority="P2", status="COMPLETE",
    risks=["A very wide view asks more of the graphics chip."],
    evidence="DEVELOPMENT_LOG 0284.", followups=[])
 
+wp(id="WP-255", title="The full test before the first playthrough", phase="P25", priority="P1", status="COMPLETE", completed_in="0285", size="M", milestone="M5",
+   deps=["WP-254"],
+   objective="Everything that can be tested without a person is tested, and the owner has an app to play.",
+   context="Package 13, stage 3 of FIRST_PLAYTHROUGH_PLAN.md. The last full QA and the last Mac app were 0270's; stages 1 and 2 (0273 to 0284) came after.",
+   files=["game/story/act3_keelung.gd", "tools/qa/tests/test_eft_act3_lastship.gd", "tools/qa/tests/test_eft_shared_state.gd", "tools/qa/tests/test_eft_test_menu.gd", "tools/qa/fixtures/item_paths.txt", "tools/qa/perf/perf_regions.gd"],
+   prereqs=["The owner's word for the full QA and the app (given 2027-01-02)."],
+   scope=["The full QA with the story robot, the speed of every region, the stress test and the self-checks.", "What it finds.", "A Mac app."],
+   excluded=["A checkpoint ZIP.", "New features."],
+   steps=["Run.", "Put right.", "Run again what failed.", "Build the app from the committed state."],
+   expected=["A full QA without an open fault", "An app that starts"],
+   tech=["perf_regions measures at a new player's field of view, whatever is saved; --fov 100 for the widest."],
+   acceptance=["All tests pass; the robot reaches the five endings without a problem; every view inside the speed limits."],
+   testing=["The full QA; the robot's Act 3 end eight times; the whole story with the streets' infected."],
+   risks=["Whether it is fun, frightening or too long, and how it sounds, only the owner can say."],
+   evidence="DEVELOPMENT_LOG 0285.", followups=[])
+
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
    objective="Free open-licence assets that beat what AI can make (characters, animations, materials, sounds) arrive in the project with their licences recorded, ready for the style sheet and the presentation packages.",

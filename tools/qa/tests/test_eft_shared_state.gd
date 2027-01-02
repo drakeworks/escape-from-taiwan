@@ -85,7 +85,9 @@ func run() -> void:
 		inv.pick_up_slot_data(db.make_slot(id, 2))
 	for a in db.all_in_category(&"ammo"):
 		inv.pick_up_slot_data(db.make_slot(EFTItemData.of(a).id, 20))
-	# Eat and heal: each must really be used (WP-176's check: nothing may be skipped silently).
+	# Eat and heal: each must really be used (WP-176's check: nothing may be skipped silently). He is hurt first: a bandage is kept for when it helps.
+	p.damageable.apply_damage(DamageInfo.new(30.0, DamageInfo.Type.BLUNT))
+	await frames(3)
 	var used := []
 	for id in [&"canned_food", &"bandage", &"painkillers"]:
 		var i := _index_of(inv, id)

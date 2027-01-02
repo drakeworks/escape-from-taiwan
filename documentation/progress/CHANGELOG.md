@@ -2,6 +2,14 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0285 – 2027-01-02 – WP-255: the full test, the faults it found put right, and a new Mac app
+
+**Fixed**
+- At the end of Act 3 Maya, the infirmary and the papers for the ship were now and then missing in Keelung until the next load (KI-138).
+
+**Changed**
+- The speed test always measures at a new player's field of view.
+
 ## Version 0284 – 2027-01-02 – WP-254: field of view from 65 to 100, options over the whole window that say what each setting does, the makers' entries off the title
 
 **New**

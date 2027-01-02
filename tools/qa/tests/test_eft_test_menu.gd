@@ -189,6 +189,9 @@ func _them() -> void:
 	var calm := pop.managed.filter(func(i) -> bool: return !i.is_dead).all(func(i) -> bool: return i.perception.state == Perception.Alert.CALM)
 	check(still and calm, "frozen, %d of them stand where they are; unseen, none of them wakes with Zhen six metres away" % at.size())
 	s.set_on("unseen", false)
+	for i in pop.managed.filter(func(i) -> bool: return !i.is_dead):      # (they stand as it happens, and now and then all five looked away from him for these eight seconds)
+		var to : Vector3 = find_player().global_position - i.global_position
+		(i.facing_node if i.facing_node else i).global_rotation.y = atan2(-to.x, -to.z)
 	var woke := await wait_until(func() -> bool: return pop.managed.any(func(i) -> bool: return !i.is_dead and i.perception.state != Perception.Alert.CALM), 8.0)
 	check(woke, "switched off, they notice him")
 	dt.run("kill_all")

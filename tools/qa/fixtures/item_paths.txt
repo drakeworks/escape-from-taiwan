@@ -128,6 +128,7 @@ tape_side_b res://game/items/definitions/quest/tape_side_b.tres
 taped_cleaver res://game/items/definitions/weapon/taped_cleaver.tres
 tea_egg res://game/items/definitions/food/tea_egg.tres
 toolbox res://game/items/definitions/tool/toolbox.tres
+torch res://game/items/definitions/tool/torch.tres
 transport_pass res://game/items/definitions/quest/transport_pass.tres
 truck_battery res://game/items/definitions/quest/truck_battery.tres
 truck_parts res://game/items/definitions/quest/truck_parts.tres
