@@ -343,7 +343,8 @@ graph LR
 | WP-247 The first ten minutes | WP-246 | WP-248 |
 | WP-248 A clear view | WP-247 | WP-249 |
 | WP-249 Sound that does not hurt | WP-248 | WP-250 |
-| WP-250 Danger with a rhythm | WP-249 | - |
+| WP-250 Danger with a rhythm | WP-249 | WP-251 |
+| WP-251 Things worth searching for | WP-250 | - |
 | WP-256 The cure, the 340 and the ten-day rule: lines put right | D-330 | WP-264, WP-265, WP-276, WP-278 |
 | WP-257 Act 1: one trip to the shops instead of three | D-330 | WP-262, WP-278 |
 | WP-258 The last shift: work to do while they talk | D-330, FIRST_PLAYTHROUGH_PLAN.md package 5 | WP-278 |

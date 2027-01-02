@@ -2,6 +2,18 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0281 – 2027-01-02 – WP-251: a quarter of the food, something of its own in every sort of place, a good find where hardly anybody gets to
+
+**New**
+- Twenty places that are hard to get to hold something good: locked flats, the far end of the tunnel, the last roofs, the end of the pier, the fort over the harbour.
+- The stab vest can be found.
+- A bag at the end of Tamsui's pier and a locker behind the fort.
+
+**Changed**
+- There is about a quarter of the food there was. If you look around a little you will not go hungry, but it is worth something now.
+- Every sort of place has something of its own: batteries in offices, clothes and bats in bedrooms, gas at market stalls, money in bags, nails in workshops, and so on.
+- More medicine, materials and ammunition.
+
 ## Version 0280 – 2027-01-01 – WP-250: something happens every minute or so on foot, then it is quiet; infected on all of Taipei's streets; the brute has a weak moment
 
 **New**

@@ -676,7 +676,7 @@ func _market_lane() -> void:
 	for k in 2:   # sheets across the lane from house to house
 		street.part("tarp", Transform3D(Basis.from_scale(Vector3(0.97, 0.8, 0.86)), Vector3(m.get_center().x, 4.35, m.position.y + 6.0 + k * 7.6)), [Color(0.88, 0.42, 0.12), Color(0.14, 0.34, 0.68)][k], 0.5)
 	_loot.append(["yonghe/stall_crate", "bag", Vector3(m.end.x - 0.6, G, m.position.y + 7.4), Vector3(-1, 0, 0), "store_fresh", "Stall crate"])
-	_loot.append(["yonghe/stall_box", "bag", Vector3(m.end.x - 0.6, G, m.position.y + 12.4), Vector3(-1, 0, 0), "snacks", "Snack box"])
+	_loot.append(["yonghe/stall_box", "bag", Vector3(m.end.x - 0.6, G, m.position.y + 12.4), Vector3(-1, 0, 0), "stall", "Snack box"])
 	# The barricade at the lane's mouth: corrugated sheets on a frame, tables and sandbags behind.
 	shell.box("corrugated_red", Vector3(m.get_center().x, 1.4, m.position.y + 0.8), Vector3(m.size.x, 2.8, 0.1))
 	for k in 4:

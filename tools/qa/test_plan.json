@@ -87,6 +87,7 @@
         "test_eft_runtime_containers",
         "test_eft_interaction",
         "test_eft_loot",
+        "test_eft_worth_searching",
         "test_eft_crafting",
         "test_eft_hunger_thirst",
         "test_eft_fatigue",

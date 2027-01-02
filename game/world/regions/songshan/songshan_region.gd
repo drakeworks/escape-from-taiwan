@@ -52,8 +52,8 @@ const CONTAINERS := [["ss_store_shelf", "shelf", Vector3(-6.0, G, 24.5), Vector3
 	["ss_pharmacy", "shelf", Vector3(-134.0, G, 20.0), Vector3(1, 0, 0), "pharmacy_shelf", "Pharmacy kiosk"],
 	["ss_counter_1", "cabinet", Vector3(-88.0, G, 12.6), Vector3(0, 0, 1), "store_counter", "Airline counter"],
 	["ss_counter_2", "cabinet", Vector3(-44.0, G, 12.6), Vector3(0, 0, 1), "store_counter", "Airline counter"],
-	["ss_lost_bag_1", "bag", Vector3(-118.0, G + 0.1, 6.0), Vector3(0, 0, 1), "apartment_bedroom", "Left luggage", [&"syringe_puppet", &"formula_puppet", &"serum_sample"]],   # WP-108: Puppet, in a Penglai courier's bag
-	["ss_lost_bag_2", "bag", Vector3(-30.0, G + 0.1, 22.0), Vector3(0, 0, -1), "apartment_bedroom", "Left luggage"],
+	["ss_lost_bag_1", "bag", Vector3(-118.0, G + 0.1, 6.0), Vector3(0, 0, 1), "bag", "Left luggage", [&"syringe_puppet", &"formula_puppet", &"serum_sample"]],   # WP-108: Puppet, in a Penglai courier's bag
+	["ss_lost_bag_2", "bag", Vector3(-30.0, G + 0.1, 22.0), Vector3(0, 0, -1), "bag", "Left luggage"],
 	["ss_hangar_locker", "locker", Vector3(152.6, G, -30.0), Vector3(-1, 0, 0), "industrial", "Flight school locker"],
 	["ss_hangar_tools", "cabinet", Vector3(152.6, G, -14.0), Vector3(-1, 0, 0), "industrial", "Tool cabinet", [&"crowbar"]],   # 4b: the parts cage
 	["ss_fuel_office", "cabinet", Vector3(203.3, G, -9.0), Vector3(-1, 0, 0), "store_back_room", "Fuel farm office"],

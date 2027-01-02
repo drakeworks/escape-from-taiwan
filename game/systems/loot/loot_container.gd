@@ -165,10 +165,15 @@ func fill() -> void:
 	for id in guaranteed_items:
 		if ItemDatabase.has_item(id):
 			inventory_data.pick_up_slot_data(ItemDatabase.make_slot(id, 1))
-	if loot_table == null:
-		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = loot_seed()
+	if GoodFinds.has(get_container_id()):      # (WP-251: whatever the difficulty and the region)
+		var luck := RandomNumberGenerator.new()
+		luck.seed = loot_seed() + 251
+		for pair in GoodFinds.roll(luck):
+			inventory_data.pick_up_slot_data(ItemDatabase.make_slot(pair[0], pair[1]))
+	if loot_table == null:
+		return
 	var acc := get_node_or_null(^"/root/Accessibility")
 	var diff : float = acc.loot_factor() if acc else 1.0   # the difficulty (WP-098, D-167)
 	for pair in loot_table.roll(rng, 0, roll_scale * RegionManager.loot_scale() * diff, tag_weights):   # region scale (WP-062)

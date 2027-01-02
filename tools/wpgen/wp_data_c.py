@@ -3194,6 +3194,22 @@ wp(id="WP-250", title="Danger with a rhythm", phase="P25", priority="P1", status
    risks=["Whatever solid is put on Taipei's streets later: bake again (tools/navmesh/bake_taipei_streets.gd); test_eft_street_danger fails until then."],
    evidence="DEVELOPMENT_LOG 0280.", followups=[])
 
+wp(id="WP-251", title="Things worth searching for", phase="P25", priority="P1", status="COMPLETE", completed_in="0281", size="M", milestone="M5",
+   deps=["WP-250"],
+   objective="About a month of food in all, and something of its own in every sort of place.",
+   context="Package 9 of FIRST_PLAYTHROUGH_PLAN.md. Everything searched, there was food for about 126 in-game days; a playthrough takes 12 to 19. Most shelves, kitchens, stalls and bags gave noodles, tins and water.",
+   files=["game/items/loot_tables/", "game/systems/loot/good_finds.gd", "game/systems/loot/loot_container.gd", "tools/qa/probes/loot_probe.gd", "tools/qa/tests/test_eft_worth_searching.gd"],
+   prereqs=["None"],
+   scope=["The loot tables of every sort of place; two new ones, a bag's and a market stall's.", "GoodFinds: 20 places that are hard to get to hold one good thing more."],
+   excluded=["How fast he gets hungry: as it was."],
+   steps=["Count what each region holds over 40 games.", "Give each sort of place its own goods.", "Count again."],
+   expected=["Food for 25 to 40 days in all"],
+   tech=["What a container holds is rolled at its first search: in a saved game the new tables hold for everything not searched yet."],
+   acceptance=["test_eft_worth_searching passes."],
+   testing=["test_eft_worth_searching and the loot, store, item, region and mission tests round it."],
+   risks=["A new container's table counts towards its region's food: the test says when it is too much."],
+   evidence="DEVELOPMENT_LOG 0281.", followups=[])
+
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
    objective="Free open-licence assets that beat what AI can make (characters, animations, materials, sounds) arrive in the project with their licences recorded, ready for the style sheet and the presentation packages.",

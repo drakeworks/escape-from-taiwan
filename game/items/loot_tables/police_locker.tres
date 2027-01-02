@@ -1,10 +1,9 @@
-[gd_resource type="Resource" script_class="LootTable" load_steps=9 format=3]
+[gd_resource type="Resource" script_class="LootTable" load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://game/systems/loot/loot_table.gd" id="1_lt"]
 [ext_resource type="Script" path="res://game/systems/loot/loot_entry.gd" id="2_le"]
 
-
-[sub_resource type="Resource" id="p1"]
+[sub_resource type="Resource" id="e1_police_pistol"]
 script = ExtResource("2_le")
 item_id = &"police_pistol"
 weight = 1.0
@@ -12,23 +11,23 @@ chance = 0.4
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="p2"]
+[sub_resource type="Resource" id="e2_ammo_9mm"]
 script = ExtResource("2_le")
 item_id = &"ammo_9mm"
-weight = 2.0
-chance = 0.8
+weight = 2.3
+chance = 0.9
 min_count = 6
-max_count = 15
+max_count = 14
 
-[sub_resource type="Resource" id="p3"]
+[sub_resource type="Resource" id="e3_bandage"]
 script = ExtResource("2_le")
 item_id = &"bandage"
 weight = 1.0
-chance = 0.5
+chance = 0.7
 min_count = 1
 max_count = 2
 
-[sub_resource type="Resource" id="e_police_shotgun"]
+[sub_resource type="Resource" id="e4_police_shotgun"]
 script = ExtResource("2_le")
 item_id = &"police_shotgun"
 weight = 0.35
@@ -36,26 +35,34 @@ chance = 1.0
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="e_ammo_12gauge"]
+[sub_resource type="Resource" id="e5_ammo_12gauge"]
 script = ExtResource("2_le")
 item_id = &"ammo_12gauge"
-weight = 0.6
+weight = 1.0
 chance = 1.0
-min_count = 1
-max_count = 4
+min_count = 2
+max_count = 5
 
-[sub_resource type="Resource" id="e_wp119_cash"]
+[sub_resource type="Resource" id="e6_cash"]
 script = ExtResource("2_le")
 item_id = &"cash"
-weight = 0.8
+weight = 0.6
 chance = 1.0
 min_count = 2
 max_count = 6
 
+[sub_resource type="Resource" id="e7_flare_cartridge"]
+script = ExtResource("2_le")
+item_id = &"flare_cartridge"
+weight = 0.5
+chance = 1.0
+min_count = 1
+max_count = 2
+
 [resource]
 script = ExtResource("1_lt")
 guaranteed = Array[ExtResource("2_le")]([])
-entries = Array[ExtResource("2_le")]([SubResource("p1"), SubResource("p2"), SubResource("p3"), SubResource("e_police_shotgun"), SubResource("e_ammo_12gauge"), SubResource("e_wp119_cash")])
+entries = Array[ExtResource("2_le")]([SubResource("e1_police_pistol"), SubResource("e2_ammo_9mm"), SubResource("e3_bandage"), SubResource("e4_police_shotgun"), SubResource("e5_ammo_12gauge"), SubResource("e6_cash"), SubResource("e7_flare_cartridge")])
 rolls_min = 2
 rolls_max = 3
-empty_chance = 0.15
+empty_chance = 0.1

@@ -77,17 +77,17 @@ const PLAT_HUNG := PLAT_FLOOR + 4.3
 const CONTAINERS := [
 	["mrt/service_desk", "drawer_unit", Vector3(-172.5, CON_FLOOR, 80.8), Vector3(0, 0, 1), "office_desk", "Service centre desk"],
 	["mrt/kiosk_shelf_0", "shelf", Vector3(-158.0, CON_FLOOR, 86.9), Vector3(0, 0, -1), "convenience_shelf", "Station kiosk shelf"],
-	["mrt/kiosk_shelf_1", "shelf", Vector3(-155.5, CON_FLOOR, 86.9), Vector3(0, 0, -1), "snacks", "Station kiosk shelf"],
-	["mrt/locker_0", "locker", Vector3(-221.9, CON_FLOOR, 87.55), Vector3(0, 0, -1), "apartment_bedroom", "Coin locker"],
+	["mrt/kiosk_shelf_1", "shelf", Vector3(-155.5, CON_FLOOR, 86.9), Vector3(0, 0, -1), "stall", "Station kiosk shelf"],
+	["mrt/locker_0", "locker", Vector3(-221.9, CON_FLOOR, 87.55), Vector3(0, 0, -1), "bag", "Coin locker"],
 	["mrt/locker_1", "locker", Vector3(-220.8, CON_FLOOR, 87.55), Vector3(0, 0, -1), "office_desk", "Coin locker"],
 	["mrt/platform_bag", "bag", Vector3(-224.0, PLAT_FLOOR, 74.2), Vector3(0, 0, 1), "car_boot", "Dropped bag"],
 	["mrt/train_bag", "bag", Vector3(-150.0, PLAT_FLOOR, 78.6), Vector3(0, 0, -1), "store_back_room", "Abandoned suitcase"],
 	# Stage 2: the train, the tunnel, the maintenance room.
-	["mrt/train_seat_bag_0", "bag", Vector3(-205.0, PLAT_FLOOR, 83.0), Vector3(0, 0, -1), "apartment_bedroom", "Bag left on a seat"],
-	["mrt/train_seat_bag_1", "bag", Vector3(-186.0, PLAT_FLOOR, 81.2), Vector3(0, 0, 1), "snacks", "Shopping bag"],
+	["mrt/train_seat_bag_0", "bag", Vector3(-205.0, PLAT_FLOOR, 83.0), Vector3(0, 0, -1), "bag", "Bag left on a seat"],
+	["mrt/train_seat_bag_1", "bag", Vector3(-186.0, PLAT_FLOOR, 81.2), Vector3(0, 0, 1), "bag", "Shopping bag"],
 	["mrt/train_cab_bag", "bag", Vector3(-236.9, PLAT_FLOOR, 83.0), Vector3(1, 0, 0), "car_boot", "Driver's bag"],
-	["mrt/tunnel_bag_0", "bag", Vector3(-302.0, TRACK_BED + WALKWAY_H, 63.6), Vector3(0, 0, 1), "apartment_bedroom", "Dropped backpack"],
-	["mrt/tunnel_bag_1", "bag", Vector3(-418.0, TRACK_BED + WALKWAY_H, 86.4), Vector3(0, 0, -1), "snacks", "Dropped bag"],
+	["mrt/tunnel_bag_0", "bag", Vector3(-302.0, TRACK_BED + WALKWAY_H, 63.6), Vector3(0, 0, 1), "bag", "Dropped backpack"],
+	["mrt/tunnel_bag_1", "bag", Vector3(-418.0, TRACK_BED + WALKWAY_H, 86.4), Vector3(0, 0, -1), "bag", "Dropped bag"],
 	["mrt/service_cabinet", "cabinet", Vector3(-343.2, TRACK_BED, 78.7), Vector3(0, 0, -1), "mrt_maintenance", "Maintenance cabinet", [WINCH_HANDLE]],
 	["mrt/service_locker", "locker", Vector3(-345.6, TRACK_BED, 78.75), Vector3(0, 0, -1), "office_desk", "Staff locker"],
 ]

@@ -181,6 +181,7 @@
 | D-315 | The middle of the screen is free; the HUD shows what matters now, and steps aside for every screen | 0278 |
 | D-316 | The mix: speech in the middle, nothing over the top, and every sound has a level that counts beside the ear | 0279 |
 | D-317 | The streets have a rhythm: something every 60 to 90 seconds on foot, then 30 to 45 quiet ones | 0280 |
+| D-318 | About a month of food in the whole world, and something of its own in every sort of place | 0281 |
 | D-330 | The critical review's 20 fixes are approved and become WP-256 to WP-278. Four change the owner's story: who offers to stay, the gangway, Dr. Lin in the car, why Victor waits. Plan: design/REVIEW_FIX_PLAN.md. D-311 to D-329 are kept for the first playthrough plan. | plan, 2027-01-01 |
 | D-331 | The review's other line rewrites (WP-279) and more kinds of infected outside Taipei (WP-280) are approved; voices by people are taken out (WP-277); the plane's seats are a line of Amy's, not a count; Keelung's pause waits for the playtest. The voice tools run on the owner's Mac. | plan, 2027-01-01 |
 | D-173 | WP-097 stages 3b/3c: the soak driver's regions mode (a road tour of all five regions with saves and loads); test_eft_route_chains (from the Act 4 save fixture to both endings of every route through the posts and the end card); KI-042's causes found and fixed in the test (overlapping spawns: a pinned chaser, two walkers thrown into the sky; scream bound counted per window); KI-047: the population manager keeps spawns 0.9 m clear of live infected. WP-097 complete | ACCEPTED |
@@ -4302,6 +4303,15 @@ Package 8 of the first playthrough plan; the owner chose "tense":
 - **Taipei's streets are streets.** Infected can be on all of them and follow him from one place into the next.
 - **The brute** is bent over for 1.4 s after its blow. Then it takes a quarter more harm, does not turn, and can be thrown out of its stride.
 - **Breath** starts to come back after 1.4 s (before 2) and comes 30 % faster.
+
+### D-318 Things worth searching for (WP-251)
+
+Package 9 of the first playthrough plan:
+
+- **Food:** everything searched, there is enough for about 33 in-game days in the five regions together (126 before). A playthrough takes 12 to 19 days, so who searches about half of what he passes never goes hungry, and who searches nothing does. How fast he gets hungry, and how little it harms him, stays as it was.
+- **Every sort of place is the best one for something:** kitchens for cleavers, stalls for gas, corner shops for tins, offices for batteries, bedrooms for clothes and bats, bags for money and bank cards, pharmacies for what holds the infection back, clinics for first aid kits, medicine cabinets for bandages, workshops for nails, garages for tyre kits, back rooms for planks, parcel shelves for anything at all, police lockers for rounds.
+- **Good finds:** 20 places that are hard to get to (locked flats, the end of the tunnel, roofs, the hospital's dark floor, the end of the pier, the fort over the harbour) hold one good thing more, in every game: a first aid kit, a serum vial, an injector, a stab vest, a box of rounds, a wad of notes. The stab vest is found nowhere else.
+- **The rare guns stay rare:** the police pistol, the shotgun and its shells only with the police, the worn pistol only with the gang.
 
 ### D-330 The critical review's 20 fixes (WP-256 to WP-278)
 

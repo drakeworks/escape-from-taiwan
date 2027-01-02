@@ -1,0 +1,112 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://game/systems/loot/loot_table.gd" id="1_lt"]
+[ext_resource type="Script" path="res://game/systems/loot/loot_entry.gd" id="2_le"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/snacks.tres" id="3_sna"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/clothing_wear.tres" id="4_clo"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/collectibles.tres" id="5_col"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/tracking_slips.tres" id="6_tra"]
+
+[sub_resource type="Resource" id="e1_painkillers"]
+script = ExtResource("2_le")
+item_id = &"painkillers"
+weight = 1.6
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e2_suppressant"]
+script = ExtResource("2_le")
+item_id = &"suppressant"
+weight = 0.8
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e3_bandage"]
+script = ExtResource("2_le")
+item_id = &"bandage"
+weight = 1.2
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e4_batteries"]
+script = ExtResource("2_le")
+item_id = &"batteries"
+weight = 1.6
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e5_bottled_water"]
+script = ExtResource("2_le")
+item_id = &"bottled_water"
+weight = 1.6
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e6_snacks"]
+script = ExtResource("2_le")
+table = ExtResource("3_sna")
+weight = 1.1
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e7_cash"]
+script = ExtResource("2_le")
+item_id = &"cash"
+weight = 1.5
+chance = 1.0
+min_count = 1
+max_count = 4
+
+[sub_resource type="Resource" id="e8_bank_card"]
+script = ExtResource("2_le")
+item_id = &"bank_card"
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e9_clothing_wear"]
+script = ExtResource("2_le")
+table = ExtResource("4_clo")
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e10_collectibles"]
+script = ExtResource("2_le")
+table = ExtResource("5_col")
+weight = 0.8
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e11_firecracker_string"]
+script = ExtResource("2_le")
+item_id = &"firecracker_string"
+weight = 0.5
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e12_tracking_slips"]
+script = ExtResource("2_le")
+table = ExtResource("6_tra")
+weight = 0.3
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[resource]
+script = ExtResource("1_lt")
+guaranteed = Array[ExtResource("2_le")]([])
+entries = Array[ExtResource("2_le")]([SubResource("e1_painkillers"), SubResource("e2_suppressant"), SubResource("e3_bandage"), SubResource("e4_batteries"), SubResource("e5_bottled_water"), SubResource("e6_snacks"), SubResource("e7_cash"), SubResource("e8_bank_card"), SubResource("e9_clothing_wear"), SubResource("e10_collectibles"), SubResource("e11_firecracker_string"), SubResource("e12_tracking_slips")])
+rolls_min = 1
+rolls_max = 2
+empty_chance = 0.15

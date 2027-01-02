@@ -8,7 +8,7 @@ Master list of every work package. **Status values:** NOT STARTED, PLANNED, IN P
 - **Scope:** S = small (under ~300 lines), M = one full session, L = large; split before starting if it will not fit one session.
 - **Completion evidence** is recorded in the detailed file's 'Completion record' and in `progress/DEVELOPMENT_LOG.md`.
 
-Total: 274 work packages (268 detailed, 6 outline).
+Total: 275 work packages (269 detailed, 6 outline).
 
 ## P0: Project audit and management system
 
@@ -396,6 +396,7 @@ Total: 274 work packages (268 detailed, 6 outline).
 | WP-248 | [A clear view](../work_packages/WP-248.md) | P1 | COMPLETE | M | M5 | WP-247 | No text cut, covered or outside the window in any screen at any size | test_eft_clear_view passes. tools/qa/visual/ui_sizes finds nothing in 32 screens at 8 sizes. | test_eft_clear_view and the interface, inventory, weapon, power, mission, menu, story and region tests round it. | Checkpoint 0278; DEVELOPMENT_LOG.md |
 | WP-249 | [Sound that does not hurt](../work_packages/WP-249.md) | P1 | COMPLETE | M | M5 | WP-248 | Nothing over -1 dB; menu and street within 6 dB; an infected behind him stands out for two seconds and more before it strikes | test_eft_sound_mix passes. | test_eft_sound_mix and the audio, weapon, vehicle, power, weather, infected and story tests round it. | Checkpoint 0279; DEVELOPMENT_LOG.md |
 | WP-250 | [Danger with a rhythm](../work_packages/WP-250.md) | P1 | COMPLETE | L | M5 | WP-249 | Encounters 60 to 90 s apart on the same routes | test_eft_street_danger passes. | test_eft_street_danger and the infected, population, navigation, combat, region and story tests round it. | Checkpoint 0280; DEVELOPMENT_LOG.md |
+| WP-251 | [Things worth searching for](../work_packages/WP-251.md) | P1 | COMPLETE | M | M5 | WP-250 | Food for 25 to 40 days in all | test_eft_worth_searching passes. | test_eft_worth_searching and the loot, store, item, region and mission tests round it. | Checkpoint 0281; DEVELOPMENT_LOG.md |
 
 ## P26: Optimisation and performance
 

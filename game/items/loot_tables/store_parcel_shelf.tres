@@ -1,69 +1,127 @@
-[gd_resource type="Resource" script_class="LootTable" load_steps=11 format=3]
+[gd_resource type="Resource" script_class="LootTable" load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://game/systems/loot/loot_table.gd" id="1_lt"]
 [ext_resource type="Script" path="res://game/systems/loot/loot_entry.gd" id="2_le"]
-[ext_resource type="Resource" path="res://game/items/loot_tables/tracking_slips.tres" id="9_slp"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/tracking_slips.tres" id="3_tra"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/clothing_wear.tres" id="4_clo"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/collectibles.tres" id="5_col"]
 
-[sub_resource type="Resource" id="e1"]
+[sub_resource type="Resource" id="e1_duct_tape"]
 script = ExtResource("2_le")
 item_id = &"duct_tape"
-weight = 2.0
+weight = 1.0
 chance = 1.0
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="e2"]
+[sub_resource type="Resource" id="e2_batteries"]
 script = ExtResource("2_le")
 item_id = &"batteries"
-weight = 2.0
-chance = 1.0
-min_count = 1
-max_count = 1
-
-[sub_resource type="Resource" id="e3"]
-script = ExtResource("2_le")
-item_id = &"canned_food"
-weight = 2.0
-chance = 1.0
-min_count = 1
-max_count = 1
-
-[sub_resource type="Resource" id="e4"]
-script = ExtResource("2_le")
-item_id = &"backpack"
-weight = 0.4
-chance = 0.6
-min_count = 1
-max_count = 1
-
-[sub_resource type="Resource" id="e5"]
-script = ExtResource("2_le")
-item_id = &"kitchen_knife"
-weight = 0.4
-chance = 0.6
-min_count = 1
-max_count = 1
-
-[sub_resource type="Resource" id="e_wp119_receipt"]
-script = ExtResource("2_le")
-item_id = &"receipt"
-weight = 1.0
+weight = 1.5
 chance = 1.0
 min_count = 1
 max_count = 2
 
-[sub_resource type="Resource" id="e_wp117_slip"]
+[sub_resource type="Resource" id="e3_backpack"]
 script = ExtResource("2_le")
-table = ExtResource("9_slp")
+item_id = &"backpack"
+weight = 0.5
+chance = 0.8
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e4_kitchen_knife"]
+script = ExtResource("2_le")
+item_id = &"kitchen_knife"
+weight = 0.4
+chance = 0.8
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e5_receipt"]
+script = ExtResource("2_le")
+item_id = &"receipt"
+weight = 0.8
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e6_tracking_slips"]
+script = ExtResource("2_le")
+table = ExtResource("3_tra")
+weight = 1.2
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e7_clothing_wear"]
+script = ExtResource("2_le")
+table = ExtResource("4_clo")
+weight = 1.5
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e8_collectibles"]
+script = ExtResource("2_le")
+table = ExtResource("5_col")
 weight = 1.0
 chance = 1.0
 min_count = 1
 max_count = 1
 
+[sub_resource type="Resource" id="e9_slingshot"]
+script = ExtResource("2_le")
+item_id = &"slingshot"
+weight = 0.4
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e10_steel_balls"]
+script = ExtResource("2_le")
+item_id = &"steel_balls"
+weight = 0.8
+chance = 1.0
+min_count = 8
+max_count = 20
+
+[sub_resource type="Resource" id="e11_toolbox"]
+script = ExtResource("2_le")
+item_id = &"toolbox"
+weight = 0.4
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e12_nail_gun"]
+script = ExtResource("2_le")
+item_id = &"nail_gun"
+weight = 0.15
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e13_first_aid_kit"]
+script = ExtResource("2_le")
+item_id = &"first_aid_kit"
+weight = 0.4
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e14_speargun_spear"]
+script = ExtResource("2_le")
+item_id = &"speargun_spear"
+weight = 0.4
+chance = 1.0
+min_count = 1
+max_count = 3
+
 [resource]
 script = ExtResource("1_lt")
 guaranteed = Array[ExtResource("2_le")]([])
-entries = Array[ExtResource("2_le")]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e5"), SubResource("e_wp119_receipt"), SubResource("e_wp117_slip")])
+entries = Array[ExtResource("2_le")]([SubResource("e1_duct_tape"), SubResource("e2_batteries"), SubResource("e3_backpack"), SubResource("e4_kitchen_knife"), SubResource("e5_receipt"), SubResource("e6_tracking_slips"), SubResource("e7_clothing_wear"), SubResource("e8_collectibles"), SubResource("e9_slingshot"), SubResource("e10_steel_balls"), SubResource("e11_toolbox"), SubResource("e12_nail_gun"), SubResource("e13_first_aid_kit"), SubResource("e14_speargun_spear")])
 rolls_min = 1
 rolls_max = 2
-empty_chance = 0.4
+empty_chance = 0.25

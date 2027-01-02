@@ -3,23 +3,23 @@
 [ext_resource type="Script" path="res://game/systems/loot/loot_table.gd" id="1_lt"]
 [ext_resource type="Script" path="res://game/systems/loot/loot_entry.gd" id="2_le"]
 
-[sub_resource type="Resource" id="e1"]
+[sub_resource type="Resource" id="e1_instant_noodles"]
 script = ExtResource("2_le")
 item_id = &"instant_noodles"
 weight = 4.0
 chance = 1.0
 min_count = 1
-max_count = 3
+max_count = 1
 
-[sub_resource type="Resource" id="e2"]
+[sub_resource type="Resource" id="e2_canned_food"]
 script = ExtResource("2_le")
 item_id = &"canned_food"
 weight = 2.0
 chance = 1.0
 min_count = 1
-max_count = 2
+max_count = 1
 
-[sub_resource type="Resource" id="e3"]
+[sub_resource type="Resource" id="e3_bottled_water"]
 script = ExtResource("2_le")
 item_id = &"bottled_water"
 weight = 3.0
@@ -30,7 +30,7 @@ max_count = 2
 [resource]
 script = ExtResource("1_lt")
 guaranteed = Array[ExtResource("2_le")]([])
-entries = Array[ExtResource("2_le")]([SubResource("e1"), SubResource("e2"), SubResource("e3")])
+entries = Array[ExtResource("2_le")]([SubResource("e1_instant_noodles"), SubResource("e2_canned_food"), SubResource("e3_bottled_water")])
 rolls_min = 1
-rolls_max = 2
+rolls_max = 1
 empty_chance = 0.0

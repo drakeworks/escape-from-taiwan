@@ -112,27 +112,27 @@ const CONTAINERS := [
 	["anhe/breakfast_drawers", "drawer_unit", Vector3(-661.6, G, 111.0), Vector3(-1, 0, 0), "kitchen", "Counter drawers"],
 	["anhe/grocery_shelf", "shelf", Vector3(-622.4, G, 109.0), Vector3(1, 0, 0), "convenience_shelf", "Grocery shelf"],
 	["anhe/grocery_fridge", "fridge", Vector3(-611.6, G, 109.0), Vector3(-1, 0, 0), "store_drinks", "Drinks fridge"],
-	["anhe/grocery_counter", "drawer_unit", Vector3(-617.0, G, 112.5), Vector3(0, 0, -1), "snacks", "Grocery counter"],
+	["anhe/grocery_counter", "drawer_unit", Vector3(-617.0, G, 112.5), Vector3(0, 0, -1), "store_counter", "Grocery counter"],
 	["anhe/laundry_bag_0", "bag", Vector3(-651.0, G, 145.5), Vector3(-1, 0, 0), "apartment_bedroom", "Laundry bag"],
 	["anhe/laundry_bag_1", "bag", Vector3(-651.0, G, 143.0), Vector3(-1, 0, 0), "apartment_bedroom", "Laundry bag"],
 	["anhe/laundry_cabinet", "cabinet", Vector3(-655.5, G, 140.5), Vector3(0, 0, 1), "store_back_room", "Supply cabinet"],
 	["anhe/hardware_shelf_0", "shelf", Vector3(-584.4, G, 144.0), Vector3(1, 0, 0), "mrt_maintenance", "Hardware shelf"],
 	["anhe/hardware_shelf_1", "shelf", Vector3(-574.6, G, 144.0), Vector3(-1, 0, 0), "mrt_maintenance", "Hardware shelf"],
 	["anhe/hardware_cabinet", "cabinet", Vector3(-576.2, G, 140.5), Vector3(0, 0, 1), "store_back_room", "Back-room cabinet"],
-	["anhe/park_bag", "bag", Vector3(-631.0, G, 178.6), Vector3(0, 0, -1), "snacks", "Left on a bench"],
+	["anhe/park_bag", "bag", Vector3(-631.0, G, 178.6), Vector3(0, 0, -1), "bag", "Left on a bench"],
 	["anhe/car_0", "car_boot", Vector3(-631.6, G, 154.9), Vector3(-1, 0, 0), "car_boot", "Car boot"],
 	["anhe/car_1", "car_boot", Vector3(-578.6, G, 154.9), Vector3(-1, 0, 0), "car_boot", "Car boot"],
-	["anhe/scooter_0", "bag", Vector3(-640.0, G, 148.9), Vector3(0, 0, 1), "snacks", "Scooter seat box"],
-	["anhe/scooter_1", "bag", Vector3(-590.0, G, 157.1), Vector3(0, 0, -1), "apartment_bedroom", "Scooter seat box"],
+	["anhe/scooter_0", "bag", Vector3(-640.0, G, 148.9), Vector3(0, 0, 1), "bag", "Scooter seat box"],
+	["anhe/scooter_1", "bag", Vector3(-590.0, G, 157.1), Vector3(0, 0, -1), "bag", "Scooter seat box"],
 	["anhe/garage_booth", "drawer_unit", Vector3(-667.15, G, 160.6), Vector3(1, 0, 0), "store_counter", "Attendant's drawer"],
 	["anhe/garage_car_0", "car_boot", Vector3(-677.2, G, 182.3), Vector3(-1, 0, 0), "car_boot", "Car boot"],
 	["anhe/garage_car_1", "car_boot", Vector3(-667.0, G + 3.0, 171.5), Vector3(1, 0, 0), "car_boot", "Car boot"],
-	["anhe/garage_camp_bag", "bag", Vector3(-687.5, G + 6.0, 204.5), Vector3(1, 0, 0), "apartment_bedroom", "Sleeping bag"],
+	["anhe/garage_camp_bag", "bag", Vector3(-687.5, G + 6.0, 204.5), Vector3(1, 0, 0), "bag", "Sleeping bag"],
 	["anhe/garage_camp_supplies", "cabinet", Vector3(-690.2, G + 6.0, 199.0), Vector3(1, 0, 0), "store_back_room", "Camp supplies"],
 	["anhe/garage_car_3", "car_boot", Vector3(-677.2, G + 9.0, 190.4), Vector3(-1, 0, 0), "car_boot", "Car boot"],
 	["anhe/walkup_shoes", "drawer_unit", Vector3(-625.1, GF, 159.3), Vector3(1, 0, 0), "apartment_bedroom", "Shoe cabinet"],
 	["anhe/walkup_roof_cabinet", "cabinet", Vector3(-614.0, WALKUP_ROOF, 175.0), Vector3(-1, 0, 0), "store_back_room", "Rooftop shelter"],
-	["anhe/walkup_roof_bag", "bag", Vector3(-618.5, WALKUP_ROOF, 178.5), Vector3(0, 0, -1), "snacks", "Left on the roof"]
+	["anhe/walkup_roof_bag", "bag", Vector3(-618.5, WALKUP_ROOF, 178.5), Vector3(0, 0, -1), "bag", "Left on the roof"]
 ]
 
 ## Infected zones: [id, rect, count, respawn, variant].

@@ -81,11 +81,13 @@ const SHOPS := [[-1, -100.0, "ts_pharmacy", "shelf", "pharmacy_shelf", "Pharmacy
 ## (The convenience store's drinks fridge is placed with its shop: _containers.)
 const CONTAINERS := [["ts_chandlery", "locker", Vector3(-153.0, G, 16.0), Vector3(-1, 0, 0), "industrial", "Ship chandler's locker", [&"syringe_shove", &"formula_brute_shove", &"serum_sample"]],   # WP-108: Brute Shove
 	["ts_tackle", "shelf", Vector3(-153.0, G, 26.0), Vector3(-1, 0, 0), "store_back_room", "Tackle shop shelf"],
-	["ts_station_kiosk", "cabinet", Vector3(150.0, G, -24.0), Vector3(0, 0, 1), "snacks", "Station kiosk"],
+	["ts_station_kiosk", "cabinet", Vector3(150.0, G, -24.0), Vector3(0, 0, 1), "stall", "Station kiosk"],
 	["ts_fort_shop", "cabinet", Vector3(-20.0, G + TERRACE_H, -66.0), Vector3(0, 0, 1), "store_counter", "Fort gift shop"],
 	["ts_car_1", "car_boot", Vector3(-206.0, G, -51.5), Vector3(0, 0, 1), "car_boot", "Car boot"],
 	["ts_car_2", "car_boot", Vector3(-177.5, G, -19.5), Vector3(0, 0, 1), "car_boot", "Car boot"],
-	["ts_bench_bag", "bag", Vector3(-54.6, G + 0.5, 40.0), Vector3(0, 0, 1), "apartment_bedroom", "Abandoned bag"]]
+	["ts_bench_bag", "bag", Vector3(-54.6, G + 0.5, 40.0), Vector3(0, 0, 1), "bag", "Abandoned bag"],
+	["ts_pier_case", "bag", Vector3(41.5, G + 0.02, 89.5), Vector3(0, 0, -1), "bag", "A case at the end of the pier"],   # WP-251: a good find (GoodFinds)
+	["ts_fort_chest", "locker", Vector3(-46.0, G + TERRACE_H, -96.32), Vector3(0, 0, -1), "garage", "The gardener's locker"]]
 ## Infected zones: [id, rect, count, respawn, variant, level].
 const SPAWN_ZONES := [
 	[&"ts_street_west", Rect2(-120.0, -4.0, 100.0, 8.0), 4, InfectedSpawnZone.Respawn.AFTER_TIME, "", 0.0],

@@ -1,50 +1,83 @@
-[gd_resource type="Resource" script_class="LootTable" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="LootTable" load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://game/systems/loot/loot_table.gd" id="1_lt"]
 [ext_resource type="Script" path="res://game/systems/loot/loot_entry.gd" id="2_le"]
-[ext_resource type="Resource" path="res://game/items/loot_tables/collectibles.tres" id="9_col"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/clothing_wear.tres" id="3_clo"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/collectibles.tres" id="4_col"]
 
-[sub_resource type="Resource" id="t0"]
+[sub_resource type="Resource" id="e1_clothing_wear"]
+script = ExtResource("2_le")
+table = ExtResource("3_clo")
+weight = 2.5
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e2_collectibles"]
+script = ExtResource("2_le")
+table = ExtResource("4_col")
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e3_bottled_water"]
 script = ExtResource("2_le")
 item_id = &"bottled_water"
-weight = 3
+weight = 1.5
 chance = 1.0
 min_count = 1
 max_count = 2
 
-[sub_resource type="Resource" id="t1"]
-script = ExtResource("2_le")
-item_id = &"canned_food"
-weight = 2
-chance = 1.0
-min_count = 1
-max_count = 1
-
-[sub_resource type="Resource" id="t2"]
+[sub_resource type="Resource" id="e4_pudding"]
 script = ExtResource("2_le")
 item_id = &"pudding"
-weight = 2
+weight = 1.0
 chance = 1.0
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="t3"]
+[sub_resource type="Resource" id="e5_instant_noodles"]
 script = ExtResource("2_le")
 item_id = &"instant_noodles"
-weight = 2
+weight = 0.6
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e6_canned_food"]
+script = ExtResource("2_le")
+item_id = &"canned_food"
+weight = 0.5
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e7_plasters"]
+script = ExtResource("2_le")
+item_id = &"plasters"
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e8_batteries"]
+script = ExtResource("2_le")
+item_id = &"batteries"
+weight = 1.5
 chance = 1.0
 min_count = 1
 max_count = 2
 
-[sub_resource type="Resource" id="t4"]
+[sub_resource type="Resource" id="e9_cash"]
 script = ExtResource("2_le")
-item_id = &"plasters"
-weight = 1
+item_id = &"cash"
+weight = 1.2
 chance = 1.0
 min_count = 1
-max_count = 1
+max_count = 4
 
-[sub_resource type="Resource" id="t5"]
+[sub_resource type="Resource" id="e10_firecracker_string"]
 script = ExtResource("2_le")
 item_id = &"firecracker_string"
 weight = 0.6
@@ -52,39 +85,31 @@ chance = 1.0
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="t6"]
+[sub_resource type="Resource" id="e11_wok"]
 script = ExtResource("2_le")
 item_id = &"wok"
-weight = 0.4
+weight = 0.6
 chance = 1.0
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="t7"]
+[sub_resource type="Resource" id="e12_golf_umbrella"]
 script = ExtResource("2_le")
 item_id = &"golf_umbrella"
-weight = 0.5
+weight = 0.8
 chance = 1.0
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="t8"]
+[sub_resource type="Resource" id="e13_glass_bottle"]
 script = ExtResource("2_le")
 item_id = &"glass_bottle"
-weight = 1
-chance = 1.0
-min_count = 1
-max_count = 1
-
-[sub_resource type="Resource" id="e_wp119_col"]
-script = ExtResource("2_le")
-table = ExtResource("9_col")
 weight = 1.0
 chance = 1.0
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="e_wp119_receipt"]
+[sub_resource type="Resource" id="e14_receipt"]
 script = ExtResource("2_le")
 item_id = &"receipt"
 weight = 1.0
@@ -95,7 +120,7 @@ max_count = 2
 [resource]
 script = ExtResource("1_lt")
 guaranteed = Array[ExtResource("2_le")]([])
-entries = Array[ExtResource("2_le")]([SubResource("t0"), SubResource("t1"), SubResource("t2"), SubResource("t3"), SubResource("t4"), SubResource("t5"), SubResource("t6"), SubResource("t7"), SubResource("t8"), SubResource("e_wp119_col"), SubResource("e_wp119_receipt")])
+entries = Array[ExtResource("2_le")]([SubResource("e1_clothing_wear"), SubResource("e2_collectibles"), SubResource("e3_bottled_water"), SubResource("e4_pudding"), SubResource("e5_instant_noodles"), SubResource("e6_canned_food"), SubResource("e7_plasters"), SubResource("e8_batteries"), SubResource("e9_cash"), SubResource("e10_firecracker_string"), SubResource("e11_wok"), SubResource("e12_golf_umbrella"), SubResource("e13_glass_bottle"), SubResource("e14_receipt")])
 rolls_min = 1
 rolls_max = 3
 empty_chance = 0.15

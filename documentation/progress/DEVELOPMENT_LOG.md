@@ -3167,6 +3167,17 @@ The user's M1 manual checklist; then M2 planning.
 - **Checked:** every file, test, line, function and flag the packages name exists or is marked new; no package waits for itself; each fix compared with its approved wording.
 - **Tests:** test_eft_records passes, run with the documents in a small project of its own, because this folder's import cache was missing. Nothing else ran: no game file changed.
 
+## 0281 – 2027-01-02 – WP-251 (D-318)
+
+- **What:** package 9 of the first playthrough plan (D-318).
+- **How it was measured:** tools/qa/probes/loot_probe.gd rolls every container of a region as the game does, for 40 games, and gives the mean. One game differs much from the next: the 41 days the plan gave for Taipei and the 70 measured first today were the same tables.
+- **Food in in-game days, before and after:** Taipei 63.7 / 16.3, New Taipei 18.3 / 5.4, Tamsui 14.2 / 3.8, Keelung 27.1 / 6.3, Songshan 3.1 / 0.9; in all 126 / 33. Drink: 124 / 52.
+- **In its place, pieces in Taipei (before / after):** food 213 / 86, medicine 126 / 145, ammunition 55 / 109 (most of it nails; pistol rounds 29 / 45), tools 17 / 42, materials 68 / 93, clothes 3 / 8, money 23 / 45, weapons 24 / 24.
+- **Tried and turned down:** the first version had three times the money and two and a half times the pistol rounds; both are down again (now twice the money and one and a half times the rounds).
+- **Looked at:** the two new places in Tamsui. The locker stood alone on the lawn at first; it is by the fort's wall now.
+- **Not checked:** how it plays over a whole game; the owner's playthrough will say.
+- **Tests:** all passing: worth_searching (new) and the 67 round it: loot, stores, items, money, trade, crafting, the household, every region and site with containers, the first day, the playthroughs, saves and the runtime containers. test_eft_tamsui counts 16 containers now. The full QA was not run: the last is 0270's.
+
 ## 0280 – 2027-01-01 – WP-250 (D-317)
 
 - **What:** package 8 of the first playthrough plan, the first of its stage 2 (D-317, KI-130, KI-131).

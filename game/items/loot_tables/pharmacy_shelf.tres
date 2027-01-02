@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://game/systems/loot/loot_table.gd" id="1_lt"]
 [ext_resource type="Script" path="res://game/systems/loot/loot_entry.gd" id="2_le"]
 
-[sub_resource type="Resource" id="e1"]
+[sub_resource type="Resource" id="e1_painkillers"]
 script = ExtResource("2_le")
 item_id = &"painkillers"
 weight = 3.0
@@ -11,15 +11,15 @@ chance = 1.0
 min_count = 1
 max_count = 2
 
-[sub_resource type="Resource" id="e2"]
+[sub_resource type="Resource" id="e2_bandage"]
 script = ExtResource("2_le")
 item_id = &"bandage"
-weight = 3.0
+weight = 2.5
 chance = 1.0
 min_count = 1
 max_count = 3
 
-[sub_resource type="Resource" id="e3"]
+[sub_resource type="Resource" id="e3_plasters"]
 script = ExtResource("2_le")
 item_id = &"plasters"
 weight = 3.0
@@ -27,15 +27,15 @@ chance = 1.0
 min_count = 1
 max_count = 4
 
-[sub_resource type="Resource" id="e4"]
+[sub_resource type="Resource" id="e4_suppressant"]
 script = ExtResource("2_le")
-item_id = &"bottled_water"
-weight = 1.0
+item_id = &"suppressant"
+weight = 3.2
 chance = 1.0
 min_count = 1
-max_count = 1
+max_count = 2
 
-[sub_resource type="Resource" id="e_fak"]
+[sub_resource type="Resource" id="e5_first_aid_kit"]
 script = ExtResource("2_le")
 item_id = &"first_aid_kit"
 weight = 0.8
@@ -43,15 +43,7 @@ chance = 0.4
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="e_sup"]
-script = ExtResource("2_le")
-item_id = &"suppressant"
-weight = 2.0
-chance = 1.0
-min_count = 1
-max_count = 2
-
-[sub_resource type="Resource" id="e_serum_vial"]
+[sub_resource type="Resource" id="e6_serum_vial"]
 script = ExtResource("2_le")
 item_id = &"serum_vial"
 weight = 0.3
@@ -59,10 +51,18 @@ chance = 1.0
 min_count = 1
 max_count = 1
 
+[sub_resource type="Resource" id="e7_bottled_water"]
+script = ExtResource("2_le")
+item_id = &"bottled_water"
+weight = 0.6
+chance = 1.0
+min_count = 1
+max_count = 1
+
 [resource]
 script = ExtResource("1_lt")
 guaranteed = Array[ExtResource("2_le")]([])
-entries = Array[ExtResource("2_le")]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e_fak"), SubResource("e_sup"), SubResource("e_serum_vial")])
+entries = Array[ExtResource("2_le")]([SubResource("e1_painkillers"), SubResource("e2_bandage"), SubResource("e3_plasters"), SubResource("e4_suppressant"), SubResource("e5_first_aid_kit"), SubResource("e6_serum_vial"), SubResource("e7_bottled_water")])
 rolls_min = 1
 rolls_max = 3
-empty_chance = 0.3
+empty_chance = 0.25

@@ -1,57 +1,81 @@
-[gd_resource type="Resource" script_class="LootTable" load_steps=12 format=3]
+[gd_resource type="Resource" script_class="LootTable" load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://game/systems/loot/loot_table.gd" id="1_lt"]
 [ext_resource type="Script" path="res://game/systems/loot/loot_entry.gd" id="2_le"]
 
-[sub_resource type="Resource" id="t0"]
+[sub_resource type="Resource" id="e1_batteries"]
+script = ExtResource("2_le")
+item_id = &"batteries"
+weight = 2.5
+chance = 1.0
+min_count = 1
+max_count = 3
+
+[sub_resource type="Resource" id="e2_canned_coffee"]
 script = ExtResource("2_le")
 item_id = &"canned_coffee"
-weight = 3
+weight = 2.5
 chance = 1.0
 min_count = 1
 max_count = 2
 
-[sub_resource type="Resource" id="t1"]
+[sub_resource type="Resource" id="e3_instant_noodles"]
 script = ExtResource("2_le")
 item_id = &"instant_noodles"
-weight = 2
+weight = 1.0
 chance = 1.0
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="t2"]
+[sub_resource type="Resource" id="e4_painkillers"]
 script = ExtResource("2_le")
 item_id = &"painkillers"
-weight = 2
+weight = 2.0
 chance = 1.0
 min_count = 1
-max_count = 1
+max_count = 2
 
-[sub_resource type="Resource" id="t3"]
+[sub_resource type="Resource" id="e5_duct_tape"]
 script = ExtResource("2_le")
 item_id = &"duct_tape"
-weight = 2
+weight = 2.0
 chance = 1.0
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="t4"]
+[sub_resource type="Resource" id="e6_bottled_water"]
 script = ExtResource("2_le")
 item_id = &"bottled_water"
-weight = 2
+weight = 1.2
 chance = 1.0
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="t5"]
+[sub_resource type="Resource" id="e7_bandage"]
 script = ExtResource("2_le")
 item_id = &"bandage"
-weight = 1
+weight = 1.0
 chance = 1.0
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="t6"]
+[sub_resource type="Resource" id="e8_bank_card"]
+script = ExtResource("2_le")
+item_id = &"bank_card"
+weight = 0.8
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e9_cash"]
+script = ExtResource("2_le")
+item_id = &"cash"
+weight = 1.2
+chance = 1.0
+min_count = 1
+max_count = 4
+
+[sub_resource type="Resource" id="e10_golf_umbrella"]
 script = ExtResource("2_le")
 item_id = &"golf_umbrella"
 weight = 0.5
@@ -59,7 +83,7 @@ chance = 1.0
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="t7"]
+[sub_resource type="Resource" id="e11_mrt_hammer"]
 script = ExtResource("2_le")
 item_id = &"mrt_hammer"
 weight = 0.3
@@ -67,10 +91,10 @@ chance = 1.0
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="e_serum_vial"]
+[sub_resource type="Resource" id="e12_serum_vial"]
 script = ExtResource("2_le")
 item_id = &"serum_vial"
-weight = 0.3
+weight = 0.4
 chance = 1.0
 min_count = 1
 max_count = 1
@@ -78,7 +102,7 @@ max_count = 1
 [resource]
 script = ExtResource("1_lt")
 guaranteed = Array[ExtResource("2_le")]([])
-entries = Array[ExtResource("2_le")]([SubResource("t0"), SubResource("t1"), SubResource("t2"), SubResource("t3"), SubResource("t4"), SubResource("t5"), SubResource("t6"), SubResource("t7"), SubResource("e_serum_vial")])
+entries = Array[ExtResource("2_le")]([SubResource("e1_batteries"), SubResource("e2_canned_coffee"), SubResource("e3_instant_noodles"), SubResource("e4_painkillers"), SubResource("e5_duct_tape"), SubResource("e6_bottled_water"), SubResource("e7_bandage"), SubResource("e8_bank_card"), SubResource("e9_cash"), SubResource("e10_golf_umbrella"), SubResource("e11_mrt_hammer"), SubResource("e12_serum_vial")])
 rolls_min = 1
 rolls_max = 2
 empty_chance = 0.2

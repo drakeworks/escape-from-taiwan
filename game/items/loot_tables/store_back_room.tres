@@ -2,42 +2,33 @@
 
 [ext_resource type="Script" path="res://game/systems/loot/loot_table.gd" id="1_lt"]
 [ext_resource type="Script" path="res://game/systems/loot/loot_entry.gd" id="2_le"]
-[ext_resource type="Resource" path="res://game/items/loot_tables/store_drinks.tres" id="3_n"]
-[ext_resource type="Resource" path="res://game/items/loot_tables/store_snacks_household.tres" id="4_n"]
+[ext_resource type="Resource" path="res://game/items/loot_tables/snacks.tres" id="3_sna"]
 
-[sub_resource type="Resource" id="e1"]
+[sub_resource type="Resource" id="e1_snacks"]
 script = ExtResource("2_le")
-table = ExtResource("3_n")
-weight = 3.0
+table = ExtResource("3_sna")
+weight = 1.6
 chance = 1.0
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="e2"]
-script = ExtResource("2_le")
-table = ExtResource("4_n")
-weight = 3.0
-chance = 1.0
-min_count = 1
-max_count = 1
-
-[sub_resource type="Resource" id="e3"]
+[sub_resource type="Resource" id="e2_butane_canister"]
 script = ExtResource("2_le")
 item_id = &"butane_canister"
-weight = 1.0
+weight = 1.2
 chance = 1.0
 min_count = 1
 max_count = 2
 
-[sub_resource type="Resource" id="e4"]
+[sub_resource type="Resource" id="e3_duct_tape"]
 script = ExtResource("2_le")
 item_id = &"duct_tape"
-weight = 1.0
+weight = 1.2
 chance = 1.0
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="e_planks"]
+[sub_resource type="Resource" id="e4_wood_planks"]
 script = ExtResource("2_le")
 item_id = &"wood_planks"
 weight = 3.0
@@ -45,7 +36,7 @@ chance = 1.0
 min_count = 1
 max_count = 3
 
-[sub_resource type="Resource" id="e_crow"]
+[sub_resource type="Resource" id="e5_crowbar"]
 script = ExtResource("2_le")
 item_id = &"crowbar"
 weight = 0.6
@@ -53,7 +44,7 @@ chance = 0.5
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="e_scrap"]
+[sub_resource type="Resource" id="e6_scrap_wood"]
 script = ExtResource("2_le")
 item_id = &"scrap_wood"
 weight = 2.5
@@ -61,7 +52,7 @@ chance = 1.0
 min_count = 1
 max_count = 3
 
-[sub_resource type="Resource" id="e_fire"]
+[sub_resource type="Resource" id="e7_firecracker_string"]
 script = ExtResource("2_le")
 item_id = &"firecracker_string"
 weight = 1.5
@@ -69,34 +60,50 @@ chance = 0.6
 min_count = 1
 max_count = 2
 
-[sub_resource type="Resource" id="e_kao"]
+[sub_resource type="Resource" id="e8_kaoliang"]
 script = ExtResource("2_le")
 item_id = &"kaoliang"
 weight = 1.0
-chance = 0.5
+chance = 0.7
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="e_fire_extinguisher"]
+[sub_resource type="Resource" id="e9_fire_extinguisher"]
 script = ExtResource("2_le")
 item_id = &"fire_extinguisher"
-weight = 0.6
+weight = 0.8
 chance = 1.0
 min_count = 1
 max_count = 1
 
-[sub_resource type="Resource" id="e_flare_cartridge"]
+[sub_resource type="Resource" id="e10_flare_cartridge"]
 script = ExtResource("2_le")
 item_id = &"flare_cartridge"
-weight = 0.4
+weight = 0.5
 chance = 1.0
 min_count = 1
 max_count = 2
 
-[sub_resource type="Resource" id="e_rebar"]
+[sub_resource type="Resource" id="e11_rebar"]
 script = ExtResource("2_le")
 item_id = &"rebar"
-weight = 0.5
+weight = 0.6
+chance = 1.0
+min_count = 1
+max_count = 2
+
+[sub_resource type="Resource" id="e12_nails"]
+script = ExtResource("2_le")
+item_id = &"nails"
+weight = 1.0
+chance = 1.0
+min_count = 6
+max_count = 14
+
+[sub_resource type="Resource" id="e13_batteries"]
+script = ExtResource("2_le")
+item_id = &"batteries"
+weight = 1.0
 chance = 1.0
 min_count = 1
 max_count = 2
@@ -104,7 +111,7 @@ max_count = 2
 [resource]
 script = ExtResource("1_lt")
 guaranteed = Array[ExtResource("2_le")]([])
-entries = Array[ExtResource("2_le")]([SubResource("e1"), SubResource("e2"), SubResource("e3"), SubResource("e4"), SubResource("e_planks"), SubResource("e_crow"), SubResource("e_scrap"), SubResource("e_fire"), SubResource("e_kao"), SubResource("e_fire_extinguisher"), SubResource("e_flare_cartridge"), SubResource("e_rebar")])
+entries = Array[ExtResource("2_le")]([SubResource("e1_snacks"), SubResource("e2_butane_canister"), SubResource("e3_duct_tape"), SubResource("e4_wood_planks"), SubResource("e5_crowbar"), SubResource("e6_scrap_wood"), SubResource("e7_firecracker_string"), SubResource("e8_kaoliang"), SubResource("e9_fire_extinguisher"), SubResource("e10_flare_cartridge"), SubResource("e11_rebar"), SubResource("e12_nails"), SubResource("e13_batteries")])
 rolls_min = 2
 rolls_max = 4
 empty_chance = 0.1

@@ -94,7 +94,7 @@ func run() -> void:
 		for ch in l.text:
 			if ch != " " and ch != "\n" and !l.font.has_char(ch.unicode_at(0)) and !missing.has(ch):
 				missing.append(ch)
-	check(t.lots >= 40 and t.open_lots == 6 and t.containers.size() == 14 and t.zones.size() == 8 and t.boat != null and missing.is_empty() and t.labels.size() >= 8 and t.street.used.size() >= 60,
+	check(t.lots >= 40 and t.open_lots == 6 and t.containers.size() == 16 and t.zones.size() == 8 and t.boat != null and missing.is_empty() and t.labels.size() >= 8 and t.street.used.size() >= 60,
 		"built: %d shophouses (%d open), %d containers, %d infected zones, %d sign labels (missing in the font: %s), %d different painted signs, the Golden Harvest"
 			% [t.lots, t.open_lots, t.containers.size(), t.zones.size(), t.labels.size(), missing, t.street.used.size()])
 

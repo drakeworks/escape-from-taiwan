@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://game/systems/loot/loot_table.gd" id="1_lt"]
+[ext_resource type="Script" path="res://game/systems/loot/loot_entry.gd" id="2_le"]
+
+[sub_resource type="Resource" id="e1_first_aid_kit"]
+script = ExtResource("2_le")
+item_id = &"first_aid_kit"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e2_serum_vial"]
+script = ExtResource("2_le")
+item_id = &"serum_vial"
+weight = 2.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e3_antiviral_injector"]
+script = ExtResource("2_le")
+item_id = &"antiviral_injector"
+weight = 1.2
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e4_suppressant"]
+script = ExtResource("2_le")
+item_id = &"suppressant"
+weight = 1.6
+chance = 1.0
+min_count = 2
+max_count = 3
+
+[sub_resource type="Resource" id="e5_ammo_9mm"]
+script = ExtResource("2_le")
+item_id = &"ammo_9mm"
+weight = 1.1
+chance = 1.0
+min_count = 10
+max_count = 18
+
+[sub_resource type="Resource" id="e6_stab_vest"]
+script = ExtResource("2_le")
+item_id = &"stab_vest"
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e7_toolbox"]
+script = ExtResource("2_le")
+item_id = &"toolbox"
+weight = 1.0
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e8_flare_gun"]
+script = ExtResource("2_le")
+item_id = &"flare_gun"
+weight = 0.6
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e9_nail_gun"]
+script = ExtResource("2_le")
+item_id = &"nail_gun"
+weight = 0.6
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e10_speargun"]
+script = ExtResource("2_le")
+item_id = &"speargun"
+weight = 0.5
+chance = 1.0
+min_count = 1
+max_count = 1
+
+[sub_resource type="Resource" id="e11_cash"]
+script = ExtResource("2_le")
+item_id = &"cash"
+weight = 1.0
+chance = 1.0
+min_count = 8
+max_count = 15
+
+[resource]
+script = ExtResource("1_lt")
+guaranteed = Array[ExtResource("2_le")]([])
+entries = Array[ExtResource("2_le")]([SubResource("e1_first_aid_kit"), SubResource("e2_serum_vial"), SubResource("e3_antiviral_injector"), SubResource("e4_suppressant"), SubResource("e5_ammo_9mm"), SubResource("e6_stab_vest"), SubResource("e7_toolbox"), SubResource("e8_flare_gun"), SubResource("e9_nail_gun"), SubResource("e10_speargun"), SubResource("e11_cash")])
+rolls_min = 1
+rolls_max = 1
+empty_chance = 0.0
