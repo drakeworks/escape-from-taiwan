@@ -70,6 +70,8 @@ script = ExtResource("13_rig")
 value_start = 100.0
 
 [node name="StaminaAttribute" parent="." instance=ExtResource("7_stam")]
+stamina_regen_speed = 2.6
+regenerate_after = 1.4
 hud_when = 1
 hud_low = 0.2
 

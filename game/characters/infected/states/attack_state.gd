@@ -57,13 +57,14 @@ func physics_update(delta: float) -> void:
 	var per := perception()
 	var s := settings()
 	_cooldown_left = maxf(_cooldown_left - delta, 0.0)
-	if per.target and phase != Phase.RECOVERY:
+	if per.target and phase != Phase.RECOVERY and !infected().is_spent():
 		face(per.target.global_position, delta)
 	match phase:
 		Phase.WINDUP:
 			_t -= delta
 			if _t <= 0.0:
 				_impact()
+				infected().spend()
 				phase = Phase.RECOVERY
 				_t = s.attack_recovery
 				_cooldown_left = s.attack_cooldown

@@ -48,6 +48,7 @@ func _run(path: String) -> void:
 	# Infected population (WP-025): no automatic spawning unless a test enables it on its manager, so
 	# the tests that walk around Xinyi South are not ambushed.
 	PopulationManager.default_auto_spawn = false
+	StreetDirector.auto_run = false   # WP-250: nobody is sent after the player but in tests that ask for it
 	XinyiSouth.auto_start_missions = false   # WP-040: the first mission starts only in tests that ask for it
 	FamiWayPrologue.auto_run = false   # WP-071: story scenes run only in tests that start them
 	Act1Director.auto_run = false

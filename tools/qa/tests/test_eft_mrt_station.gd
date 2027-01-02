@@ -58,8 +58,11 @@ func run() -> void:
 	var map := p.get_world_3d().navigation_map
 	var from := Vector3(-185.0, MrtStation.PAVE, 105.0)
 	var to := Vector3(-235.0, MrtStation.PLAT_FLOOR, 75.0)
-	var path := NavigationServer3D.map_get_path(map, from, to, true)
-	var ok := path.size() > 2 and path[path.size() - 1].distance_to(to) < 1.5 and path[0].distance_to(from) < 1.5
+	# (the pavement is the street's ground now, the stair the station's: WP-250, over from one to the other as an infected goes)
+	var over := (get_tree().current_scene as TaipeiRegion).streets.over(from, to)
+	check(over.size() == 2 and over[0].distance_to(from) < 4.0, "a way over from the pavement to the station's ground right there (%s)" % over)
+	var path := NavigationServer3D.map_get_path(map, over[1] if over.size() == 2 else from, to, true)
+	var ok := path.size() > 2 and path[path.size() - 1].distance_to(to) < 1.5
 	check(ok, "the navigation mesh links the street entrance to the far end of the platform (%d points, ends %.1f m off)"
 		% [path.size(), path[path.size() - 1].distance_to(to) if path.size() > 0 else -1.0])
 

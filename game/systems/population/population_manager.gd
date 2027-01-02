@@ -39,6 +39,8 @@ const INFECTED_SCENE := "res://game/characters/infected/infected.tscn"
 
 var auto_spawn := true
 var hushed := false                # see hush()
+## While the streets rest (StreetDirector, WP-250) no zone sends anybody nearer to the player than this.
+var keep_off := 0.0
 var zones : Array[InfectedSpawnZone] = []
 var managed : Array[Infected] = []
 var zone_state := {}       # zone_id -> {"killed": int, "cleared": bool, "cleared_at": float}
@@ -279,7 +281,7 @@ func _try_spawn(z: InfectedSpawnZone) -> void:
 			continue
 		if absf(nav.y - p.y) > 0.75:
 			continue   # on the zone's floor (navmesh up to 0.5 m above it), not on a desk or a car roof (WP-048)
-		if nav.distance_to(_player.global_position) < min_spawn_distance or SafeZone.is_safe(get_tree(), nav):
+		if nav.distance_to(_player.global_position) < maxf(min_spawn_distance, keep_off) or SafeZone.is_safe(get_tree(), nav):
 			continue
 		if _seen(nav + Vector3(0, 1.2, 0)) or _seen(nav + Vector3(0, 0.3, 0)):
 			continue
@@ -351,6 +353,12 @@ func _own_place(at: Vector3) -> Vector3:
 			if !taken.call(q):
 				return q
 	return at + Vector3(0.1, 0, 0)   # nowhere free: at least not the very same place
+
+
+## Puts one of them away, as if it had wandered off (StreetDirector makes room with it). Not a kill.
+func send_away(inf: Infected) -> void:
+	managed.erase(inf)
+	_despawn(inf)
 
 
 func _despawn(inf: Infected) -> void:

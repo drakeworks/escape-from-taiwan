@@ -98,6 +98,9 @@
 
 ## Resolved
 
+- **KI-132** in Zhonghe the walkable ground runs through the yard gate of the old houses, which is shut until he opens it: whoever had business beyond it pushed against it for good (one in four sent past it). An infected held up on one spot for 25 seconds gives up now, as if it had arrived, and looks about. (The ground itself stays: closing it there broke a stair elsewhere in the same bake.) Found by the world sweep and fixed in WP-250 (0280). test_eft_held_up, test_eft_world_sweep.
+- **KI-131** an infected stood a few metres from him for good, with him in full sight, where the walkable ground is baked in pieces that do not touch (the stalls of Keelung's market, between two counters). It goes straight on now where the way is clear. Found with the walking robot and fixed in WP-250 (0280). test_eft_ground_gap.
+- **KI-130** the streets between Taipei's sites had no walkable ground: nobody could be there, and whoever chased him stopped at the edge of a site for good. Ground for all of them, and ways over from one to the next (D-317). Found and fixed in WP-250 (0280). test_eft_street_danger.
 - **KI-120** loud sounds went up to 9 dB over the maximum and nothing held them; the main menu was far quieter than the street. A limiter, and levels that count beside the ear (D-316). test_eft_sound_mix – version 0279 (WP-249).
 - **KI-128** overhead wires seen from above were rows of pale dashes that flickered as one walked, and most of the basin's lights were missing from Taipei 101 by night: both shaders measured a dot of the screen with the wrong sign. Found in a picture and fixed in WP-248 (0278). test_eft_clear_view
 - **KI-123** six bars covered the lower half of whoever he fought, and the HUD showed through the menus and the death screen. Bars at the lower left and only when they matter; everything steps aside for any screen (D-315). test_eft_clear_view – version 0278 (WP-248).

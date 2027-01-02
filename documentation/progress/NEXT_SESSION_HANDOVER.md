@@ -4,13 +4,17 @@
 
 **In a new conversation, read [../development/NEW_SESSION_SETUP.md](../development/NEW_SESSION_SETUP.md) first:** what the ZIP holds, the setup, the commands and the way of working.
 
-## Stopping point (0279)
+## Stopping point (0280)
 
-WP-249 is done (CHANGELOG 0279, D-316): nothing over the maximum, a shot louder than a blow, infected heard from behind. **Stage 1 of the first playthrough plan (packages 1 to 7) is finished.** The last Mac app and the last full QA are 0270's: both only when the owner asks.
+WP-250 is done (CHANGELOG 0280, D-317): the streets have a rhythm, infected can be on all of Taipei's streets, and the brute has a weak moment. Stage 2 of the first playthrough plan is under way by the owner's go of 2027-01-01 (packages 8 to 12, one after the other without asking). The last Mac app and the last full QA are 0270's: both only when the owner asks.
 
-**Next:** the owner's go was for stage 1 of [../design/FIRST_PLAYTHROUGH_PLAN.md](../design/FIRST_PLAYTHROUGH_PLAN.md). Stage 2 (packages 8 to 12: danger with a rhythm, things worth searching for, a second look round, empty squares, settings) is accepted as a plan and waits for a go; the owner plays after it. Its first package is 8, WP-250. Next free: WP-250, D-317, KI-130, version 0280.
+**Next:** package 9 of [../design/FIRST_PLAYTHROUGH_PLAN.md](../design/FIRST_PLAYTHROUGH_PLAN.md), WP-251: things worth searching for. Measured already: there is food for about 126 in-game days in all (tools/qa/probes/loot_probe.gd, the mean of 40 games; one game differs much from the next). After it 10 (a second look round), 11 (empty squares and dark corners) and 12 (settings); then the owner plays. Next free: WP-251, D-318, KI-133, version 0281.
 
 **After it:** the critical review's 20 fixes, all approved by the owner on 2027-01-01: [../design/REVIEW_FIX_PLAN.md](../design/REVIEW_FIX_PLAN.md), WP-256 to WP-280 without WP-277 (D-330, D-331), in that document's order. Nothing of them is built. WP-243 to WP-255, D-311 to D-329 and KI-125 to KI-139 are kept for the first playthrough plan. 13 of the packages change spoken lines; the voice tools are on the owner's Mac (`. ~/tts/env.sh` first). His answers to the open questions: the last section of that plan.
+
+## Before it (0279)
+
+WP-249 is done (CHANGELOG 0279, D-316): nothing over the maximum, a shot louder than a blow, infected heard from behind. **Stage 1 of the first playthrough plan (packages 1 to 7) is finished.** The last Mac app and the last full QA are 0270's: both only when the owner asks.
 
 ## Before it (0278)
 
@@ -73,7 +77,7 @@ Lips, cloth and hair, KI-074, KI-075 and the owner's list of visual problems (1 
   **When the owner says "go": begin here.** In this order:
   a. If he sent EFT-report-….zip files: open each (tools/qa/open_report.sh), put them right first.
   b. If he sent frame rates (item 13 of his list: near fires, crowds, trees, at the top of the tower; and which Mac): put right what is slow (KI-062, KI-004). From the top the nearest blocks cost up to about 170 more draw calls since KI-095: look there first.
-  c. Otherwise no package is entered. Next free: WP-250, D-317, KI-130, version 0280. Slowest place: a crowd in central Taipei, about 40 frames a second on an M1.
+  c. Otherwise no package is entered. Next free: WP-251, D-318, KI-133, version 0281. Slowest place: a crowd in central Taipei, about 40 frames a second on an M1.
   1. The owner's playthrough on his Mac, with the test menu (the key left of 1, or Cmd+T). A build went out with 0266.
   2. The owner's word on the city from the tower and the menus (cp0264, cp0265), the faces and the powers (cp0263), the Golden Harvest's singing, the night of the fireworks, the night and menu music (WP-206) and the voices (WP-171); the names in the credits; commercial or not (RF-28).
   3. Polish before new features; no more download requests; no extra agents if they slow the work down (the owner).

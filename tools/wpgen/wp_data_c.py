@@ -3178,6 +3178,22 @@ wp(id="WP-249", title="Sound that does not hurt", phase="P25", priority="P1", st
    risks=["A new AudioStreamPlayer3D that sets volume_db and not Ear.level() is loud beside the ear again.", "Measured, not listened to: the owner's ears decide in the playthrough."],
    evidence="DEVELOPMENT_LOG 0279.", followups=[])
 
+wp(id="WP-250", title="Danger with a rhythm", phase="P25", priority="P1", status="COMPLETE", completed_in="0280", size="L", milestone="M5",
+   deps=["WP-249"],
+   objective="On foot in the city something happens about every 60 to 90 seconds, and after it there are 30 to 45 quiet ones.",
+   context="Package 8 of FIRST_PLAYTHROUGH_PLAN.md, the first of its stage 2. In two one-minute walks in central Taipei nobody chased him; in New Taipei somebody did every 27 s. A brute could not be beaten with light blows.",
+   files=["game/systems/events/street_director.gd", "game/world/regions/taipei/streets/street_nav.gd", "game/world/regions/taipei/streets/taipei_streets.res", "tools/navmesh/bake_taipei_streets.gd", "framework/ai/ai_agent.gd", "game/systems/population/population_manager.gd", "game/characters/infected/perception.gd", "game/characters/infected/infected.gd", "game/characters/infected/variants/brute.tres", "game/player/eft_player.tscn", "tools/qa/probes/rhythm_probe.gd", "tools/qa/tests/test_eft_street_danger.gd"],
+   prereqs=["None"],
+   scope=["Walkable ground for infected on Taipei's streets between the sites, and infected on them.", "A director that brings groups, somebody in a doorway and noises, and sees to the quiet after them.", "The brute's weak moment; breath back a little sooner."],
+   excluded=["More infected at once: the budget is as it was.", "Buildings: they have their own people."],
+   steps=["Walk routes with a robot and write down every encounter.", "Find out why the streets are empty.", "Build, walk again."],
+   expected=["Encounters 60 to 90 s apart on the same routes"],
+   tech=["Godot 4.2 searches every polygon of the navigation map for each navigation link whenever anything on the map changes: 50 more links were 65 ms at each change. So there are none: the places where two grounds meet are written down (StreetNav.seams) and AIAgent.way_over walks over them.", "Only the 96 m squares near the player are on the map.", "A NavigationAgent3D that has reached its goal answers no velocity any more: who steps over a seam moves itself."],
+   acceptance=["test_eft_street_danger passes."],
+   testing=["test_eft_street_danger and the infected, population, navigation, combat, region and story tests round it."],
+   risks=["Whatever solid is put on Taipei's streets later: bake again (tools/navmesh/bake_taipei_streets.gd); test_eft_street_danger fails until then."],
+   evidence="DEVELOPMENT_LOG 0280.", followups=[])
+
 wp(id="WP-179", title="Open-licence asset intake: download, licence check, import", phase="P2", priority="P1", status="COMPLETE", completed_in="0248", size="M", milestone="M5",
    deps=["WP-004"],
    objective="Free open-licence assets that beat what AI can make (characters, animations, materials, sounds) arrive in the project with their licences recorded, ready for the style sheet and the presentation packages.",

@@ -55,7 +55,9 @@ func _ready() -> void:
 ## Walks (or runs) to [param target_position] on the navigation mesh.
 func move_to(target_position: Vector3, run: bool = false) -> void:
 	_desired_speed = settings.run_speed if run else settings.walk_speed
-	nav_agent.target_position = target_position
+	_beyond = target_position
+	if !_stepping:
+		_plan()
 	if !_has_target:
 		_reset_headway()
 	_has_target = true
@@ -65,6 +67,9 @@ func move_to(target_position: Vector3, run: bool = false) -> void:
 
 func stop() -> void:
 	_has_target = false
+	if _stepping:
+		_stepping = false
+		_round.clear()
 	is_moving = false
 	_desired_speed = 0.0
 	_set_priority()
@@ -108,6 +113,96 @@ func is_navigation_ready() -> bool:
 	return NavigationServer3D.map_get_closest_point_owner(map, global_position).is_valid()
 
 
+#region From one ground to another (WP-250)
+## A world's walkable ground may come in pieces that are not joined on the navigation map (a city's streets and the sites along them, each baked by itself).
+## Who knows where they meet sets this: func(from: Vector3, to: Vector3) -> PackedVector3Array, empty if both are on one ground, else the place where the
+## way over begins and the one where it ends. An agent walks to the first, straight on to the second, and plans on from there.
+static var way_over := Callable()
+var _over := PackedVector3Array()
+var _beyond := Vector3.ZERO       # where it wants to be in the end
+var _stepping := false            # on its way over
+
+
+func _plan() -> void:
+	_over = way_over.call(global_position, _beyond) if way_over.is_valid() else PackedVector3Array()
+	nav_agent.target_position = _beyond if _over.is_empty() else _over[0]
+
+
+## Where the path ends short of where it wants to be (the ground is baked in pieces here and there that do not touch: it stood there for good, in full
+## sight of whom it chased, KI-131): straight on, if nothing stands between, there is ground all the way and it is not far. For a second; then it plans anew.
+const STRAIGHT := 12.0
+var straight_on := 0              # how often (tests)
+var _straight := false            # the step it is making is one of these
+
+func _straight_on() -> bool:
+	var to := Vector3(_beyond.x - global_position.x, 0.0, _beyond.z - global_position.z)
+	var far := to.length()
+	if far < nav_agent.target_desired_distance + 0.4 or far > STRAIGHT or absf(_beyond.y - global_position.y) > 1.8:
+		return false
+	var side := to.cross(Vector3.UP) / far
+	for s in [0.0, 0.6, -0.6, 1.2, -1.2]:      # (past a post: a step aside first)
+		var from : Vector3 = global_position + side * s
+		if (s == 0.0 or _free(global_position, from)) and _free(from, _beyond, 0.8):
+			_stepping = true
+			_straight = true
+			straight_on += 1
+			_round.assign([Vector2(from.x, from.z), Vector2(_beyond.x, _beyond.z)])
+			_round_t = 1.0 + absf(s)
+			return true
+	return false
+
+
+func _off_the_ground() -> bool:
+	var on := NavigationServer3D.map_get_closest_point(get_world_3d().navigation_map, global_position)
+	return Vector2(on.x - global_position.x, on.z - global_position.z).length() > 0.4
+
+
+## Whether a body can walk straight from [param a] to [param b] (but for the last [param short] metres): nothing in the way, and ground all along.
+func _free(a: Vector3, b: Vector3, short: float = 0.0) -> bool:
+	var to := Vector3(b.x - a.x, 0.0, b.z - a.z)
+	var far := to.length()
+	if far < 0.05:
+		return true
+	var dir := to / far
+	var space := get_world_3d().direct_space_state
+	var q := PhysicsShapeQueryParameters3D.new()
+	var body := CapsuleShape3D.new()
+	body.radius = 0.3
+	body.height = 1.1
+	q.shape = body
+	q.collision_mask = 1
+	q.exclude = [get_rid()]
+	q.transform = Transform3D(Basis(), Vector3(a.x, global_position.y + 1.05, a.z))
+	q.motion = dir * maxf(far - short, 0.0)
+	if space.cast_motion(q)[0] < 1.0:
+		return false
+	var y := global_position.y
+	for k in range(1, int(far) + 1):
+		var at := a + dir * k
+		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(at.x, y + 0.9, at.z), Vector3(at.x, y - 0.5, at.z), 1, [get_rid()]))
+		if hit.is_empty() or absf(hit.position.y - y) > max_step_height + 0.05:
+			return false
+		y = hit.position.y
+	return true
+
+
+## At the seam: straight over it (the navigation is not asked meanwhile: a way from one ground to the other is searched for through all of it, and there is none).
+## False: there is none on the way.
+func _step_over() -> bool:
+	if _over.is_empty():
+		return false
+	var a := Vector2(_over[0].x, _over[0].z)
+	var b := Vector2(_over[1].x, _over[1].z)
+	b += (b - a).normalized() * 0.5      # well on to the other side: on the line itself either ground is as near
+	_over = PackedVector3Array()
+	_stepping = true
+	_straight = false
+	_round.assign([a, b])      # (from the very place: a metre beside it something may stand in the way)
+	_round_t = (a.distance_to(Vector2(global_position.x, global_position.z)) + a.distance_to(b)) / maxf(_desired_speed, 0.1) * 1.5 + 1.0
+	return true
+#endregion
+
+
 #region Held up (WP-196, D-268)
 ## An agent nudged off its line by others, or cutting a corner (waypoints count as reached a metre away), could end up
 ## walking flat into a wall towards a waypoint behind it, for good. Making no headway for HELD_CHECK seconds it plans
@@ -118,7 +213,12 @@ const CLOSE_WAYPOINT := 0.62      # (3D: the mesh lies about 0.5 m above the bod
 const CLOSE_FOR := 3.0
 const ALONG_FOR := 0.6
 const ALONG_PACE := 1.4           # m/s: who walks slower goes on for longer, so that each turn is as many metres (KI-098: a slow walker swung to and fro before a 4 m wall for good, 20 cm short of its end)
+const PATIENCE := 25.0            # s held up and no further than SPOT from one place: it gives up, as if it had arrived (a shut gate its path runs through: it
+const SPOT := 1.8                 # pushed against it for good, KI-132). Who feels its way along a long wall gets further than that.
 var times_held := 0               # since it last made headway
+var gave_up := 0                  # how often (tests)
+var _spot := Vector3.ZERO
+var _spot_t := 0.0
 var _headway := 0
 var _held_left := 0.0
 var _held_t := 0.0
@@ -141,7 +241,14 @@ func _watch_headway(delta: float) -> void:
 	var way := Vector2(global_position.x - _held_from.x, global_position.z - _held_from.z).length()
 	_held_from = global_position
 	var due := _desired_speed * _held_t * HELD_HEADWAY
+	_spot_t += _held_t
+	if times_held == 0 or Vector2(global_position.x - _spot.x, global_position.z - _spot.z).length() > SPOT:
+		_spot = global_position
+		_spot_t = 0.0
 	_held_t = 0.0
+	if _spot_t > PATIENCE and !_means_to_stay():
+		_give_up()
+		return
 	var left := global_position.distance_to(nav_agent.target_position)
 	if way >= due:
 		# Really on its way again: nearer its goal than where it was held, or a good while without a stop. (Steps
@@ -186,6 +293,17 @@ func _watch_headway(delta: float) -> void:
 			_along_t = minf(ALONG_FOR * (times_held - 1), 4.0) * clampf(ALONG_PACE / maxf(_desired_speed, 0.1), 1.0, 3.0)
 
 
+func _give_up() -> void:
+	gave_up += 1
+	_spot_t = 0.0
+	times_held = 0
+	_along_t = 0.0
+	_has_target = false
+	is_moving = false
+	_set_priority()
+	destination_reached.emit()
+
+
 ## From here to the next corner of the way, if it is so near that the path counts it as reached (else zero).
 func _corner_by() -> Vector3:
 	var way := NavigationServer3D.map_get_path(get_world_3d().navigation_map, global_position, nav_agent.target_position, true, nav_agent.navigation_layers)
@@ -211,8 +329,10 @@ func _reset_headway() -> void:
 	_held_t = 0.0
 	_held_from = global_position
 	times_held = 0
+	_spot_t = 0.0
 	_along_t = 0.0
 	_round.clear()
+	_stepping = false
 #endregion
 
 
@@ -319,7 +439,13 @@ func _round_way(delta: float) -> Vector3:
 		if to.length() > ROUND_NEAR:
 			return Vector3(to.x, 0.0, to.y).normalized()
 		_round.remove_at(0)
-	nav_agent.target_position = nav_agent.target_position   # round it: a fresh path from here
+	if _stepping:
+		if _straight and _off_the_ground() and _straight_on():
+			return _round_way(0.0)           # half-way over: its own side would be the nearest, and it would turn back
+		_stepping = false
+		_plan()
+	else:
+		nav_agent.target_position = nav_agent.target_position   # round it: a fresh path from here
 	return Vector3.ZERO
 #endregion
 
@@ -327,7 +453,9 @@ func _round_way(delta: float) -> Vector3:
 func _physics_process(delta: float) -> void:
 	var horizontal := Vector3.ZERO
 	if _has_target:
-		if nav_agent.is_navigation_finished():
+		if _stepping:
+			horizontal = _round_way(delta) * _desired_speed
+		elif nav_agent.is_navigation_finished():
 			_on_navigation_finished()
 		else:
 			var next := nav_agent.get_next_path_position()
@@ -346,7 +474,7 @@ func _physics_process(delta: float) -> void:
 	var target_velocity := horizontal
 	var accel := settings.acceleration * delta
 	var flat := Vector3(velocity.x, 0, velocity.z).move_toward(target_velocity, accel * maxf(_desired_speed, 1.0))
-	if nav_agent.avoidance_enabled and _has_target:
+	if nav_agent.avoidance_enabled and _has_target and !_stepping:      # (once at its goal a NavigationAgent3D answers no more: who steps over a seam moves itself)
 		nav_agent.velocity = flat
 	else:
 		# WP-155 (KI-022): a stopped agent still tells the avoidance server how it moves (slowing, then 0).
@@ -360,7 +488,7 @@ func _physics_process(delta: float) -> void:
 func _on_velocity_computed(safe_velocity: Vector3) -> void:
 	# The avoidance result arrives after the request; if the agent stopped in between (arrived, attack
 	# range, stunned), the stale velocity must not move it (stop() wins). _physics_process then moves it.
-	if !_has_target:
+	if !_has_target or _stepping:
 		return
 	_apply_motion(Vector3(safe_velocity.x, 0, safe_velocity.z), get_physics_process_delta_time())
 
@@ -448,7 +576,7 @@ func _face_motion(delta: float) -> void:
 
 
 func _on_navigation_finished() -> void:
-	if !_has_target:
+	if !_has_target or _stepping or _step_over() or _straight_on():
 		return
 	_has_target = false
 	is_moving = false

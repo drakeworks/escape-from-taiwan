@@ -33,6 +33,8 @@ var hospital : XinyiHospital
 var anhe : AnheLanes
 var small : SmallScenes
 var lab : NangangLab
+## WP-250: the walkable ground of the streets between the sites.
+var streets : StreetNav
 ## WP-208: the streets between the story's places.
 var fabric : CityFabric
 ## Infected on streamed Taipei 101 floors (WP-048); story mode only.
@@ -100,8 +102,8 @@ func _add_exits() -> void:
 		exits.append(x)
 
 
-## WP-190 (D-258): Taipei's navigation map matches no free edges between regions. Its sites are islands (the
-## streets carry no mesh, KI-045), the tower's floors have edge connections off already (WP-141) and levels are
+## WP-190 (D-258): Taipei's navigation map matches no free edges between regions. Its sites and streets meet at
+## places that are written down (StreetNav), the tower's floors have edge connections off already (WP-141) and levels are
 ## joined by navigation links; but with the map's matching on, every floor the tower streams in or out made
 ## Godot 4.2 re-match every free edge of the city: 145-180 ms on the main thread at each floor change (the
 ## soak's worst frames). Off, the same change takes about 30 ms. Restored when the region closes (the map
@@ -189,6 +191,9 @@ func _ready() -> void:
 	add_child(lab)
 	if xs and xs.population:
 		lab.add_zones_to(xs.population)
+	streets = StreetNav.place(self)      # WP-250: and between them, the streets
+	if streets and xs and xs.population:
+		streets.add_zones_to(xs.population)
 	if GameMode.is_story():
 		# WP-088 stage 2 (D-145): staying for the cure leaves from the Nangang lab, by the bioreactor's panel.
 		RouteDeparture.place(self, &"stay", NangangLab.PANEL + Vector3(1.5, 0.0, -2.5))

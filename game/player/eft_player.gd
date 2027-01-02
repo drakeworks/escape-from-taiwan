@@ -79,6 +79,10 @@ func _ready() -> void:
 	world_events = WorldEvents.new()
 	world_events.name = "WorldEvents"
 	add_child(world_events)
+	# WP-250: the rhythm of the streets.
+	street_director = StreetDirector.new()
+	street_director.name = "StreetDirector"
+	add_child(street_director)
 	# WP-094: the music.
 	music = MusicDirector.new()
 	music.name = "Music"
@@ -111,6 +115,7 @@ var skills : Skills
 var discoveries : DiscoveryDirector
 var journal : JournalPanel
 var world_events : WorldEvents
+var street_director : StreetDirector
 var music : MusicDirector
 var remarks : Remarks
 

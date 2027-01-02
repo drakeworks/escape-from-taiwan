@@ -309,6 +309,7 @@ func _pockets(budget_ms: int) -> void:
 		round[m] = c
 	todo.sort_custom(func(a, b): return round[a] < round[b])
 	var done := 0
+	var maybe := []      # [spot, how far it got]
 	while done < todo.size() and Time.get_ticks_msec() - t0 < budget_ms:
 		var f0 := Time.get_ticks_msec()
 		while done < todo.size() and Time.get_ticks_msec() - f0 < 120:
@@ -331,8 +332,19 @@ func _pockets(budget_ms: int) -> void:
 						break
 					from = at if p.is_on_floor() and t % 24 != 23 else fine[m]
 			if best < FREE:
-				_note("trap", fine[m], fine[m], 0.0, "pocket", "no further than %.1f m in %d tries" % [best, POCKET_TRIES * 11])
+				maybe.append([fine[m], best])
 		await _yield()
+	# As with the doubts in _yield: reached from far off, where the parked cars are not solid yet, a spot may lie inside one (0280). Once more with the
+	# street there, and nobody can stand in a car.
+	var was := home
+	for d : Array in maybe:
+		await _move_home(d[0])
+		_stand(d[0])
+		if p.test_move(p.global_transform, Vector3(0, 0.02, 0)):
+			print("MOVE   no pocket at %s: something stands there" % (d[0] as Vector3).snapped(Vector3.ONE * 0.1))
+			continue
+		_note("trap", d[0], d[0], 0.0, "pocket", "no further than %.1f m in %d tries" % [d[1], POCKET_TRIES * 11])
+	await _move_home(was)
 	print("MOVE   pockets: %d spots, %d left once already; tested %d of the other %d in %d s" % [fine.size(), fine.size() - n, done, n, (Time.get_ticks_msec() - t0) / 1000])
 
 

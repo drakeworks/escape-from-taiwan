@@ -28,7 +28,7 @@ const TRAVELLING := &"eft_travelling"
 ## Optional: Callable(info: DamageInfo) -> float returning the armour fraction for this hit (the
 ## player's equipment, WP-013). Overrides [member armour] when valid.
 var armour_provider : Callable
-## Optional: Callable(info: DamageInfo) -> float multiplier applied last (blocking, WP-018).
+## Optional: Callable(info: DamageInfo) -> float multiplier applied last (blocking, WP-018; above 1 in a weak moment, WP-250; 0..4).
 var damage_filter : Callable
 var health : CogitoHealthAttribute
 var is_dead := false
@@ -96,7 +96,7 @@ func compute(info: DamageInfo) -> float:
 		var frac : float = armour_provider.call(info) if armour_provider.is_valid() else armour
 		a *= 1.0 - clampf(frac, 0.0, 0.9)
 	if damage_filter.is_valid():
-		a *= clampf(float(damage_filter.call(info)), 0.0, 1.0)
+		a *= clampf(float(damage_filter.call(info)), 0.0, 4.0)
 	return a
 
 

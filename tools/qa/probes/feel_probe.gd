@@ -265,6 +265,9 @@ func _bouts() -> void:
 						else: Input.action_release("back")
 					else:
 						Input.action_release("back")
+					# Knocked away, he steps in again while it has not its breath back (WP-250).
+					if d > w.def.reach * 0.85 and d < 4.0 and st >= cost and near.has_method("is_spent") and near.is_spent(): Input.action_press("forward")
+					else: Input.action_release("forward")
 					if w.state == 0 and d < w.def.reach and st >= cost:
 						press("action_primary"); held = 0
 					elif w.state == 1:
@@ -272,7 +275,7 @@ func _bouts() -> void:
 						if way == "light" or held > 23: release("action_primary")
 					await get_tree().physics_frame
 					t += 1
-				Input.action_release("back"); release("action_primary")
+				Input.action_release("back"); Input.action_release("forward"); release("action_primary")
 				var hp : float = maxf(p.get_attribute("health").value_current - 9900.0, 0.0)
 				p.get_attribute("health").set_attribute(100.0, 100.0)
 				if them.all(func(x): return x.is_dead) and hp > 0.0:

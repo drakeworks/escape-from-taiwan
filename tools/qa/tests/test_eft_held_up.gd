@@ -70,6 +70,19 @@ func run() -> void:
 	check(ok, "an infected with a wall in its way gets round it (%s to %s)" % [at.snapped(Vector3.ONE * 0.1), inf.global_position.snapped(Vector3.ONE * 0.1)])
 	pop.kill_all()
 	wall.queue_free()
+	# Boxed in, as at a shut gate its path runs through (KI-132): it gives up after a while and looks about, instead of pushing for good.
+	var boxed := pop.spawn_at(spot)
+	boxed.perception.set_physics_process(false)
+	await frames(5)
+	var c := boxed.global_position
+	var box := [_box(Vector3(0.3, 3, 3), c + Vector3(1.2, 1.5, 0)), _box(Vector3(0.3, 3, 3), c + Vector3(-1.2, 1.5, 0)), _box(Vector3(3, 3, 0.3), c + Vector3(0, 1.5, 1.2)), _box(Vector3(3, 3, 0.3), c + Vector3(0, 1.5, -1.2))]
+	await frames(3)
+	boxed._go(&"Investigate", {"point": goal})
+	var gave_up := await wait_until(func(): return boxed.gave_up > 0, 45.0)
+	check(gave_up and boxed.has_arrived(), "boxed in, it gives up (%d) and stands still" % boxed.gave_up)
+	pop.kill_all()
+	for b in box:
+		b.queue_free()
 	# A car parked across its way, from the middle of its long side and from near one end.
 	var car := DrivableCar.new()
 	car.position = Vector3(at.x - 4.0, 0.6, at.z)

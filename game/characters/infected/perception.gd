@@ -41,6 +41,8 @@ var has_investigate := false
 var light_override := -1.0
 ## The test menu's switch (WP-233): nobody notices anybody.
 static var blind := false
+## How far those see who have not noticed anything, of what they see otherwise: less while the streets rest (StreetDirector, WP-250).
+static var at_rest := 1.0
 var active := true
 ## Who besides the player it can target (WP-144: the infected also go for Penglai's guards).
 var target_categories : Array[StringName] = [&"survivor"]
@@ -194,6 +196,8 @@ func visibility_of(t: Node3D) -> float:
 	to.y = 0.0
 	var d := to.length()
 	var sight := settings.sight_range * Weather.sight_factor(get_tree())   # rain shortens sight (WP-131)
+	if at_rest < 1.0 and state == Alert.CALM and t.is_in_group(&"Player"):
+		sight *= at_rest
 	var torch := torch_of(t)   # a light in the dark is seen from further off, furthest by who looks into it (WP-246)
 	if torch > 0.0:
 		sight *= lerpf(1.0, settings.torch_dazzle if Torch.of(t).lights_up(eye) else settings.torch_sight, torch)
@@ -251,6 +255,19 @@ func notice_hit(point: Vector3) -> void:
 	_update_debug()
 
 
+## Told where the player is (who a StreetDirector sends after him, WP-250): alerted, without having seen him.
+func knows(point: Vector3) -> void:
+	if !active or blind:
+		return
+	last_known_position = point
+	has_last_known = true
+	investigate_target = point
+	investigate_confidence = 1.0
+	has_investigate = true
+	awareness = maxf(awareness, 1.0)
+	_update_state()
+
+
 #region Hearing
 func _on_heard(event: NoiseEvent) -> void:
 	if blind:
@@ -265,6 +282,8 @@ func _on_heard(event: NoiseEvent) -> void:
 	if event.source and (event.source.is_in_group(&"infected") or event.source is Infected):
 		return
 	var confidence := clampf((1.0 - event.distance / maxf(event.effective_radius, 0.01)) * (0.5 + event.loudness), 0.1, 1.0)
+	if at_rest < 1.0 and state == Alert.CALM and event.type == NoiseEvent.Type.FOOTSTEP:
+		confidence = maxf(confidence * at_rest, 0.1)
 	var spread := (1.0 - confidence) * 3.0
 	investigate_target = event.position + Vector3(randf_range(-spread, spread), 0, randf_range(-spread, spread))
 	investigate_confidence = confidence

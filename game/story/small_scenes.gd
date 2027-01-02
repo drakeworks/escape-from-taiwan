@@ -316,13 +316,7 @@ func _busy() -> bool:
 			return true
 	if DialogueBox.current(t) != null or t.paused:
 		return true
-	var a1 := t.get_first_node_in_group(&"act1_director")
-	if a1 and String(a1.get("stage")) in ["knock", "door", "injection", "dream", "morning", "rage", "rage_after", "raid_wait", "raid", "escape", "end"]:
-		return true
-	var a2 := t.get_first_node_in_group(&"act2_director")
-	if a2 and String(a2.get("stage")) in ["meeting", "night", "raid", "lab_escape", "lin_choice", "lin_home", "lin_radio", "lin_kao"]:
-		return true
-	if flag("a4_last_night_started") and !flag("a4_last_night_done"):
+	if big_scene():
 		return true
 	var p := StoryKit.player(t)
 	if p == null or p.has_meta(&"in_vehicle") or p.get("is_dead") == true:
@@ -333,6 +327,20 @@ func _busy() -> bool:
 	for e in EntityRegistry.get_in_radius(&"infected", p.global_position, 14.0):
 		if !e.get("is_dead") and e.has_method("current_state") and e.current_state() in [&"Chase", &"Attack"]:
 			return true
+	return false
+
+
+## One of the story's big scenes is on, also between its lines.
+func big_scene() -> bool:
+	var t := get_tree()
+	var a1 := t.get_first_node_in_group(&"act1_director")
+	if a1 and String(a1.get("stage")) in ["knock", "door", "injection", "dream", "morning", "rage", "rage_after", "raid_wait", "raid", "escape", "end"]:
+		return true
+	var a2 := t.get_first_node_in_group(&"act2_director")
+	if a2 and String(a2.get("stage")) in ["meeting", "night", "raid", "lab_escape", "lin_choice", "lin_home", "lin_radio", "lin_kao"]:
+		return true
+	if flag("a4_last_night_started") and !flag("a4_last_night_done"):
+		return true
 	return false
 
 

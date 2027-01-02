@@ -608,15 +608,29 @@ func staggers(info: DamageInfo) -> bool:
 	return (info.stagger and info.applied >= stagger_min_damage) or info.applied >= need
 
 
+## Bends his back forward by [param angle] radians for [param seconds], out of breath (WP-250).
+func bow(angle: float, seconds: float) -> void:
+	var sk := visual.skeleton() if visual and !is_dead else null
+	if sk == null:
+		return
+	_need_jolt(sk)
+	if jolt:
+		jolt.bow(angle, seconds)
+
+
+func _need_jolt(sk: Skeleton3D) -> void:
+	if jolt == null or !is_instance_valid(jolt) or jolt.skeleton != sk:
+		if jolt and is_instance_valid(jolt):
+			jolt.queue_free()
+		jolt = BodyJolt.attach(self, sk)
+
+
 ## A blow goes through the body: the back and the head are driven the way it went, and come back (WP-244).
 func _jolt(info: DamageInfo) -> void:
 	var sk := visual.skeleton() if visual else null
 	if sk == null or info.direction == Vector3.ZERO:
 		return
-	if jolt == null or !is_instance_valid(jolt) or jolt.skeleton != sk:
-		if jolt and is_instance_valid(jolt):
-			jolt.queue_free()
-		jolt = BodyJolt.attach(self, sk)
+	_need_jolt(sk)
 	if jolt:
 		jolt.strike(info.direction, clampf(info.applied / 50.0, 0.3, 1.25), info.hit_zone == HitZone.HEAD, info.hold)
 

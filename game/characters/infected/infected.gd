@@ -78,6 +78,7 @@ func _ready() -> void:
 	humanoid.visual.model_changed.connect(func(_m): _build_hit_zones())
 	apply_settings()
 	damageable.died.connect(_on_died)
+	damageable.damage_filter = _spent_factor
 	perception = Perception.new()
 	perception.name = "Perception"
 	perception.target_categories = [&"survivor", &"penglai"]   # WP-144: guards are prey too
@@ -239,6 +240,29 @@ func _build_hit_zones() -> void:
 func set_hit_zones_enabled(on: bool) -> void:
 	for z in hit_zones:
 		z.collision_layer = HIT_LAYER if on else 0
+#endregion
+
+
+#region The weak moment (WP-250)
+var _spent_until := 0.0
+
+
+## It has struck (InfectedAttackState): bent over for a moment, if it is one of those that tire (InfectedSettings.spent_time).
+func spend() -> void:
+	var s := infected_settings()
+	if s.spent_time <= 0.0 or is_dead:
+		return
+	_spent_until = PlayClock.seconds() + s.spent_time
+	humanoid.steady_until = 0.0
+	humanoid.bow(0.28, s.spent_time)
+
+
+func is_spent() -> bool:
+	return PlayClock.seconds() < _spent_until
+
+
+func _spent_factor(_info: DamageInfo) -> float:
+	return infected_settings().spent_damage if is_spent() else 1.0
 #endregion
 
 

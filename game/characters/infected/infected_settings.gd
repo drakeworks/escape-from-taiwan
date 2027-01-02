@@ -60,6 +60,10 @@ extends AIBehaviourSettings
 @export var bite_exposure := 0.2
 ## Speed (m/s) a landed swipe pushes the target away with (brute, WP-026); 0 = none.
 @export var attack_knockback := 0.0
+## The weak moment after its own blow, landed or not (WP-250): for so many seconds it stands bent over, does not turn to him, takes spent_damage times the harm,
+## and a heavy blow takes its footing even if it has just had it back. 0: none.
+@export var spent_time := 0.0
+@export var spent_damage := 1.6
 
 @export_group("Perception (WP-022, D-044)")
 @export var sight_range := 18.0

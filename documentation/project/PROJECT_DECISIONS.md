@@ -180,6 +180,7 @@
 | D-314 | Each control is taught once, in one line, when it is first needed | 0277 |
 | D-315 | The middle of the screen is free; the HUD shows what matters now, and steps aside for every screen | 0278 |
 | D-316 | The mix: speech in the middle, nothing over the top, and every sound has a level that counts beside the ear | 0279 |
+| D-317 | The streets have a rhythm: something every 60 to 90 seconds on foot, then 30 to 45 quiet ones | 0280 |
 | D-330 | The critical review's 20 fixes are approved and become WP-256 to WP-278. Four change the owner's story: who offers to stay, the gangway, Dr. Lin in the car, why Victor waits. Plan: design/REVIEW_FIX_PLAN.md. D-311 to D-329 are kept for the first playthrough plan. | plan, 2027-01-01 |
 | D-331 | The review's other line rewrites (WP-279) and more kinds of infected outside Taipei (WP-280) are approved; voices by people are taken out (WP-277); the plane's seats are a line of Amy's, not a count; Keelung's pause waits for the playtest. The voice tools run on the owner's Mac. | plan, 2027-01-01 |
 | D-173 | WP-097 stages 3b/3c: the soak driver's regions mode (a road tour of all five regions with saves and loads); test_eft_route_chains (from the Act 4 save fixture to both endings of every route through the posts and the end card); KI-042's causes found and fixed in the test (overlapping spawns: a pinned chaser, two walkers thrown into the sky; scream bound counted per window); KI-047: the population manager keeps spawns 0.9 m clear of live infected. WP-097 complete | ACCEPTED |
@@ -4288,6 +4289,19 @@ Package 7 of the first playthrough plan:
 - **Walls count.** What is behind one is 8 dB quieter and dull: an infected in the next room does not sound as if it stood in this one.
 - **Who hunts is heard.** An infected that hunts growls every two or three seconds and its feet are louder. Of a crowd two or three voices and as many steps are heard at once, the near ones first.
 - **The garbage truck** is heard in its street and not in the whole district. Its noise for the infected has not changed.
+
+### D-317 Danger with a rhythm (WP-250)
+
+Package 8 of the first playthrough plan; the owner chose "tense":
+
+- **Something happens** every 60 to 90 seconds on foot under the open sky: a group of two to four who come for him, mostly from two sides, with a cry first; or somebody who stands in a doorway ahead and has not seen him; or something that falls over round a corner, with whoever knocked it over. Any encounter counts, also one the director had no hand in.
+- **Then it is quiet** for 30 to 45 seconds at least: no zone sends anybody within 45 m, those who have not noticed him see and hear less, and some wander off unseen.
+- **Never** during a talk or a scene, in a safehouse, in a vehicle, in a building, with a menu open, during a raid, below 35 % health, or in free roam. From the end of the fever night on. Two in a group in Act 1, up to three in Act 2, up to four from Act 3 on; the difficulty shifts both.
+- **Nobody is added.** The number alive at once is as before. If it is used up, somebody far off and out of sight goes.
+- **Nobody appears before his eyes**, or nearer than about 20 m.
+- **Taipei's streets are streets.** Infected can be on all of them and follow him from one place into the next.
+- **The brute** is bent over for 1.4 s after its blow. Then it takes a quarter more harm, does not turn, and can be thrown out of its stride.
+- **Breath** starts to come back after 1.4 s (before 2) and comes 30 % faster.
 
 ### D-330 The critical review's 20 fixes (WP-256 to WP-278)
 

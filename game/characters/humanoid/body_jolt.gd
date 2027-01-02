@@ -15,6 +15,9 @@ var _b : Array = []                       # [bone, parent, body's part, head's p
 var _at := Vector3.ZERO                   # the turn now (axis and angle, in the skeleton's space)
 var _v := Vector3.ZERO
 var _head := 0.0
+var _bowed := 0.0                         # how far he is bent over now, where to, and for how long yet (WP-250)
+var _bow := 0.0
+var _bow_left := 0.0
 var _wait := 0.0
 var _wrote : Array[Quaternion] = []
 var _base : Array[Quaternion] = []
@@ -54,6 +57,13 @@ func strike(way: Vector3, strength: float, head: bool, after := 0.0) -> void:
 	set_process(true)
 
 
+## Bends forward by [param angle] radians, all bones together, within a third of a second, and straightens up again after [param seconds].
+func bow(angle: float, seconds: float) -> void:
+	_bow = angle
+	_bow_left = seconds
+	set_process(true)
+
+
 func _process(delta: float) -> void:
 	if skeleton == null or !is_instance_valid(skeleton):
 		set_process(false)
@@ -67,23 +77,28 @@ func _process(delta: float) -> void:
 			_v += (-_at * PULL - _v * REST) * dt
 			_at += _v * dt
 			left -= dt
-	var still := _at.length() < 0.004 and _v.length() < 0.05 and _wait <= 0.0
+	_bow_left -= delta
+	var aim := _bow if _bow_left > 0.35 else 0.0
+	_bowed = move_toward(_bowed, aim, delta * maxf(absf(aim - _bowed) * 7.0, 0.25))
+	var all := _at + Vector3.RIGHT * _bowed
+	var still := _bowed < 0.004 and _bow_left <= 0.0 and _at.length() < 0.004 and _v.length() < 0.05 and _wait <= 0.0
 	for k in _b.size():
 		var i : int = _b[k][0]
 		var now := skeleton.get_bone_pose_rotation(i)
 		if now.is_equal_approx(_wrote[k]):      # nobody has written it since: it is this one's own
 			now = _base[k]
 		_base[k] = now
-		var ang := _at.length() * lerpf(_b[k][2], _b[k][3], _head)
+		var ang := all.length() * lerpf(_b[k][2], _b[k][3], _head)
 		if still or ang < 0.0005:
 			skeleton.set_bone_pose_rotation(i, now)
 			_wrote[k] = now
 			continue
 		var above := skeleton.get_bone_global_pose(_b[k][1]).basis.get_rotation_quaternion() if _b[k][1] >= 0 else Quaternion.IDENTITY
-		var q := (above.inverse() * Quaternion(_at.normalized(), ang) * above * now).normalized()
+		var q := (above.inverse() * Quaternion(all.normalized(), ang) * above * now).normalized()
 		skeleton.set_bone_pose_rotation(i, q)
 		_wrote[k] = q
 	if still:
 		_at = Vector3.ZERO
 		_v = Vector3.ZERO
+		_bowed = 0.0
 		set_process(false)

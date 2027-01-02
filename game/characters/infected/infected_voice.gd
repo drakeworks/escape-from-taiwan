@@ -145,7 +145,7 @@ func _room_for(kind: StringName) -> bool:
 
 ## The same for a step, which is counted.
 func _room_for_step() -> bool:
-	var now := Time.get_ticks_msec()
+	var now := PlayClock.msec()
 	_stepped = _stepped.filter(func(x): return now - x < 200)
 	if _stepped.size() >= STEPS_AT_ONCE + int(_heard(CLOSE)):
 		return false

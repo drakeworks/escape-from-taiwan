@@ -162,7 +162,7 @@ func _soak(id: StringName, root: Node, secs: float, plant: bool) -> void:
 				if a.off == 6:
 					_note(id, "off the ground", at, "an infected %.1f m from where it can walk, and going on" % on.distance_to(at))
 			for c in inf.get_slide_collision_count():   # a gate shut until the player opens it: what is behind it is out of reach, and it pushes at it
-				if String((inf.get_slide_collision(c).get_collider() as Node).get_path()).contains("FloodGate"):
+				if String((inf.get_slide_collision(c).get_collider() as Node).get_path()).contains("FloodGate") or String((inf.get_slide_collision(c).get_collider() as Node).get_path()).contains("YardGate"):
 					a.gate = t
 			# Called to a noise on its way (the garbage truck plays its tune): it stands there, as it should.
 			if a.since > HELD_S and inf.nav_agent.target_position.distance_to(a.goal) > 6.0:

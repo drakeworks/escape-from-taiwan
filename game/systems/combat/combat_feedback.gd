@@ -195,7 +195,7 @@ func _process(delta: float) -> void:
 
 
 func _sound(kind: StringName) -> void:
-	var now := Time.get_ticks_msec()
+	var now := PlayClock.msec()
 	if now - int(_cued.get(kind, -1000)) < 50:      # eight pellets, one hit (WP-249: eight times the same sound at once is 18 dB louder)
 		return
 	_cued[kind] = now

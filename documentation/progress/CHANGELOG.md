@@ -2,6 +2,21 @@
 
 **Purpose:** what changed in each checkpoint, newest first. The framework's own history (COGITO restructure, framework features, Taipei 101 stages) is in the root `CHANGELOG.md` and in git.
 
+## Version 0280 – 2027-01-01 – WP-250: something happens every minute or so on foot, then it is quiet; infected on all of Taipei's streets; the brute has a weak moment
+
+**New**
+- On foot in the city something now happens about every minute: a group comes for you, often from two sides, somebody stands in a doorway, or something falls over round the corner. After that you get at least half a minute of quiet.
+- There are infected on all of central Taipei's streets. Until now they could only be in the places between them, so the long walks to the night market, the Anhe lanes and the lab were empty.
+- A brute is bent over for a moment after it strikes. Hit it then.
+
+**Changed**
+- Infected follow you from one place into the next. They used to stop at the edge.
+- Your breath comes back a little sooner after a fight.
+- In New Taipei fights no longer come one right after the other.
+
+**Fixed**
+- An infected could stand a few metres away and chase you for good without ever reaching you: at the edge of Xinyi South, and between the stalls of Keelung's market. Some pushed against a shut gate for good; now they give up after 25 seconds.
+
 ## Version 0279 – 2027-01-01 – WP-249: nothing over the top, a shot louder than a blow, infected heard from behind, walls that muffle
 
 **New**
